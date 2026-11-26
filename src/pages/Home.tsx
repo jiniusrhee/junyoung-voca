@@ -6,7 +6,7 @@ import ModeStart from '../components/ModeStart';
 import GaugeRing from '../components/GaugeRing';
 import GoalModal, { MODE_PRESETS, VOCAB_PRESETS } from '../components/GoalModal';
 import Icon from '../components/Icon';
-import { HBadge, HBell, HBookOpen, HChevron, HCoin, HDict, HFlag, HFlame, HGear, HHeart, HLearned, HNote, HPencil, HStar, HTabExpr, HTabGrammar, HTabListen, HTabTalk, HTabVocab, HTodayMark, HTrophy } from '../components/HomeIcons';
+import { HBadge, HBell, HBookOpen, HChevron, HCoin, HDict, HFlag, HFlame, HGear, HHeart, HLearned, HNote, HPencil, HRibbonTrophy, HStar, HTabExpr, HTabGrammar, HTabListen, HTabTalk, HTabVocab, HTodayMark, HTrophy } from '../components/HomeIcons';
 import KoText from '../components/KoText';
 import Mascot from '../components/Mascot';
 import { db } from '../db';
@@ -41,19 +41,22 @@ const BAR_MODES: [StudyMode, string][] = [
 
 /* 머리글·연속 학습 카드 전용 그림 (말해보카 실측 크기: ☰ 15x13.3, 🔔 18.7x19.3, 불꽃 42x51) */
 function MenuGlyph() {
+  // 실측(2026-11-27): 줄 굵기 1.667, 끝이 완전히 둥글다. 기기 픽셀 반 칸 아래에 걸쳐 있어 위아래 가장자리가 흐리다.
   return (
-    <svg width="15" height="13.333" viewBox="0 0 15 13.333" aria-hidden="true">
-      <rect y="0" width="15" height="1.667" rx="0.6" fill="currentColor" />
-      <rect y="5.833" width="15" height="1.667" rx="0.6" fill="currentColor" />
-      <rect y="11.666" width="15" height="1.667" rx="0.6" fill="currentColor" />
+    <svg width="15" height="13.333" viewBox="0 0 15 13.333" overflow="visible" aria-hidden="true">
+      <rect y="0.167" width="15" height="1.667" rx="0.833" fill="currentColor" />
+      <rect y="5.833" width="15" height="1.667" rx="0.833" fill="currentColor" />
+      <rect y="11.5" width="15" height="1.667" rx="0.833" fill="currentColor" />
     </svg>
   );
 }
 function BellGlyph() {
+  // 실측(2026-11-27, 기기 픽셀 단위로 따라 그림): 꼭지 없는 둥근 몸통(폭 14) + 끝이 둥근 챙(폭 18.67, 높이 3.33) + 짙은 추
   return (
-    <svg width="18.667" height="19.333" viewBox="0 0 28 29" aria-hidden="true">
-      <path d="M14 1.5a2 2 0 0 1 2 2v1A9 9 0 0 1 23 13.5v6l2.6 3.4c.6.8 0 1.9-1 1.9H3.4c-1 0-1.6-1.1-1-1.9L5 19.5v-6a9 9 0 0 1 7-9v-1a2 2 0 0 1 2-2z" fill="currentColor" />
-      <path d="M10.5 26h7a3.5 3.5 0 0 1-7 0z" fill="currentColor" />
+    <svg width="18.667" height="19.333" viewBox="0 -1 56 58" aria-hidden="true">
+      <path d="M7 40V18.5a21 18.5 0 0 1 42 0V40z" fill="#e4bf4e" />
+      <rect x="0" y="35" width="56" height="10" rx="5" fill="#e4bf4e" />
+      <path d="M19 47h19v5.200c0 3-2.400 4.800-5.400 4.800h-8.200c-3 0-5.400-1.800-5.400-4.800z" fill="#d2ad2d" />
     </svg>
   );
 }
@@ -175,7 +178,9 @@ export default function Home() {
       <header className="home-head">
         <button className="head-menu" onClick={() => nav('/settings')} aria-label="설정 메뉴">
           <MenuGlyph />
-          <span>{settings.nickname}</span>
+          <span>
+            <KoText text={settings.nickname} />
+          </span>
         </button>
         <button className="head-bell" onClick={() => nav('/inbox')} aria-label="알림함">
           <BellGlyph />
@@ -188,7 +193,8 @@ export default function Home() {
         <div className="main-body">
           {met && (
             <span className="ribbon">
-              <Icon name="trophy" size={30} />
+              <span className="ribbon-face" />
+              <HRibbonTrophy />
             </span>
           )}
           {/* 학습 알림 켜고 끄기 (말해보카: 카드 오른쪽 위 알약. 꺼져 있으면 회색 종 + OFF) */}

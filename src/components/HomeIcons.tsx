@@ -1,3 +1,5 @@
+import { TAB_ART, type TabArt } from './homeTabArt';
+
 /**
  * 홈 아래쪽 카드 전용 그림 (말해보카 플립 캡처에서 잰 크기 그대로의 SVG, 2026-11-11).
  * 모양은 직접 그렸고, 크기·색만 실측에 맞췄다. 어두운 부분은 카드 바탕색(#242629)으로 파낸다.
@@ -72,23 +74,38 @@ export function HLearned() {
   );
 }
 
-/** 학습 알림 알약의 기울어진 종: 10.7 x 12.7 */
+/**
+ * 학습 알림 알약의 기울어진 종 — 실측(2026-11-27, 기기 픽셀 단위로 따라 그림): 16 x 16 칸 안에 10.3 x 12.
+ * 밝은 몸통(#b7b7b7) + 비스듬히 누운 타원 입(#9a9a9a) + 짙은 추(#6f7276). 몸통과 입 사이에는 손잡이 색의 틈(1)이 있다.
+ */
 export function HBell() {
   return (
-    <svg width="10.667" height="12.667" viewBox="0 0 10.667 12.667" aria-hidden="true">
-      <g transform="rotate(-22 5.333 6.333)">
-        <circle cx="5.333" cy="1.250" r="1.050" fill="currentColor" />
-        <path d="M5.333 1.600c2.300 0 3.700 1.700 3.700 3.900v2.300l1.000 1.500H0.633l1.000-1.500V5.500c0-2.200 1.400-3.900 3.700-3.900z" fill="currentColor" />
-        <ellipse cx="5.333" cy="9.950" rx="4.700" ry="1.650" fill="currentColor" opacity="0.72" />
-        <ellipse cx="5.333" cy="10.050" rx="1.450" ry="1.000" fill="currentColor" opacity="0.55" />
-      </g>
+    <svg className="h-bell" width="16" height="16" viewBox="-0.700 -1.800 48 48" aria-hidden="true">
+      <circle cx="16" cy="14.200" r="3.100" className="hb-dim" />
+      <path d="M14.500 39.500C12 36 10 32 10 28v-4.500C10.200 20 13 16.200 17 14.800c2-.800 7-1.200 10.500-.800 3.500.800 6 3.500 7.500 6.500.700 1.500 1.500 2.700 3.500 4.500l.300 1.300L28 37z" className="hb-body" />
+      <ellipse cx="28" cy="36.400" rx="14.900" ry="6" transform="rotate(-33 28 36.400)" className="hb-dim hb-gap" strokeWidth="6" paintOrder="stroke" />
+      <circle cx="26.800" cy="34.200" r="3.900" className="hb-clap" />
+    </svg>
+  );
+}
+
+/**
+ * 목표를 채운 날 큰 카드 왼쪽 위 리본의 흰 트로피 — 실측(2026-11-27): 24.67 x 19.67.
+ * 넓은 잔 + 굵은 손잡이(굵기 1.8) + 넓게 퍼지는 받침.
+ */
+export function HRibbonTrophy() {
+  return (
+    <svg width="24.667" height="19.667" viewBox="0 0 74 59" aria-hidden="true">
+      <path d="M11 0h52.500v15c0 6-1.200 11.500-4.500 17H15.500C12.200 26.500 11 21 11 15z" fill="#fff" />
+      <path d="M12 5.500H5.800Q2.750 5.500 2.750 8.500V20c0 5 2.750 9.500 8.250 12.500M62 5.500h6.200q3.050 0 3.050 3V20c0 5-2.750 9.500-8.250 12.500" fill="none" stroke="#fff" strokeWidth="5.500" />
+      <path d="M7 32h60c-2.500 3.500-8 6-15 7.500-3 1-6 3-7.500 4.500h-15c-1.500-1.500-4.500-3.500-7.500-4.500-7-1.500-12.500-4-15-7.500z" fill="#fff" />
+      <path d="M33 43h8v3c.500 4 3 7 12 9.500q1 .300 1 1.500v1q0 1-1 1H22q-1 0-1-1v-1q0-1.200 1-1.500c8-2.500 10.500-5.500 11-9.500z" fill="#fff" />
     </svg>
   );
 }
 
 /* ===== 홈 위쪽 (연속 학습 카드·큰 카드) — 플립 실측 2026-11-11 =====
    파낸 부분은 그림이 놓인 자리의 바탕색을 따라가도록 CSS 변수 --cut 으로 칠한다. */
-const cut = { fill: 'var(--cut, #2c3033)' } as const;
 const cutLine = { stroke: 'var(--cut, #2c3033)' } as const;
 
 /** 연속 학습 불꽃: 40.67 x 48.67. off 면 한 가지 회색 */
@@ -104,25 +121,35 @@ export function HFlame({ off = false }: { off?: boolean }) {
   );
 }
 
-/** '내 목표' 앞의 기울어진 깃발: 12 x 11.33 */
+/**
+ * '내 목표' 앞의 기울어진 깃발 — 실측(2026-11-27, 기기 픽셀 단위로 따라 그림).
+ * 굵은 회색 깃대(굵기 1.67, 끝이 둥글다) + 마름모꼴 깃발(앞면 #df626b) + 오른쪽으로 비껴 겹친 뒷면(#ce4852).
+ * 그림은 14 x 13 이지만 자리는 예전 그대로 12 x 11.33 을 차지한다(넘치는 부분은 밖으로 그린다).
+ */
 export function HFlag() {
   return (
-    <svg width="12" height="11.333" viewBox="0 0 12 11.333" aria-hidden="true">
-      <path d="M0.900 4.900l4.900 5.500" fill="none" stroke="#bebebe" strokeWidth="1.500" strokeLinecap="round" />
-      <path d="M2.300 3.600l4.300-3.200c0.500-0.400 1.200-0.300 1.600 0.100l3.200 3.300c0.500 0.500 0.400 1.300-0.100 1.700L7.000 8.800z" fill="#e0646f" />
-      <path d="M5.400 1.300l3.500 3.900-2.700 2.200" fill="none" stroke="#c9505c" strokeWidth="0.900" strokeLinejoin="round" opacity="0.7" />
+    <svg width="12" height="11.333" viewBox="3.540 2.100 36 34" overflow="visible" aria-hidden="true">
+      <path d="M27.750 7.190L34.560 14 26.250 22.310 19.440 15.500z" fill="#ce4852" stroke="#ce4852" strokeWidth="8.400" strokeLinejoin="round" />
+      <path d="M21 6.440L27.810 13.250 19.750 21.310 12.940 14.500z" fill="#df626b" stroke="#df626b" strokeWidth="8.400" strokeLinejoin="round" />
+      <path d="M5.300 16.300L22.900 34" fill="none" stroke="#bebebe" strokeWidth="5.400" strokeLinecap="round" />
     </svg>
   );
 }
 
-/** 요일 칸의 금화: 지름 24.33, 테두리가 조금 밝고 흰 트로피 */
+/**
+ * 요일 칸의 금화: 지름 24.33, 테두리(2)가 조금 밝다. 흰 트로피는 13 x 11.33 — 실측(2026-11-27)으로 따라 그림:
+ * 넓은 잔 + 가는 손잡이(잔 위 테에서 나와 바닥으로 감긴다) + 가는 목 + 넓은 받침.
+ */
 export function HCoin() {
   return (
-    <svg width="24.333" height="24.333" viewBox="0 0 24.333 24.333" aria-hidden="true">
-      <circle cx="12.167" cy="12.167" r="12.167" fill="#ffdd1c" />
-      <circle cx="12.167" cy="12.167" r="10.100" fill="#ffd000" />
-      <path d="M7.900 7.000h8.533c0.250 0 0.430 0.200 0.410 0.450-0.250 3.300-1.650 5.400-3.650 6.050v1.250c0 0.650 0.600 1.150 1.450 1.650 0.350 0.200 0.230 0.950-0.200 0.950H9.890c-0.430 0-0.550-0.750-0.200-0.950 0.850-0.500 1.450-1.000 1.450-1.650v-1.250c-2.000-0.650-3.400-2.750-3.650-6.050-0.020-0.250 0.160-0.450 0.410-0.450z" fill="#fff" />
-      <path d="M8.000 8.050H6.900c-0.450 0-0.700 0.350-0.660 0.800 0.200 1.900 1.300 3.150 2.950 3.650M16.333 8.050h1.100c0.450 0 0.700 0.350 0.660 0.800-0.200 1.900-1.300 3.150-2.950 3.650" fill="none" stroke="#fff" strokeWidth="0.900" strokeLinecap="round" />
+    <svg width="24.333" height="24.333" viewBox="0 0 73 73" aria-hidden="true">
+      <circle cx="36.500" cy="36.500" r="36.500" fill="#ffdb1b" />
+      <circle cx="36.500" cy="36.500" r="30.500" fill="#ffcc00" />
+      <g transform="translate(17 19.500)" fill="#fffefa">
+        <path d="M7 0h25l2 2v2.600l-1 .400v5.500l-1 .500v3.500l-1 1-1 1.500v2c0 2.500-1.500 3-4 3.500l-1.500 1.500H14l-1.500-1.500c-2.500-.500-4-1-4-3.500v-2l-1-1.500-1-1v-3.500l-1-.500V5l-1-.400V2z" />
+        <path d="M6 4.100H2.200Q.600 4.100.600 6v3.500C.600 13 2.800 16.500 8 19.600M33 4.100h3.800q1.600 0 1.600 1.900v3.500c0 3.500-2.200 7-7.400 10.100" fill="none" stroke="#fffefa" strokeWidth="2.300" strokeLinecap="round" />
+        <path d="M17 23h5v4h-5zM16.500 27h6l3.500 3.500h1.300q.500 0 .500.500v3H11v-3q0-.500.500-.500H13z" />
+      </g>
     </svg>
   );
 }
@@ -186,90 +213,43 @@ export function HBookOpen() {
  * (플립 실측 2026-11-14: 어휘는 못 채우고 문법만 채운 날 — 어휘 그림에는 없고 G 책에만 붙어 있었다).
  * 탭 바탕색으로 둥글게 파낸 자리(반지름 7.5)에 올록볼록한 동그라미 + 체크.
  */
-function DoneBadge({ cx, cy }: { cx: number; cy: number }) {
-  const bumps = Array.from({ length: 8 }, (_, i) => {
-    const a = (i * Math.PI) / 4 + Math.PI / 8;
-    return <circle key={i} cx={cx + 4.500 * Math.cos(a)} cy={cy + 4.500 * Math.sin(a)} r="1.850" fill="currentColor" />;
-  });
+/** 모드 탭 그림 한 장: 실측 윤곽(homeTabArt.ts)을 그대로 그린다. 파인 곳(배지 둘레·글자)은 구멍이라 뒤의 탭 바탕이 비친다. */
+function TabArtSvg({ art }: { art: TabArt }) {
   return (
-    <>
-      <circle cx={cx} cy={cy} r="7.500" style={cut} />
-      <circle cx={cx} cy={cy} r="4.900" fill="currentColor" />
-      {bumps}
-      <path d={`M${cx - 2.5} ${cy + 0.1}l1.850 1.800 3.250-3.500`} fill="none" style={cutLine} strokeWidth="1.500" strokeLinecap="round" strokeLinejoin="round" />
-    </>
+    <svg width={art.w} height={art.h} viewBox={art.vb} style={{ left: art.dx, top: art.dy }} aria-hidden="true">
+      <path fillRule="evenodd" d={art.d} fill="currentColor" />
+    </svg>
   );
 }
 
-/** 모드 탭: 어휘 — 책 읽는 사람 (22 x 24.5). 오늘 목표를 채웠으면 확인 배지가 붙는다(25 x 26) */
+/** 모드 탭: 어휘 — 책 읽는 사람 (22 x 24.67). 오늘 목표를 채웠으면 확인 배지가 붙는다(25 x 26.33) */
 export function HTabVocab({ done = false }: { done?: boolean }) {
-  return (
-    <svg width={done ? 25 : 22} height="26" viewBox={done ? '0 0 25 26' : '0 0 22 26'} aria-hidden="true">
-      <circle cx="11" cy="3.300" r="3.300" fill="currentColor" />
-      <path d="M0.900 8.100c3.300-0.700 7.000 0.300 10.100 2.400 3.100-2.100 6.800-3.100 10.100-2.400 0.500 0.100 0.900 0.600 0.900 1.200v11.200c0 0.600-0.400 1.100-1.000 1.100-3.500 0.200-7.000 1.100-10.000 2.900-3.000-1.800-6.500-2.700-10.000-2.900-0.600 0-1.000-0.500-1.000-1.100V9.300c0-0.600 0.400-1.100 0.900-1.200z" fill="currentColor" />
-      {done && <DoneBadge cx={18.7} cy={19.7} />}
-    </svg>
-  );
+  return <TabArtSvg art={done ? TAB_ART.vocabDone : TAB_ART.vocab} />;
 }
 
-/** 모드 탭: 문법 (22 x 22.67) — G 가 파인 책. 오늘 목표를 채웠으면 오른쪽 아래에 확인 배지(그림은 그대로, 배지만 밖으로 나온다) */
+/** 모드 탭: 문법 (22 x 22.67) — G 가 파인 책. 오늘 목표를 채웠으면 오른쪽 아래에 확인 배지(25 x 25.33) */
 export function HTabGrammar({ done = false }: { done?: boolean }) {
-  return (
-    <svg width="22" height="22.667" viewBox="0 0 22 22.667" overflow="visible" aria-hidden="true">
-      <path d="M4.300 0H21a1 1 0 0 1 1 1v20.667a1 1 0 0 1-1 1H4.300A4.300 4.300 0 0 1 0 18.367V4.300A4.300 4.300 0 0 1 4.300 0z" fill="currentColor" />
-      <path d="M4.600 19.600H22" fill="none" style={cutLine} strokeWidth="1.500" strokeLinecap="round" />
-      <path d="M14.900 6.900a3.900 3.900 0 1 0 1.200 3.500h-3.500" fill="none" style={cutLine} strokeWidth="1.900" strokeLinecap="round" strokeLinejoin="round" />
-      {done && <DoneBadge cx={18.7} cy={19.3} />}
-    </svg>
-  );
+  return <TabArtSvg art={done ? TAB_ART.grammarDone : TAB_ART.grammar} />;
 }
 
-/** 모드 탭: 표현 (23.67 x 21.33) — 점 세 개가 파인 말풍선 */
+/** 모드 탭: 표현 (24 x 21.33) — 점 세 개가 파인 말풍선 */
 export function HTabExpr() {
-  return (
-    <svg width="23.667" height="21.333" viewBox="0 0 23.667 21.333" aria-hidden="true">
-      <path d="M3.300 0h17.067a3.300 3.300 0 0 1 3.300 3.300v11.500a3.300 3.300 0 0 1-3.300 3.300h-1.200l-0.500 2.500c-0.150 0.700-0.900 0.900-1.400 0.400l-3.100-2.900H3.300A3.300 3.300 0 0 1 0 14.800V3.300A3.300 3.300 0 0 1 3.300 0z" fill="currentColor" />
-      <circle cx="5.800" cy="9.000" r="1.550" style={cut} />
-      <circle cx="11.900" cy="9.000" r="1.550" style={cut} />
-      <circle cx="18.000" cy="9.000" r="1.550" style={cut} />
-    </svg>
-  );
+  return <TabArtSvg art={TAB_ART.expr} />;
 }
 
-/** 모드 탭: 실전 회화 (24.33 x 22) — 겹친 말풍선 둘 */
+/** 모드 탭: 실전 회화 (24.33 x 22.33) — 겹친 말풍선 둘 */
 export function HTabTalk() {
-  return (
-    <svg width="24.333" height="22" viewBox="0 0 24.333 22" aria-hidden="true">
-      <path d="M2.500 6.600h11.600a2.500 2.500 0 0 1 2.500 2.500v8.000a2.500 2.500 0 0 1-2.500 2.500H4.400l-2.900 2.100c-0.600 0.450-1.300 0.050-1.300-0.700V9.100a2.500 2.500 0 0 1 2.300-2.500z" fill="currentColor" />
-      <path d="M7.900-1.300h14.000a3.800 3.800 0 0 1 3.800 3.800v15.500l-5.000-2.300H7.900a3.800 3.800 0 0 1-3.800-3.800V2.500a3.800 3.800 0 0 1 3.800-3.800z" style={cut} />
-      <path d="M7.900 0h13.933a2.500 2.500 0 0 1 2.500 2.500v13.800c0 0.800-0.800 1.200-1.400 0.700l-3.300-2.500H7.900a2.500 2.500 0 0 1-2.500-2.500V2.500A2.500 2.500 0 0 1 7.900 0z" fill="currentColor" />
-      <path d="M10.500 5.800h9.300M10.500 9.800h4.800" fill="none" style={cutLine} strokeWidth="1.700" strokeLinecap="round" />
-    </svg>
-  );
+  return <TabArtSvg art={TAB_ART.talk} />;
 }
 
 /** 모드 탭: 리스닝 (25.33 x 21.33) — 채워진 헤드폰 */
 export function HTabListen() {
-  return (
-    <svg width="25.333" height="21.333" viewBox="0 0 25.333 21.333" aria-hidden="true">
-      <path d="M2.800 13.000v-2.700a9.867 9.867 0 0 1 19.733 0v2.700" fill="none" stroke="currentColor" strokeWidth="2.800" />
-      <rect x="2.500" y="8.300" width="7.300" height="12.800" rx="3.650" fill="currentColor" />
-      <rect x="15.533" y="8.300" width="7.300" height="12.800" rx="3.650" fill="currentColor" />
-      <rect x="0" y="10.800" width="5" height="6.000" rx="2.500" fill="currentColor" />
-      <rect x="20.333" y="10.800" width="5" height="6.000" rx="2.500" fill="currentColor" />
-    </svg>
-  );
+  return <TabArtSvg art={TAB_ART.listen} />;
 }
 
-/** 모드 탭 아래 톱니: 이 끝에서 끝까지 20.7, 이 여섯 개가 둥글다 */
+/** 모드 탭 아래 톱니 (20 x 21) */
 export function HGear() {
-  const teeth = Array.from({ length: 6 }, (_, i) => <rect key={i} x="7.067" y="0.600" width="5.200" height="6" rx="2.000" fill="currentColor" transform={`rotate(${i * 60} 9.667 10)`} />);
-  return (
-    <svg width="21.267" height="22" viewBox="0 0 19.333 20" aria-hidden="true">
-      {teeth}
-      <path fillRule="evenodd" d="M9.667 3.200a6.800 6.800 0 1 0 0 13.600 6.800 6.800 0 0 0 0-13.600zm0 3.500a3.300 3.300 0 1 1 0 6.600 3.300 3.300 0 0 1 0-6.600z" fill="currentColor" />
-    </svg>
-  );
+  return <TabArtSvg art={TAB_ART.gear} />;
 }
 
 /** 목록 줄의 그림 칸(33.33)에 들어가는 '책 읽는 사람': 머리 + 펼친 책 (플립 실측 자리, 직접 그림) */
