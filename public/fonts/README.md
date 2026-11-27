@@ -1,0 +1,11 @@
+# 글꼴
+
+실제 말해보카와 같은 글꼴 구성을 공개 배포본으로 만든다(구성은 src/styles/fonts.css). 모두 SIL Open Font License 1.1.
+
+| 파일 | 글꼴 | 받은 곳 | 쓰임 |
+| --- | --- | --- | --- |
+| NanumBarunGothic-Regular.woff2 · -Bold.woff2 | 나눔바른고딕 1.000 경량 웹폰트(한글 2,350자 + 특수문자) | https://github.com/moonspam/NanumBarunGothic (v1.2) — 원본은 네이버 나눔글꼴 | 한글 · 영문자 |
+| PretendardStd-Regular.woff2 · -SemiBold.woff2 | Pretendard Std 1.3.9 | https://github.com/orioncactus/pretendard | 띄어쓰기 · 숫자 · 문장부호 |
+| Lato-Regular.woff2 | Lato 2.015 | https://www.npmjs.com/package/lato-font (3.0.0) | 닉네임 등 일부 영문 라벨 |
+
+라이선스 전문: OFL-NanumBarunGothic.txt · OFL-Pretendard.txt · OFL-Lato.txt

@@ -20,6 +20,7 @@
   font-size: 13.333px;
   color: #d6d6d6;
   --ls: 0;
+  font-family: var(--font-en);
 }
 #root .sub-head .bag-count svg {
   display: block;
@@ -217,6 +218,7 @@
   font-weight: 700;
   color: #121212;
   --ls: 0;
+  font-family: var(--font-en);
 }
 #root .list-page .sent-item,
 #root .list-page .note-item {
@@ -257,6 +259,7 @@
   font-weight: 600;
   color: #d6d6d6;
   --ls: 0;
+  font-family: var(--font-en);
 }
 #root .lw-page .lw-ko {
   padding-left: 3.667px;

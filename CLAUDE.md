@@ -5,7 +5,7 @@
 
 ## 스택
 
-Vite + React + TypeScript, Dexie(IndexedDB), ts-fsrs(복습 스케줄), vite-plugin-pwa, HashRouter. 글꼴은 폰 기본 글꼴(system-ui) — 갤럭시에서는 말해보카와 같은 글꼴로 보이므로 웹 폰트를 넣지 않는다. 배포는 GitHub Pages (`base: /junyoung-voca/`).
+Vite + React + TypeScript, Dexie(IndexedDB), ts-fsrs(복습 스케줄), vite-plugin-pwa, HashRouter. 글꼴은 실제 앱과 같은 구성(나눔바른고딕 + Pretendard 숫자, 일부 Lato)을 `public/fonts` 에 넣어 쓴다 — 아래 "2026-11-27 글꼴" 절. 배포는 GitHub Pages (`base: /junyoung-voca/`).
 
 ## 명령
 
@@ -21,7 +21,7 @@ Vite + React + TypeScript, Dexie(IndexedDB), ts-fsrs(복습 스케줄), vite-plu
 화면 맞춤의 전제 (2026-11-11 플립 대조로 확인, 자세한 치수는 docs/SPEC.md 맨 끝 절):
 
 - 폰에서는 viewport 를 `width=360` 으로 고정한다(index.html 의 스크립트 + MainActivity 의 `setUseWideViewPort`). 말해보카가 화면 폭에 맞춰 통째로 커지는 앱이라서, 치수는 모두 "폭 360 기준 CSS px" 로 적는다.
-- 한글은 전역 자간 `--ls`(-0.0864em)로 좁힌다(styles.css 맨 위 `*` 규칙). 영어·숫자가 주인 요소는 `lang="en"` 을 주거나 `--ls: 0`, 한글 문장 속 영어·숫자는 `components/KoText.tsx` 로 감싼다.
+- (2026-11-27 바뀜) 전역 자간은 이제 0 이다. 예전에는 삼성 기본 글꼴의 한글 폭을 맞추려고 `--ls`(-0.0864em)를 걸었지만, 실제 앱과 같은 글꼴을 쓰면서 없앴다. `lang="en"` · `--ls: 0` 인 칸은 "영어 · 숫자 칸"(영문자 Roboto, 숫자 Pretendard)이고, `components/KoText.tsx` 는 이제 글자를 그대로 낸다.
 - `quiz.css` 의 선택자는 `#root .vocab-quiz …` 로 시작한다(styles.css 의 옛 규칙·다크 규칙보다 항상 우선). 새 규칙도 같은 꼴로 쓰고, 고친 뒤에는 기기에서 계산된 스타일을 확인한다(styles.css 의 padding·border·position 이 남아 있는 경우가 많다).
 - 어휘 퀴즈 전용 아이콘은 `components/QuizIcons.tsx`(실측 크기 그대로의 SVG). 실제 앱 색은 디더링돼 있으므로 면 평균으로 잰다.
 - 실제 기기에서 바로 고치기: `bash scripts/devtools/live-apk.sh` (디버그 앱 `com.junyoung.voca.debug` 가 개발 서버를 불러옴, Vite 는 `--host 127.0.0.1`).
@@ -86,6 +86,18 @@ Vite + React + TypeScript, Dexie(IndexedDB), ts-fsrs(복습 스케줄), vite-plu
 - **학습 화면은 내비게이션 바 색을 스스로 칠한다**: `App.tsx` 의 `ownsBar` 에 든 경로(/quiz · /grammar · /listening · /expr/quiz · /talk/스토리/에피소드)는 앱 껍데기가 건드리지 않는다. 새 학습 화면을 만들면 여기에 넣을 것(안 넣으면 설정이 저장될 때마다 기본색으로 덮인다).
 - 화면 전환 'wipe'(`lib/pageTransition.ts` · `PageHost`): 실전 회화 홈 → 스토리. 닫힘 0.33초 · 검은 화면 0.13초 · 열림 0.27초.
 - `<button>` 은 내용을 세로 가운데에 둔다. 최소 높이를 준 칸형 단추에서 글자 자리가 안 맞으면 이것부터 의심할 것(난이도 칸에서 한 번 헤맸다).
+
+## 2026-11-27 글꼴 · 블라인드 대조 (수치는 docs/SPEC.md 맨 끝 "2026-11-27" 절)
+
+- **실제 앱은 폰 기본 글꼴이 아니라 자체 글꼴을 쓴다**(설치 파일의 글꼴 목록 · 글자 폭으로 확인): 한글 UI = 나눔바른고딕 Regular/Bold, 그 안의 띄어쓰기 · 숫자 · 문장부호 = Pretendard Regular/SemiBold, 닉네임 = Lato, 영어 학습 문장 = Roboto. 모두 OFL 이라 공개 배포본을 `public/fonts` 에 두고(출처 · 라이선스는 그 폴더 README) `src/styles/fonts.css` 의 unicode-range 로 같은 구성을 만든다. 앱에서 꺼낸 파일은 쓰지 않는다.
+- 글꼴 이름: `--font-ui`('MB UI', 한글 UI 기본) · `--font-en`('MB Num' + 폰 기본 영문, `lang="en"` 과 `--ls: 0` 인 칸) · `--font-lato`.
+  'MB UI' 는 `size-adjust: 90.625%` — 지금까지의 글자 크기(삼성 글꼴에 맞춰 잰 값)를 그대로 쓰기 위해서다. **선언 크기 × 0.90625 = 실제 앱의 크기(N/1080 × 360)**. 예: 선언 21.333px = 실제 58/3 px.
+  'MB Num'(따로 크기를 준 숫자)은 보정이 없다: 선언 px = 실제 px (예: 목표 숫자 16.667 = 50/3).
+- 새 글자를 맞출 때: 같은 라벨 안의 숫자는 `lang="en"` 을 붙이지 않는다(붙이면 다른 글꼴 · 크기가 된다). 숫자만 따로 큰 라벨이면 `lang="en"` + 실제 px.
+  실제 앱은 글자 폭을 기기 픽셀로 내림해서 놓는다 → 숫자 · 영문 라벨은 글자마다 0.1~0.25px 좁다(필요하면 `letter-spacing` 음수).
+- 블라인드 대조 방법: `scripts/devtools/seed_real.js` 로 디버그 앱 기록을 실제 계정과 같은 상태로 채우고, 양쪽을 같은 자리에서 캡처한 뒤 `bt.py`(다른 곳을 덩어리로 찾아 큰 것부터) → `ab2.py`(확대 겹침) → `ink.py` · `wmask.py` · `grid.py`(낱자 · 윤곽 수치). 단색 아이콘은 `trace.py` 로 윤곽을 따서 path 로 쓴다(`gen_tabs.py` → `components/homeTabArt.ts`). 글꼴 확인은 `fonts.mjs`(실제로 쓰인 글꼴 파일) · `fontinject.mjs`(시험용 글꼴 넣기) · `ttfinfo.py`.
+- 실제 앱이 2026-11-18 에 업데이트됐다: 하단 탭이 5개(홈 · 학습 통계 · 전체 학습 · 리그 · 프리미엄), 홈 맨 아래 바로가기 줄이 상점 · 도전과제 · 사전 · 내 단어장. 리그 · 프리미엄 · 상점 · 도전과제는 만들지 않으므로 우리 쪽은 탭 3개, 바로가기는 학습한 어휘 · 오답노트 · 사전 · 내 단어장 그대로다.
+- 홈: 머리줄은 스크롤해도 위에 붙어 있다(`.home-head` sticky, 높이 43.67). 모드 탭 기둥의 모양은 `styles/home.css` 의 clip-path(윗변이 비스듬한 직선, 고른 탭은 카드와 한 덩어리), '지금 측정가능' 단추는 잰 지 30일이 지나야 보인다.
 
 ## 비교·캡처 도구
 

@@ -336,9 +336,12 @@ export default function Home() {
           </div>
           <HChevron />
         </Link>
-        <button className="power-btn" onClick={() => nav('/measure')}>
-          지금 측정가능
-        </button>
+        {/* 실제 앱: 잰 지 얼마 안 됐으면 단추가 없다(2026-11-25 에 재고 이틀 뒤 없음, 석 달 지난 기록에는 있음) — 30일로 잡았다 */}
+        {(!measured || measured.date <= shiftDate(today, -30)) && (
+          <button className="power-btn" onClick={() => nav('/measure')}>
+            지금 측정가능
+          </button>
+        )}
       </section>
 
       {/* 실제 앱의 이 줄은 상점·도전과제·사전·내 단어장. 상점·도전과제는 만들지 않으므로 그 자리에 학습한 어휘·오답노트를 둔다 (사전·내 단어장은 같은 자리) */}
@@ -395,9 +398,7 @@ function StreakCard({ today, byDate, goal, streak, range, target: manual, repair
           </p>
           <span className="streak-goal">
             <HFlag /> 내 목표{' '}
-            <b>
-              <span lang="en">{target}</span>일
-            </b>
+            <b>{target}일</b>
           </span>
           <HChevron />
         </div>

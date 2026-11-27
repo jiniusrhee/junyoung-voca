@@ -225,6 +225,7 @@
   white-space: nowrap;
   pointer-events: none;
   --ls: 0;
+  font-family: var(--font-en);
 }
 
 /* ---------- 무대: 하늘 / 카드 / 풍경 ---------- */
@@ -378,6 +379,7 @@
   justify-content: center;
   margin-left: 0;
   --ls: 0;
+  font-family: var(--font-en);
 }
 #root .vocab-quiz .qcard-badges {
   position: absolute;
@@ -410,7 +412,7 @@
 }
 #root .vocab-quiz .badge-new {
   background: var(--q-badge-new);
-  --ls: -0.03;
+  --ls: 0.0564;
   padding: 0 10px;
   font-weight: 600;
 }
@@ -1041,6 +1043,7 @@
   text-align: center;
   box-shadow: 0 2.8px 0 #1a1b1d, 0 0 0 0.667px #121315, 0 2.8px 0 0.667px #121315;
   --ls: 0;
+  font-family: var(--font-en);
 }
 #root .vocab-quiz .toolbar .kbd-hint.tl {
   left: 10.667px;
@@ -1075,6 +1078,7 @@
   align-self: flex-start;
   margin-top: 5.333px;
   --ls: 0;
+  font-family: var(--font-en);
   overflow: visible;
   isolation: isolate;
 }
@@ -1135,6 +1139,7 @@
   align-items: center;
   justify-content: center;
   --ls: 0;
+  font-family: var(--font-en);
 }
 /* 눌린 키 (말해보카 실측): 글자 키·띄어쓰기는 누르는 동안 #424242 로 어두워지고, 회색 키(지우기·확인)는 #4f4f53 으로 밝아진다. 전환 없이 바로 */
 #root .vocab-quiz .kb-key:active {
@@ -1182,7 +1187,8 @@
   gap: 4.8px;
   margin-left: -0.333px;
   height: 37.333px;
-  --ls: -0.0864;
+  --ls: 0;
+  font-family: var(--font-ui);
   padding: 2.4px 0 0 1px;
 }
 #root .vocab-quiz .kb-row.bottom .kb-key.gray.wide:last-child {
@@ -2254,7 +2260,7 @@
   font-weight: 700;
   line-height: 22px;
   color: #dcdcdc;
-  --ls: -0.004;
+  --ls: 0.0824;
 }
 #root .vocab-quiz .note-heart {
   flex: none;
@@ -2499,13 +2505,13 @@
   padding-right: 1.3px;
 }
 #root .quiz-screen.vocab-quiz .big-btn:nth-child(1) > span {
-  --ls: -0.05;
+  --ls: 0.0364;
 }
 #root .quiz-screen.vocab-quiz .big-btn:nth-child(2) > span {
-  --ls: -0.072;
+  --ls: 0.0144;
 }
 #root .quiz-screen.vocab-quiz .big-btn:nth-child(3) > span {
-  --ls: -0.058;
+  --ls: 0.0284;
 }
 
 /* ============ 2026-11-11 눌림 반응 (말해보카 60fps 녹화 실측) ============ */
@@ -2938,6 +2944,7 @@
   text-align: center;
   color: #7e8489;
   --ls: 0;
+  font-family: var(--font-en);
 }
 #root .vocab-quiz .vz-key.enter {
   left: 50%;

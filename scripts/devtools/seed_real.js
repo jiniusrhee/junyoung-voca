@@ -12,7 +12,7 @@
     const date = tm.shiftDate(today, -i);
     const n = i === 0 ? TODAY : 20;
     if (i === 0 && n === 0) continue;
-    rows.push({ date, total: n, newWords: Math.round(n * 0.3), reviews: n - Math.round(n * 0.3), correct: Math.round(n * 0.85), timeMs: n * 21000, solved: n, goal: 20, knownNew: Math.round(n * 0.2) });
+    rows.push({ date, total: n, newWords: Math.round(n * 0.3), reviews: n - Math.round(n * 0.3), correct: Math.round(n * 0.85), timeMs: i === 0 ? 788000 : n * 21000, solved: n, goal: 20, knownNew: Math.round(n * 0.2) });
   }
   await db.daily.clear();
   await db.daily.bulkPut(rows);
@@ -22,6 +22,7 @@
   const w = (await db.words.limit(25).toArray()).map((x) => x.id);
   const revs = w.map((wordId, k) => ({ wordId, ts: Date.now() - 86400000 - k * 60000, studyDate: tm.shiftDate(today, -1), rating: 3, firstTry: k < 21, hints: 0, showedAnswer: false, wrongAttempts: k < 21 ? 0 : 1, mode: 'keyboard', elapsedMs: 8000, isNew: false }));
   await db.reviews.bulkAdd(revs);
+  await db.kv.put({ key: 'measured', value: { date: '2026-11-25', vocab: 22100, comprehension: 0.8, percentile: 0.017, level: 30 } });
   await st.saveSettings({ nickname: 'jinius', streakGoal: 500, dailyGoal: 20, homeMode: 'vocab', theme: 'dark', studyTheme: 'dino' });
   return 'seeded ' + rows.length + ' days, today ' + today;
 })()

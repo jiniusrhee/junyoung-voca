@@ -66,6 +66,7 @@
   font-size: 14.333px;
   color: #d6d6d6;
   --ls: 0;
+  font-family: var(--font-en);
 }
 .dict2 .d2-x {
   display: flex;
@@ -187,7 +188,7 @@
 }
 .dict2 .d2-bar input::placeholder {
   color: #676d77;
-  letter-spacing: -0.0864em;
+  letter-spacing: 0;
 }
 .dict2 .d2-clear,
 .dict2 .d2-ok {

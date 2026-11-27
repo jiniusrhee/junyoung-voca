@@ -133,7 +133,7 @@
   background-clip: text;
   color: transparent;
   -webkit-text-stroke: 1.2px transparent;
-  --ls: -0.01;
+  --ls: 0.0764;
 }
 .streak-pop2:not(.lit) .st-num {
   background: linear-gradient(180deg, #ffffff 20%, #d8dde3 80%);

@@ -90,6 +90,7 @@
   font-weight: 600;
   color: #a079de;
   --ls: 0;
+  font-family: var(--font-en);
 }
 .screen.sub > .lw-menu .h-chev {
   display: block;

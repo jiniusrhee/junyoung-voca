@@ -7,12 +7,17 @@
   padding: 0 13.333px 28px;
 }
 
-/* ---------- 머리글: ☰ 이름 … 🔔 (실측: 상태바 아래 높이 40, 글자 중심 y 20) ---------- */
+/* ---------- 머리글: ☰ 이름 … 🔔 (실측: 상태바 아래 높이 43.67, 글자 중심 y 23.3) ----------
+   2026-11-27: 실제 앱은 스크롤해도 머리글이 화면 위에 붙어 있고 내용이 그 밑(y 43.67)으로 들어간다. */
 .home .home-head {
-  height: 48px;
-  margin: 0;
-  padding: 0 0 1.333px;
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  height: 43.667px;
+  margin: 0 -13.333px;
+  padding: 3px 13.333px 0;
   align-items: center;
+  background: var(--bg, #121212);
 }
 .home .head-menu {
   gap: 11.333px;
@@ -22,10 +27,14 @@
   line-height: 20px;
   color: #d6d6d6;
 }
-/* 이름: 실측(2026-11-27) 글자 크기 15.33, 기준선 y 60 (영문 이름은 자간을 좁히지 않는다 — KoText) */
+/* 이름: 실제 앱은 Lato 16px(48/1080). 한글 이름이면 Lato 에 없는 글자라 UI 글꼴로 넘어간다 */
 .home .head-menu > span {
   position: relative;
-  top: 1px;
+  top: 0.667px;
+  font-family: var(--font-lato);
+  font-size: 16px;
+  /* 실제 앱은 글자 폭을 기기 픽셀로 내림해서 놓는다 → 글자마다 약 0.25 좁다 */
+  letter-spacing: -0.25px;
 }
 .home .head-menu svg {
   display: block;
@@ -46,7 +55,7 @@
   align-items: flex-start;
   gap: 17.333px;
   height: 86.667px;
-  margin: 2.333px 0 22.667px;
+  margin: 6.667px 0 22.667px;
   padding: 15.333px 19px 0 22.667px;
   border-radius: 14px;
   background: #242629;
@@ -68,7 +77,9 @@
   margin-bottom: 7.667px;
 }
 .home .streak-text {
-  margin-left: -0.667px;
+  position: relative;
+  top: -0.667px;
+  margin-left: 0;
   font-size: 14.667px;
   line-height: 20px;
   font-weight: 700;
@@ -76,14 +87,14 @@
 }
 .home .streak-text b {
   position: relative;
-  top: -0.333px;
-  font-size: 15.667px;
+  top: 0.667px;
+  font-size: 15.333px;
   color: #fa821f;
-  margin: 0 1.167px 0 2.333px;
+  margin: 0 1.5px 0 2px;
 }
 .home .streak-goal {
   position: relative;
-  top: -0.5px;
+  top: -0.167px;
   gap: 0;
   font-size: 11.667px;
   line-height: 20px;
@@ -91,18 +102,20 @@
 }
 .home .streak-goal svg {
   flex: none;
-  margin-right: 3px;
+  margin-right: 3.667px;
 }
+/* '500일' 은 한 라벨: 실제 크기 11.67(35/1080) 굵게 → 선언 12.875 */
 .home .streak-goal b {
-  margin-left: 4.667px;
-  font-size: 12.333px;
-  font-weight: 600;
+  margin-left: 4px;
+  font-size: 12.875px;
+  font-weight: 700;
+  letter-spacing: -0.12px;
   color: #b2b3b3;
 }
 .home .streak-top .h-chev {
   position: relative;
   top: -0.667px;
-  margin: 0 5.667px 0 15.333px;
+  margin: 0 5.667px 0 14.333px;
 }
 /* 요일 칸: 지름 24.3 원, 간격 34.83(2026-11-27 다시 잼: 첫 동전 94.33, 마지막 268.67, 토 303.33), 캡슐 높이 30 */
 .home .week-row {
@@ -144,6 +157,7 @@
   font-size: 9px;
   font-weight: 600;
   --ls: 0;
+  font-family: var(--font-en);
   background: #1d1e1f;
   color: #535354;
 }
@@ -170,11 +184,11 @@
 
 /* ---------- 큰 카드 (본체 13.3~303, 모드 탭 기둥 303~346.7) ---------- */
 .home .main-card {
-  margin-bottom: 22.667px;
+  margin-bottom: 22.333px;
 }
 .home .main-body {
   border-radius: 19px 0 19px 19px;
-  padding: 0 15px 14.333px;
+  padding: 0 15px 15px;
   background: #2c3033;
 }
 /* 리본 (2026-11-27 다시 잼): 45.33 x 57.33, 아래 두 끝은 둥글고(반지름 2) 가운데가 6.5 파였다. 둘레에 옅은 그림자.
@@ -219,6 +233,12 @@
   font-weight: 600;
   color: #a575ff;
 }
+/* 숫자는 실제 10.33(31/1080) 굵게. 글자 폭을 기기 픽셀로 내림하는 만큼 조금 좁다 */
+.home .acc-line > span[lang='en'] {
+  margin: 0 -0.5px 0 0.5px;
+  font-size: 10.333px;
+  letter-spacing: -0.1px;
+}
 .home .acc-line .h-badge {
   flex: none;
   --cut: #2c3033;
@@ -228,7 +248,7 @@
   margin-left: 2px;
 }
 .home .main-text h2 {
-  margin: 1.8px 0 0 -0.667px;
+  margin: 1.8px 0 0 0;
   font-size: 21.333px;
   line-height: 24px;
   font-weight: 700;
@@ -250,6 +270,7 @@
   color: #9670d8;
   vertical-align: baseline;
   --ls: 0;
+  font-family: var(--font-en);
 }
 .home .sub-line {
   display: flex;
@@ -274,16 +295,17 @@
 }
 .home .goal-line-btn {
   gap: 0;
-  margin-left: -1px;
+  margin-left: -0.333px;
   font-size: 13.333px;
   line-height: 20px;
   color: #77787a;
 }
+/* 목표 숫자: 실제 16.67(50/1080) 굵게, 자간 없음 */
 .home .goal-line-btn b {
-  margin: 0 2.333px 0 8.333px;
+  margin: 0 4px 0 7.333px;
   font-size: 16.667px;
   font-weight: 600;
-  letter-spacing: 1.333px;
+  letter-spacing: 0;
   color: #d6d6d6;
 }
 .home .goal-line-btn .h-pencil {
@@ -303,12 +325,16 @@
 }
 .home .gauge-label {
   align-items: center;
-  color: #947dff;
+  left: -0.5px;
+  top: 0.5px;
+  color: #8e7bfc;
   line-height: 1;
 }
+/* 고리 숫자: 실제 21(63/1080) 굵게, 자간 없음 */
 .home .gauge-label b {
-  font-size: 21.333px;
+  font-size: 20.667px;
   font-weight: 600;
+  letter-spacing: 0;
 }
 .home .gauge-label small {
   position: relative;
@@ -515,7 +541,7 @@
 
 /* ---------- 학습 정보 카드 (플립 실측 2026-11-11: 333.3 x 271.3, 카드 사이 10.67) ---------- */
 .screen.home {
-  padding-bottom: 3px;
+  padding-bottom: 3.333px;
 }
 .home .info-card {
   margin-bottom: 10.667px;
@@ -529,10 +555,10 @@
 }
 .home .info-card-head {
   height: 20px;
-  margin-bottom: 9.333px;
+  margin-bottom: 9.667px;
 }
 .home .info-card h3 {
-  margin-left: -1px;
+  margin-left: -0.333px;
   font-size: 14.667px;
   line-height: 20px;
   font-weight: 700;
@@ -545,8 +571,8 @@
   color: #50575d;
 }
 .home .mode-legend {
-  margin: 0.333px 0 19.667px -0.333px;
-  gap: 2px 14.667px;
+  margin: 0.333px 0 20px -0.333px;
+  gap: 2px 14px;
   font-size: 11.667px;
   line-height: 16px;
   color: #919292;
@@ -554,8 +580,8 @@
 .home .mode-legend li::before {
   width: 6px;
   height: 6px;
-  margin-right: 4.667px;
-  vertical-align: 1px;
+  margin-right: 5.333px;
+  vertical-align: 0.333px;
 }
 .home .mode-legend .m-voca::before {
   background: #9d82e9;
@@ -575,7 +601,7 @@
 /* 막대: 너비 33.3, 간격 10.3, 가장 긴 막대 103.3, 요일 글자 10.3px, 점선은 막대 아래 34 */
 .home .week-bars {
   position: relative;
-  height: 121.667px;
+  height: 121px;
   gap: 10.333px;
   padding-bottom: 0;
   margin-bottom: 0;
@@ -603,8 +629,9 @@
   color: #d6d6d6;
 }
 .home .time-row {
-  margin-top: 32.667px;
-  font-size: 13px;
+  margin-top: 33.333px;
+  margin-bottom: -0.667px;
+  font-size: 13.4px;
   line-height: 18px;
   color: #70777c;
 }
@@ -612,7 +639,7 @@
   margin-left: -0.667px;
 }
 .home .time-row b {
-  font-size: 12.667px;
+  font-size: 12.333px;
   color: #d6d6d6;
   font-weight: 600;
 }
@@ -624,8 +651,12 @@
 }
 
 /* ---------- 어휘력 카드 (333.3 x 117.3): 그림 칸 32.67, 제목 16.67px, 날짜 12px, 버튼 296 x 33.3 ---------- */
+/* 2026-11-27: 카드 높이 70(단추가 없을 때), 제목 윗변은 카드 위에서 20.5 */
 .home .power-card {
-  padding: 19px 18.667px 16.667px;
+  padding: 18.333px 18.667px 19.667px;
+}
+.home .study-card {
+  margin-bottom: 11px;
 }
 .home .power-head {
   align-items: flex-start;
@@ -636,7 +667,7 @@
   flex: none;
   width: 32.667px;
   height: 32.667px;
-  margin: 0 13.333px 0 0.333px;
+  margin: 1.333px 13.667px 0 0.333px;
   border-radius: 9px;
   background: #323436;
 }
@@ -654,20 +685,24 @@
   color: #d6d6d6;
   white-space: nowrap;
 }
+/* 백분위: 실제 16(48/1080) 굵게, % 도 같은 크기로 바로 붙는다 */
 .home .power-text em {
+  position: relative;
+  top: 0.667px;
   margin-left: 2.333px;
-  font-size: 16.667px;
+  font-size: 16.333px;
+  letter-spacing: -0.15px;
   font-weight: 600;
   color: #735cf4;
 }
 .home .power-text em i {
-  margin-left: 1.667px;
-  font-size: 18px;
+  margin-left: 0;
+  font-size: inherit;
   font-style: normal;
 }
 .home .power-text small {
   display: block;
-  margin-top: 2px;
+  margin-top: 2.667px;
   font-size: 11.667px;
   line-height: 14px;
   color: #727a80;
@@ -679,6 +714,8 @@
 }
 .home .power-head .h-chev {
   align-self: center;
+  position: relative;
+  top: 1.333px;
   margin-right: 6px;
 }
 .home .power-btn {
@@ -700,7 +737,7 @@
 .home .icon-grid a,
 .home .icon-grid button {
   gap: 8.167px;
-  font-size: 13px;
+  font-size: 13.4px;
   line-height: 18px;
   color: #d6d6d6;
 }

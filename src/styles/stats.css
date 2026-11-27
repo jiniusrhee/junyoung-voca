@@ -754,6 +754,7 @@
   line-height: 1;
   color: #242629;
   --ls: 0;
+  font-family: var(--font-en);
 }
 .screen.stats .sm-row b {
   margin-left: auto;
@@ -1016,6 +1017,7 @@
   font-weight: 600;
   color: #e6e6e6;
   --ls: 0;
+  font-family: var(--font-en);
 }
 /* ‹ › 는 채워진 회색 세모로 */
 .screen.stats .vh-card .nb-date {

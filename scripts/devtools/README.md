@@ -31,3 +31,12 @@ Git Bash 에서 `/sdcard/...` 나 `"/all"` 같은 인자는 경로로 바뀌므�
 - 실전 회화용: `kb2.py "<문장>" [--gap 초]`(실제 앱의 문장 자판 좌표로 입력 — 쉼표 · 마침표 · {bs} · {ok} · {hint} · {voice}),
   `darkrun.py <이름> h|v <css 좌표> [임계]`(사진 위에 얹힌 어두운 면의 가장자리), `alpha.py <영상> <bg프레임> <ui프레임> x,y,w,h…`(반투명 면의 색 · 불투명도).
 
+
+## 2026-11-27 추가: 블라인드 대조 · 글꼴 확인
+
+- `seed_real.js`: 디버그 앱의 기록을 실제 계정과 같은 상태(연속 학습 일수 · 오늘 푼 수 · 복습 정답률 · 어휘력 측정)로 채운다. `__DAYS__` · `__TODAY__` 를 바꿔 `remote.mjs`(w.sh 의 `oev`)로 실행.
+- `bt.py <실제> <우리> [접두] [임계] [x,y,w,h] [dy]`: 두 캡처에서 다른 곳을 덩어리로 묶어 큰 것부터 출력 + `<접두>_map.png`(전체 지도) · `<접두>_top.png`(큰 덩어리 확대).
+- `trace.py <이름> x,y,w,h <fg색> [허용오차] [eps]`: 단색 아이콘의 윤곽을 SVG path(기기 px)로. `gen_tabs.py` 는 홈 모드 탭 아이콘을 한꺼번에 따서 `src/components/homeTabArt.ts` 를 만든다.
+- `wmask.py <이름> x,y,w,h white|dark|col:rrggbb:tol`(줄마다 그 색의 가로 구간) · `outline.py`(바탕과 다른 픽셀의 줄별 구간) · `grid.py`(작은 그림을 글자 격자로) · `tabedge.py`(홈 모드 탭 기둥의 경계선).
+- `fonts.mjs "<선택자>"…`: 그 요소의 글자가 실제로 어떤 글꼴 파일로 그려지는지(CSS.getPlatformFontsForNode). `fontinject.mjs 이름=파일|굵기[|size-adjust|ascent|descent]…`: 시험용 글꼴을 WebView 에 넣는다(새로고침하면 사라짐).
+  `ttfinfo.py <ttf>…`(이름 표 · 라이선스 · 세로 치수) · `fontfit.py "<글자>" <ttf> <px>`(PIL 로 그려 낱자 상자).

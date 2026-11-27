@@ -30,6 +30,7 @@
   line-height: 1;
   color: #121212;
   --ls: 0;
+  font-family: var(--font-en);
 }
 /* 줄의 토글: 33.33 x 19.33, 오른쪽 끝 x 340 */
 .ms2 .vs-row .toggle,

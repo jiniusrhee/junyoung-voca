@@ -1,0 +1,123 @@
+/* 글꼴 — 말해보카와 같은 구성 (2026-11-27 확인).
+   실제 앱은 폰 기본 글꼴이 아니라 자체 글꼴을 쓴다: 한글 UI 는 나눔바른고딕(Regular · Bold)이고,
+   그 글꼴의 띄어쓰기 · 숫자 · 문장부호 자리에는 Pretendard(Regular · SemiBold)가 들어 있다. 닉네임 같은 일부 영문 라벨은 Lato,
+   영어 학습 문장은 Roboto(폰 기본 영문 글꼴과 같음). 모두 공개 글꼴(OFL)이라 공식 배포본을 public/fonts 에 두고 unicode-range 로 같은 구성을 만든다.
+
+   크기: 지금까지의 글자 크기는 삼성 기본 글꼴에 맞춰 잰 값이다(같은 크기에서 삼성 글꼴의 한글이 약 10% 작다).
+   그 값들을 그대로 쓰도록 'MB UI' 는 size-adjust 90.625% 로 줄여 그린다 — 선언 21.33px = 실제 앱의 19.33px(58/1080).
+   그래서 이전에 걸던 전역 자간(-0.0864em)은 더 이상 필요 없다(styles.css 의 --ls 기본값 0).
+   줄 높이 계산이 바뀌지 않도록 ascent/descent 는 예전 기준 글꼴(Roboto)과 합이 같게 두고, 글자가 실제 앱 자리(약 0.045em 위)에 오게 나눴다. */
+
+/* ---- 한글 UI: 나눔바른고딕 + (띄어쓰기 · 숫자 · 문장부호) Pretendard ---- */
+@font-face {
+  font-family: 'MB UI';
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+  src: url('/fonts/NanumBarunGothic-Regular.woff2') format('woff2');
+  size-adjust: 90.625%;
+  ascent-override: 97.4%;
+  descent-override: 31.9%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'MB UI';
+  font-weight: 700;
+  font-style: normal;
+  font-display: block;
+  src: url('/fonts/NanumBarunGothic-Bold.woff2') format('woff2');
+  size-adjust: 90.625%;
+  ascent-override: 97.4%;
+  descent-override: 31.9%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'MB UI';
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+  src: url('/fonts/PretendardStd-Regular.woff2') format('woff2');
+  unicode-range: U+0020-0040, U+005B-0060, U+007B-007E, U+00A0, U+00B7, U+00D7, U+2013-2014, U+2018-2019, U+201C-201D, U+2022, U+2026;
+  size-adjust: 90.625%;
+  ascent-override: 97.4%;
+  descent-override: 31.9%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'MB UI';
+  font-weight: 700;
+  font-style: normal;
+  font-display: block;
+  src: url('/fonts/PretendardStd-SemiBold.woff2') format('woff2');
+  unicode-range: U+0020-0040, U+005B-0060, U+007B-007E, U+00A0, U+00B7, U+00D7, U+2013-2014, U+2018-2019, U+201C-201D, U+2022, U+2026;
+  size-adjust: 90.625%;
+  ascent-override: 97.4%;
+  descent-override: 31.9%;
+  line-gap-override: 0%;
+}
+
+/* ---- 따로 크기를 준 숫자 라벨(lang="en" · --ls: 0 인 칸의 숫자): Pretendard 숫자.
+        숫자 높이는 Roboto 와 같아서(0.72em) 크기 보정은 없다 — 선언한 px 이 곧 실제 앱의 크기(N/1080). 영문자는 뒤의 글꼴(Roboto)로 넘어간다. ---- */
+@font-face {
+  font-family: 'MB Num';
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+  src: url('/fonts/PretendardStd-Regular.woff2') format('woff2');
+  unicode-range: U+0025, U+002B, U+002F-003A;
+  ascent-override: 92.77%;
+  descent-override: 24.41%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'MB Num';
+  font-weight: 700;
+  font-style: normal;
+  font-display: block;
+  src: url('/fonts/PretendardStd-SemiBold.woff2') format('woff2');
+  unicode-range: U+0025, U+002B, U+002F-003A;
+  ascent-override: 92.77%;
+  descent-override: 24.41%;
+  line-gap-override: 0%;
+}
+
+/* ---- Lato 라벨(홈의 닉네임 등): 영문자는 Lato, 숫자 · 문장부호는 Pretendard ---- */
+@font-face {
+  font-family: 'MB Lato';
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+  src: url('/fonts/Lato-Regular.woff2') format('woff2');
+  ascent-override: 92.77%;
+  descent-override: 24.41%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'MB Lato';
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+  src: url('/fonts/PretendardStd-Regular.woff2') format('woff2');
+  unicode-range: U+0020-0040, U+005B-0060, U+007B-007E, U+00A0, U+00B7, U+00D7, U+2013-2014, U+2018-2019, U+201C-201D, U+2022, U+2026;
+  ascent-override: 92.77%;
+  descent-override: 24.41%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'MB Lato';
+  font-weight: 700;
+  font-style: normal;
+  font-display: block;
+  src: url('/fonts/PretendardStd-SemiBold.woff2') format('woff2');
+  unicode-range: U+0020-0040, U+005B-0060, U+007B-007E, U+00A0, U+00B7, U+00D7, U+2013-2014, U+2018-2019, U+201C-201D, U+2022, U+2026;
+  ascent-override: 92.77%;
+  descent-override: 24.41%;
+  line-gap-override: 0%;
+}
+
+:root {
+  /* 한글 UI / 영어 · 숫자 칸 */
+  --font-ui: 'MB UI', system-ui, -apple-system, Roboto, 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif;
+  --font-en: 'MB Num', system-ui, -apple-system, Roboto, 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif;
+  --font-lato: 'MB Lato', 'MB UI', system-ui, sans-serif;
+}

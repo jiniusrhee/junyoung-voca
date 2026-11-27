@@ -99,6 +99,7 @@
   pointer-events: none;
   transform-origin: 50% 50%;
   --ls: 0;
+  font-family: var(--font-en);
 }
 .lq-ghost.wh {
   color: #dfdfdf;
@@ -141,6 +142,7 @@
   paint-order: stroke fill;
   text-shadow: 1.333px 1.667px 0 var(--edge);
   --ls: 0;
+  font-family: var(--font-en);
 }
 #root .listen-quiz .lq-banner i {
   position: absolute;
@@ -155,6 +157,7 @@
   -webkit-text-stroke: 2.667px var(--edge);
   paint-order: stroke fill;
   --ls: 0;
+  font-family: var(--font-en);
 }
 #root .listen-quiz .lq-banner.great {
   --fill: #f361e6;
@@ -207,6 +210,7 @@
   line-height: 40px;
   font-weight: 700;
   --ls: 0;
+  font-family: var(--font-en);
 }
 #root .listen-quiz .lq-tipbtn .vz-key {
   left: 50%;
@@ -262,6 +266,7 @@
   text-align: center;
   vertical-align: 3.667px;
   --ls: 0;
+  font-family: var(--font-en);
 }
 #root .listen-quiz .lq-tip-body {
   margin: 8px 0 0;
@@ -362,6 +367,7 @@
   font-weight: 400;
   color: #d6d6d6;
   --ls: 0;
+  font-family: var(--font-en);
 }
 #root .listen-quiz .lq-pop-pos {
   height: 18px;
@@ -511,6 +517,7 @@
   color: #afbee0;
   white-space: nowrap;
   --ls: 0;
+  font-family: var(--font-en);
 }
 #root .listen-quiz .lq-box > span {
   min-width: 0;
@@ -629,6 +636,7 @@
   font-weight: 400;
   color: #d6d6d6;
   --ls: 0;
+  font-family: var(--font-en);
 }
 #root .listen-quiz .lq-slot > span:last-child {
   max-width: 100%;
@@ -737,6 +745,7 @@
   font-size: 13.333px;
   font-weight: 400;
   --ls: 0;
+  font-family: var(--font-en);
 }
 /* 'Listen Carefully' 앞의 점 셋: 차례로 떠올랐다 내려간다 */
 #root .listen-quiz .lq-wave {

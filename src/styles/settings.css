@@ -62,6 +62,7 @@
   font-weight: 800;
   line-height: 1;
   --ls: 0;
+  font-family: var(--font-en);
 }
 .vs-page.settings-menu .profile > .muted-ic {
   position: absolute;

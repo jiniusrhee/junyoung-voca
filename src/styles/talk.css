@@ -91,6 +91,7 @@
 #root .talk2 .tk-level i {
   font-style: normal;
   --ls: 0;
+  font-family: var(--font-en);
 }
 /* 에피소드 진행: 막대 x 18~198 (높이 6.67, 채움 #e5b84e) · '9/16' · '전체 에피소드 보기' 알약 */
 #root .talk2 .tk-epbar {
@@ -124,6 +125,7 @@
   line-height: 14.667px;
   color: #fcfcfc;
   --ls: 0;
+  font-family: var(--font-en);
 }
 #root .talk2 .tk-epall {
   position: absolute;
@@ -306,6 +308,7 @@
   line-height: 20px;
   color: #d4d4d4;
   --ls: 0;
+  font-family: var(--font-en);
 }
 #root .talk2 .tk-npc-ko {
   margin: 9.667px 0 0;
@@ -435,6 +438,7 @@
   color: #e4e4e4;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
   --ls: 0;
+  font-family: var(--font-en);
 }
 #root .talk2 .tk-peek::after {
   content: '';
@@ -490,6 +494,7 @@
   word-break: normal;
   overflow-wrap: anywhere;
   --ls: 0;
+  font-family: var(--font-en);
 }
 #root .talk2 .tk-box + .tk-typed {
   margin-top: 16.833px;
@@ -535,6 +540,7 @@
   line-height: 21.333px;
   color: #34cc78;
   --ls: 0;
+  font-family: var(--font-en);
 }
 
 /* 별 셋: 칸의 오른쪽 위에 걸쳐 있다 (금빛 범위 x 252.33~331 · 가운데가 칸 윗변에서 4 위). 테두리가 칸과 같은 색이라 칸이 올록볼록 솟은 것처럼 보인다 */
@@ -589,6 +595,7 @@
   white-space: nowrap;
   animation: tkLabel 0.22s cubic-bezier(0.2, 0.9, 0.3, 1.3) both;
   --ls: 0;
+  font-family: var(--font-en);
 }
 #root .talk2 .tk-label.excellent {
   color: #ef78df;
@@ -719,6 +726,7 @@
   line-height: 1;
   color: #fff;
   --ls: 0;
+  font-family: var(--font-en);
 }
 #root .talk2 .skb-key.pressed {
   background: #424242;
@@ -1051,6 +1059,7 @@
   line-height: 21.833px;
   color: #d6d6d6;
   --ls: 0;
+  font-family: var(--font-en);
 }
 #root .talk2 .tk-dnpc small,
 #root .talk2 .tk-dme small {
@@ -1239,6 +1248,7 @@
   line-height: 13px;
   color: #86888a;
   --ls: 0;
+  font-family: var(--font-en);
 }
 #root .talk2 .tk-eptext b {
   display: block;
@@ -1369,6 +1379,7 @@
 #root .th2 .th2-level i {
   font-style: normal;
   --ls: 0;
+  font-family: var(--font-en);
 }
 /* 스토리 카드 줄: 가로로 넘기며 카드마다 멈춘다 */
 #root .th2 .th2-carousel {
@@ -1640,6 +1651,7 @@
   font-weight: 700;
   color: #9e92e2;
   --ls: 0;
+  font-family: var(--font-en);
 }
 #root .th2 .th2-lvintro small {
   display: block;
@@ -1699,6 +1711,7 @@
   font-weight: 700;
   color: #d6d6d6;
   --ls: 0;
+  font-family: var(--font-en);
 }
 #root .th2 .th2-lvcard > span {
   display: block;
@@ -1726,6 +1739,7 @@
 #root .th2 .th2-lvex > span + span {
   margin-top: 5px;
   --ls: 0;
+  font-family: var(--font-en);
 }
 #root .th2 .th2-lvex > span::before {
   content: '–';

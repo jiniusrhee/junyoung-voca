@@ -99,6 +99,7 @@
     transparent calc(var(--gh) + 2.333px) calc(var(--gh) + 8.333px)
   );
   --ls: 0;
+  font-family: var(--font-en);
 }
 #root .grammar-quiz .gq-chip {
   position: relative;
@@ -117,6 +118,7 @@
   text-align: center;
   white-space: nowrap;
   --ls: 0;
+  font-family: var(--font-en);
 }
 #root .grammar-quiz .gq-chip:disabled {
   opacity: 1;
@@ -149,7 +151,8 @@
   color: #5a6062;
   white-space: nowrap;
   pointer-events: none;
-  --ls: -0.0864;
+  --ls: 0;
+  font-family: var(--font-ui);
 }
 
 /* 배지: 지름 13. 답 줄의 −(틀린 낱말)·⇄(옮길 낱말)은 칩 왼쪽 위에서 3.33 / 2.67 바깥, 보기 칸의 +(더 쓸 낱말)는 3 / 2.33 바깥 */
@@ -192,7 +195,7 @@
   height: 53.333px;
   padding: 2px 14px 0 10.633px;
   border-radius: 13px;
-  --ls: -0.0745;
+  --ls: 0.0119;
   background: #e2bd6a;
   font-size: 15.333px;
   line-height: 21px;
@@ -270,6 +273,7 @@
   text-align: center;
   white-space: nowrap;
   --ls: 0;
+  font-family: var(--font-en);
 }
 /* 쓴 칩의 자리: 테두리 없는 조금 밝은 빈 칸 (#252627). 돌아오는 칩이 닿기 전(landing)에도 빈 칸 */
 #root .grammar-quiz .gq-word.used,
@@ -313,7 +317,7 @@
   line-height: 14px;
   font-weight: 400;
   color: #dddddd;
-  --ls: -0.073;
+  --ls: 0.0134;
 }
 #root .grammar-quiz .gq-show svg {
   display: block;
@@ -334,7 +338,7 @@
   color: #dedede;
   /* 실제 앱은 글자가 가운데보다 0.8 왼쪽 */
   padding-right: 3px;
-  --ls: -0.05;
+  --ls: 0.0364;
 }
 #root .grammar-quiz .gq-submit.on {
   background: #6f5fc6;
@@ -419,7 +423,7 @@
   line-height: 15px;
   font-weight: 400;
   white-space: nowrap;
-  --ls: -0.02;
+  --ls: 0.0664;
 }
 #root .grammar-quiz .gq-band-title {
   min-width: 0;
@@ -663,7 +667,7 @@
   font-weight: 600;
   color: #d6d6d6;
   /* 실제 앱은 이 문장이 같은 높이의 Roboto 보다 12% 좁다("There's no risk, I promise." = 184.67). 기기에 그 글꼴 이름이 없어 자간으로 폭을 맞춘다 */
-  --ls: -0.052;
+  --ls: 0.0344;
 }
 #root .grammar-quiz .gq-note-en .diff {
   color: #cd5851;
