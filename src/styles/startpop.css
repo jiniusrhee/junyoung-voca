@@ -46,19 +46,19 @@
 .start-pop .sp-chip {
   position: absolute;
   left: 31.333px;
-  top: 69px;
+  top: 68.167px;
   height: 17px;
   padding: 0 6.333px;
   border-radius: 4px;
   background: #1a1a1b;
-  font-size: 10.667px;
+  font-size: 11.05px;
   line-height: 17.667px;
   color: #a5a5ac;
 }
 .start-pop .sp-course {
   position: absolute;
-  left: 30.667px;
-  top: 90.667px;
+  left: 31.333px;
+  top: 90px;
   font-size: 19px;
   line-height: 22px;
   font-weight: 700;
@@ -70,17 +70,17 @@
   gap: 4.333px;
   width: 66.333px;
   height: 29px;
-  padding: 0 0 0 12.667px;
+  padding: 0 0 0 11.667px;
   border-radius: 14.5px;
   background: #1a1a1b;
-  font-size: 13px;
+  font-size: 13.5px;
   line-height: 29px;
   font-weight: 700;
-  color: #d6d6d6;
+  color: #a4a4ac;
 }
 .start-pop .sp-pill svg {
   flex: none;
-  color: #70777c;
+  color: #5f5f5f;
 }
 .start-pop .sp-pill:active {
   transform: scale(1.04);
@@ -148,6 +148,7 @@
 }
 .start-pop .sp-rows span {
   flex: 1;
+  font-weight: 700;
 }
 .start-pop .sp-rows b {
   font-size: 15px;
@@ -173,8 +174,8 @@
 }
 .start-pop .sp-count {
   position: absolute;
-  left: 181px;
-  top: 341.667px;
+  left: 180.333px;
+  top: 340.667px;
   display: flex;
   align-items: baseline;
   margin: 0;
@@ -186,10 +187,11 @@
   font-weight: 700;
   color: #dfa04a;
 }
+/* '/30': 실제 15.67(47/1080) 굵게, 큰 숫자와 3 떨어져 있다 */
 .start-pop .sp-count span {
-  margin-left: -2.333px;
-  font-size: 16.5px;
-  font-weight: 500;
+  margin-left: 0.5px;
+  font-size: 15.667px;
+  font-weight: 600;
   color: #a0a2a3;
 }
 
@@ -218,6 +220,117 @@
 }
 .start-pop .sp-start:active {
   transform: scale(1.04);
+}
+
+/* ---------- 목표를 채운 뒤: 추가 개수 조절 + 입체 단추 (플립 실측 2026-11-27, 창 왼쪽 위 기준) ----------
+   세모 19 x 11 (44.33, 395.33 / 446.67), 값 칸 69.67 x 29.67 (19, 411.67) #36373c, 단추 208.67 x 55.33 (105.67, 399.33) + 턱 3.67.
+   창이 뜬 뒤 1.3초쯤 세모는 자주색(#c34db9), 값 칸은 조금 밝다가(#3a3c45) 0.45초에 걸쳐 가라앉는다. */
+/* 세 줄일 때: 줄과 '변경' 알약이 한 덩어리로 고리 가운데에 온다(줄은 10 아래, 알약은 12.33 위) */
+.start-pop .sp-rows.r3 {
+  top: 217.667px;
+}
+.start-pop .sp-rows.r3 + .sp-pill-goal {
+  top: 297.333px;
+}
+.start-pop .sp-step {
+  position: absolute;
+  left: 19px;
+  top: 411.667px;
+  width: 69.667px;
+  height: 29.667px;
+  border-radius: 8px;
+  background: #36373c;
+  animation: spStepBox 1.75s linear both;
+}
+.start-pop .sp-step b {
+  position: absolute;
+  right: 24.333px;
+  top: 0;
+  font-size: 19.6px;
+  line-height: 29.667px;
+  font-weight: 600;
+  color: #d6d6d6;
+}
+.start-pop .sp-step i {
+  position: absolute;
+  left: 56px;
+  top: 0.333px;
+  font-style: normal;
+  font-size: 11px;
+  line-height: 29.667px;
+  color: #a0a2a3;
+}
+.start-pop .sp-step-btn {
+  position: absolute;
+  left: 44.333px;
+  width: 19px;
+  height: 11px;
+  padding: 0;
+  color: #70777c;
+  animation: spStepTri 1.75s linear both;
+}
+/* 누르는 자리는 그림보다 넓게 */
+.start-pop .sp-step-btn::before {
+  content: '';
+  position: absolute;
+  inset: -9px -24px -5px;
+}
+.start-pop .sp-step-btn.up {
+  top: 395.333px;
+}
+.start-pop .sp-step-btn.dn {
+  top: 446.667px;
+}
+.start-pop .sp-step-btn.dn::before {
+  inset: -5px -24px -9px;
+}
+.start-pop .sp-step-btn.dn svg {
+  transform: rotate(180deg);
+}
+.start-pop .sp-step-btn svg {
+  display: block;
+}
+.start-pop .sp-step-btn:active {
+  color: #c34db9;
+  animation: none;
+}
+@keyframes spStepTri {
+  0%,
+  74% {
+    color: #c34db9;
+  }
+  100% {
+    color: #70777c;
+  }
+}
+@keyframes spStepBox {
+  0%,
+  74% {
+    background: #3a3c45;
+  }
+  100% {
+    background: #36373c;
+  }
+}
+.start-pop .sp-start.extra {
+  left: 105.667px;
+  top: 398.667px;
+  gap: 7.667px;
+  padding-left: 1px;
+  width: 208.667px;
+  height: 55.333px;
+  border-radius: 14px;
+  background: #8e7bfc;
+  box-shadow: 0 3.667px 0 #7041e6;
+  font-size: 19.65px;
+}
+.start-pop .sp-start.extra svg {
+  width: 19px;
+  height: 18.25px;
+}
+.start-pop .sp-start.extra:active {
+  transform: translateY(3.667px);
+  box-shadow: none;
 }
 
 /* ---------- 문법 등 다른 모드의 시작 창 (플립 실측 2026-11-14) ----------

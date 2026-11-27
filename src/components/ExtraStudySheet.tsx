@@ -1,4 +1,5 @@
 import { useLiveQuery } from 'dexie-react-hooks';
+import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { State } from 'ts-fsrs';
 import { db } from '../db';
@@ -26,10 +27,19 @@ const ARC = RING_ARC;
 
 /** 돌아가는 화살표 두 개 ('변경' 알약): 13 x 11 */
 function Swap() {
+  // 실측(2026-11-27): 13 x 11, 캡처에서 윤곽을 딴 그림(scripts/devtools/trace.py)
   return (
-    <svg width="13" height="11" viewBox="0 0 13 11" aria-hidden="true">
-      <path d="M2.000 4.600a4.600 4.600 0 0 1 8.300-1.900M11.000 6.400a4.600 4.600 0 0 1-8.300 1.900" fill="none" stroke="currentColor" strokeWidth="1.500" strokeLinecap="round" />
-      <path d="M11.300 0.300v3.000H8.300zM1.700 10.700V7.700h3.000z" fill="currentColor" stroke="currentColor" strokeWidth="0.600" strokeLinejoin="round" />
+    <svg width="13" height="11" viewBox="0 0 39 33" aria-hidden="true">
+      <path fillRule="evenodd" d="M38.88 15.38L33.12 9.62L32.38 9.62L26.88 15.12L26.88 15.88L27.38 16.38L29.38 16.38L29.88 16.88L30.12 17.88L29.88 18.12L29.88 19.12L28.62 21.88L25.62 25.12L22.12 26.88L18.38 27.12L18.12 26.88L16.88 26.88L14.12 25.62L11.62 23.62L8.38 26.62L8.12 27.88L10.88 30.12L14.62 31.88L17.62 32.88L21.38 32.88L24.38 31.88L28.12 30.12L31.38 27.38L33.12 25.12L34.88 21.38L35.62 17.12L36.38 16.38L38.12 16.38L38.62 16.12ZM30.88 5.12L28.12 2.88L24.38 1.12L21.38 0.12L17.62 0.12L14.62 1.12L10.88 2.88L7.62 5.62L5.88 7.88L4.12 11.62L3.38 15.88L2.62 16.62L0.88 16.62L0.38 16.88L0.12 17.62L5.88 23.38L6.62 23.38L12.12 17.88L12.12 17.12L11.62 16.62L9.62 16.62L9.12 16.12L8.88 15.12L9.12 14.88L9.12 13.88L10.38 11.12L13.38 7.88L16.88 6.12L20.62 5.88L20.88 6.12L22.12 6.12L24.88 7.38L27.38 9.38L30.62 6.38Z" fill="currentColor" />
+    </svg>
+  );
+}
+
+/** 추가 개수 조절 세모: 19 x 11, 모서리가 둥글다 (아래쪽은 뒤집어 쓴다) */
+function StepTri() {
+  return (
+    <svg width="19" height="11" viewBox="0 0 19 11" aria-hidden="true">
+      <path d="M9.500 2.400L17.200 9.300H1.800z" fill="currentColor" stroke="currentColor" strokeWidth="2.600" strokeLinejoin="round" />
     </svg>
   );
 }
@@ -39,8 +49,12 @@ function Swap() {
  * 치수는 모두 말해보카 플립 캡처에서 잰 값 (330 x 473, 화면 가운데). 스타일은 styles/startpop.css.
  */
 export default function ExtraStudySheet({ todayTotal, goal, met, onClose, onStart }: Props) {
-  /** 목표를 채운 뒤의 추가분: 한 번에 10개씩 (말해보카: 하루 목표 20 → 21개 학습 뒤 21/30) */
-  const extra = 10;
+  /**
+   * 목표를 채운 뒤의 추가분 (말해보카 실측 2026-11-27): 기본 10개, ▲▼ 로 5개씩(100을 넘으면 10개씩) 바꾼다. 5보다 줄지 않는다.
+   * 창이 뜨고 1.3초쯤은 세모가 자주색으로 보이다가 회색으로 가라앉는다.
+   */
+  const [extra, setExtra] = useState(10);
+  const stepUp = () => setExtra((n) => Math.min(200, n + (n >= 100 ? 10 : 5)));
   const nav = useNavigate();
   const counts = useLiveQuery(async () => {
     const now = new Date();
@@ -55,10 +69,17 @@ export default function ExtraStudySheet({ todayTotal, goal, met, onClose, onStar
   }, []);
   // 목표를 채운 뒤에는 목표에 추가분을 얹은 수가 다음 목표 (말해보카: 하루 목표 20, 21개 학습 → 21/30). 이미 넘었으면 한 번 더 얹는다
   let target = goal;
+  let minExtra = 5;
   if (met) {
-    target = goal + extra;
-    while (target <= todayTotal) target += extra;
+    // 기본(10개)일 때의 목표: 하루 목표에 10을 얹고, 이미 넘었으면 한 번 더 (말해보카: 하루 목표 20, 21개 학습 → 21/30)
+    let base = goal + 10;
+    while (base <= todayTotal) base += 10;
+    // 줄여도 오늘 푼 수보다는 커야 한다
+    while (base + (minExtra - 10) <= todayTotal) minExtra += 5;
+    target = base + (Math.max(extra, minExtra) - 10);
   }
+  const shownExtra = Math.max(extra, minExtra);
+  const stepDown = () => setExtra((n) => Math.max(minExtra, n - (n > 100 ? 10 : 5)));
   const fill = Math.min(1, todayTotal / target);
   // 새로운 + 복습할 + 재도전 + 오늘 틀린 = 남은 목표 (새로운 단어는 그 나머지, 실제 새 단어 수를 넘지 않음)
   const left = Math.max(0, target - todayTotal);
@@ -66,11 +87,12 @@ export default function ExtraStudySheet({ todayTotal, goal, met, onClose, onStar
   const retry = Math.min(counts?.retry ?? 0, left - wrong);
   const review = Math.min(counts?.review ?? 0, left - wrong - retry);
   const fresh = Math.min(counts?.fresh ?? 0, left - wrong - retry - review);
+  // 실제 앱: 오늘 틀린 단어가 없으면 그 줄은 없다(세 줄이 고리 가운데에 온다)
   const rows: [string, number][] = [
     ['새로운 단어', fresh],
     ['복습할 단어', review],
     ['재도전 단어', retry],
-    ['오늘 틀린 단어', wrong],
+    ...(wrong > 0 ? ([['오늘 틀린 단어', wrong]] as [string, number][]) : []),
   ];
 
   return (
@@ -95,7 +117,7 @@ export default function ExtraStudySheet({ todayTotal, goal, met, onClose, onStar
           <path d={ARC} className="sp-ring-track" />
           {fill > 0 && <path d={ARC} className="sp-ring-fill" style={{ strokeDasharray: `${fill * RING_LEN} ${RING_LEN}` }} />}
         </svg>
-        <ul className="sp-rows">
+        <ul className={`sp-rows${rows.length === 3 ? ' r3' : ''}`}>
           {rows.map(([label, n]) => (
             <li key={label}>
               <span>{label}</span>
@@ -116,7 +138,21 @@ export default function ExtraStudySheet({ todayTotal, goal, met, onClose, onStar
           <b>{todayTotal}</b>
           <span>/{target}</span>
         </p>
-        <button className="sp-start" onClick={() => onStart(target)}>
+        {met && (
+          <>
+            <button className="sp-step-btn up" onClick={stepUp} aria-label="5개 더">
+              <StepTri />
+            </button>
+            <div className="sp-step" aria-live="polite">
+              <b lang="en">{shownExtra}</b>
+              <i>개</i>
+            </div>
+            <button className="sp-step-btn dn" onClick={stepDown} aria-label="5개 덜">
+              <StepTri />
+            </button>
+          </>
+        )}
+        <button className={`sp-start${met ? ' extra' : ''}`} onClick={() => onStart(target)}>
           {met ? <HStar /> : <HBookOpen />}
           {met ? '추가 학습' : '오늘의 학습'}
         </button>
