@@ -10,9 +10,11 @@
   const rows = [];
   for (let i = 0; i < DAYS; i++) {
     const date = tm.shiftDate(today, -i);
-    const n = i === 0 ? TODAY : 20;
+    // 실제 계정(2026-11-27): 오늘 20문제(새 7 · 복습 13) 13:08, 지난 날은 하루 21문제 11분쯤
+    const n = i === 0 ? TODAY : 21;
     if (i === 0 && n === 0) continue;
-    rows.push({ date, total: n, newWords: Math.round(n * 0.3), reviews: n - Math.round(n * 0.3), correct: Math.round(n * 0.85), timeMs: i === 0 ? 788000 : n * 21000, solved: n, goal: 20, knownNew: Math.round(n * 0.2) });
+    const nw = i === 0 ? 7 : 6;
+    rows.push({ date, total: n, newWords: nw, reviews: n - nw, correct: Math.round(n * 0.85), timeMs: i === 0 ? 788000 : 660000, solved: n, goal: 20, knownNew: 2 });
   }
   await db.daily.clear();
   await db.daily.bulkPut(rows);

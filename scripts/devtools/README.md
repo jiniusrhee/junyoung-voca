@@ -40,3 +40,4 @@ Git Bash 에서 `/sdcard/...` 나 `"/all"` 같은 인자는 경로로 바뀌므�
 - `wmask.py <이름> x,y,w,h white|dark|col:rrggbb:tol`(줄마다 그 색의 가로 구간) · `outline.py`(바탕과 다른 픽셀의 줄별 구간) · `grid.py`(작은 그림을 글자 격자로) · `tabedge.py`(홈 모드 탭 기둥의 경계선).
 - `fonts.mjs "<선택자>"…`: 그 요소의 글자가 실제로 어떤 글꼴 파일로 그려지는지(CSS.getPlatformFontsForNode). `fontinject.mjs 이름=파일|굵기[|size-adjust|ascent|descent]…`: 시험용 글꼴을 WebView 에 넣는다(새로고침하면 사라짐).
   `ttfinfo.py <ttf>…`(이름 표 · 라이선스 · 세로 치수) · `fontfit.py "<글자>" <ttf> <px>`(PIL 로 그려 낱자 상자).
+- `trace_multi.py <이름> x,y,w,h <바탕색> <색1> <색2>…`: 여러 색으로 된 작은 그림을 색별 path 로(통계의 연필, 전체 학습의 오답노트 아이콘). `gen_all_icons.py` 는 전체 학습 목록 아이콘을 따서 `src/components/allRowArt.ts` 를 만든다.

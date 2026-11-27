@@ -1,3 +1,5 @@
+import { BellGlyph, MenuGlyph } from '../components/HeadGlyphs';
+import { StClock, StPencil } from '../components/StatsIcons';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
@@ -36,19 +38,11 @@ export default function Stats() {
       <div className="stats-top">
         <header className="home-head">
           <button className="head-menu" onClick={() => nav('/settings')} aria-label="설정 메뉴">
-            {/* 말해보카 실측: 가로 15, 줄 두께 2, 줄 간격 5.67 (CSS px) */}
-            <svg className="st-menu" width="15" height="13.33" viewBox="0 0 15 13.33" aria-hidden="true">
-              <rect x="0" y="0" width="15" height="2" rx="1" />
-              <rect x="0" y="5.67" width="15" height="2" rx="1" />
-              <rect x="0" y="11.33" width="15" height="2" rx="1" />
-            </svg>
+            <MenuGlyph />
             <span>{settings.nickname}</span>
           </button>
           <button className="head-bell" onClick={() => nav('/inbox')} aria-label="알림함">
-            <svg className="st-bell" width="18.67" height="19.33" viewBox="0 0 28 29" aria-hidden="true">
-              <path d="M14 1.5a2.1 2.1 0 0 1 2.1 2.1v1.1A8.4 8.4 0 0 1 22.4 13v6.4l2.7 3.4c.6.8.1 2-.9 2H3.8c-1 0-1.5-1.2-.9-2l2.7-3.4V13a8.4 8.4 0 0 1 6.3-8.3V3.6A2.1 2.1 0 0 1 14 1.5z" />
-              <path d="M10.3 26.2h7.4a3.7 3.7 0 0 1-7.4 0z" />
-            </svg>
+            <BellGlyph />
           </button>
         </header>
         <nav className="stats-tabs">
@@ -99,11 +93,7 @@ function PeriodTab({ byDate, daily, today, acc }: { byDate: Map<string, DailyRow
       <div className="tile-row">
         <div className="s-tile">
           <span className="s-tile-icon clock">
-            <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
-              <circle cx="11" cy="11" r="11" fill="#bdd3e3" />
-              <circle cx="11" cy="11" r="7.4" fill="#fff" />
-              <path d="M11 6.6V11.2l3.2 1.9" fill="none" stroke="#3d4b5b" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
+            <StClock />
           </span>
           <div>
             <span>총 학습 시간</span>
@@ -112,15 +102,7 @@ function PeriodTab({ byDate, daily, today, acc }: { byDate: Map<string, DailyRow
         </div>
         <div className="s-tile">
           <span className="s-tile-icon pencil">
-            <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
-              <g transform="rotate(45 11 11)">
-                <rect x="8.3" y="0.6" width="5.4" height="3.4" rx="1.2" fill="#f0a3a8" />
-                <rect x="8.3" y="3.2" width="5.4" height="1.6" fill="#cfd2d6" />
-                <rect x="8.3" y="4.6" width="5.4" height="10.6" fill="#e9bd63" />
-                <path d="M8.3 15.2h5.4L11 21.4z" fill="#ead3b0" />
-                <path d="M10.1 19.1L11 21.4l.9-2.3z" fill="#3a3a3a" />
-              </g>
-            </svg>
+            <StPencil />
           </span>
           <div>
             <span>총 학습 문제</span>

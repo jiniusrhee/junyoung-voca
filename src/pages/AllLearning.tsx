@@ -1,7 +1,10 @@
+import { BellGlyph, MenuGlyph } from '../components/HeadGlyphs';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { GRAMMAR_BOOKMARKS, getFolders } from '../lib/folders';
 import { useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { HPencil } from '../components/HomeIcons';
+import { ROW_ART } from '../components/allRowArt';
 import Icon, { type IconName } from '../components/Icon';
 import ModeStart from '../components/ModeStart';
 import { db } from '../db';
@@ -74,7 +77,7 @@ export default function AllLearning() {
 
       {chip === 'vocab' && (
         <>
-          <ModeCard color="voca" title="어휘 학습" sub={<>하루 목표 <strong className="mc-num">{settings.dailyGoal}</strong> 개 <Icon name="pencil" size={13} className="mc-pen" /></>} done={(counts?.vToday ?? 0) >= settings.dailyGoal} onPlay={() => ((counts?.vToday ?? 0) >= settings.dailyGoal ? setStart('vocab') : nav('/quiz'))} />
+          <ModeCard color="voca" title="어휘 학습" sub={<>하루 목표 <strong className="mc-num">{settings.dailyGoal}</strong> 개 <span className="mc-pen"><HPencil /></span></>} done={(counts?.vToday ?? 0) >= settings.dailyGoal} onPlay={() => ((counts?.vToday ?? 0) >= settings.dailyGoal ? setStart('vocab') : nav('/quiz'))} />
           <ul className="al-list">
             <Row to="/favorites" icon="heartFill" tint="pink" label="내가 좋아하는 문장" />
             <Row to="/wrongs" icon="xcircle" tint="plain" label="내가 좋아하는 오답노트" />
@@ -85,7 +88,7 @@ export default function AllLearning() {
       )}
       {chip === 'grammar' && (
         <>
-          <ModeCard color="grammar" title="문법 학습" sub={<>하루 목표 <strong className="mc-num">{settings.grammarGoal}</strong> 개 <Icon name="pencil" size={13} className="mc-pen" /></>} done={(counts?.gToday ?? 0) >= settings.grammarGoal} onPlay={() => setStart('grammar')} />
+          <ModeCard color="grammar" title="문법 학습" sub={<>하루 목표 <strong className="mc-num">{settings.grammarGoal}</strong> 개 <span className="mc-pen"><HPencil /></span></>} done={(counts?.gToday ?? 0) >= settings.grammarGoal} onPlay={() => setStart('grammar')} />
           <ul className="al-list">
             <Row to="/learned/grammar" icon="hourglass" tint="teal" label="내가 학습한 문법" />
             <Row to="/bookmarks/grammar" icon="bookmark" tint="blue" label="북마크" />
@@ -100,7 +103,7 @@ export default function AllLearning() {
             beta
             sub={
               <>
-                학습 코스 <i className="sep">|</i> {counts?.course ?? '코스 선택'} <Icon name="pencil" size={13} className="mc-pen" />
+                학습 코스 <i className="sep">|</i> {counts?.course ?? '코스 선택'} <span className="mc-pen"><HPencil /></span>
               </>
             }
             done={(counts?.eToday ?? 0) >= settings.exprGoal}
@@ -138,7 +141,7 @@ export default function AllLearning() {
             title="리스닝 학습"
             sub={
               <>
-                하루 목표 <strong className="mc-num">{settings.listeningGoal}</strong> 개 <Icon name="pencil" size={13} className="mc-pen" /> <i className="sep">|</i> {settings.listeningSpeed === 'slow' ? '듣기 평가 속도' : '실전 속도'} <Icon name="pencil" size={13} className="mc-pen" />
+                하루 목표 <strong className="mc-num">{settings.listeningGoal}</strong> 개 <span className="mc-pen"><HPencil /></span> <i className="sep">|</i> {settings.listeningSpeed === 'slow' ? '듣기 평가 속도' : '실전 속도'} <span className="mc-pen"><HPencil /></span>
               </>
             }
             done={(counts?.lToday ?? 0) >= settings.listeningGoal}
@@ -190,46 +193,45 @@ function ModeCard({ color, title, sub, beta, done, onPlay }: { color: string; ti
         <span>{sub}</span>
       </span>
       <span className="mode-card-play">
-        <Icon name="play" size={33} />
+        {/* 실측(2026-11-27): 17.33 x 20, 모서리 반지름 2.3 */}
+        <svg width="17.333" height="20" viewBox="0 0 17.333 20" aria-hidden="true">
+          <path d="M2.300 2.700V17.300L15 10z" fill="#fff" stroke="#fff" strokeWidth="4.600" strokeLinejoin="round" />
+        </svg>
       </span>
     </button>
   );
 }
 
+/** 실제 캡처에서 딴 그림이 있는 아이콘(allRowArt.ts). 없으면 예전 Icon 을 쓴다 */
+const ROW_ART_OF: Partial<Record<IconName, Record<string, string>>> = {
+  heartFill: { pink: 'heart' },
+  xcircle: { plain: 'note' },
+  hourglass: { teal: 'hourglass' },
+  bookmark: { blue: 'bookmark' },
+  search: { blue: 'searchBlue', salmon: 'searchPink' },
+};
+
 function Row({ to, icon, label, tint, count }: { to: string; icon: IconName; label: string; tint: string; count?: number }) {
+  const art = ROW_ART[ROW_ART_OF[icon]?.[tint] ?? ''];
   return (
     <li>
       <Link to={to} className="al-row">
         <span className={`al-icon ${tint}`}>
-          <Icon name={icon} size={20} />
+          {art ? (
+            <svg width={art.w} height={art.h} viewBox={art.vb} aria-hidden="true">
+              {art.layers.map(([fill, d]) => (
+                <path key={fill} fillRule="evenodd" d={d} fill={fill} />
+              ))}
+            </svg>
+          ) : (
+            <Icon name={icon} size={20} />
+          )}
         </span>
         <span className="al-label">{label}</span>
         {count != null && count > 0 && <span className="al-count">{count}</span>}
         <Icon name="chevron" size={17} className="muted-ic" />
       </Link>
     </li>
-  );
-}
-
-/** 헤더 ☰ (말해보카 실측: 14.5×13.3, 선 굵기 2) */
-function MenuGlyph() {
-  return (
-    <svg width="14.5" height="13.4" viewBox="0 0 14.5 13.4" fill="currentColor" aria-hidden="true">
-      <rect width="14.5" height="2" rx="0.3" />
-      <rect y="5.7" width="14.5" height="2" rx="0.3" />
-      <rect y="11.4" width="14.5" height="2" rx="0.3" />
-    </svg>
-  );
-}
-
-/** 헤더 🔔 (18.3×19, 노란색) */
-function BellGlyph() {
-  return (
-    <svg width="18.3" height="19" viewBox="0 0 18.3 19" fill="currentColor" aria-hidden="true">
-      <circle cx="9.15" cy="1.3" r="1.3" />
-      <path d="M9.15 2C5.2 2 2.75 5 2.75 8.6v4L0 15.3v.9h18.3v-.9l-2.75-2.7v-4C15.55 5 13.1 2 9.15 2z" />
-      <path d="M6.4 17.1a2.75 1.9 0 0 0 5.5 0z" />
-    </svg>
   );
 }
 
@@ -242,12 +244,12 @@ function Ribbon() {
           <feDropShadow dx="0" dy="1" stdDeviation="1" floodColor="#000" floodOpacity="0.22" />
         </filter>
       </defs>
-      <path d="M0 0h32v40l-16-4.3L0 40z" fill="#deba4a" filter="url(#al-ribbon-shadow)" />
-      <g transform="translate(7 12.85)" fill="#fff">
-        <path d="M3.2 0h11.6v4.6a5.8 5.8 0 0 1-11.6 0z" />
-        <path d="M3.2 1.6H1.1A1.1 1.1 0 0 0 0 2.7v1.3a3.8 3.8 0 0 0 3.6 3.8M14.8 1.6h2.1A1.1 1.1 0 0 1 18 2.7v1.3a3.8 3.8 0 0 1-3.6 3.8" fill="none" stroke="#fff" strokeWidth="1.3" strokeLinecap="round" />
-        <path d="M7.9 10.2h2.2v1.8H7.9z" />
-        <path d="M5 12h8a.9.9 0 0 1 .9.9v.5a.9.9 0 0 1-.9.9H5a.9.9 0 0 1-.9-.9v-.5A.9.9 0 0 1 5 12z" />
+      <path d="M1.200 0H30.800Q32 0 32 1.200V38.500Q32 40 30.700 40H29.800L16.500 35.800Q16 35.600 15.500 35.800L2.200 40H1.300Q0 40 0 38.500V1.200Q0 0 1.200 0Z" fill="#dfba4a" filter="url(#al-ribbon-shadow)" />
+      <g transform="translate(7.500 12.400) scale(0.2297)" fill="#fff">
+        <path d="M11 0h52.500v15c0 6-1.200 11.500-4.500 17H15.500C12.200 26.500 11 21 11 15z" />
+        <path d="M12 5.500H5.800Q2.750 5.500 2.750 8.500V20c0 5 2.750 9.500 8.250 12.500M62 5.500h6.200q3.050 0 3.050 3V20c0 5-2.750 9.500-8.250 12.500" fill="none" stroke="#fff" strokeWidth="5.500" />
+        <path d="M7 32h60c-2.500 3.500-8 6-15 7.500-3 1-6 3-7.500 4.500h-15c-1.500-1.500-4.500-3.500-7.500-4.500-7-1.500-12.500-4-15-7.500z" />
+        <path d="M33 43h8v3c.500 4 3 7 12 9.500q1 .300 1 1.500v1q0 1-1 1H22q-1 0-1-1v-1q0-1.200 1-1.500c8-2.500 10.500-5.500 11-9.500z" />
       </g>
     </svg>
   );

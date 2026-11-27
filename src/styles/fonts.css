@@ -115,9 +115,19 @@
   line-gap-override: 0%;
 }
 
+/* ---- 영어 · 숫자 칸의 영문자: 폰에 있는 Roboto(실제 앱의 영어 문장 글꼴). 라틴 문자에만 쓰이게 묶어 둔다 —
+        이렇게 하지 않고 system-ui 를 바로 쓰면 그 칸 안의 한글까지 폰 기본 한글 글꼴로 그려진다. ---- */
+@font-face {
+  font-family: 'MB Roboto';
+  font-weight: 100 900;
+  font-style: normal;
+  src: local('Roboto'), local('Roboto-Regular'), local('RobotoStatic-Regular');
+  unicode-range: U+0000-036F, U+1E00-1EFF, U+2000-206F, U+20A0-20CF, U+2100-214F, U+2190-21FF;
+}
+
 :root {
   /* 한글 UI / 영어 · 숫자 칸 */
   --font-ui: 'MB UI', system-ui, -apple-system, Roboto, 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif;
-  --font-en: 'MB Num', system-ui, -apple-system, Roboto, 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif;
+  --font-en: 'MB Num', 'MB Roboto', 'MB UI', system-ui, -apple-system, Roboto, sans-serif;
   --font-lato: 'MB Lato', 'MB UI', system-ui, sans-serif;
 }
