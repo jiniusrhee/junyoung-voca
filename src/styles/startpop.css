@@ -638,13 +638,18 @@
 }
 .start-pop .sp-seat .btn-ic {
   display: flex;
+}
+/* 커졌다 줄며 도는 것은 별뿐 — 책은 책장이 넘어간다(home.css 의 bkFlip) */
+.start-pop .sp-seat .btn-ic.spin {
   animation: btnIcScale 4.017s linear infinite;
 }
 .start-pop .sp-seat .btn-ic svg,
 .start-pop.listen .sp-seat .btn-ic svg {
   display: block;
-  width: 18.667px;
-  height: 17.333px;
+  position: relative;
+  top: 0.5px;
+  width: 19.333px;
+  height: 15.333px;
 }
 .start-pop .sp-seat.extra .btn-ic svg {
   width: 19px;

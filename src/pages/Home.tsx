@@ -232,7 +232,7 @@ export default function Home() {
               <Link to="/stats" className={`acc-line${homeMode === 'talk' || homeMode === 'listening' ? ' none' : ''}`}>
                 <HBadge />
                 <span>복습 정답률</span>
-                <span lang="en">{accToday == null ? '-' : `${Math.round(accToday * 100)}%`}</span>
+                <span lang="en">{accToday == null ? '-%' : `${Math.round(accToday * 100)}%`}</span>
                 <svg className="acc-chev" width="4" height="6.667" viewBox="0 0 4 6.667" aria-hidden="true">
                   <polyline points="0.650,0.650 3.350,3.333 0.650,6.017" fill="none" stroke="currentColor" strokeWidth="1.200" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
@@ -319,10 +319,15 @@ export default function Home() {
         <WeekBars days={last7} byDate={byDate} today={today} grown={todayBar} />
         <div className="time-row">
           <span>시간</span>
-          <b lang="en">{formatClock(dayTime(t))}</b>
+          {/* 오늘 아직 학습하지 않았으면 둘 다 '-' (실제 앱 2026-11-29 새 날 화면) */}
+          <b lang="en" className={dayTotal(t) === 0 && dayTime(t) === 0 ? 'nil' : undefined}>
+            {dayTotal(t) === 0 && dayTime(t) === 0 ? '-' : formatClock(dayTime(t))}
+          </b>
           <i />
           <span>문제</span>
-          <b lang="en">{dayTotal(t)}</b>
+          <b lang="en" className={dayTotal(t) === 0 && dayTime(t) === 0 ? 'nil' : undefined}>
+            {dayTotal(t) === 0 && dayTime(t) === 0 ? '-' : dayTotal(t)}
+          </b>
         </div>
       </Link>
 
