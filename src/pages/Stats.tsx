@@ -5,14 +5,14 @@ import { useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import Icon from '../components/Icon';
 import { db } from '../db';
-import { MASTERY_KO, MASTERY_ORDER, masteryOf, type Mastery } from '../lib/scheduler';
 import { getSettings, useSettings } from '../lib/settings';
 import { useCachedQuery, useKeptQuery } from '../lib/liveCache';
 import { useStatusBarColor } from '../lib/statusBar';
 import { getImported } from '../lib/imported';
-import { accParts, comprehension, dayAmount, dayTime, dayTotal, displayVocab, goalMet, heatLevels, reviewAccuracy, vocabDateText, percentileOf, latestMeasure } from '../lib/stats';
+import { accParts, dayAmount, dayTime, dayTotal, goalMet, heatLevels, reviewAccuracy } from '../lib/stats';
 import { WEEKDAYS_KO, dayOfWeek, formatClock, shiftDate, studyDateOf } from '../lib/time';
 import type { DailyRow, ImportedProgress, StudyMode, ReviewRow } from '../types';
+import VocabTab from './StatsVocab';
 
 type Tab = 'period' | 'study' | 'vocab';
 
@@ -722,155 +722,3 @@ function StudyTab({ mode, byDate, daily, today, goal, extra }: { mode: SMode; by
 /* ---------------- 어휘력 ---------------- */
 
 /** 어휘력 측정 결과: 측정일별 상위 % 꺾은선 (말해보카: ‹ 전체 › + 날짜 알약 + 선택 점에 세로 막대) */
-function VocabHistoryChart({ history, imp }: { history: { date: string; vocab: number; level?: number; pct?: number }[]; imp: ImportedProgress | null }) {
-  const pts = [...history].sort((a, b) => a.date.localeCompare(b.date)).map((h) => ({ ...h, pct: h.pct ?? (imp && h.vocab === imp.vocabSize && imp.percentile != null ? imp.percentile : percentileOf(h.vocab)) }));
-  const [sel, setSel] = useState(pts.length - 1);
-  const cur = pts[Math.min(sel, pts.length - 1)];
-  const W = 300;
-  const H = 150;
-  const pad = 26;
-  const vals = pts.map((p) => p.pct);
-  const lo = Math.min(...vals);
-  const hi = Math.max(...vals, lo + 0.01);
-  const x = (i: number) => (pts.length === 1 ? W / 2 : pad + (i * (W - pad * 2)) / (pts.length - 1));
-  const y = (v: number) => pad + ((v - lo) / (hi - lo)) * (H - pad * 2);
-  return (
-    <div className="s-card vh-card">
-      <div className="card-head-row">
-        <b className="card-title">어휘력 측정 결과</b>
-        <span className="nb-date">
-          <button disabled>‹</button>
-          <b>전체</b>
-          <button disabled>›</button>
-        </span>
-      </div>
-      <div className="vh-pill">{cur.date.replace(/-/g, '.')}</div>
-      <svg className="vh-chart" viewBox={`0 0 ${W} ${H}`} aria-label="어휘력 측정 결과 차트">
-        <rect x={x(sel) - 7} y={pad - 10} width={14} height={H - pad - 4} rx={5} className="vh-bar" />
-        <polyline points={pts.map((p, i) => `${x(i)},${y(p.pct)}`).join(' ')} className="vh-line" />
-        {pts.map((p, i) => (
-          <g key={p.date} onClick={() => setSel(i)}>
-            <circle cx={x(i)} cy={y(p.pct)} r={5} className={`vh-dot ${i === sel ? 'sel' : ''}`} />
-            {(i === 0 || i === pts.length - 1 || i === sel) && (
-              <text x={x(i)} y={y(p.pct) - 11} textAnchor="middle" className="vh-label">
-                {p.pct}
-              </text>
-            )}
-          </g>
-        ))}
-      </svg>
-      <div className="vh-axis">
-        <span>{pts[0].date.replace(/-/g, '.')}</span>
-        <span>{pts[pts.length - 1].date.replace(/-/g, '.')}</span>
-      </div>
-      <p className="vh-note">
-        {cur.vocab.toLocaleString()} 개 · 상위 {cur.pct} %{cur.level != null ? ` · 레벨 ${cur.level}` : ''}
-      </p>
-    </div>
-  );
-}
-
-function VocabTab({ level, imp }: { level: number; imp: ImportedProgress | null }) {
-  const nav = useNavigate();
-  const comp = useLiveQuery(() => comprehension(), []);
-  const testDate = useLiveQuery(async () => (await db.kv.get('levelTestDate'))?.value as string | undefined, []);
-  const measured = useLiveQuery(() => latestMeasure(imp), [imp?.asOf]);
-  const data = useLiveQuery(async () => {
-    const cards = await db.cards.toArray();
-    const words = await db.words.bulkGet(cards.map((c) => c.wordId));
-    const byLevel = Array.from({ length: 30 }, () => 0);
-    const mastery: Record<Mastery, number> = { strong: 0, solid: 0, fresh: 0, shaky: 0 };
-    cards.forEach((c, i) => {
-      const w = words[i];
-      if (w) byLevel[w.level - 1] += 1;
-      mastery[masteryOf(c)] += 1;
-    });
-    return { byLevel, mastery, total: cards.length };
-  }, []);
-  const maxL = Math.max(1, ...(data?.byLevel ?? [1]));
-  const hist = useLiveQuery(async () => ((await db.kv.get('vocabHistory'))?.value as { date: string; vocab: number; level?: number }[] | undefined) ?? [], []);
-  const history = [...(imp?.vocabHistory ?? []), ...(hist ?? [])].sort((a, b) => b.date.localeCompare(a.date));
-  const vocabNow = measured?.vocab ?? displayVocab(level, comp ?? null, imp, testDate);
-  // 레벨 테스트 기록이 없으면 들여온 이해도
-  const compShown = measured ? measured.comprehension : testDate && (!imp || testDate > imp.asOf) ? (comp ?? null) : (imp?.comprehension ?? comp ?? null);
-  const pct = measured ? measured.percentile : imp?.percentile != null && vocabNow === imp.vocabSize ? imp.percentile : percentileOf(vocabNow);
-  const dt = measured ? `${measured.date} 측정` : vocabDateText(imp, testDate);
-  const dateText = dt ? dt.replace(/^(\d{4})-(\d{2})-(\d{2})/, (_, y, m, d) => `${y}년 ${Number(m)}월 ${Number(d)}일`) : '측정 전';
-
-  return (
-    <>
-      <section className="gold-card">
-        <div className="gold-head">
-          <b>나의 어휘력</b>
-          <span>{dateText}</span>
-        </div>
-        <div className="gold-trophy">
-          {/* 별이 박힌 트로피 (직접 그림, 89 x 77) */}
-          <svg width="89" height="77" viewBox="0 0 89 77" aria-hidden="true">
-            <path d="M20 4h49c1.200 0 2.100 1.000 2.000 2.200-1.200 19.500-9.500 33.000-21.000 37.300v8.500c0 4.000 3.600 6.900 8.500 9.800 2.000 1.200 1.300 5.200-1.100 5.200H31.600c-2.400 0-3.100-4.000-1.100-5.200 4.900-2.900 8.500-5.800 8.500-9.800v-8.500C27.500 39.200 19.200 25.700 18.000 6.200 17.900 5.000 18.800 4 20 4z" fill="#f2c94c" />
-            <path d="M20.500 9.500h-7.500c-2.800 0-4.400 2.000-4.200 4.800 1.000 11.500 7.700 19.300 18.000 22.500M68.500 9.500h7.500c2.800 0 4.400 2.000 4.200 4.800-1.000 11.500-7.700 19.300-18.000 22.500" fill="none" stroke="#f2c94c" strokeWidth="5.200" strokeLinecap="round" />
-            <rect x="27" y="69" width="35" height="6" rx="2.500" fill="#f0a93a" />
-            <path d="M44.500 13.000l4.100 8.300 9.100 1.300-6.600 6.400 1.600 9.100-8.200-4.300-8.200 4.300 1.600-9.100-6.600-6.400 9.100-1.300z" fill="#fff2a8" stroke="#fff2a8" strokeWidth="2" strokeLinejoin="round" />
-          </svg>
-        </div>
-        <div className="gold-inner">
-          <span>내가 알고 있는 어휘</span>
-          <b className="laurel">
-            <i lang="en">{vocabNow.toLocaleString()}</i> 개
-          </b>
-          <span>나의 어휘 이해도</span>
-          <b className="laurel" lang="en">
-            {compShown == null ? '-' : `${(compShown * 100).toFixed(2)} %`}
-          </b>
-          <span>나의 어휘력은 대한민국</span>
-          <b className="laurel" lang="en">
-            {pct} %
-          </b>
-        </div>
-      </section>
-      {history.length > 0 && <VocabHistoryChart history={history} imp={imp} />}
-      <button className="measure-btn" onClick={() => nav('/measure')}>
-        어휘력 측정하기
-      </button>
-
-      <div className="s-card">
-        <b className="card-title">레벨별 학습 단어</b>
-        <div className="level-bars">
-          {(data?.byLevel ?? []).map((n, i) => (
-            <span key={i} style={{ height: `${(n / maxL) * 100}%` }} className={n ? '' : 'zero'} />
-          ))}
-        </div>
-        <div className="level-axis">
-          <span>레벨1</span>
-          <span>레벨30</span>
-        </div>
-      </div>
-
-      <div className="s-card mastery">
-        <b className="card-title">어휘 숙련도별 학습 현황</b>
-        <div className="mastery-date">{studyDateOf().replace(/-/g, '.')}</div>
-        <div className="mastery-bar">
-          {MASTERY_ORDER.map((m) => (
-            <span key={m} className={`mb-${m}`} style={{ flex: data?.mastery[m] ?? 0 }} />
-          ))}
-        </div>
-        <ul className="mastery-list">
-          {MASTERY_ORDER.map((m) => (
-            <li key={m}>
-              <i className={`mb-${m}`} /> {MASTERY_KO[m]} : <b>{(data?.mastery[m] ?? 0).toLocaleString()}</b>
-            </li>
-          ))}
-        </ul>
-        <div className="mastery-total">
-          <span>
-            총 학습 단어 <i className="qmark">?</i>
-          </span>
-          <b>
-            {(data?.total ?? 0).toLocaleString()} <small>개</small>
-          </b>
-        </div>
-      </div>
-    </>
-  );
-}
-

@@ -240,3 +240,43 @@ export async function latestMeasure(imp?: ImportedProgress | null): Promise<Meas
   if (imp && m.date < imp.asOf) return null;
   return m;
 }
+
+/**
+ * 어휘 수 → 어휘 등급. 말해보카의 측정 기록에서 본 것(12,043개 B1+ · 18,418개 B2 · 20,150개 이상 B2+)에 맞추고 나머지는 같은 간격으로 이었다.
+ */
+export function gradeOf(vocab: number): string {
+  const table: [number, string][] = [
+    [30000, 'C2'],
+    [25000, 'C1'],
+    [20000, 'B2+'],
+    [15000, 'B2'],
+    [10000, 'B1+'],
+    [7000, 'B1'],
+    [4000, 'A2+'],
+    [2000, 'A2'],
+    [800, 'A1+'],
+  ];
+  for (const [n, g] of table) if (vocab >= n) return g;
+  return 'A1';
+}
+
+/** 측정이 다시 열리는 데 필요한 새 단어 수 (말해보카: "새로운 어휘 N개 더 학습 후 측정 가능" — 마지막 측정 뒤 새 단어 20개) */
+export const MEASURE_NEED = 20;
+
+/** 마지막 측정 뒤로 더 배워야 하는 새 단어 수 (0 이면 지금 측정할 수 있다) */
+export async function newSinceMeasure(imp?: ImportedProgress | null): Promise<number> {
+  const need = imp?.measureNeed ?? MEASURE_NEED;
+  const m = (await db.kv.get('measured'))?.value as { date?: string } | undefined;
+  const hist = imp?.vocabHistory ?? [];
+  const lastImp = hist.length ? hist[hist.length - 1].date : null;
+  const last = m?.date && (!lastImp || m.date >= lastImp) ? m.date : lastImp;
+  const rows = await db.daily.toArray();
+  let n = 0;
+  for (const r of rows) {
+    if (last && r.date <= last) continue;
+    // 옮겨온 날의 '새로 배운 + 이미 아는'에는 재도전 단어 둘이 섞여 있다(하루 계획이 새 단어 5 · 복습 13 · 재도전 2) → 5개까지만 센다
+    const impNew = r.imp ? Math.min(5, r.imp.newWords ?? 0) : 0;
+    n += impNew + Math.max(0, (r.newWords ?? 0) - (r.imp?.newWords ?? 0));
+  }
+  return Math.max(0, need - n);
+}

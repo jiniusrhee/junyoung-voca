@@ -67,3 +67,5 @@ Git Bash 에서 `/sdcard/...` 나 `"/all"` 같은 인자는 경로로 바뀌므�
 | `gen_streak_digits.py [미리보기.png]` | 창의 큰 숫자 0~9 를 직접 그려(뼈대 → 굵은 획 → 모서리 둥글림 → 윤곽) `src/components/streakDigits.ts` 로 |
 | `gen_streak_flame.py <프레임 폴더>` | 녹화 프레임에서 불꽃 윤곽(꺼진 모양 + 일렁이는 여덟 모양)을 같은 점 수로 따서 `streakFlameArt.ts` 로 |
 | `seed_today.js` | 디버그 앱의 오늘 기록을 N 문제로 바꾸고 창이 다시 뜰 수 있게 한다(`__N__` 을 바꿔 `oev` 로 실행) |
+| `gen_panel_tools.py` | 정답 패널의 도구 아이콘 · 큰 단추 그림을 캡처에서 따서 `src/components/panelToolArt.ts` 로 |
+| `build_addendum.py <rec>` | 낮에 기록을 옮긴 뒤 더 읽은 것(오늘 하루 · 어휘력 탭의 막대와 영역 그래프)을 `rec/addendum.json` 으로 — `build_progress.py` 가 마지막에 얹는다 |

@@ -36,6 +36,9 @@ public class MainActivity extends BridgeActivity {
             // 안드로이드 WebView 는 이 설정이 켜져 있어야 viewport 메타 태그의 폭을 따른다
             s.setUseWideViewPort(true);
             s.setLoadWithOverviewMode(true);
+            // 말해보카(캔버스 앱)에는 스크롤 막대가 없다 — 스크롤할 때 오른쪽에 잠깐 뜨는 회색 막대를 끈다 (2026-11-28)
+            getBridge().getWebView().setVerticalScrollBarEnabled(false);
+            getBridge().getWebView().setHorizontalScrollBarEnabled(false);
         }
     }
 }

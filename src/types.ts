@@ -377,6 +377,12 @@ export interface ImportedProgress {
   grade?: string;
   /** 총 학습 단어의 숙련도별 수 */
   mastery?: { master: number; solid: number; weak: number; relearn: number };
+  /** 레벨 1~30: [학습한 어휘의 몫, 학습 전이지만 알 가능성이 높은 어휘의 몫] (0~1, 그 레벨의 어휘 수 기준) — 어휘력 탭의 막대 */
+  levelStats?: [number, number][];
+  /** 숙련도별 학습 단어 수의 지난 기록: end 까지 days 일 동안, at(0~1) 자리마다 네 가지 수 — 어휘력 탭의 영역 그래프 */
+  masteryHistory?: { end: string; days: number; at: number[]; master: number[]; solid: number[]; weak: number[]; relearn: number[] };
+  /** 측정이 다시 열리는 데 필요한 새 단어 수 (마지막 측정 뒤) */
+  measureNeed?: number;
   /** 그 기록의 어휘 하루 목표 */
   goal?: number;
   /** 연속 학습 목표를 정했을 때의 연속 학습일 (목표 막대가 여기서부터 찬다) */

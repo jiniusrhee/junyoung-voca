@@ -422,6 +422,24 @@ out = {
         '일별 학습 어휘 %d일치(%s~%s)에서 단어 %d개를 OCR 로 읽음' % (len(ldays), min(ldays), max(ldays), len(words)),
     ],
 }
+# 낮에 옮긴 뒤 더 읽은 것(오늘 하루 · 개편된 어휘력 탭의 그래프)을 얹는다 — build_addendum.py 가 만든 rec/addendum.json
+ADD = REC + 'addendum.json'
+if os.path.exists(ADD):
+    add = json.load(open(ADD, encoding='utf-8'))
+    for k, v in add.items():
+        if k in ('days', 'marks', 'learnedDays', 'dayDetail'):
+            out[k].update(v)
+        elif k == 'stats':
+            for m, sv in v.items(): out['stats'][m].update(sv)
+        else:
+            out[k] = v
+    seen = {w.lower() for w in out['learnedWords']}
+    for ws in add.get('learnedDays', {}).values():
+        for w in ws:
+            if w.lower() not in seen: seen.add(w.lower()); out['learnedWords'].append(w)
+    out['learnedWords'].sort(key=lambda w: w.lower())
+    out['notes'].append('%s 저녁에 오늘 하루 기록과 어휘력 탭의 그래프(레벨별 막대 · 숙련도별 영역)를 더 읽음' % add['asOf'])
+    print('addendum', add['asOf'], 'streak', out['streak'], 'days', len(out['days']))
 print('days', len(days), 'first', min(days), 'last', max(days), '| vocab>=goal days', sum(1 for r in days.values() if r[1] >= GOAL), '| total q', sum(r[1] + sum(r[6:]) for r in days.values()))
 if '--write' in sys.argv:
     p = os.path.join(ROOT, 'public', 'data', 'progress.json')

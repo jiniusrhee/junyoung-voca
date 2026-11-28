@@ -17,7 +17,7 @@ import { getTalkProgress } from '../lib/talk';
 import { isNativeApp, nativeNotifyRequest } from '../lib/nativeNotify';
 import { getImported, importedRange, inRange, type DayRange } from '../lib/imported';
 import { STREAK_GOALS } from './Streak';
-import { comprehension, computeStreak, dayTime, dayTotal, displayVocab, getRepairedDays, goalMet, reviewAccuracy, stampOf, studied, vocabDateText, percentileOf, latestMeasure, daySolved } from '../lib/stats';
+import { comprehension, computeStreak, dayTime, dayTotal, displayVocab, getRepairedDays, goalMet, reviewAccuracy, stampOf, studied, vocabDateText, percentileOf, latestMeasure, daySolved, newSinceMeasure } from '../lib/stats';
 import { STREAK_GAIN_KEY } from '../lib/streakPop';
 import { WEEKDAYS_KO, dayOfWeek, formatClock, shiftDate, studyDateOf } from '../lib/time';
 import type { ImportedProgress, DailyRow, StudyMode } from '../types';
@@ -80,6 +80,7 @@ export default function Home() {
   const comp = useCachedQuery('comprehension', () => comprehension(), []);
   const testDate = useCachedQuery('levelTestDate', async () => (await db.kv.get('levelTestDate'))?.value as string | undefined, []);
   const measured = useCachedQuery(`measured:${imp?.asOf ?? ''}`, () => latestMeasure(imp ?? null), [imp?.asOf]);
+  const measureNeed = useCachedQuery(`measureNeed:${imp?.asOf ?? ''}`, () => newSinceMeasure(imp ?? null), [imp?.asOf]);
   const [goalOpen, setGoalOpen] = useState(false);
   const [extraOpen, setExtraOpen] = useState(false);
   /**
@@ -340,8 +341,8 @@ export default function Home() {
           </div>
           <HChevron />
         </Link>
-        {/* 실제 앱: 잰 지 얼마 안 됐으면 단추가 없다(2026-11-25 에 재고 이틀 뒤 없음, 석 달 지난 기록에는 있음) — 30일로 잡았다 */}
-        {(!measured || measured.date <= shiftDate(today, -30)) && (
+        {/* 실제 앱: 마지막 측정 뒤 새 단어 20개를 배워야 다시 잴 수 있다("새로운 어휘 N개 더 학습 후 측정 가능" — 학습 통계 > 어휘력) */}
+        {measureNeed === 0 && (
           <button className="power-btn" onClick={() => nav('/measure')}>
             지금 측정가능
           </button>

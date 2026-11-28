@@ -1,0 +1,555 @@
+/* vocabtab.css: 학습 통계 > 어휘력 (pages/StatsVocab.tsx) — 말해보카 2026-11-18 개편판, 플립 실측 2026-11-28
+   좌표는 화면(폭 360) 기준 CSS px, 스크롤 맨 위일 때의 화면 y:
+     안내 띠 x 13.33~346.67 · y 144.33~201 (#31343c)
+     금빛 카드 바깥 x 20~340 · y 214.33~591 (#242629), 금빛 x 24~336 · y 218.33~587, 속 판 x 37.33~322.67 · y 323~572 (#252627)
+       글자 줄: 373 / 395(값) · 437.67 / 459.67 · 502.33 / 524.33  (간격 64.67)
+     측정 결과 카드 y 605.33~1013 (모서리 반지름 14): 제목 628, 알약 657.33~685.67 (x 42.67~317.33, #1a1c1e), 그래프, 가는 선 832.33, 줄 850.33 · 880.33 · 910.33, 안내 945.67~1013 (#1d1e20)
+     이전 기록 띠 y 1026.33~1083, 레벨별 카드 y 1096.33~1357.67 (막대 y 1218~1319.33 · x 43~317.33),
+     숙련도별 카드 y 1371.33~1768.67 (알약 1423~1451.67, 바닥 선 1572.67, 줄 1607.33 부터 26.67 간격, 가는 선 1715.33, 합계 1733)
+     ※ 카드의 위아래 끝은 모서리에서 떨어진 곳(x 230)에서 잴 것 — 가장자리(x 22)에서 재면 둥근 모서리 때문에 7px 씩 짧게 나온다.
+   새 클래스는 vt- 로 시작한다. */
+
+.screen.stats .vt {
+  margin: 0 -20px;
+  padding: 27px 0 80.333px;
+}
+
+/* ---------- 안내 띠 ---------- */
+.screen.stats .vt-banner {
+  position: relative;
+  display: block;
+  width: 333.333px;
+  height: 56.667px;
+  margin: 0 0 0 13.333px;
+  padding: 0;
+  border: 0;
+  border-radius: 7px;
+  background: #31343c;
+  text-align: left;
+  color: #f1f1f3;
+  overflow: hidden;
+}
+.screen.stats .vt-banner b {
+  position: absolute;
+  left: 16.667px;
+  top: 8.333px;
+  font-size: 14.713px;
+  font-weight: 700;
+  line-height: 20px;
+  color: #f1f1f3;
+  white-space: nowrap;
+}
+.screen.stats .vt-banner span {
+  position: absolute;
+  left: 16.667px;
+  top: 31px;
+  font-size: 11.034px;
+  line-height: 15px;
+  color: #c9cbd1;
+  white-space: nowrap;
+}
+.screen.stats .vt-banner-art {
+  position: absolute;
+  right: 10px;
+  top: 6.333px;
+}
+.screen.stats .vt-banner-old {
+  margin-top: 13.333px;
+}
+.screen.stats .vt-banner-old .vt-banner-art {
+  right: 39.333px;
+  top: 0;
+}
+
+/* ---------- 금빛 '나의 어휘력' ---------- */
+.screen.stats .vt-gold {
+  width: 320px;
+  height: 376.667px;
+  margin: 13.333px 0 0 20px;
+  padding: 4px;
+  box-sizing: border-box;
+  border-radius: 15px;
+  background: #242629;
+}
+.screen.stats .vt-gold-in {
+  position: relative;
+  width: 312px;
+  height: 368.667px;
+  border-radius: 11.5px;
+  overflow: hidden;
+  background: linear-gradient(180deg, #8c7646 0%, #887343 22%, #7a683e 34%, #5b4f35 52%, #473f2f 78%, #3b352b 100%);
+}
+/* 위쪽으로 퍼지는 빛살 */
+.screen.stats .vt-rays {
+  position: absolute;
+  left: 50%;
+  top: 77px;
+  width: 420px;
+  height: 420px;
+  margin: -210px 0 0 -210px;
+  border-radius: 50%;
+  background:
+    radial-gradient(closest-side, rgba(255, 240, 190, 0.6) 0%, rgba(255, 236, 180, 0.3) 16%, rgba(255, 236, 180, 0.1) 34%, rgba(255, 236, 180, 0) 52%),
+    repeating-conic-gradient(from -9deg, rgba(255, 232, 170, 0.07) 0deg, rgba(255, 232, 170, 0.07) 15deg, rgba(255, 232, 170, 0) 19deg, rgba(255, 232, 170, 0) 36deg);
+  -webkit-mask-image: radial-gradient(closest-side, #000 0%, rgba(0, 0, 0, 0.75) 30%, rgba(0, 0, 0, 0.2) 62%, transparent 86%);
+  mask-image: radial-gradient(closest-side, #000 0%, rgba(0, 0, 0, 0.75) 30%, rgba(0, 0, 0, 0.2) 62%, transparent 86%);
+  pointer-events: none;
+}
+.screen.stats .vt-gold-head {
+  position: absolute;
+  left: 19.667px;
+  right: 19.667px;
+  top: 14.667px;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+.screen.stats .vt-gold-head b {
+  font-size: 14.713px;
+  font-weight: 700;
+  line-height: 20px;
+  color: #f9deab;
+}
+.screen.stats .vt-gold-head span {
+  font-size: 10.667px;
+  line-height: 20px;
+  color: #e8cd98;
+}
+.screen.stats .vt-trophy {
+  position: absolute;
+  left: 50%;
+  top: 47.333px;
+  width: 90px;
+  margin-left: -45px;
+  z-index: 2;
+}
+.screen.stats .vt-trophy svg {
+  display: block;
+}
+.screen.stats .vt-gold-panel {
+  position: absolute;
+  left: 13.333px;
+  right: 13.333px;
+  top: 104.667px;
+  bottom: 15px;
+  border-radius: 13px;
+  background: #252627;
+  text-align: center;
+}
+.screen.stats .vt-gold-panel .vt-lab {
+  display: block;
+  height: 26.667px;
+  font-size: 13.977px;
+  line-height: 22px;
+  color: #a0a2a3;
+}
+.screen.stats .vt-gold-panel .vt-lab:first-child {
+  margin-top: 45.333px;
+}
+.screen.stats .vt-gold-panel .vt-val {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7.333px;
+  height: 20px;
+  margin: 0 0 18px;
+  font-size: 22.667px;
+  font-weight: 600;
+  line-height: 20px;
+  color: #d6d6d6;
+}
+.screen.stats .vt-gold-panel .vt-val em {
+  font-style: normal;
+  font-family: var(--font-ui);
+  font-size: 21.887px;
+  font-weight: 700;
+}
+.screen.stats .vt-gold-panel .vt-val .vt-pc {
+  margin-left: 3px;
+  font-style: normal;
+}
+.screen.stats .vt-laurel {
+  flex: none;
+  display: block;
+}
+
+/* ---------- 카드 공통 ---------- */
+.screen.stats .vt-card {
+  position: relative;
+  width: 320px;
+  margin: 14.333px 0 0 20px;
+  padding: 0 22.667px;
+  box-sizing: border-box;
+  border-radius: 14px;
+  background: #242629;
+  overflow: hidden;
+}
+.screen.stats .vt-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 39px;
+  padding-top: 22px;
+  box-sizing: border-box;
+}
+.screen.stats .vt-title {
+  font-size: 14.713px;
+  font-weight: 700;
+  line-height: 20px;
+  color: #d6d6d6;
+}
+.screen.stats .vt-pager {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  margin-right: -6px;
+}
+.screen.stats .vt-pager b {
+  min-width: 34px;
+  font-size: 11.77px;
+  font-weight: 700;
+  line-height: 20px;
+  text-align: center;
+  color: #d6d6d6;
+}
+.screen.stats .vt-pager button {
+  width: 20px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.screen.stats .vt-pager button i {
+  display: block;
+  width: 0;
+  height: 0;
+  margin: 0 auto;
+  border-style: solid;
+  border-width: 3.667px 5.333px 3.667px 0;
+  border-color: transparent #6c7075 transparent transparent;
+}
+.screen.stats .vt-pager button i.r {
+  border-width: 3.667px 0 3.667px 5.333px;
+  border-color: transparent transparent transparent #6c7075;
+}
+.screen.stats .vt-pager button.off i {
+  opacity: 0.55;
+}
+.screen.stats .vt-pill {
+  height: 28.333px;
+  margin-top: 13px;
+  border-radius: 6px;
+  background: #1a1c1e;
+  font-size: 11.667px;
+  font-weight: 600;
+  line-height: 28.333px;
+  text-align: center;
+  color: #d6d6d6;
+}
+
+/* ---------- 어휘력 측정 결과 ---------- */
+.screen.stats .vt-chart {
+  display: block;
+  margin-top: 4.333px;
+  overflow: visible;
+}
+.screen.stats .vt-selbar {
+  fill: #33343c;
+}
+.screen.stats .vt-line {
+  fill: none;
+  stroke: #6f5fe6;
+  stroke-width: 1.333;
+  stroke-linejoin: round;
+}
+.screen.stats .vt-dot {
+  fill: #242629;
+  stroke: #7d6df2;
+  stroke-width: 1.667;
+}
+.screen.stats .vt-plabel {
+  font-family: var(--font-en);
+  font-size: 9.667px;
+  fill: #d6d6d6;
+}
+.screen.stats .vt-axis {
+  font-family: var(--font-en);
+  font-size: 9px;
+  fill: #727a80;
+}
+.screen.stats .vt-rows {
+  margin: 0;
+  padding: 12px 0 0;
+  border-top: 1.333px solid #2a2c2f;
+  list-style: none;
+}
+.screen.stats .vt-rows li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  height: 30px;
+}
+.screen.stats .vt-rows span {
+  font-size: 14.713px;
+  line-height: 24px;
+  color: #a0a2a3;
+}
+.screen.stats .vt-rows b {
+  font-weight: 400;
+  color: #a0a2a3;
+  white-space: nowrap;
+}
+.screen.stats .vt-rows b i {
+  font-style: normal;
+  font-size: 15.667px;
+  font-weight: 600;
+  color: #d6d6d6;
+}
+.screen.stats .vt-rows b small {
+  font-size: 11.77px;
+}
+.screen.stats .vt-note {
+  position: relative;
+  height: 67.333px;
+  margin: 10.333px -22.667px 0;
+  padding: 16px 20px 0 49.333px;
+  box-sizing: border-box;
+  background: #1d1e20;
+  font-size: 13.241px;
+  line-height: 17.667px;
+  color: #8c909b;
+}
+.screen.stats .vt-note svg {
+  position: absolute;
+  left: 20.667px;
+  top: 16px;
+}
+
+/* ---------- 어휘 레벨별 학습 현황 ---------- */
+.screen.stats .vt-levels {
+  height: 261.333px;
+  margin-top: 13.333px;
+}
+.screen.stats .vt-legend {
+  margin: 0;
+  padding: 9.667px 0 0;
+  list-style: none;
+}
+.screen.stats .vt-legend li {
+  display: flex;
+  align-items: center;
+  gap: 5.333px;
+  height: 21.333px;
+  font-size: 11.77px;
+  line-height: 21.333px;
+  color: #919292;
+  white-space: nowrap;
+}
+.screen.stats .vt-legend i,
+.screen.stats .vt-legend2 i {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+.screen.stats .vt-legend .d-l {
+  background: #8d82f5;
+}
+.screen.stats .vt-legend .d-k {
+  background: #59548e;
+}
+.screen.stats .vt-legend .d-u {
+  background: #36383b;
+}
+/* 막대 30개: 폭 6.67~7, 간격 9.24, 높이 101.33. 아래에서부터 학습한 몫(#8d82f5) · 알 가능성이 높은 몫(#59548e) · 나머지(#36383b) */
+.screen.stats .vt-bars {
+  display: flex;
+  justify-content: space-between;
+  width: 274.333px;
+  height: 101.333px;
+  margin-top: 9px;
+  margin-left: 0.333px;
+}
+.screen.stats .vt-bars span {
+  position: relative;
+  flex: none;
+  width: 6.667px;
+  height: 100%;
+  border-radius: 1.667px;
+  background: #36383b;
+  overflow: hidden;
+}
+.screen.stats .vt-bars span i {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: 1.667px 1.667px 0 0;
+}
+.screen.stats .vt-bars span i.k {
+  background: #59548e;
+}
+.screen.stats .vt-bars span i.l {
+  background: #8d82f5;
+}
+.screen.stats .vt-xaxis {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 7px;
+  font-size: 10.3px;
+  line-height: 14px;
+  color: #53585d;
+}
+
+/* ---------- 어휘 숙련도별 학습 현황 ---------- */
+.screen.stats .vt-mastery {
+  margin-top: 13.667px;
+  padding-bottom: 16px;
+}
+.screen.stats .vt-area {
+  display: block;
+  margin: 13.667px 0 0 3px;
+  overflow: visible;
+}
+.screen.stats .vt-selbar2 {
+  fill: rgba(140, 140, 255, 0.09);
+}
+.screen.stats .vt-mastery .vt-xaxis {
+  margin-top: 1px;
+}
+.screen.stats .vt-legend2 {
+  margin: 0;
+  padding: 9px 0 0;
+  list-style: none;
+}
+.screen.stats .vt-legend2 li {
+  display: flex;
+  align-items: center;
+  height: 26.667px;
+  font-size: 11.77px;
+  color: #919292;
+}
+.screen.stats .vt-legend2 li span {
+  margin-left: 6.333px;
+}
+.screen.stats .vt-legend2 li b {
+  margin-left: auto;
+  font-size: 13.667px;
+  font-weight: 400;
+  color: #d6d6d6;
+}
+.screen.stats .vt-legend2 .d-m {
+  background: #9a83e0;
+}
+.screen.stats .vt-legend2 .d-s {
+  background: #6c599a;
+}
+.screen.stats .vt-legend2 .d-w {
+  background: #574878;
+}
+.screen.stats .vt-legend2 .d-r {
+  background: #3d3a48;
+}
+.screen.stats .vt-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-top: 8.667px;
+  padding-top: 12px;
+  border-top: 1.333px solid #2a2c2f;
+  font-size: 14.713px;
+  color: #a0a2a3;
+}
+.screen.stats .vt-total b {
+  font-weight: 400;
+}
+.screen.stats .vt-total b i {
+  font-style: normal;
+  font-size: 15.667px;
+  font-weight: 600;
+  color: #d6d6d6;
+}
+.screen.stats .vt-total b small {
+  font-size: 11.77px;
+}
+.screen.stats .vt-q {
+  display: inline-block;
+  width: 11.333px;
+  height: 11.333px;
+  margin-left: 4.667px;
+  border-radius: 50%;
+  background: #6c7075;
+  font-style: normal;
+  font-size: 8.667px;
+  font-weight: 700;
+  line-height: 11.333px;
+  text-align: center;
+  color: #242629;
+  vertical-align: 1px;
+}
+
+/* ---------- 바닥의 측정 안내 띠 (하단 탭 위에 떠 있다): x 16.67~343.33 · y 745.33~797.33 ---------- */
+.screen.stats .vt-float {
+  position: fixed;
+  left: 16.667px;
+  bottom: 65.667px;
+  z-index: 5;
+  display: block;
+  width: 326.667px;
+  height: 53px;
+  padding: 0;
+  border: 0;
+  border-radius: 7px;
+  background: #31313b;
+  font-size: 14.713px;
+  line-height: 53px;
+  text-align: center;
+  color: #fcfdff;
+}
+.screen.stats .vt-float.go {
+  background: #735cf4;
+  color: #fff;
+}
+
+/* ---------- 이전 어휘력 측정 결과 (창) ---------- */
+.screen.stats .vt-old-dim {
+  display: block;
+  padding: 0;
+  z-index: 60;
+}
+.screen.stats .vt-old-dim .vt-measure {
+  position: absolute;
+  left: 12px;
+  top: 224px;
+  width: 336px;
+  margin: 0;
+  padding: 44px 30.667px 14px;
+  border-radius: 10px;
+  background: #2b2d31;
+}
+.screen.stats .vt-old-dim .vt-pill {
+  background: #1e2023;
+}
+.screen.stats .vt-old-dim .vt-dot {
+  fill: #2b2d31;
+}
+.screen.stats .vt-x {
+  position: absolute;
+  right: 14px;
+  top: 12px;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+/* 스크롤 막대는 보이지 않는다(실제 앱에는 없다) — 앱에서는 MainActivity 가 끄고, 브라우저에서는 여기서 */
+html,
+body {
+  scrollbar-width: none;
+}
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+}

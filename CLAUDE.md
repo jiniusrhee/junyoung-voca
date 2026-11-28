@@ -110,7 +110,7 @@ Vite + React + TypeScript, Dexie(IndexedDB), ts-fsrs(복습 스케줄), vite-plu
 - 실제 앱에서 새로 알아낸 규칙(모두 `lib/stats.ts`): 연간 학습 칸의 단계 = 그 페이지에서 학습한 날을 문제 수 순으로 세워 넷으로 나눈 것(`heatLevels`, 수가 같으면 늦은 날이 아래), 학습량 그래프는 문법 · 표현에서 한 번에 맞힌 문제만 센다(`dayAmount`), 정답률 = 복습 정답 / 복습(`accParts`, `rvCorrect`), 달력의 별 금화 = 두 모드 이상 목표 달성(`stampOf`), 하루 평균은 학습한 날로 나눈다, '년' = 53주 · '전체' = 2주씩(`periodKeys`).
 - 디버그 앱에 다시 넣어 보기: `oev "$(cat scripts/devtools/reimport.js)"`. 스크롤되는 화면을 실제 캡처에 맞춰 찍을 때는 `vshift.py`(세로 어긋남) → `scrollBy`.
 - 연속 학습 화면은 `pages/Streak.tsx` + `styles/streak.css`(`#root .streak-page …`, 새 클래스는 `sk-`)로 실측에 맞춰 다시 짰다: 달력 금화 · 별 금화(`CalCoin`) · 메달(`Medal`)은 직접 그린 SVG. styles.css 의 옛 `.cal-*` · `.streak-*` 규칙이 남아 있으니 새 속성을 줄 때는 계산된 스타일을 확인할 것(`justify-content` · `box-shadow` · `gap` 에서 한 번씩 걸렸다).
-- 아직 실제와 다른 곳: 어휘력 탭(실제 앱은 '나의 어휘력' 금빛 카드 + 레벨별 · 숙련도별 그래프로 바뀌었다), '지금 측정가능' 규칙(실제: "새로운 어휘 N개 더 학습 후 측정 가능").
+- 어휘력 탭은 2026-11-28 저녁에 개편판으로 다시 짰다(아래 "끝내기 흐름" 다음 절). 측정은 마지막 측정 뒤 새 단어 20개를 배워야 열린다(`newSinceMeasure`).
 
 ## 2026-11-28 끝내기 흐름 (수치는 docs/SPEC.md 맨 끝 "끝내기 흐름" 절)
 
@@ -121,6 +121,15 @@ Vite + React + TypeScript, Dexie(IndexedDB), ts-fsrs(복습 스케줄), vite-plu
 - 창이 닫히면 sessionStorage `homeStreakGain` 이 남고, 홈의 `StreakCard` 가 한 번 '달성 연출'(어제 모습 0.55초 → 불꽃 점화 · 금빛 고리 · 금화)을 보여 준다. 스타일은 `styles/home.css` 맨 끝(`sg-`).
 - 우리 쪽 흐름을 다시 찍어 맞대어 볼 때: `scripts/devtools/seed_today.js`(오늘 푼 수를 바꾸고 창을 다시 뜰 수 있게), 흐름 전체는 scratchpad 의 `ofin.sh` 방식(오늘 19문제로 심고 → /quiz → 한 문제 → 학습 완료 → 확인).
 - **훅은 조기 반환(`if (…) return`) 위에 둘 것** — Quiz.tsx 는 834 · 900줄 근처에 조기 반환이 있어 그 아래에 `useRef` 를 넣었다가 화면이 통째로 비었다(tsc 는 잡지 못한다).
+
+## 2026-11-28 어휘 퀴즈 재대조 · 어휘력 탭 (수치는 docs/SPEC.md 맨 끝 절)
+
+- 어휘력 탭은 `pages/StatsVocab.tsx` + `styles/vocabtab.css`(새 클래스 `vt-`, `.screen.stats .vt …`). stats.css 의 옛 `.gold-card` · `.vh-*` · `.level-bars` · `.mastery-*` 규칙은 이제 쓰이지 않는다.
+  그래프 자료는 progress.json 의 `levelStats`(레벨별 [학습한 몫, 알 가능성이 높은 몫]) · `masteryHistory`(1097일의 숙련도별 수) · `mastery` · `measureNeed` — 낮에 옮긴 뒤 더 읽은 것은 `scripts/devtools/build_addendum.py <rec>` → `rec/addendum.json` → `build_progress.py` 가 얹는다.
+- 긴 화면을 실제와 맞댈 때: 조금씩 스크롤하며 찍어 `stitch.py`(scratchpad tools)로 잇고, 글자 · 그림 줄은 `textrows.py`, 색이 바뀌는 자리는 `probe.py` 로 뽑아 양쪽 수치를 나란히 본다.
+  **카드의 위아래 끝은 모서리에서 떨어진 x 에서 잰다**(둥근 모서리에 걸리면 7px 씩 짧게 나온다).
+- 정답 패널의 도구 아이콘 · 큰 단추 그림은 `components/panelToolArt.ts`(만든 파일, `gen_panel_tools.py`). 자판 키의 폭은 `styles/quiz.css` 맨 끝에 기기 px 단위로 적혀 있다 — flex 로 되돌리지 말 것.
+- 예전 삼성 글꼴 때의 자간 보정(`letter-spacing: calc(var(--ls, -0.0864) * 1em)`)이 아직 남은 곳이 있다(이번에 quiz.css 의 큰 단추 · 도구에서 발견). 글자 폭이 안 맞으면 계산된 letter-spacing 부터 볼 것.
 
 ## 비교·캡처 도구
 
