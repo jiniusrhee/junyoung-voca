@@ -10,13 +10,15 @@ import Mascot from '../components/Mascot';
 import Pterodactyls from '../components/Pterodactyls';
 import { KoSentence } from '../components/QuizCard';
 import { QBookOutline, QHint, QKeyboard, QMic, QReveal, QSpeak } from '../components/QuizIcons';
+import { VOICE_BAR_D } from '../components/voiceBarArt';
+import VoiceMic from '../components/VoiceMic';
 import { QuizScene, QuizTop } from '../components/QuizShell';
 import { db } from '../db';
 import { ExprPicker, bare, evalExpr, exprPrefix, shownWord, type ExprQuestion } from '../lib/expr';
 import { cardId, dueBadge, modeSolved, modeToday, recordModeAnswer, toggleBookmark } from '../lib/modeStudy';
 import { saveSettings, useSettings } from '../lib/settings';
 import { sfx } from '../lib/sfx';
-import { canRecognize, recognizeOnce, speak, stopSpeaking, voiceErrorMessage } from '../lib/speech';
+import { canRecognize, heardNothing, recognizeOnce, speak, stopListeningByTap, stopSpeaking, voiceErrorMessage } from '../lib/speech';
 import { finishWithStreakPop } from '../lib/streakPop';
 import { useNavBarColor, useStatusBarColor } from '../lib/statusBar';
 import { speechMatchRate } from '../lib/text';
@@ -78,6 +80,9 @@ export default function ExprQuiz() {
   const [noSpeech, setNoSpeech] = useState(false);
   const [flash, setFlash] = useState<Flash>(null);
   const [cardKey, setCardKey] = useState(0);
+  /** 음성 모드의 키캡(Enter · 1 · 0)은 첫 카드에서, 화면을 누르기 전까지만 보인다 (실제 앱 그대로) */
+  const [vzTouched, setVzTouched] = useState(false);
+  const vzKeys = cardKey === 1 && !vzTouched;
   const [panelReady, setPanelReady] = useState(false);
   const [panelEnter, setPanelEnter] = useState(false);
   const [panelLeaving, setPanelLeaving] = useState(false);
@@ -126,6 +131,7 @@ export default function ExprQuiz() {
   };
   const setVoice = (v: boolean) => {
     setVoiceRaw(v);
+    setVzTouched(false);
     setModeSwitched(true);
     later(() => setModeSwitched(false), 260);
   };
@@ -277,7 +283,7 @@ export default function ExprQuiz() {
         setFlash({ kind: 'wrong', key: Date.now() });
       }
     } catch (e) {
-      if (e instanceof Error && e.message === 'no-speech') setNoSpeech(true);
+      if (heardNothing(e)) setNoSpeech(true);
       else if (!(e instanceof Error && e.message === 'aborted')) showToast(voiceErrorMessage(e));
     } finally {
       setListening(false);
@@ -560,44 +566,28 @@ export default function ExprQuiz() {
         {!showPanel && voice && (
           <div className="voice-zone">
             <svg className="vz-bar" viewBox="0 0 360 88.333" preserveAspectRatio="none" aria-hidden="true">
-              <path d="M0 0H72C110 0 125 50.333 180 50.333S250 0 288 0H360V88.333H0z" />
+              <path d={VOICE_BAR_D} />
             </svg>
-            <div className={`vz-mic ${listening ? 'listening' : ''} ${noSpeech && !listening ? 'nospeech' : ''}`}>
-              <i className="vz-halo h2" />
-              <i className="vz-halo h1" />
-              <i className="vz-ring" />
-              <button className="mic-big" onClick={() => (listening ? window.dispatchEvent(new Event('voca:stop-listening')) : void answerByVoice())} aria-label={listening ? '듣는 중' : '말하기'}>
-                {listening ? (
-                  <>
-                    <span className="stop-square" />
-                    <small>듣고 있어요</small>
-                  </>
-                ) : (
-                  <>
-                    <svg className="vz-mic-ic" width="24.667" height="37.333" viewBox="0 0 24.667 37.333" aria-hidden="true">
-                      <rect x="5.667" y="0" width="13.333" height="23.333" rx="6.667" fill="currentColor" />
-                      <path d="M1.300 15.000v2.300a11.033 11.033 0 0 0 22.067 0v-2.300" fill="none" stroke="currentColor" strokeWidth="2.600" strokeLinecap="round" />
-                      <path d="M12.333 28.300v7.700" fill="none" stroke="currentColor" strokeWidth="2.600" strokeLinecap="round" />
-                    </svg>
-                    {noSpeech && <small>다시 해 보세요</small>}
-                  </>
-                )}
-              </button>
-              <span className="vz-key enter" lang="en">
-                Enter
-              </span>
-            </div>
+            <VoiceMic
+              listening={listening}
+              noSpeech={noSpeech}
+              showKey={vzKeys}
+              onStart={() => {
+                setVzTouched(true);
+                void answerByVoice();
+              }}
+              onStop={() => {
+                setVzTouched(true);
+                stopListeningByTap();
+              }}
+            />
             <button className="vz-btn left" onClick={hintStep} disabled={step >= 3 || answered}>
-              <span className="vz-key" lang="en">
-                1
-              </span>
+              {vzKeys && <span className="vz-key">1</span>}
               {hintIcon}
               <span>{hintLabel}</span>
             </button>
             <button className="vz-btn right" onClick={() => setVoice(false)} disabled={answered}>
-              <span className="vz-key" lang="en">
-                0
-              </span>
+              {vzKeys && <span className="vz-key">0</span>}
               <QKeyboard />
               <span>키보드 모드</span>
             </button>

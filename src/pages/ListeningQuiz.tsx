@@ -7,6 +7,8 @@ import KoText from '../components/KoText';
 import Mascot from '../components/Mascot';
 import Pterodactyls from '../components/Pterodactyls';
 import { QKeyboard, QMic, QReveal } from '../components/QuizIcons';
+import { VOICE_BAR_D } from '../components/voiceBarArt';
+import VoiceMic from '../components/VoiceMic';
 import { QuizScene, QuizTop } from '../components/QuizShell';
 import { db } from '../db';
 import {
@@ -29,7 +31,7 @@ import { listenTips, type ListenTip } from '../lib/listenTips';
 import { cardId, modeToday, recordModeAnswer, toggleBookmark } from '../lib/modeStudy';
 import { saveSettings, useSettings } from '../lib/settings';
 import { sfx } from '../lib/sfx';
-import { canRecognize, recognizeOnce, speak, stopSpeaking, voiceErrorMessage } from '../lib/speech';
+import { canRecognize, heardNothing, recognizeOnce, speak, stopListeningByTap, stopSpeaking, voiceErrorMessage } from '../lib/speech';
 import { finishWithStreakPop } from '../lib/streakPop';
 import { useNavBarColor, useStatusBarColor } from '../lib/statusBar';
 import { speechMatchRate } from '../lib/text';
@@ -470,7 +472,7 @@ export default function ListeningQuiz() {
         sfx('wrong');
       }
     } catch (e) {
-      if (e instanceof Error && e.message === 'no-speech') setNoSpeech(true);
+      if (heardNothing(e)) setNoSpeech(true);
       else if (!(e instanceof Error && e.message === 'aborted')) showToast(voiceErrorMessage(e));
     } finally {
       setListening(false);
@@ -728,37 +730,23 @@ export default function ListeningQuiz() {
         {!showPanel && zone === 'voice' && (
           <div className="voice-zone">
             <svg className="vz-bar" viewBox="0 0 360 88.333" preserveAspectRatio="none" aria-hidden="true">
-              <path d="M0 0H72C110 0 125 50.333 180 50.333S250 0 288 0H360V88.333H0z" />
+              <path d={VOICE_BAR_D} />
             </svg>
-            <div className={`vz-mic ${listening ? 'listening' : ''} ${noSpeech && !listening ? 'nospeech' : ''}`}>
-              <i className="vz-halo h2" />
-              <i className="vz-halo h1" />
-              <i className="vz-ring" />
-              <button className="mic-big" onClick={() => (listening ? window.dispatchEvent(new Event('voca:stop-listening')) : void voiceAnswer())} aria-label={listening ? '듣는 중' : '말하기'}>
-                {listening ? (
-                  <>
-                    <span className="stop-square" />
-                    <small>듣고 있어요</small>
-                  </>
-                ) : (
-                  <>
-                    <svg className="vz-mic-ic" width="24.667" height="37.333" viewBox="0 0 24.667 37.333" aria-hidden="true">
-                      <rect x="5.667" y="0" width="13.333" height="23.333" rx="6.667" fill="currentColor" />
-                      <path d="M1.300 15.000v2.300a11.033 11.033 0 0 0 22.067 0v-2.300" fill="none" stroke="currentColor" strokeWidth="2.600" strokeLinecap="round" />
-                      <path d="M12.333 28.300v7.700" fill="none" stroke="currentColor" strokeWidth="2.600" strokeLinecap="round" />
-                    </svg>
-                    {noSpeech && <small>다시 해 보세요</small>}
-                  </>
-                )}
-              </button>
-              <span className="vz-key enter" lang="en">
-                Enter
-              </span>
-            </div>
+            <VoiceMic
+              listening={listening}
+              noSpeech={noSpeech}
+              showKey={firstCard && !touched}
+              onStart={() => {
+                setTouched(true);
+                void voiceAnswer();
+              }}
+              onStop={() => {
+                setTouched(true);
+                stopListeningByTap();
+              }}
+            />
             <button className="vz-btn left lq-vreplay" onClick={replay} disabled={answered}>
-              <span className="vz-key" lang="en">
-                1
-              </span>
+              {firstCard && !touched && <span className="vz-key">1</span>}
               {hinted ? (
                 <QReveal />
               ) : (
@@ -770,9 +758,7 @@ export default function ListeningQuiz() {
               {!hinted && dots}
             </button>
             <button className="vz-btn right" onClick={() => setInputMode('keyboard')} disabled={answered}>
-              <span className="vz-key" lang="en">
-                0
-              </span>
+              {firstCard && !touched && <span className="vz-key">0</span>}
               <QKeyboard />
               <span>키보드 모드</span>
             </button>
@@ -844,11 +830,12 @@ export default function ListeningQuiz() {
 /** 도구줄의 '다시 듣기' 그림: 회색 동그라미 안에 스피커 (플립 실측: 지름 22.67) */
 function LqSpeaker() {
   return (
-    <svg viewBox="0 0 22.667 22.667" aria-hidden="true">
-      <circle cx="11.333" cy="11.333" r="11.333" fill="currentColor" />
-      <path d="M5.300 9.100h2.500l3.300-2.700c0.450-0.350 1.100-0.050 1.100 0.550v8.800c0 0.600-0.650 0.900-1.100 0.550l-3.300-2.700H5.300a0.700 0.700 0 0 1-0.700-0.700V9.800a0.700 0.700 0 0 1 0.700-0.700z" fill="var(--lq-spk-in, #202122)" />
-      <path className="a1" d="M14.100 8.900a3.300 3.300 0 0 1 0 4.900" fill="none" stroke="var(--lq-spk-in, #202122)" strokeWidth="1.300" strokeLinecap="round" />
-      <path className="a2" d="M15.900 7.100a5.900 5.900 0 0 1 0 8.500" fill="none" stroke="var(--lq-spk-in, #202122)" strokeWidth="1.300" strokeLinecap="round" />
+    <svg viewBox="0 0 66 60" aria-hidden="true">
+      {/* 플립 캡처(2026-11-29)에서 잰 것: 동그라미 지름 19.73(가운데 33 · 29.85, 기기 px), 안의 스피커는 딴 윤곽 */}
+      <circle cx="33" cy="29.850" r="29.600" fill="currentColor" />
+      <path d="M30.38 12.88L32.62 12.88L34.88 14.62L35.62 16.38L35.62 39.62L35.12 40.62L35.12 41.62L33.62 43.12L32.12 43.62L29.38 43.12L28.62 42.12L24.62 39.12L22.62 37.12L16.38 37.12L14.88 35.62L14.88 20.62L15.62 19.88L16.12 19.88L17.62 18.88L18.62 19.12L22.12 19.12L22.88 18.88Z" fill="var(--lq-spk-in, #202122)" />
+      <path className="a1" d="M40.12 18.88L41.62 18.88L42.12 19.38L42.12 19.88L43.12 21.38L43.12 22.38L44.12 23.62L44.12 27.12L44.38 27.38L44.12 32.38L43.12 33.62L43.12 34.62L41.62 37.12L40.12 37.12L38.88 35.62L39.88 34.12L39.88 33.38L40.88 31.88L40.88 28.88L41.12 28.62L40.88 24.12L39.88 22.62L39.88 21.88L38.88 20.38Z" fill="var(--lq-spk-in, #202122)" />
+      <path className="a2" d="M46.12 13.88L48.12 15.62L48.38 16.62L49.12 17.38L49.12 18.12L50.12 19.88L50.12 21.62L51.12 23.12L51.12 32.88L50.12 34.38L50.12 36.12L49.12 37.88L49.12 38.62L48.38 39.38L48.12 40.38L46.38 42.12L45.62 41.88L44.62 40.62L44.88 39.38L46.88 35.88L47.12 33.62L47.88 32.62L47.88 23.38L47.12 22.38L46.88 20.38L45.62 17.62L44.88 16.88L44.62 15.88L44.88 14.88Z" fill="var(--lq-spk-in, #202122)" />
     </svg>
   );
 }
@@ -856,10 +843,10 @@ function LqSpeaker() {
 /** 음성 모드의 '다시 듣기' 그림: 동그라미 없는 회색 스피커 (플립 실측: 26 x 21.33 — 몸통 x 0~12.7, 호 둘) */
 function LqSpeakerPlain() {
   return (
-    <svg viewBox="0 0 26 21.333" aria-hidden="true">
-      <path d="M1.300 5.300h4.600l6-4.700c0.800-0.600 1.900-0.050 1.900 0.950v18.233c0 1-1.100 1.550-1.900 0.950l-6-4.700H1.300A1.300 1.300 0 0 1 0 14.733V6.600a1.300 1.300 0 0 1 1.300-1.300z" fill="currentColor" />
-      <path className="a1" d="M17 6.200a6.300 6.300 0 0 1 0 8.933" fill="none" stroke="currentColor" strokeWidth="2.200" strokeLinecap="round" />
-      <path className="a2" d="M20.800 2.300a11.700 11.700 0 0 1 0 16.733" fill="none" stroke="currentColor" strokeWidth="2.200" strokeLinecap="round" />
+    <svg viewBox="0 0 78 65" aria-hidden="true">
+      <path d="M34.12 0.38L30.88 2.12L22.12 9.62L17.12 13.38L5.62 13.38L3.38 14.38L1.12 16.62L0.12 18.88L0.12 45.88L1.12 48.38L3.88 50.88L5.88 51.62L17.38 51.62L21.38 54.62L31.62 63.38L34.62 64.62L38.38 64.62L41.38 63.38L42.88 61.88L44.12 59.62L44.12 58.62L44.62 57.38L44.62 7.62L43.88 4.62L43.12 3.38L41.12 1.38L38.88 0.38Z" fill="currentColor" />
+      <path className="a1" d="M55.38 12.38L53.62 13.62L53.12 14.88L53.12 16.12L56.38 23.62L57.38 28.12L57.62 33.38L57.38 33.62L57.12 37.38L56.38 40.38L55.38 43.12L53.38 46.88L53.12 49.12L53.62 50.38L54.38 51.12L55.38 51.62L56.62 51.62L58.38 50.38L61.12 45.38L62.62 41.12L62.88 38.88L63.38 37.62L63.38 35.12L63.62 34.88L63.62 29.12L63.38 28.88L63.38 26.38L62.88 25.12L62.62 22.88L60.88 18.12L58.38 13.62L56.62 12.38Z" fill="currentColor" />
+      <path className="a2" d="M66.88 2.38L65.38 3.62L64.88 4.62L64.88 6.62L66.88 9.88L69.12 14.62L69.12 15.38L69.62 16.12L71.12 21.38L71.38 24.12L71.88 25.62L71.88 27.38L72.12 27.62L72.12 36.38L71.88 36.62L71.88 38.38L71.38 39.88L71.12 42.62L68.62 50.62L64.88 57.38L64.88 59.38L65.38 60.38L67.12 61.62L68.62 61.62L70.12 60.38L72.62 56.38L72.88 55.38L74.62 52.38L74.62 51.62L75.62 49.62L75.88 47.88L76.62 46.12L76.62 45.12L77.38 42.88L77.62 37.88L77.88 37.62L77.88 26.38L77.62 26.12L77.38 21.12L76.62 18.88L76.62 17.88L75.88 16.12L75.62 14.38L74.88 13.12L73.88 10.12L70.12 3.62L68.62 2.38Z" fill="currentColor" />
     </svg>
   );
 }

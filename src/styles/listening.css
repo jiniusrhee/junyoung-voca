@@ -423,7 +423,8 @@
 }
 
 /* ---------- 주관식 · 키보드: 도구줄 ----------
-   왼쪽 '다시 듣기': 지름 22.67 회색 동그라미 스피커(x 40~62.67 · 도구줄 위에서 8.33) + 그 아래에 걸친 점 셋(지름 6.33, 가운데 x 43.83 · 51.33 · 58.83, y 24.67~31)
+   왼쪽 '다시 듣기' (2026-11-29 다시 잼): 지름 19.73 회색 동그라미 스피커(x 41.47~61.2 · y 623.08~642.8) + 그 아래에 걸친 점 셋
+   (초록 지름 5 + 회색 테 1.5 → 바깥 8, 가운데 x 43.83 · 51.33 · 58.83 · y 642 — 테끼리 0.5 겹친다)
    가운데: 입력 칸 x 124.67~235.33 · 도구줄 위에서 9.67 (110.67 x 30.33, #3c4045, 글자 #afbee0 21px, 커서 #0066ff 2 x 21.67) */
 #root .listen-quiz .lq-input .toolbar .tool-btn {
   padding-top: 7.333px;
@@ -440,9 +441,9 @@
   position: relative;
   left: -0.333px;
   display: block;
-  width: 22.667px;
+  width: 22px;
   height: 23px;
-  margin-bottom: -0.333px;
+  margin-bottom: -0.667px;
 }
 #root .listen-quiz .lq-spk {
   display: block;
@@ -451,8 +452,8 @@
 }
 #root .listen-quiz .lq-spk svg {
   display: block;
-  width: 22.667px;
-  height: 22.667px;
+  width: 22px;
+  height: 20px;
 }
 #root .listen-quiz .lq-spk.on .a2 {
   animation: lqArc 0.9s steps(1, end) infinite;
@@ -471,17 +472,20 @@
 }
 #root .listen-quiz .lq-dots {
   display: flex;
-  gap: 1.167px;
+  gap: 0;
   line-height: 0;
 }
 #root .listen-quiz .lq-dots i {
   display: block;
   box-sizing: border-box;
-  width: 6.333px;
-  height: 6.333px;
-  border: 1px solid #70777c;
+  width: 8px;
+  height: 8px;
+  border: 1.5px solid #70777c;
   border-radius: 50%;
   background: #303436;
+}
+#root .listen-quiz .lq-dots i + i {
+  margin-left: -0.5px;
 }
 #root .listen-quiz .lq-dots i.g {
   background: #70bd28;
@@ -494,12 +498,17 @@
 }
 #root .listen-quiz .lq-spkwrap .lq-dots {
   position: absolute;
-  left: 0.333px;
-  top: 16.333px;
+  left: -0.5px;
+  top: 15px;
 }
 #root .listen-quiz .lq-input .toolbar .tool-btn.lq-replay > span:last-child {
-  left: -1px;
+  left: -0.5px;
   margin-top: 1px;
+}
+/* 오른쪽 '음성 모드' 글자: x 289.33 · 윗변 y 648.33 */
+#root .listen-quiz .lq-input .toolbar .tool-btn:last-child > span:last-child {
+  left: 0;
+  margin-top: 3px;
 }
 #root .listen-quiz .lq-box {
   display: flex;
@@ -507,8 +516,8 @@
   box-sizing: border-box;
   width: 110.667px;
   height: 30.333px;
-  margin-top: -1px;
-  padding: 0 4px 0 6.333px;
+  margin-top: -0.667px;
+  padding: 0 4px 0 4.667px;
   border-radius: 6.5px;
   background: #3c4045;
   overflow: hidden;
@@ -546,29 +555,28 @@
 }
 
 /* ---------- 주관식 · 음성: 왼쪽 '다시 듣기'(스피커 26 x 21.33 + 글자 + 점 셋 지름 8, 간격 14.67) ---------- */
-/* 음성 모드의 양옆 글자는 12.33px (플립 실측: '키보드 모드' 폭 52.67) */
-#root .listen-quiz .voice-zone .vz-btn {
-  font-size: 12.333px;
-}
+/* 스피커는 캡처에서 딴 윤곽(26 x 21.67, 화면 x 41.67 · y 797) */
 #root .listen-quiz .lq-vreplay .lq-spk svg {
   width: 26px;
-  height: 21.333px;
-  margin: 0.333px 0 0.333px -3px;
+  height: 21.667px;
+  margin: 0.333px 0 0 -2.667px;
 }
 #root .listen-quiz .lq-vreplay > span:nth-last-child(2) {
-  margin-top: 6px;
+  margin-top: 5.333px;
   white-space: nowrap;
+  letter-spacing: -0.06px;
 }
-#root .listen-quiz .lq-vreplay .lq-dots {
+/* 점 셋의 윗변은 글자 줄 아래 5 (y 843) — quiz.css 의 `.vz-btn > span:last-child`(6px) 보다 우선하도록 선택자를 길게 쓴다 */
+#root .listen-quiz .voice-zone .lq-vreplay > span.lq-dots:last-child {
   gap: 6.667px;
-  margin-top: 4px;
+  margin-top: 5px;
 }
-/* 키캡 1 · 0 은 단추 가운데에서 안쪽(화면 가운데 쪽)으로 7 */
+/* 키캡 1 · 0 은 단추 가운데에서 안쪽(화면 가운데 쪽)으로 7 (면 x 55~71.67 / 288.33~305) */
 #root .listen-quiz .voice-zone .vz-btn.left .vz-key {
-  margin-left: -1.667px;
+  margin-left: -1px;
 }
 #root .listen-quiz .voice-zone .vz-btn.right .vz-key {
-  margin-left: -15.333px;
+  margin-left: -15.667px;
 }
 #root .listen-quiz .lq-vreplay .lq-dots i {
   width: 8px;

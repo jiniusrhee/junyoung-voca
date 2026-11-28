@@ -31,10 +31,26 @@ export function canRecognize(): boolean {
   return !!ctor();
 }
 
-/** 한 번 듣고 인식 후보 문장들을 돌려준다. 실패 시 Error(message=에러 코드) */
-const LISTEN_TIMEOUT_MS = 7000;
+/** 한 번 듣고 인식 후보 문장들을 돌려준다. 실패 시 Error(message=에러 코드)
+ *  실제 앱은 아무 말도 없으면 약 9초 뒤에 듣기를 끝낸다(60fps 녹화 2026-11-29: 2.62초에 시작 → 11.60초에 끝) */
+const LISTEN_TIMEOUT_MS = 9000;
+
+/** 마이크 원을 눌러 듣기를 멈췄는가 — 실제 앱은 이때도 시간이 다 됐을 때처럼 '듣지 못했어요'를 보여 준다 */
+let tapStopped = false;
+export function stopListeningByTap(): void {
+  tapStopped = true;
+  window.dispatchEvent(new Event('voca:stop-listening'));
+}
+/** 듣기가 '못 들음'으로 끝났는가: 시간이 다 됐거나, 마이크 원을 눌러 멈췄다 */
+export function heardNothing(e: unknown): boolean {
+  const byTap = tapStopped;
+  tapStopped = false;
+  if (!(e instanceof Error)) return false;
+  return e.message === 'no-speech' || (e.message === 'aborted' && byTap);
+}
 
 export function recognizeOnce(lang = 'en-US'): Promise<string[]> {
+  tapStopped = false;
   if (isNativeApp()) return nativeRecognizeOnce(lang, LISTEN_TIMEOUT_MS);
   return new Promise((resolve, reject) => {
     const C = ctor();

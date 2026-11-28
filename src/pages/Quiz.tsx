@@ -15,6 +15,8 @@ import Keyboard from '../components/Keyboard';
 import Mascot from '../components/Mascot';
 import VocabSettings from '../components/VocabSettings';
 import { QBack, QBonus, QBookOutline, QGear, QHead, QHint, QKeyboard, QMic, QReveal, QSpeak, QStreak, QSwap, QTrophy } from '../components/QuizIcons';
+import { VOICE_BAR_D, VOICE_HAND_D } from '../components/voiceBarArt';
+import VoiceMic from '../components/VoiceMic';
 import { useStreakDone } from '../components/QuizShell';
 import KoText from '../components/KoText';
 import QuizCard, { FilledSentence, type CardBadge, type CardFlash } from '../components/QuizCard';
@@ -31,7 +33,7 @@ import { sfx } from '../lib/sfx';
 import { favNoteKey, toggleFavNote, useFavNotes } from '../lib/favnotes';
 import { pushInbox } from '../lib/inbox';
 import { markPronunciation } from '../lib/learned';
-import { canRecognize, recognizeOnce, speak, stopSpeaking, voiceErrorMessage } from '../lib/speech';
+import { canRecognize, heardNothing, recognizeOnce, speak, stopListeningByTap, stopSpeaking, voiceErrorMessage } from '../lib/speech';
 import { finishWithStreakPop } from '../lib/streakPop';
 import { answerWords, containsAnswer, evaluate, feedbackFor, fullSentence, normalize, revealPrefix, speechMatchRate, typoOf } from '../lib/text';
 import { toggleWordbook, useWordbook } from '../lib/wordbook';
@@ -100,8 +102,11 @@ export default function Quiz({ mode }: { mode: 'study' | 'test' }) {
   const [inputMode, setInputModeRaw] = useState<'keyboard' | 'voice'>('keyboard');
   // 입력 방식을 바꾼 직후 0.3초: 새로 뜨는 쪽(자판 또는 음성 막대)이 아래에서 올라온다
   const [modeSwitched, setModeSwitched] = useState(false);
+  /** 음성 모드의 키캡(Enter · 1 · 0 · H)은 첫 카드에서, 화면을 누르기 전까지만 보인다. 입력 방식을 바꾸면 다시 보인다 (실제 앱 그대로) */
+  const [vzTouched, setVzTouched] = useState(false);
   const setInputMode = (m: 'keyboard' | 'voice') => {
     setInputModeRaw(m);
+    setVzTouched(false);
     setModeSwitched(true);
     window.setTimeout(() => setModeSwitched(false), 320);
   };
@@ -128,6 +133,7 @@ export default function Quiz({ mode }: { mode: 'study' | 'test' }) {
   const toastTimer = useRef<number | undefined>(undefined);
   const [levelHelp, setLevelHelp] = useState(false);
   const [cardKey, setCardKey] = useState(0);
+  const vzKeys = cardKey === 1 && !vzTouched;
   const [favTip, setFavTip] = useState<0 | 1 | 2>(0);
   /** 정답 후 자판이 1초쯤 남았다가 패널로 바뀜 (말해보카) */
   const [panelReady, setPanelReady] = useState(false);
@@ -625,8 +631,8 @@ export default function Quiz({ mode }: { mode: 'study' | 'test' }) {
         markWrong(live, heard || '(인식 안 됨)', 'red', `'${heard}'(이)라고 들렸어요. 다시 말해 보세요.`, true);
       }
     } catch (e) {
-      if (e instanceof Error && e.message === 'no-speech') setNoSpeech(true);
-      else setVoiceError(voiceErrorMessage(e));
+      if (heardNothing(e)) setNoSpeech(true);
+      else if (!(e instanceof Error && e.message === 'aborted')) setVoiceError(voiceErrorMessage(e));
     } finally {
       setListening(false);
     }
@@ -1315,16 +1321,22 @@ export default function Quiz({ mode }: { mode: 'study' | 'test' }) {
                 {notePanel}
                 {inputMode === 'voice' && phase === 'question' && !hist && (
                   <>
-                    {/* 핸즈프리 버튼 (말해보카: 카드 오른쪽 아래 밖, 지름 34.67 어두운 동그라미에 손 그림 + 꺼짐 빗금, 위에 'H' 키캡) */}
-                    <button className="hands-btn" onClick={() => setHandsTip((v) => !v)} aria-label="핸즈프리">
-                      <span className="vz-key" lang="en">
-                        H
-                      </span>
+                    {/* 핸즈프리 버튼 (말해보카: 카드 오른쪽 아래 밖, 지름 34.67 어두운 동그라미에 손 그림 + 꺼짐 빗금, 위에 'H' 키캡)
+                        2026-11-29 실측: 고리 반지름 14.5 · 굵기 2.3(#3c3e41), 빗금은 가운데를 지나는 39도 선, 손은 캡처에서 딴 윤곽 */}
+                    <button
+                      className="hands-btn"
+                      onClick={() => {
+                        setVzTouched(true);
+                        setHandsTip((v) => !v);
+                      }}
+                      aria-label="핸즈프리"
+                    >
+                      {vzKeys && <span className="vz-key">H</span>}
                       <svg width="34.667" height="34.667" viewBox="0 0 34.667 34.667" aria-hidden="true">
                         <circle cx="17.333" cy="17.333" r="17.333" fill="#252627" />
-                        <circle cx="17.333" cy="17.333" r="13.400" fill="none" stroke="#3a3b3f" strokeWidth="2.200" />
-                        <path d="M7.900 7.900l18.867 18.867" fill="none" stroke="#3a3b3f" strokeWidth="2.200" />
-                        <path d="M14.900 8.800a1.700 1.700 0 0 1 3.400 0v6.000l4.300 0.900c1.400 0.300 2.300 1.500 2.100 2.900l-0.600 4.300c-0.250 1.700-1.700 2.900-3.400 2.900h-3.300c-1.200 0-2.300-0.600-2.900-1.600l-3.700-5.500c-0.500-0.800-0.200-1.800 0.600-2.200 0.700-0.350 1.500-0.200 2.000 0.400l1.500 1.600z" fill="#70777c" />
+                        <circle cx="17.333" cy="17.333" r="14.500" fill="none" stroke="#3c3e41" strokeWidth="2.300" />
+                        <path d="M6.064 8.208L28.602 26.458" fill="none" stroke="#3c3e41" strokeWidth="2.300" />
+                        <path d={VOICE_HAND_D} transform="translate(1.333 1.933) scale(0.33333)" fill="#70777c" />
                       </svg>
                     </button>
                     {handsTip && (
@@ -1463,7 +1475,7 @@ export default function Quiz({ mode }: { mode: 'study' | 'test' }) {
           <div className="voice-zone">
             {/* 아래 막대: 가운데가 둥글게 파여 있고 그 안에 마이크 원이 들어앉는다 (플립 실측: 막대 높이 88.33, 파인 깊이 50.33) */}
             <svg className="vz-bar" viewBox="0 0 360 88.333" preserveAspectRatio="none" aria-hidden="true">
-              <path d="M0 0H72C110 0 125 50.333 180 50.333S250 0 288 0H360V88.333H0z" />
+              <path d={VOICE_BAR_D} />
             </svg>
             <div className="voice-bubble-row">
               {voiceError ? (
@@ -1474,42 +1486,26 @@ export default function Quiz({ mode }: { mode: 'study' | 'test' }) {
                 <span className="voice-hint" />
               )}
             </div>
-            <div className={`vz-mic ${listening ? 'listening' : ''} ${noSpeech && !listening ? 'nospeech' : ''}`}>
-              <i className="vz-halo h2" />
-              <i className="vz-halo h1" />
-              <i className="vz-ring" />
-              <button className="mic-big" onClick={() => void answerByVoice()} aria-label={listening ? '듣는 중' : '말하기'}>
-                {listening ? (
-                  <>
-                    <span className="stop-square" />
-                    <small>듣고 있어요</small>
-                  </>
-                ) : (
-                  <>
-                    <svg className="vz-mic-ic" width="24.667" height="37.333" viewBox="0 0 24.667 37.333" aria-hidden="true">
-                      <rect x="5.667" y="0" width="13.333" height="23.333" rx="6.667" fill="currentColor" />
-                      <path d="M1.300 15.000v2.300a11.033 11.033 0 0 0 22.067 0v-2.300" fill="none" stroke="currentColor" strokeWidth="2.600" strokeLinecap="round" />
-                      <path d="M12.333 28.300v7.700" fill="none" stroke="currentColor" strokeWidth="2.600" strokeLinecap="round" />
-                    </svg>
-                    {noSpeech && <small>다시 해 보세요</small>}
-                  </>
-                )}
-              </button>
-              <span className="vz-key enter" lang="en">
-                Enter
-              </span>
-            </div>
+            <VoiceMic
+              listening={listening}
+              noSpeech={noSpeech}
+              showKey={vzKeys}
+              onStart={() => {
+                setVzTouched(true);
+                void answerByVoice();
+              }}
+              onStop={() => {
+                setVzTouched(true);
+                stopListeningByTap();
+              }}
+            />
             <button className="vz-btn left" onClick={hint} disabled={live.showedAnswer}>
-              <span className="vz-key" lang="en">
-                1
-              </span>
+              {vzKeys && <span className="vz-key">1</span>}
               {hintIcon}
               <span>{hintLabel}</span>
             </button>
             <button className="vz-btn right" onClick={() => setInputMode('keyboard')}>
-              <span className="vz-key" lang="en">
-                0
-              </span>
+              {vzKeys && <span className="vz-key">0</span>}
               <QKeyboard />
               <span>키보드 모드</span>
             </button>

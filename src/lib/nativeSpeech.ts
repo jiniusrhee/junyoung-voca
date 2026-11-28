@@ -31,12 +31,27 @@ export async function nativeRecognizeOnce(lang = 'en-US', timeoutMs = 7000): Pro
     const r = await p.requestPermissions();
     if (r.speechRecognition !== 'granted') throw new Error('not-allowed');
   }
-  const timer = new Promise<string[]>((_, reject) =>
-    window.setTimeout(() => {
+  let done = false;
+  let onStop: (() => void) | null = null;
+  const timer = new Promise<string[]>((_, reject) => {
+    const t = window.setTimeout(() => {
+      if (done) return;
       void p.stop().catch(() => undefined);
       reject(new Error('no-speech'));
-    }, timeoutMs),
-  );
+    }, timeoutMs);
+    // 마이크 원(□) · 정답 패널의 정지 단추가 보내는 이벤트로 듣기를 멈춘다 (웹 쪽 recognizeOnce 와 같은 약속)
+    onStop = () => {
+      if (done) return;
+      window.clearTimeout(t);
+      void p.stop().catch(() => undefined);
+      reject(new Error('aborted'));
+    };
+    window.addEventListener('voca:stop-listening', onStop);
+  });
+  const cleanup = () => {
+    done = true;
+    if (onStop) window.removeEventListener('voca:stop-listening', onStop);
+  };
   const run = p
     .start({ language: lang, maxResults: 5, partialResults: false, popup: false })
     .then((r) => {
@@ -51,5 +66,5 @@ export async function nativeRecognizeOnce(lang = 'en-US', timeoutMs = 7000): Pro
       if (/permission/i.test(msg)) throw new Error('not-allowed');
       throw e instanceof Error ? e : new Error(msg);
     });
-  return Promise.race([run, timer]);
+  return Promise.race([run, timer]).finally(cleanup);
 }

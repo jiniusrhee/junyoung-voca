@@ -131,6 +131,16 @@ Vite + React + TypeScript, Dexie(IndexedDB), ts-fsrs(복습 스케줄), vite-plu
 - 정답 패널의 도구 아이콘 · 큰 단추 그림은 `components/panelToolArt.ts`(만든 파일, `gen_panel_tools.py`). 자판 키의 폭은 `styles/quiz.css` 맨 끝에 기기 px 단위로 적혀 있다 — flex 로 되돌리지 말 것.
 - 예전 삼성 글꼴 때의 자간 보정(`letter-spacing: calc(var(--ls, -0.0864) * 1em)`)이 아직 남은 곳이 있다(이번에 quiz.css 의 큰 단추 · 도구에서 발견). 글자 폭이 안 맞으면 계산된 letter-spacing 부터 볼 것.
 
+## 2026-11-29 음성 모드 · 자판 도구줄 (수치는 docs/SPEC.md 맨 끝 절)
+
+- 음성 모드의 마이크 원은 `components/VoiceMic.tsx` 하나를 어휘 · 표현 · 리스닝이 같이 쓴다(퍼지는 원 `.vz-halo h1~h3` · 굵어지는 고리 · 늦게 뜨는 '듣고 있어요' · '듣지 못했어요 → 다시 해 보세요').
+  막대의 물결 · 마이크 · 핸즈프리 손의 윤곽은 `components/voiceBarArt.ts`. 움직임 규칙은 `styles/quiz.css` 의 "음성 모드" 절(60fps 녹화에서 잰 값 — 고칠 때는 `scripts/devtools/vl1.py` · `vl2.py` 로 다시 잰다).
+- 원(□)을 눌러 듣기를 멈출 때는 `stopListeningByTap()`(lib/speech.ts), 듣기가 못 들음으로 끝났는지는 `heardNothing(e)` 로 본다(시간 초과 + 눌러 멈춤). 앱에서는 `lib/nativeSpeech.ts` 가 `voca:stop-listening` 을 받아 인식기를 멈춘다.
+- 키캡(`.vz-key` · `.kbd-hint`)은 첫 카드에서 화면을 누르기 전까지만 보인다: 어휘 · 표현은 `vzKeys`(= `cardKey === 1 && !vzTouched`), 리스닝은 `firstCard && !touched`.
+- **자간(letter-spacing)은 글자가 든 요소에 직접 줄 것** — 전역 `* { letter-spacing: calc(var(--ls, 0) * 1em) }` 때문에 부모에 준 값은 물려받지 않는다(어제 도구줄 글자에서 헛돌았다). `--ls` 를 주거나 span 에 직접 쓴다.
+- quiz.css 의 `.vz-btn > span:last-child` 처럼 "마지막 span" 을 잡는 규칙이 있다. 그 자리에 다른 것(리스닝의 점 셋)을 넣으면 그 규칙이 먼저 먹는다 — 계산된 margin 을 확인할 것.
+- 실제 앱의 음성 모드를 볼 때: 입력 방식을 바꾸면 바로 듣기 시작한다(조용할 때만 할 것 — 잘못 알아들으면 오답이 된다). 본 뒤에는 '키보드 모드'로 되돌리고 나온다.
+
 ## 비교·캡처 도구
 
 `scripts/devtools/`(README 참고): 플립·에뮬레이터 캡처(cap.py), OCR 탭(tw.py), 말해보카 자판 입력(kb.py), 녹화·키프레임(rec.sh·kf.py·clip.py), WebView 조작(remote.mjs·drive.mjs), APK 없이 개발 서버 + 헤드리스 Chrome 캡처(shot.mjs). 실제 앱 캡처·영상은 `ref/flip/`(git 제외).
