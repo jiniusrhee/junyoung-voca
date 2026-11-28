@@ -988,7 +988,7 @@
 }
 #root .vocab-quiz .toolbar .tool-btn:first-child > span:last-child {
   position: relative;
-  left: -1.2px;
+  left: -0.4px;
 }
 /* 도구줄 맨 아래 1 물리 픽셀의 어두운 선 */
 #root .vocab-quiz .toolbar::after {
@@ -3134,4 +3134,171 @@
   width: 13.333px;
   height: 13.333px;
   border-radius: 2.5px;
+}
+
+/* ---------- 자판 키 상자를 기기 픽셀에 맞춤 (플립 1080 폭, 2026-11-28 글꼴을 바꾼 뒤 다시 잼) ----------
+   키 테두리의 기기 px (÷ 3 = CSS px):
+     1행  12~104 · 121~211 · 228~318 … 870~960 · 977~1069   (첫 · 끝 92, 가운데 90, 틈 17)
+     2행  66~158 · 176~265 · 283~372 … 818~907 · 925~1016   (첫 92, 가운데 89, 끝 91, 틈 18)
+     3행  11~127 · 176~265 … 818~907 · 953~1069            (글자 키는 2행과 같은 자리)
+     4행  11~265 · 283~800 · 818~1069
+   flex 로 고르게 나누면 키마다 1~2 기기 px 씩 어긋나므로 폭을 하나하나 적는다. 글자는 키 가운데. */
+#root .vocab-quiz .kb {
+  padding-left: 0;
+  padding-right: 0;
+}
+#root .vocab-quiz .kb-row.r0 {
+  gap: 5.667px;
+  padding: 0 0 0 4px;
+}
+#root .vocab-quiz .kb-row.r0 .kb-key {
+  flex: 0 0 30px;
+}
+#root .vocab-quiz .kb-row.r0 .kb-key:first-child,
+#root .vocab-quiz .kb-row.r0 .kb-key:last-child {
+  flex-basis: 30.667px;
+}
+#root .vocab-quiz .kb-row.r1 {
+  gap: 6px;
+  padding: 0 0 0 22px;
+}
+#root .vocab-quiz .kb-row.r1 .kb-key {
+  flex: 0 0 29.667px;
+}
+#root .vocab-quiz .kb-row.r1 .kb-key:first-child {
+  flex-basis: 30.667px;
+}
+#root .vocab-quiz .kb-row.r1 .kb-key:last-child {
+  flex-basis: 30.333px;
+}
+#root .vocab-quiz .kb-row.r2 {
+  gap: 6px;
+  padding: 0 0 0 3.667px;
+}
+#root .vocab-quiz .kb-row.r2 .kb-key:not(.gray) {
+  flex: 0 0 29.667px;
+}
+#root .vocab-quiz .kb-row.r2 .kb-key.gray:first-child {
+  flex: 0 0 38.667px;
+  margin: 0 10.333px 0 0;
+}
+#root .vocab-quiz .kb-row.r2 .kb-key.gray:last-child {
+  flex: 0 0 38.667px;
+  margin-left: 9.333px;
+}
+#root .vocab-quiz .kb-row.bottom {
+  gap: 6px;
+  padding: 0 0 0 3.667px;
+}
+#root .vocab-quiz .kb-row.bottom .kb-key.gray.wide {
+  flex: 0 0 84.667px;
+  margin-left: 0;
+}
+#root .vocab-quiz .kb-row.bottom .kb-key.space {
+  flex: 0 0 172.333px;
+}
+#root .vocab-quiz .kb-row.bottom .kb-key.gray.wide:last-child {
+  flex-basis: 83.667px;
+}
+#root .vocab-quiz .kb-key:not(.gray):not(.space) {
+  padding: 0 0 3px;
+}
+/* '확인': 글자 40/1080 (확 x 313~324.33 · 인 325.33~335.33 · y 827.67~840), 체크 12 x 8.67 (x 295.33~307.33 · y 829.33~838) */
+#root .vocab-quiz .kb-row.bottom .kb-key.gray.wide {
+  font-size: 14.713px;
+  gap: 5.4px;
+  padding: 1.6px 0 0 0.6px;
+}
+#root .vocab-quiz .kb-row.bottom .kb-key.gray.wide .qi-ok {
+  width: 12.2px;
+  height: 8.667px;
+  margin-top: -1.1px;
+}
+/* 힌트 보기 · 음성 모드 글자: 32/1080 */
+#root .vocab-quiz .toolbar .tool-btn {
+  font-size: 11.77px;
+}
+#root .vocab-quiz .kb-row.bottom .kb-key.gray.wide:last-child {
+  padding-left: 3px;
+}
+#root .vocab-quiz .toolbar .tool-btn > span:last-child {
+  position: relative;
+  left: 0.667px;
+}
+/* 키 가장자리: 실제 키는 둘레 1 기기 px 이 반쯤 비치고(#535353), 그 아래 2 기기 px 이 그림자(#1a1a1a)다. 글자는 64/1080 */
+#root .vocab-quiz .kb-key {
+  box-shadow:
+    0 0 0 0.333px #535353,
+    0 0.667px 0 0.333px #1a1a1a;
+  font-size: 21.333px;
+}
+#root .vocab-quiz .kb-key.gray {
+  box-shadow:
+    0 0 0 0.333px #3c3c3c,
+    0 0.667px 0 0.333px #1a1a1a;
+}
+#root .vocab-quiz .kb-key:not(.gray):not(.space) {
+  padding: 0 0 2.8px;
+}
+/* 힌트 보기 · 음성 모드 글자: 33/1080, 굵게. 실제 앱은 글자 폭을 기기 픽셀로 내려 놓으므로 조금 좁다 */
+#root .vocab-quiz .toolbar .tool-btn {
+  font-size: 12.138px;
+  font-weight: 700;
+  letter-spacing: -0.4px;
+}
+/* 정답 패널의 글자 — 글꼴을 바꾼 뒤 다시 잼(2026-11-28). 예전 자간 보정은 걷어 낸다 */
+#root .quiz-screen.vocab-quiz .big-btn,
+:root[data-theme='dark'] #root .quiz-screen.vocab-quiz .big-btn {
+  font-size: 16.184px;
+  letter-spacing: 0;
+}
+#root .quiz-screen.vocab-quiz .big-btn > span,
+#root .quiz-screen.vocab-quiz .big-btn:nth-child(1) > span {
+  --ls: 0;
+  letter-spacing: 0;
+  padding-right: 0;
+}
+#root .quiz-screen.vocab-quiz .after-tool {
+  letter-spacing: 0;
+}
+/* 도구 글자: 32/1080. 실제 앱은 글자 폭을 기기 픽셀에 맞춰 놓아 낱말마다 0.3~0.6 넓다 */
+#root .quiz-screen.vocab-quiz .after-tool {
+  font-size: 11.77px;
+}
+#root .quiz-screen.vocab-quiz .after-tool > span:last-child {
+  letter-spacing: 0.14px;
+}
+
+/* 도구 아이콘: 실제 앱에서 딴 윤곽을 제 크기 · 제자리에 (components/panelToolArt.ts) */
+#root .quiz-screen.vocab-quiz .after-tool-icon {
+  position: relative;
+}
+#root .quiz-screen.vocab-quiz .after-tool-icon svg.pt-art {
+  position: absolute;
+  width: auto;
+  height: auto;
+  margin: 0;
+}
+#root .quiz-screen.vocab-quiz .after-tool {
+  padding-right: 0;
+}
+/* 오답 노트의 숫자: 지름 14.67 #f74242, 둘레 1.33 은 패널 색. 가운데가 아이콘 칸 왼쪽 위에서 (27.37, 1) — 노트 그림의 오른쪽 위 귀퉁이 */
+#root .quiz-screen.vocab-quiz .after-tool .tool-badge {
+  position: absolute;
+  left: 18.7px;
+  right: auto;
+  top: -7.667px;
+  box-sizing: content-box;
+  min-width: 0;
+  width: 14.667px;
+  height: 14.667px;
+  padding: 0;
+  border: 1.333px solid #252627;
+  border-radius: 50%;
+  background: #f74242;
+  font-size: 8.667px;
+  font-weight: 600;
+  line-height: 14.2px;
+  text-align: center;
+  color: #fff;
 }

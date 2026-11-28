@@ -1,5 +1,6 @@
 import type { CSSProperties, ReactNode } from 'react';
 import Icon, { type IconName } from './Icon';
+import { PANEL_ART } from './panelToolArt';
 
 export interface MoreAction {
   key: string;
@@ -71,43 +72,73 @@ export interface PanelTool {
   active?: boolean;
 }
 
+/**
+ * 도구 아이콘 가운데 실제 앱에서 윤곽을 딴 것(panelToolArt.ts, 플립 2026-11-28): 아이콘 칸(28 x 27.67)의 왼쪽 위에서 dx · dy 만큼 떨어진 자리에 제 크기로 그린다.
+ * (다른 예문 x 27.33~55.33 · 오답 노트 97.67~123.67 · 말해보기 169.67~190 · 단어 정보 235.33~263.33, y 664~692 — 단어 정보만 666.33~690)
+ */
+const TOOL_ART: Partial<Record<IconName, { key: string; dx: number; dy: number }>> = {
+  quote: { key: 'quote', dx: 0.233, dy: 0 },
+  notew: { key: 'note', dx: 1.37, dy: 0 },
+  micFill: { key: 'mic', dx: 4.18, dy: 0 },
+  book: { key: 'book', dx: 0.63, dy: 2.333 },
+};
+function ToolIcon({ icon }: { icon: IconName }) {
+  const t = TOOL_ART[icon];
+  const a = t && PANEL_ART[t.key];
+  if (!t || !a) return <Icon name={icon} size={24} />;
+  return (
+    <svg className="pt-art" style={{ left: t.dx, top: t.dy }} width={a.w} height={a.h} viewBox={`0 0 ${a.vw} ${a.vh}`} aria-hidden="true">
+      <path d={a.d} fill="currentColor" fillRule="evenodd" />
+    </svg>
+  );
+}
+
 function Tool({ icon, label, onClick, badge, active }: { icon: IconName; label: string; onClick: () => void; badge?: number; active?: boolean }) {
   return (
     <button className={`after-tool ${active ? 'active' : ''}`} onClick={onClick}>
       <span className="after-tool-icon">
-        <Icon name={icon} size={24} />
-        {badge ? <span className="tool-badge">{badge}</span> : null}
+        <ToolIcon icon={icon} />
+        {badge ? (
+          <span className="tool-badge" lang="en">
+            {badge}
+          </span>
+        ) : null}
       </span>
       <span>{label}</span>
     </button>
   );
 }
 
-/* 큰 버튼 아이콘 — 46×46 상자 안에 플립 실측(2026-11-11) 위치·크기로 직접 그린 그림
-   거북: x 0~46.3, y 8.7~37.4 (왼쪽을 보는 머리, 둥근 등, 발 둘, 오른쪽 꼬리) · 스피커: x 4~41.7, y 6.7~38.3 (몸통 + 호 두 줄) · ▶: 25 × 30 */
+/* 큰 버튼 아이콘 — 46×46 상자 안에 실제 앱에서 딴 윤곽(panelToolArt.ts, 플립 2026-11-28)을 제자리에 그린다.
+   상자의 왼쪽 위는 화면 (40.78 · 156.99 · 273.22, 753.32). 거북 x 40.67~87 · y 762~790.67, 스피커 x 161~198.67 · y 760~791.67, ▶ x 284.67~310 · y 761.67~791 */
+const third = 1 / 3;
 export function BigTurtle() {
   return (
     <svg viewBox="0 0 46 46" aria-hidden="true">
-      <path
-        d="M0 24C0 20.300 3 17.500 6.600 17.500c2 0 3.500.900 4.400 2.400C13.200 13.200 19.800 8.700 27.500 8.700c8.300 0 14 6.800 14 16.300v1c1.800.200 3.600.900 4.800 2-1 1.200-2.800 1.600-4.600 1.400h-2.500v5.800a2.200 2.200 0 0 1-2.200 2.200h-3.700a2.200 2.200 0 0 1-2.200-2.200v-4.600h-10v4.600a2.200 2.200 0 0 1-2.200 2.200h-4a2.200 2.200 0 0 1-2.200-2.200v-5c-1.500-.300-3.200-.900-4.400-1.400-1 .300-2 .400-3.100.400C2.300 29.200 0 27 0 24z"
-        fill="currentColor"
-      />
+      <path d={PANEL_ART.turtle.d} transform={`translate(-0.11 8.68) scale(${third})`} fill="currentColor" fillRule="evenodd" />
     </svg>
   );
 }
+/** 스피커: 몸통 + 호 둘(읽는 동안 안쪽 → 바깥쪽 순서로 켜진다 — .arc1 · .arc2) */
+const SPEAKER_PARTS = PANEL_ART.speaker.d
+  .split(/(?=M)/)
+  .map((d) => ({ d, x: Math.min(...d.slice(1).split('L').map((q) => parseFloat(q))) }))
+  .sort((p, q) => p.x - q.x);
 export function BigSpeaker() {
   return (
     <svg viewBox="0 0 46 46" aria-hidden="true">
-      <path d="M6.200 13.600h6.300l9.100-6.700c1.400-1 3.500 0 3.500 1.800v26.600c0 1.800-2.100 2.800-3.500 1.800l-9.100-6.600H6.200A2.200 2.200 0 0 1 4 28.300V15.800a2.200 2.200 0 0 1 2.200-2.200z" fill="currentColor" />
-      <path className="arc1" d="M29 14.600a10.900 10.900 0 0 1 0 15.700" fill="none" stroke="currentColor" strokeWidth="2.700" strokeLinecap="round" />
-      <path className="arc2" d="M34.600 9.200a18.500 18.500 0 0 1 0 26.500" fill="none" stroke="currentColor" strokeWidth="2.700" strokeLinecap="round" />
+      <g transform={`translate(4.01 6.68) scale(${third})`} fill="currentColor">
+        {SPEAKER_PARTS.map((part, i) => (
+          <path key={i} className={i === 0 ? undefined : i === 1 ? 'arc1' : 'arc2'} d={part.d} />
+        ))}
+      </g>
     </svg>
   );
 }
 export function BigPlay() {
   return (
     <svg viewBox="0 0 46 46" aria-hidden="true">
-      <path d="M12 11.200c0-2.700 2.900-4.400 5.300-3l18.300 11.800c2.200 1.400 2.200 4.600 0 6L17.300 37.800c-2.400 1.400-5.300-.3-5.300-3z" fill="currentColor" />
+      <path d={PANEL_ART.play.d} transform={`translate(11.45 8.35) scale(${third})`} fill="currentColor" fillRule="evenodd" />
     </svg>
   );
 }
