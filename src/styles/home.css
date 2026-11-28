@@ -1645,3 +1645,8 @@
     transform: scale(0.55) rotate(36deg);
   }
 }
+
+/* 시작 단추의 글자 · 그림은 순백이 아니라 #faf9fe (2026-11-29: 어휘 · 문법 · 리스닝 단추에서 같은 값) */
+.home .today-btn {
+  color: #faf9fe;
+}
