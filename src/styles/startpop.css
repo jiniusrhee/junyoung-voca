@@ -534,3 +534,179 @@
   }
 }
 
+/* ================= 시작 단추 (플립 실측 2026-11-28 — 2026-11-18 업데이트 뒤 모양) =================
+   세 시작 창 모두 홈의 시작 단추와 같은 단추다: 면 #8e7bfc 299.33 x 55.67(반지름 14) + 4 아래의 턱 #7041e6.
+     어휘(목표 전) 창 330 x 481 · 단추 (15.33, 403.33) / 문법 창 330 x 404.33 · 단추 (15.33, 326.67) / 리스닝 창 335.33 x 539.67 · 단추 (18, 463.33)
+     글: 책 그림 18.67 폭 + 9 + '오늘의 학습'(19.65px), 창이 뜬 뒤 4초 주기로 면이 두 번 내려앉고(0.13~0.93초) 2.0~2.5초에 폭 60 빛줄기가 지나간다.
+   목표를 채운 뒤의 '추가 학습'(208.67 x 55.33, 턱 3.67)은 2026-11-27 실측 그대로 두고 움직임만 같게 한다. */
+.start-pop.pre {
+  height: 481px;
+}
+.start-pop.mode {
+  height: 404.333px;
+}
+.start-pop.listen {
+  height: 539.667px;
+}
+.start-pop .sp-seat {
+  position: absolute;
+  left: 15.333px;
+  top: 403.333px;
+  width: 299.333px;
+  height: 59.667px;
+  --lip-y: 4px;
+}
+.start-pop .sp-seat::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: var(--lip-y);
+  bottom: 0;
+  border-radius: 14px;
+  background: #7041e6;
+}
+.start-pop.mode .sp-seat {
+  top: 326.667px;
+}
+.start-pop.listen .sp-seat {
+  left: 18px;
+  top: 463.333px;
+}
+.start-pop .sp-seat.extra {
+  left: 105.667px;
+  top: 398.667px;
+  width: 208.667px;
+  height: 59px;
+  --lip-y: 3.667px;
+}
+.start-pop .sp-seat > .sp-start.sp-start {
+  position: relative;
+  left: 0;
+  top: 0;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: 100%;
+  height: 55.667px;
+  padding: 0 0 0 0.333px;
+  border-radius: 14px;
+  background: #8e7bfc;
+  box-shadow: none;
+  font-size: 19.65px;
+  font-weight: 700;
+  color: #faf9fe;
+  animation: btnDip 4.017s linear infinite;
+}
+.start-pop .sp-seat.extra > .sp-start.sp-start {
+  height: 55.333px;
+  gap: 7.667px;
+  padding-left: 1px;
+}
+.start-pop .sp-seat > .sp-start.sp-start::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 60px;
+  background: #ab92ff;
+  transform: translateX(-60px) skewX(-40.4deg);
+  transform-origin: 0 0;
+  animation: spShine 4.017s linear infinite;
+}
+@keyframes spShine {
+  0%,
+  50.04% {
+    transform: translateX(-60px) skewX(-40.4deg);
+  }
+  62.73%,
+  100% {
+    transform: translateX(348px) skewX(-40.4deg);
+  }
+}
+.start-pop .sp-seat > .sp-start.sp-start:active {
+  animation: none;
+  transform: translateY(3.333px);
+}
+.start-pop .sp-seat > .sp-start.sp-start:active::before {
+  display: none;
+}
+.start-pop .sp-seat .btn-ic {
+  display: flex;
+  animation: btnIcScale 4.017s linear infinite;
+}
+.start-pop .sp-seat .btn-ic svg,
+.start-pop.listen .sp-seat .btn-ic svg {
+  display: block;
+  width: 18.667px;
+  height: 17.333px;
+}
+.start-pop .sp-seat.extra .btn-ic svg {
+  width: 19px;
+  height: 18.25px;
+}
+.start-pop .sp-seat .btn-ic.spin svg {
+  animation: btnIcSpin 4.017s linear infinite;
+}
+/* 글꼴을 바꾼 뒤의 자리 다듬기 (2026-11-28, 오늘 찍은 캡처와 글자 상자를 맞대어): '변경' 글자 +1, 코스 이름 · 숫자 +0.67 아래 */
+.start-pop .sp-pill {
+  padding-left: 12.667px;
+}
+.start-pop .sp-pill-goal {
+  padding-left: 13px;
+}
+.start-pop .sp-course {
+  top: 90.667px;
+}
+.start-pop .sp-count {
+  left: 181px;
+  top: 341.333px;
+}
+/* 목표를 채운 뒤의 창(2026-11-28 다시 잼): 높이 474.33, 값 칸은 창 위에서 413, '추가 학습' 면 208.67 x 55.67 은 400 + 턱 4 */
+.start-pop {
+  height: 474.333px;
+}
+.start-pop .sp-step {
+  top: 413px;
+}
+.start-pop .sp-seat.extra {
+  top: 400px;
+  height: 59.667px;
+  --lip-y: 4px;
+}
+.start-pop .sp-seat.extra > .sp-start.sp-start {
+  height: 55.667px;
+}
+.start-pop .sp-course {
+  top: 90.333px;
+}
+/* 진행 숫자는 오른쪽 끝(창 왼쪽에서 220.33)을 맞춘다 — '1/20' · '0/10' · '20/30' 모두 화면 x 235.33 에서 끝난다 (2026-11-28) */
+.start-pop .sp-count {
+  left: auto;
+  right: 109.667px;
+}
+/* 문법 창의 줄: 글자가 어휘 창보다 크다(39/1080 쯤, '새로운 문장' 폭 58.67 · 높이 12.33), 줄 y 415.67 · 440 */
+.start-pop.mode .sp-rows {
+  top: 164.667px;
+}
+.start-pop.mode .sp-rows li {
+  font-size: 14.161px;
+}
+.start-pop.mode .sp-rows span {
+  font-weight: 700;
+}
+/* 리스닝 창: 높이 538.33 (화면 y 178~716.33), 헤드폰 그림은 6% 크게 */
+.start-pop.listen {
+  height: 538.333px;
+}
+.start-pop.mode .sp-count {
+  top: 266px;
+}
+.start-pop.listen .sp-seat {
+  top: 462px;
+}

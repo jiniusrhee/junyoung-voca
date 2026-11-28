@@ -678,3 +678,34 @@
   line-height: 19px;
   color: #a9a9a9;
 }
+
+/* ---------- New / N일 전 배지 (플립 2026-11-28 다시 잼) ----------
+   문법의 배지는 어휘(알약 + 왼쪽 아래 꼬리)와 다르다: 둥근 네모(반지름 7) + 가운데 아래 꼬리.
+   몸통 y 187.33~211 (높이 23.67), 오른쪽 끝 x 333.67, 글자 좌우 7.33, 꼬리 폭 7 · 높이 3.67(끝이 둥글다). 카드 윗변(206)을 5 덮는다. */
+#root .grammar-quiz .qcard-badges {
+  right: 13px;
+  top: 1px;
+  height: 23.667px;
+  z-index: 6;
+}
+#root .grammar-quiz .badge-new,
+#root .grammar-quiz .badge-ago {
+  height: 23.667px;
+  padding: 0 7.333px;
+  border-radius: 7px;
+}
+#root .grammar-quiz .badge-new::after,
+#root .grammar-quiz .badge-ago::after {
+  left: 50%;
+  top: calc(100% - 0.333px);
+  width: 7.333px;
+  height: 4px;
+  margin-left: -3.667px;
+  clip-path: polygon(0 0, 100% 0, 68% 82%, 58% 100%, 42% 100%, 32% 82%);
+}
+/* '확인' 글자: 47/1080, x 206.67~233.33 · y 823~837.67 (2026-11-28 다시 잼) */
+#root .grammar-quiz .gq-submit {
+  font-size: 17.287px;
+  --ls: 0.03;
+  padding: 0 0 1.333px 0;
+}

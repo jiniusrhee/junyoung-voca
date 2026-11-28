@@ -97,7 +97,7 @@ export default function ExtraStudySheet({ todayTotal, goal, met, onClose, onStar
 
   return (
     <div className="modal-dim" onClick={onClose}>
-      <div className="start-pop" onClick={(e) => e.stopPropagation()}>
+      <div className={`start-pop${met ? '' : ' pre'}`} onClick={(e) => e.stopPropagation()}>
         <div className="sp-head">
           <span>어휘 학습</span>
           <button className="sp-close" onClick={onClose} aria-label="닫기">
@@ -152,10 +152,13 @@ export default function ExtraStudySheet({ todayTotal, goal, met, onClose, onStar
             </button>
           </>
         )}
-        <button className={`sp-start${met ? ' extra' : ''}`} onClick={() => onStart(target)}>
-          {met ? <HStar /> : <HBookOpen />}
-          {met ? '추가 학습' : '오늘의 학습'}
-        </button>
+        {/* 홈의 시작 단추와 같은 단추: 받침(턱) 위에서 면이 내려앉고, 그림이 커졌다 줄고, 빛줄기가 지나간다 (4초 주기) */}
+        <div className={`sp-seat${met ? ' extra' : ''}`}>
+          <button className={`sp-start${met ? ' extra' : ''}`} onClick={() => onStart(target)}>
+            <span className={`btn-ic${met ? ' spin' : ''}`}>{met ? <HStar /> : <HBookOpen />}</span>
+            {met ? '추가 학습' : '오늘의 학습'}
+          </button>
+        </div>
       </div>
     </div>
   );

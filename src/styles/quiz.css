@@ -3302,3 +3302,13 @@
   text-align: center;
   color: #fff;
 }
+/* New 배지(어휘): 몸통 x 297.33~339.33 (42), 글자 308.33~329 — 글꼴을 바꾼 뒤 다시 잼(2026-11-28) */
+#root .vocab-quiz .badge-new {
+  --ls: 0.0137;
+  padding: 0 10.333px 0 11px;
+}
+/* 머리줄의 '12/20' 글자: 30/1080 (2026-11-28 다시 잼 — 글자 높이 8.33, '0/10' 폭 19.67) */
+#root .vocab-quiz .progress-label {
+  font-size: 10px;
+  top: 2.933px;
+}

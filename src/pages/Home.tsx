@@ -57,7 +57,8 @@ export default function Home() {
   const imp = useCachedQuery('imported', () => getImported(), []);
   const repaired = useCachedQuery('repaired', () => getRepairedDays(), []);
   const homeMode: StudyMode = settings && HOME_MODES.includes(settings.homeMode) ? settings.homeMode : 'vocab';
-  const acc = useCachedQuery(`acc:${homeMode}`, () => reviewAccuracy(7, new Date(), homeMode), [homeMode]);
+  // 실제 앱: 오늘 푼 복습 문제의 정답률이다(11-27 13문제 중 11 = 84%, 11-28 학습 전 '-', 다 푼 뒤 100%). 오늘 복습이 없으면 '-'
+  const acc = useCachedQuery(`acc:${homeMode}`, () => reviewAccuracy(1, new Date(), homeMode), [homeMode]);
   // 표현·실전 회화 탭: 하루 목표 대신 지금 코스 / 스토리 이름이 보인다 (말해보카)
   const courseName = useCachedQuery(
     `exprCourseName:${settings?.exprCourse ?? ''}`,
@@ -152,6 +153,9 @@ export default function Home() {
   const pct = Math.round((total / goal) * 100);
   const met = total >= goal;
   const last7 = Array.from({ length: 7 }, (_, i) => shiftDate(today, i - 6));
+  // 복습 정답률: 오늘의 하루 기록(복습 정답 / 복습)으로 — 옮겨온 날도 같은 값이 나온다. 그 수를 세기 전의 줄이면 복습 기록으로
+  const md = homeMode === 'vocab' ? t : t?.byMode?.[homeMode];
+  const accToday = md && (md.reviews ?? 0) > 0 ? (md.rvCorrect != null ? md.rvCorrect / md.reviews : (acc ?? null)) : null;
 
   return (
     <div
@@ -228,7 +232,7 @@ export default function Home() {
               <Link to="/stats" className={`acc-line${homeMode === 'talk' || homeMode === 'listening' ? ' none' : ''}`}>
                 <HBadge />
                 <span>복습 정답률</span>
-                <span lang="en">{acc == null ? '-' : `${Math.round(acc * 100)}%`}</span>
+                <span lang="en">{accToday == null ? '-' : `${Math.round(accToday * 100)}%`}</span>
                 <svg className="acc-chev" width="4" height="6.667" viewBox="0 0 4 6.667" aria-hidden="true">
                   <polyline points="0.650,0.650 3.350,3.333 0.650,6.017" fill="none" stroke="currentColor" strokeWidth="1.200" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>

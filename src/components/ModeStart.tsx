@@ -88,10 +88,12 @@ export default function ModeStart({ mode, onClose }: { mode: StudyMode; onClose:
             <b>{n}</b>
             <span>/{target}</span>
           </p>
-          <button className="sp-start" onClick={() => nav(met ? `/grammar?target=${target}` : '/grammar')}>
-            {met ? <HStar /> : <HBookOpen />}
-            {met ? '추가 학습' : '오늘의 학습'}
-          </button>
+          <div className="sp-seat">
+            <button className="sp-start" onClick={() => nav(met ? `/grammar?target=${target}` : '/grammar')}>
+              <span className={`btn-ic${met ? ' spin' : ''}`}>{met ? <HStar /> : <HBookOpen />}</span>
+              {met ? '추가 학습' : '오늘의 학습'}
+            </button>
+          </div>
         </div>
       </div>
     );
@@ -160,10 +162,14 @@ export default function ModeStart({ mode, onClose }: { mode: StudyMode; onClose:
               </em>
             </button>
           </div>
-          <button className="sp-start" onClick={() => nav('/listening')}>
-            <HBookOpen />
-            오늘의 학습
-          </button>
+          <div className="sp-seat">
+            <button className="sp-start" onClick={() => nav('/listening')}>
+              <span className="btn-ic">
+                <HBookOpen />
+              </span>
+              오늘의 학습
+            </button>
+          </div>
         </div>
       </div>
     );
