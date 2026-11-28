@@ -619,6 +619,14 @@
 .home .wb-stack {
   border-radius: 4.333px;
 }
+.home .wb-stack.zero {
+  height: 8px;
+  border-radius: 4px;
+  background: #e4e5e8;
+}
+:root[data-theme='dark'] .home .wb-stack.zero {
+  background: #36383b;
+}
 .home .wb-x {
   margin-top: 4.333px;
   font-size: 10.333px;

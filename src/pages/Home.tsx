@@ -393,8 +393,8 @@ function StreakCard({
   // 말해보카(플립 360px 폭 실측): 지난 5일 + 오늘 + 내일 = 7칸 (오늘 아래 ▲, 목표 달성 🏆, 학습만 한 날 ★, 안 한 날·미래는 요일 글자)
   const week = Array.from({ length: 7 }, (_, i) => shiftDate(today, i - 5));
   const did = (d: string) => studied(byDate.get(d)) || inRange(range, d) || !!repaired?.has(d);
-  const alive = did(today) || did(shiftDate(today, -1));
-  const inRun = (d: string) => d <= today && (did(d) || (d === today && alive));
+  // 오늘 아직 학습 전이면 띠는 어제에서 끝나고 오늘 칸은 빈 동그라미다 (말해보카 2026-11-28)
+  const inRun = (d: string) => d <= today && did(d);
   const target = manual ?? (STREAK_GOALS.find((g) => g > streak) ?? streak + 100);
   return (
     <Link to="/streak" className="streak-card">
@@ -453,12 +453,17 @@ function WeekBars({ days, byDate, today, grown }: { days: string[]; byDate: Map<
         return (
           <div key={d} className="wb-col">
             <div className="wb-track">
-              <div className={`wb-stack ${d === today ? (grown ? 'grow' : 'wait') : ''}`} style={{ height: `${(dayTotal(row) / max) * 100}%` }}>
-                {BAR_MODES.map(([m, c]) => {
-                  const n = dayTotal(row, m);
-                  return n > 0 ? <span key={m} className="wb-fill" style={{ flexGrow: n, background: c }} /> : null;
-                })}
-              </div>
+              {dayTotal(row) > 0 ? (
+                <div className={`wb-stack ${d === today ? (grown ? 'grow' : 'wait') : ''}`} style={{ height: `${(dayTotal(row) / max) * 100}%` }}>
+                  {BAR_MODES.map(([m, c]) => {
+                    const n = dayTotal(row, m);
+                    return n > 0 ? <span key={m} className="wb-fill" style={{ flexGrow: n, background: c }} /> : null;
+                  })}
+                </div>
+              ) : (
+                // 학습하지 않은 날: 바닥의 회색 토막 (말해보카 2026-11-28)
+                <div className="wb-stack zero" />
+              )}
             </div>
             <span className={`wb-x ${d === today ? 'today' : ''}`}>{d === today ? '오늘' : WEEKDAYS_KO[dayOfWeek(d)]}</span>
           </div>
