@@ -22,6 +22,7 @@ import './styles/listening.css';
 import './styles/expr.css';
 import './styles/talk.css';
 import './styles/streakpop.css';
+import './styles/streak.css';
 import { installNativeBack } from './lib/nativeBack';
 import { reassertBars, setStatusBar } from './lib/statusBar';
 

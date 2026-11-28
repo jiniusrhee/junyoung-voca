@@ -338,6 +338,8 @@ export interface Settings {
   homeMode: StudyMode;
   /** 연속 학습 목표(일). 없으면 다음 단계 자동 */
   streakGoal?: number;
+  /** 연속 학습 목표를 정했을 때의 연속 학습일 (목표 막대가 여기서부터 찬다) */
+  streakGoalFrom?: number;
   /** 홈에 표시할 학습 모드 탭 (없으면 전부) */
   homeTabs?: StudyMode[];
   /** 왼손 사용자 모드: 홈의 모드 탭 기둥을 카드 왼쪽에 둔다 (설정 > 즐겨찾기 > 위치 설정) */
@@ -377,6 +379,8 @@ export interface ImportedProgress {
   mastery?: { master: number; solid: number; weak: number; relearn: number };
   /** 그 기록의 어휘 하루 목표 */
   goal?: number;
+  /** 연속 학습 목표를 정했을 때의 연속 학습일 (목표 막대가 여기서부터 찬다) */
+  streakGoalFrom?: number;
   /**
    * 날짜별 기록: [학습 시간(초), 어휘 문제, 새로 배운, 이미 아는, 복습, 복습 정답, 문법, 표현, 실전 회화, 리스닝].
    * 모드 칸은 학습량 그래프가 세는 수(문법 · 표현은 한 번에 맞힌 문제).

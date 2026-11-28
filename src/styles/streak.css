@@ -1,0 +1,515 @@
+/* 연속 학습 화면 (플립 실측 2026-11-28, docs/SPEC.md 맨 끝 "연속 학습 화면" 절).
+   치수는 폭 360 기준 CSS px, 화면 왼쪽 위(시트의 위)를 0 으로 잰 절대 자리.
+   선택자는 #root .streak-page 로 시작한다(styles.css 의 옛 규칙보다 늘 우선). 새 클래스는 sk- 로 시작. */
+#root .streak-page {
+  position: relative;
+  min-height: 100%;
+  padding: 0 0 24px;
+  background: #191a1d;
+  color: #d6d6d6;
+}
+
+/* ---------- 머리: 높이 142.33 ---------- */
+#root .streak-page .streak-head {
+  position: relative;
+  display: block;
+  height: 142.333px;
+  margin: 0;
+  padding: 0;
+  border-radius: 9px 9px 0 0;
+  background: #1a1b1e;
+}
+#root .streak-page .sk-arrow {
+  position: absolute;
+  top: 63.333px;
+  width: 8px;
+  height: 13.667px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #6f5fc6;
+}
+#root .streak-page .sk-arrow::before {
+  content: '';
+  position: absolute;
+  inset: -16px -18px;
+}
+#root .streak-page .sk-arrow svg {
+  display: block;
+}
+#root .streak-page .sk-arrow.prev {
+  left: 21.667px;
+}
+#root .streak-page .sk-arrow.next {
+  left: 329.667px;
+}
+#root .streak-page .sk-arrow:disabled {
+  color: #616161;
+}
+#root .streak-page .streak-ym {
+  position: absolute;
+  left: 67px;
+  top: 0;
+  display: block;
+  width: 100px;
+  margin: 0;
+  padding: 0;
+  text-align: center;
+  --ls: 0;
+  font-family: var(--font-en);
+}
+#root .streak-page .streak-ym span {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 33px;
+  font-size: 14.8px;
+  line-height: 18px;
+  font-weight: 400;
+  color: #a4a4ac;
+}
+#root .streak-page .streak-ym b {
+  position: absolute;
+  left: 0;
+  right: 4px;
+  top: 47.5px;
+  font-size: 47.2px;
+  line-height: 55px;
+  font-weight: 600;
+  color: #d6d6d6;
+}
+#root .streak-page .streak-mascot {
+  position: absolute;
+  left: 201px;
+  top: 70px;
+  display: block;
+  width: 60px;
+  height: 60px;
+  margin: 0;
+}
+#root .streak-page .sk-medal {
+  position: absolute;
+  left: 255px;
+  top: 0;
+  display: block;
+}
+#root .streak-page .streak-close {
+  position: absolute;
+  left: 335.667px;
+  top: 15.667px;
+  right: auto;
+  width: 8.333px;
+  height: 8.333px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #70777c;
+}
+#root .streak-page .streak-close::before {
+  content: '';
+  position: absolute;
+  inset: -14px;
+}
+#root .streak-page .streak-close svg {
+  display: block;
+}
+
+/* ---------- 카드 공통: x 12.33 ~ 347.67, 바탕 #242629 + 테두리 #2a2b2f, 모서리 9.67, 사이 12 ---------- */
+#root .streak-page .s-card {
+  position: relative;
+  width: 335.333px;
+  margin: 12px 0 0 12.333px;
+  padding: 0;
+  border: 0;
+  border-radius: 9.667px;
+  background: #242629;
+  box-shadow: inset 0 0 0 0.667px #2a2b2f;
+}
+
+/* ---------- 요약 카드: 높이 100.33 ---------- */
+#root .streak-page .streak-sum {
+  display: block;
+  height: 100.333px;
+  margin-top: 0;
+}
+#root .streak-page .streak-sum .ss-left {
+  position: static;
+  display: block;
+  padding: 0;
+  border: 0;
+}
+#root .streak-page .streak-sum .ss-left > span {
+  position: absolute;
+  left: 39px;
+  top: 23.5px;
+  display: flex;
+  align-items: center;
+  gap: 2.5px;
+  font-size: 12.3px;
+  line-height: 16px;
+  color: #a0a2a3;
+}
+#root .streak-page .streak-sum .ss-left > b {
+  position: absolute;
+  left: 29.667px;
+  top: 44px;
+  display: flex;
+  align-items: center;
+  gap: 6.5px;
+  --ls: 0;
+  font-family: var(--font-en);
+  font-size: 28.3px;
+  line-height: 34px;
+  font-weight: 400;
+  color: #d6d6d6;
+}
+#root .streak-page .streak-sum .ss-left > b svg {
+  width: 21.667px;
+  height: 26px;
+}
+#root .streak-page .streak-sum::before {
+  content: '';
+  position: absolute;
+  left: 132.333px;
+  top: 33.667px;
+  width: 1px;
+  height: 33px;
+  background: #313236;
+}
+#root .streak-page .streak-sum .ss-right {
+  position: static;
+  display: block;
+  width: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-align: left;
+}
+#root .streak-page .streak-sum .ss-right > span:first-child {
+  position: absolute;
+  left: 154.333px;
+  right: 15.667px;
+  top: 24.5px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 16.18px;
+  line-height: 22px;
+  font-weight: 700;
+  color: #d6d6d6;
+}
+#root .streak-page .streak-sum .ss-right > span:first-child svg {
+  width: 21.667px;
+  height: 20.467px;
+  margin-right: 1px;
+}
+#root .streak-page .streak-sum .ss-right > span:first-child b {
+  margin-left: auto;
+  font-size: 16.9px;
+  font-weight: 700;
+  color: #d6d6d6;
+}
+#root .streak-page .streak-sum .ss-right > span:first-child b i {
+  font-style: normal;
+  --ls: 0;
+  font-family: var(--font-en);
+  font-size: 19.9px;
+  font-weight: 600;
+}
+#root .streak-page .streak-sum .ss-bar {
+  position: absolute;
+  left: 154.333px;
+  top: 58.333px;
+  display: block;
+  width: 165px;
+  height: 21.667px;
+  margin: 0;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #393b3e;
+}
+#root .streak-page .streak-sum .ss-bar i {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  border-radius: 0;
+  background: #4c383c;
+}
+#root .streak-page .streak-sum .ss-bar em {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-style: normal;
+  --ls: 0;
+  font-family: var(--font-en);
+  font-size: 12px;
+  font-weight: 600;
+  color: #edbbc2;
+}
+
+/* ---------- 달력 카드: 요일 띠 35.33 + 선 + 줄마다 43.33 ---------- */
+#root .streak-page .streak-cal {
+  padding: 0 0 48.733px;
+}
+#root .streak-page .cal-head {
+  display: grid;
+  grid-template-columns: repeat(7, 46.056px);
+  height: 35.667px;
+  margin: 0;
+  gap: 0;
+  justify-content: start;
+  padding: 0 0 0 6.8px;
+  border-bottom: 0.667px solid #313236;
+  font-size: 13px;
+  line-height: 38.333px;
+  color: #a0a2a3;
+}
+#root .streak-page .cal-head span {
+  padding: 0 0.6px 0 0;
+  text-align: center;
+  color: inherit;
+}
+#root .streak-page .cal-row {
+  display: grid;
+  grid-template-columns: repeat(7, 46.056px);
+  height: 43.333px;
+  margin: 0;
+  padding: 0 0 0 6.8px;
+  gap: 0;
+  justify-content: start;
+}
+#root .streak-page .cal-row:first-of-type,
+#root .streak-page .cal-head + .cal-row {
+  margin-top: 7.167px;
+}
+#root .streak-page .cal-cell {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  height: 43.333px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+/* 띠: 높이 30.67, 금화보다 2 넓다. 이어지는 날끼리 붙고 양 끝은 둥글다 */
+#root .streak-page .cal-cell.on::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 6.333px;
+  height: 30.667px;
+  background: #403c26;
+}
+#root .streak-page .cal-cell.on.start::before {
+  left: 7.695px;
+  border-radius: 15.333px 0 0 15.333px;
+}
+#root .streak-page .cal-cell.on.end::before {
+  right: 7.695px;
+  border-radius: 0 15.333px 15.333px 0;
+}
+#root .streak-page .cal-cell.on.start.end::before {
+  border-radius: 15.333px;
+}
+#root .streak-page .cal-cell .stamp {
+  position: relative;
+  display: block;
+  width: 26.667px;
+  height: 26.667px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  box-shadow: none;
+}
+#root .streak-page .cal-cell .stamp svg {
+  display: block;
+}
+#root .streak-page .cal-cell.today {
+  border: 0;
+  outline: 0;
+  box-shadow: none;
+}
+#root .streak-page .cal-cell .cal-num {
+  position: relative;
+  display: block;
+  width: auto;
+  height: auto;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  --ls: 0;
+  font-family: var(--font-en);
+  font-size: 13px;
+  line-height: 16px;
+  font-weight: 400;
+  color: #8b8795;
+}
+#root .streak-page .cal-cell.on .cal-num {
+  color: #d9c66a;
+}
+/* 오늘(아직 학습 전): 40 x 39.67 둥근 네모 테두리 + 보라 숫자 */
+#root .streak-page .cal-cell.today:not(.on)::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 40px;
+  height: 39.667px;
+  margin: -19.833px 0 0 -20px;
+  border: 0.667px solid #6f5fc6;
+  border-radius: 5.333px;
+  box-sizing: border-box;
+}
+#root .streak-page .cal-cell.today:not(.on) .cal-num {
+  color: #6f5fc6;
+}
+#root .streak-page .cal-dleft {
+  position: absolute;
+  right: 14px;
+  bottom: 11.5px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  --ls: 0;
+  font-family: var(--font-en);
+  font-size: 13px;
+  line-height: 16px;
+  color: #767778;
+}
+#root .streak-page .cal-dleft svg {
+  width: 12px;
+  height: 12px;
+}
+
+/* ---------- 이달의 학습 메달: 높이 94.67 ---------- */
+#root .streak-page .medal-card {
+  height: 94.667px;
+}
+#root .streak-page .medal-head {
+  position: absolute;
+  left: 21.667px;
+  right: 21.333px;
+  top: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0;
+}
+#root .streak-page .medal-head b,
+#root .streak-page .pen-card > b {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 15.4px;
+  line-height: 22px;
+  font-weight: 700;
+  color: #a9a9a9;
+}
+#root .streak-page .medal-head span {
+  font-size: 11.4px;
+  line-height: 16px;
+  color: #a4a4ac;
+}
+#root .streak-page .medal-bar {
+  position: absolute;
+  left: 21px;
+  top: 58.333px;
+  width: 295.333px;
+  height: 16px;
+  margin: 0;
+  border-radius: 8px;
+  background: #1e1f21;
+}
+#root .streak-page .medal-bar > i {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  border-radius: 8px;
+  background: #e2bd6a;
+}
+#root .streak-page .medal-bar .medal {
+  position: absolute;
+  top: -14.667px;
+  filter: none;
+  width: 28px;
+  height: 35.667px;
+  margin: 0 0 0 -14px;
+  padding: 0;
+  border: 0;
+  background: none;
+  transform: none;
+  opacity: 1;
+}
+#root .streak-page .medal-bar .medal svg {
+  display: block;
+}
+
+/* ---------- 보유한 복구펜: 높이 70 ---------- */
+#root .streak-page .pen-card {
+  display: block;
+  height: 70px;
+}
+#root .streak-page .pen-card.use {
+  height: 118px;
+}
+#root .streak-page .pen-card > b {
+  position: absolute;
+  left: 21.333px;
+  top: 24.5px;
+}
+#root .streak-page .pen-card .pen-count {
+  position: absolute;
+  right: 27.2px;
+  top: 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  --ls: 0;
+  font-family: var(--font-en);
+  font-size: 26.4px;
+  line-height: 32px;
+  font-weight: 400;
+  color: #d6d6d6;
+}
+#root .streak-page .pen-card .pen-use {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 12px;
+}
+#root .streak-page .medal-head .qmark,
+#root .streak-page .pen-card .qmark {
+  width: 15.667px;
+  height: 15.667px;
+  font-size: 11px;
+}
+#root .streak-page .qmark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 11.667px;
+  height: 11.667px;
+  border-radius: 50%;
+  background: #6f7174;
+  font-size: 9px;
+  line-height: 1;
+  font-style: normal;
+  font-weight: 700;
+  color: #242629;
+}

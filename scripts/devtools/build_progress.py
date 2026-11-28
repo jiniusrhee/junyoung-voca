@@ -409,6 +409,8 @@ out = {
     'mastery': {'master': 3242, 'solid': 145, 'weak': 151, 'relearn': 1500},
     'repairPens': 5,
     'goal': GOAL,
+    # 목표 막대(475일 · 목표 500)가 64% 차 있다 → 목표를 정한 때가 430일쯤
+    'streakGoalFrom': 430,
     'stats': {m: {'trophies': t, 'questions': q, 'timeMs': (h * 3600 + mi * 60 + s) * 1000} for m, (t, q, (h, mi, s)) in STATS.items()},
     'days': days,
     'dayDetail': detail,

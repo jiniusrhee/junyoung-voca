@@ -109,7 +109,8 @@ Vite + React + TypeScript, Dexie(IndexedDB), ts-fsrs(복습 스케줄), vite-plu
   연속 학습 수는 옮겨온 구간(`imp.streak`)으로 센다(달력 표시는 476칸인데 그 앱의 수는 475라서 하루 기록으로 세면 안 된다). 모드별 누적은 `imp.stats − 하루 기록으로 옮긴 몫` 을 더해 그 앱의 수와 맞춘다(`Stats.tsx` 의 `StudyModes`).
 - 실제 앱에서 새로 알아낸 규칙(모두 `lib/stats.ts`): 연간 학습 칸의 단계 = 그 페이지에서 학습한 날을 문제 수 순으로 세워 넷으로 나눈 것(`heatLevels`, 수가 같으면 늦은 날이 아래), 학습량 그래프는 문법 · 표현에서 한 번에 맞힌 문제만 센다(`dayAmount`), 정답률 = 복습 정답 / 복습(`accParts`, `rvCorrect`), 달력의 별 금화 = 두 모드 이상 목표 달성(`stampOf`), 하루 평균은 학습한 날로 나눈다, '년' = 53주 · '전체' = 2주씩(`periodKeys`).
 - 디버그 앱에 다시 넣어 보기: `oev "$(cat scripts/devtools/reimport.js)"`. 스크롤되는 화면을 실제 캡처에 맞춰 찍을 때는 `vshift.py`(세로 어긋남) → `scrollBy`.
-- 아직 실제와 다른 곳: 연속 학습 화면의 생김새(금화 크기 · 머리 부분 배치), 어휘력 탭(실제 앱은 '나의 어휘력' 금빛 카드 + 레벨별 · 숙련도별 그래프로 바뀌었다), '지금 측정가능' 규칙(실제: "새로운 어휘 N개 더 학습 후 측정 가능").
+- 연속 학습 화면은 `pages/Streak.tsx` + `styles/streak.css`(`#root .streak-page …`, 새 클래스는 `sk-`)로 실측에 맞춰 다시 짰다: 달력 금화 · 별 금화(`CalCoin`) · 메달(`Medal`)은 직접 그린 SVG. styles.css 의 옛 `.cal-*` · `.streak-*` 규칙이 남아 있으니 새 속성을 줄 때는 계산된 스타일을 확인할 것(`justify-content` · `box-shadow` · `gap` 에서 한 번씩 걸렸다).
+- 아직 실제와 다른 곳: 어휘력 탭(실제 앱은 '나의 어휘력' 금빛 카드 + 레벨별 · 숙련도별 그래프로 바뀌었다), '지금 측정가능' 규칙(실제: "새로운 어휘 N개 더 학습 후 측정 가능").
 
 ## 비교·캡처 도구
 
