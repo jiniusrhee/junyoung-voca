@@ -188,7 +188,8 @@ export default function Streak() {
         </button>
       </section>
 
-      <section className="s-card streak-cal">
+      {/* 지난 달에는 D-남은 날 · 이달의 학습 메달이 없다 (말해보카 2026-11-28) */}
+      <section className={`s-card streak-cal${month === today.slice(0, 7) ? '' : ' past'}`}>
         <div className="cal-head">
           {WEEKDAYS_KO.map((w) => (
             <span key={w}>{w}</span>
@@ -216,12 +217,14 @@ export default function Streak() {
             })}
           </div>
         ))}
-        <p className="cal-dleft">
-          <Icon name="gift" size={16} /> D-{dLeft}
-        </p>
+        {month === today.slice(0, 7) && (
+          <p className="cal-dleft">
+            <Icon name="gift" size={16} /> D-{dLeft}
+          </p>
+        )}
       </section>
 
-      <section className="s-card medal-card">
+      <section className="s-card medal-card" hidden={month !== today.slice(0, 7)}>
         <div className="medal-head">
           <b>
             이달의 학습 메달{' '}

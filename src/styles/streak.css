@@ -255,6 +255,12 @@
 #root .streak-page .streak-cal {
   padding: 0 0 48.733px;
 }
+#root .streak-page .streak-cal.past {
+  padding-bottom: 5.667px;
+}
+#root .streak-page .medal-card[hidden] {
+  display: none;
+}
 #root .streak-page .cal-head {
   display: grid;
   grid-template-columns: repeat(7, 46.056px);
