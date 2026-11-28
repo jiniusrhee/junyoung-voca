@@ -28,11 +28,16 @@ const isDark = () => document.documentElement.dataset.theme === 'dark';
 
 /** 마지막으로 칠한 상태바 (색, 밝은 글자 여부). 스플래시가 걷힐 때·앱으로 돌아올 때 다시 칠하려고 기억한다 */
 let lastStatus: { color: string; lightText: boolean } | null = null;
+/** 화면 전체를 덮는 창이 막대 색을 잠시 맡고 있는가 (overlayBars) */
+let overlay = false;
 
 /** 상태바를 칠한다. lightText: 막대 위 시계·아이콘을 밝게(어두운 배경용) */
 export function setStatusBar(color: string, lightText: boolean): void {
   lastStatus = { color, lightText };
-  if (!Capacitor.isNativePlatform()) return;
+  if (!Capacitor.isNativePlatform() || overlay) return;
+  paintStatus(color, lightText);
+}
+function paintStatus(color: string, lightText: boolean): void {
   void import('@capacitor/status-bar').then(({ StatusBar, Style }) => {
     void StatusBar.setBackgroundColor({ color }).catch(() => undefined);
     void StatusBar.setStyle({ style: lightText ? Style.Dark : Style.Light }).catch(() => undefined);
@@ -59,7 +64,23 @@ function sendNav(color: string): void {
 export function setNavBarColor(color: string): void {
   if (!Capacitor.isNativePlatform() || color === lastNav) return;
   lastNav = color;
-  sendNav(color);
+  if (!overlay) sendNav(color);
+}
+
+/**
+ * 화면 전체를 덮는 창("N 연속 학습!")이 떠 있는 동안만 막대 색을 바꾼다. 돌려주는 함수를 부르면 그 아래 화면의 색으로 돌아간다.
+ * 그동안 아래 화면이 칠하려는 색은 기억만 해 두었다가 돌아갈 때 칠한다.
+ */
+export function overlayBars(status: string, nav: string): () => void {
+  if (!Capacitor.isNativePlatform()) return () => undefined;
+  overlay = true;
+  paintStatus(status, true);
+  sendNav(nav);
+  return () => {
+    overlay = false;
+    if (lastStatus) paintStatus(lastStatus.color, lastStatus.lightText);
+    if (lastNav) sendNav(lastNav);
+  };
 }
 
 /**
@@ -69,6 +90,7 @@ export function setNavBarColor(color: string): void {
  */
 export function reassertBars(): void {
   if (!Capacitor.isNativePlatform()) return;
+  if (overlay) return;
   if (lastStatus) setStatusBar(lastStatus.color, lastStatus.lightText);
   if (lastNav) sendNav(lastNav);
 }

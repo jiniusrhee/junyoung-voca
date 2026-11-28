@@ -58,3 +58,12 @@ Git Bash 에서 `/sdcard/...` 나 `"/all"` 같은 인자는 경로로 바뀌므�
 | `build_progress.py <rec> [--write]` | 위의 것을 모아 `public/data/progress.json` 을 만든다. 합계 · 단계를 맞대어 보고 어긋난 곳을 알린다 |
 | `reimport.js` | 디버그 앱의 하루 기록을 비우고 progress.json 을 다시 들여온다 |
 | `vshift.py` | 같은 화면을 찍은 두 캡처의 세로 어긋남 — 스크롤되는 화면을 겹쳐 비교할 때 |
+
+## 끝내기 흐름 (2026-11-28 저녁)
+
+| 도구 | 하는 일 |
+| --- | --- |
+| `gen_streakpop_css.py` | "N 연속 학습!" 창이 뜨는 움직임의 표(프레임마다 잰 배율 · 색 · 불투명도) → `src/styles/streakpop-anim.css` |
+| `gen_streak_digits.py [미리보기.png]` | 창의 큰 숫자 0~9 를 직접 그려(뼈대 → 굵은 획 → 모서리 둥글림 → 윤곽) `src/components/streakDigits.ts` 로 |
+| `gen_streak_flame.py <프레임 폴더>` | 녹화 프레임에서 불꽃 윤곽(꺼진 모양 + 일렁이는 여덟 모양)을 같은 점 수로 따서 `streakFlameArt.ts` 로 |
+| `seed_today.js` | 디버그 앱의 오늘 기록을 N 문제로 바꾸고 창이 다시 뜰 수 있게 한다(`__N__` 을 바꿔 `oev` 로 실행) |

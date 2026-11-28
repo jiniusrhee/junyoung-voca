@@ -32,6 +32,7 @@ import { favNoteKey, toggleFavNote, useFavNotes } from '../lib/favnotes';
 import { pushInbox } from '../lib/inbox';
 import { markPronunciation } from '../lib/learned';
 import { canRecognize, recognizeOnce, speak, stopSpeaking, voiceErrorMessage } from '../lib/speech';
+import { finishWithStreakPop } from '../lib/streakPop';
 import { answerWords, containsAnswer, evaluate, feedbackFor, fullSentence, normalize, revealPrefix, speechMatchRate, typoOf } from '../lib/text';
 import { toggleWordbook, useWordbook } from '../lib/wordbook';
 import { useNavBarColor, useStatusBarColor } from '../lib/statusBar';
@@ -217,6 +218,8 @@ export default function Quiz({ mode }: { mode: 'study' | 'test' }) {
   const prefetching = useRef<Promise<void> | null>(null);
   const lastPanelItem = useRef<Answered | null>(null);
   const finalizing = useRef(false);
+  /** '학습 완료'를 눌러 나가는 중 (두 번 눌리지 않게) */
+  const leaving = useRef(false);
 
   /** 자판 → 정답 패널: 패널이 올라와 자판을 덮는 0.12초 동안만 자판을 남겨 두고, 말풍선이 자리 잡을 때까지 'enter' */
   const toPanel = () => {
@@ -1390,8 +1393,13 @@ export default function Quiz({ mode }: { mode: 'study' | 'test' }) {
               if (hist) {
                 setPeek('next');
                 window.setTimeout(() => commitFlip('next', 0), 34);
-              } else if (finish) nav('/');
-              else void next();
+              } else if (finish) {
+                // 그날 처음 연속 학습을 달성했다면 "N 연속 학습!" 이 학습 화면 위에 뜨고, 닫힌 뒤에 홈으로 (말해보카 2026-11-28)
+                if (leaving.current) return;
+                leaving.current = true;
+                stopSpeaking();
+                void finishWithStreakPop().then(() => nav('/'));
+              } else void next();
             }}
             finish={finish}
             onMore={() => setMoreOpen((v) => !v)}

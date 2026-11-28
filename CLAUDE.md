@@ -112,6 +112,16 @@ Vite + React + TypeScript, Dexie(IndexedDB), ts-fsrs(복습 스케줄), vite-plu
 - 연속 학습 화면은 `pages/Streak.tsx` + `styles/streak.css`(`#root .streak-page …`, 새 클래스는 `sk-`)로 실측에 맞춰 다시 짰다: 달력 금화 · 별 금화(`CalCoin`) · 메달(`Medal`)은 직접 그린 SVG. styles.css 의 옛 `.cal-*` · `.streak-*` 규칙이 남아 있으니 새 속성을 줄 때는 계산된 스타일을 확인할 것(`justify-content` · `box-shadow` · `gap` 에서 한 번씩 걸렸다).
 - 아직 실제와 다른 곳: 어휘력 탭(실제 앱은 '나의 어휘력' 금빛 카드 + 레벨별 · 숙련도별 그래프로 바뀌었다), '지금 측정가능' 규칙(실제: "새로운 어휘 N개 더 학습 후 측정 가능").
 
+## 2026-11-28 끝내기 흐름 (수치는 docs/SPEC.md 맨 끝 "끝내기 흐름" 절)
+
+- 실제 앱에서 오늘의 어휘 20문제를 끝까지 풀며 60fps · 원래 해상도로 녹화했다(`ref/flip/fin1128/`). 학습을 통째로 찍을 때는 기기 안에서 170초짜리 screenrecord 를 이어 돌리고(scratchpad 의 w.sh `recwait` 로 조각 경계를 피한다), 프레임은 `ffmpeg -vf fps=60,select=…` 로 필요한 구간만 뽑는다.
+- "N 연속 학습!" 은 **'학습 완료'를 누르면 학습 화면 위에** 뜬다: 학습 화면은 `lib/streakPop.ts` 의 `finishWithStreakPop()` 을 기다렸다가 나간다(창이 받는 쪽을 등록한다). 뒤로 가기로 나온 경우에는 예전처럼 나온 화면 위에 뜬다. 옮겨온 기록만 있는 날에는 뜨지 않는다(`localTotal`).
+- 창의 움직임은 표로 관리한다: `scripts/devtools/gen_streakpop_css.py`(→ `styles/streakpop-anim.css`), 숫자는 `gen_streak_digits.py`(→ `components/streakDigits.ts`, 직접 그린 둥근 숫자 — 실제 글꼴 TTTogether 는 재배포 조건이 불분명해 쓰지 않는다), 불꽃 윤곽은 `gen_streak_flame.py`(→ `streakFlameArt.ts`, CSS `d: path()` 로 여덟 모양을 잇는다). 만든 파일은 직접 고치지 않는다.
+- 창이 떠 있는 동안 시스템 막대 색은 `overlayBars()`(lib/statusBar.ts)가 맡는다 — 그동안 아래 화면이 칠하려는 색은 기억만 해 둔다.
+- 창이 닫히면 sessionStorage `homeStreakGain` 이 남고, 홈의 `StreakCard` 가 한 번 '달성 연출'(어제 모습 0.55초 → 불꽃 점화 · 금빛 고리 · 금화)을 보여 준다. 스타일은 `styles/home.css` 맨 끝(`sg-`).
+- 우리 쪽 흐름을 다시 찍어 맞대어 볼 때: `scripts/devtools/seed_today.js`(오늘 푼 수를 바꾸고 창을 다시 뜰 수 있게), 흐름 전체는 scratchpad 의 `ofin.sh` 방식(오늘 19문제로 심고 → /quiz → 한 문제 → 학습 완료 → 확인).
+- **훅은 조기 반환(`if (…) return`) 위에 둘 것** — Quiz.tsx 는 834 · 900줄 근처에 조기 반환이 있어 그 아래에 `useRef` 를 넣었다가 화면이 통째로 비었다(tsc 는 잡지 못한다).
+
 ## 비교·캡처 도구
 
 `scripts/devtools/`(README 참고): 플립·에뮬레이터 캡처(cap.py), OCR 탭(tw.py), 말해보카 자판 입력(kb.py), 녹화·키프레임(rec.sh·kf.py·clip.py), WebView 조작(remote.mjs·drive.mjs), APK 없이 개발 서버 + 헤드리스 Chrome 캡처(shot.mjs). 실제 앱 캡처·영상은 `ref/flip/`(git 제외).

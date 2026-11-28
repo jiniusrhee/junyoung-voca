@@ -17,6 +17,7 @@ import { cardId, dueBadge, modeSolved, modeToday, recordModeAnswer, toggleBookma
 import { saveSettings, useSettings } from '../lib/settings';
 import { sfx } from '../lib/sfx';
 import { canRecognize, recognizeOnce, speak, stopSpeaking, voiceErrorMessage } from '../lib/speech';
+import { finishWithStreakPop } from '../lib/streakPop';
 import { useNavBarColor, useStatusBarColor } from '../lib/statusBar';
 import { speechMatchRate } from '../lib/text';
 import { formatAgo } from '../lib/time';
@@ -307,9 +308,15 @@ export default function ExprQuiz() {
   /** 이번 학습의 목표를 채웠는가 — 채우면 '다음 문제'가 초록 '학습 완료' */
   const reachedTarget = listIds ? count >= listIds.length : count >= goal && (extraTarget > 0 || (startCount != null && startCount < goal));
 
+  /** '학습 완료'를 눌러 나가는 중 (두 번 눌리지 않게) */
+  const leaving = useRef(false);
   const next = async () => {
     if (phase !== 'answered' || !view) return;
     if (reachedTarget) {
+      if (leaving.current) return;
+      leaving.current = true;
+      stopSpeaking();
+      await finishWithStreakPop();
       leave();
       return;
     }

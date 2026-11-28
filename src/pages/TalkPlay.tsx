@@ -11,6 +11,7 @@ import { recordModeAnswer } from '../lib/modeStudy';
 import { saveSettings, useSettings } from '../lib/settings';
 import { sfx } from '../lib/sfx';
 import { canRecognize, recognizeOnce, speak, stopSpeaking, voiceErrorMessage } from '../lib/speech';
+import { finishWithStreakPop } from '../lib/streakPop';
 import { useNavBarColor, useStatusBarColor } from '../lib/statusBar';
 import { currentEpisode, getTalkProgress, getTalkReviewMarks, gradeLetter, gradeTalk, saveEpisode, toggleTalkReview, unlocked, type TalkGrade, type TalkProgress } from '../lib/talk';
 import type { TalkLine, TalkStory } from '../types';
@@ -312,7 +313,9 @@ export default function TalkPlay() {
       return;
     }
     setExprCard(false);
-    nextLine();
+    // 마지막 차례의 '학습 완료': 그날 처음 연속 학습을 달성했다면 "N 연속 학습!" 이 먼저 뜬다 (말해보카)
+    if (last && reviewLine == null) void finishWithStreakPop().then(nextLine);
+    else nextLine();
   };
 
   const voiceAnswer = async () => {
