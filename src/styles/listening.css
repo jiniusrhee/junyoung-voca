@@ -215,7 +215,7 @@
 #root .listen-quiz .lq-tipbtn .vz-key {
   left: 50%;
   top: -8.333px;
-  margin-left: -8.667px;
+  margin-left: -8.333px;
 }
 
 /* ---------- TIP 말풍선 (x 20.33~340, 아래 끝이 카드 위에서 113.67, #2c2e31) ---------- */
@@ -680,9 +680,10 @@
 #root .listen-quiz .lq-slot:active:not(:disabled):not(.bad) {
   background: #2b2e31;
 }
+/* 키캡(면 16.67)의 자리: 실제 캡처(l_mc_question)에서 면이 x 10.67 ~ 27.33 · y 599.33 ~ 616 (칸의 왼쪽 위에서 0.67 · -1) */
 #root .listen-quiz .lq-slot .vz-key {
-  left: -1.333px;
-  top: -3.667px;
+  left: 0.333px;
+  top: -1px;
 }
 #root .listen-quiz .lq-pill {
   position: absolute;
@@ -706,8 +707,8 @@
   opacity: 1;
 }
 #root .listen-quiz .lq-pill .vz-key {
-  left: 0;
-  top: -3px;
+  left: 0.333px;
+  top: -1.333px;
 }
 #root .listen-quiz .lq-pill-ic {
   position: relative;
