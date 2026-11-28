@@ -80,9 +80,8 @@ export default function ExprQuiz() {
   const [noSpeech, setNoSpeech] = useState(false);
   const [flash, setFlash] = useState<Flash>(null);
   const [cardKey, setCardKey] = useState(0);
-  /** 음성 모드의 키캡(Enter · 1 · 0)은 첫 카드에서, 화면을 누르기 전까지만 보인다 (실제 앱 그대로) */
-  const [vzTouched, setVzTouched] = useState(false);
-  const vzKeys = cardKey === 1 && !vzTouched;
+  /** 실제 앱의 표현 퀴즈에는 단축키 키캡(1 · 0 · Enter)이 없다 — 자판 모드 · 음성 모드 모두 (2026-11-14 · 11-29 캡처) */
+  const vzKeys = false;
   const [panelReady, setPanelReady] = useState(false);
   const [panelEnter, setPanelEnter] = useState(false);
   const [panelLeaving, setPanelLeaving] = useState(false);
@@ -131,7 +130,6 @@ export default function ExprQuiz() {
   };
   const setVoice = (v: boolean) => {
     setVoiceRaw(v);
-    setVzTouched(false);
     setModeSwitched(true);
     later(() => setModeSwitched(false), 260);
   };
@@ -392,7 +390,6 @@ export default function ExprQuiz() {
   const alts = q.item.alts ?? [];
   const hintLabel = step === 0 ? '길이 보기' : step === 1 ? '힌트 보기' : '정답 보기';
   const hintIcon = step === 0 ? <QLength /> : step === 1 ? <QHint /> : <QReveal />;
-  const hasApos = q.item.answer.includes("'");
   // 정답 말풍선: 내가 친 대로(소문자) 보이되 아포스트로피는 붙는다
   const bubbleText = q.item.answer.charAt(0).toLowerCase() + q.item.answer.slice(1);
 
@@ -536,7 +533,6 @@ export default function ExprQuiz() {
           <div className={`quiz-input ${kbLeaving ? 'leave' : panelLeaving ? 'enter' : ''}`} onAnimationEnd={(e) => e.animationName === 'kbSink' && setKbLeaving(false)}>
             <div className="toolbar">
               <button className="tool-btn eq-hint" onClick={hintStep} disabled={step >= 3 || answered}>
-                {cardKey === 1 && <span className="kbd-hint tl">1</span>}
                 {hintIcon}
                 <span>{hintLabel}</span>
               </button>
@@ -548,7 +544,6 @@ export default function ExprQuiz() {
                 )}
               </div>
               <button className="tool-btn" onClick={() => setVoice(true)} disabled={!canRecognize() || answered}>
-                {cardKey === 1 && <span className="kbd-hint tr">0</span>}
                 <QMic />
                 <span>음성 모드</span>
               </button>
@@ -559,7 +554,7 @@ export default function ExprQuiz() {
               onSpace={() => edit((s) => (s && !s.endsWith(' ') ? s + ' ' : s))}
               onEnter={submit}
               shift={input === '' && /^[A-Z]/.test(q.item.answer)}
-              apostrophe={step === 0 && hasApos}
+              apostrophe={step === 0}
             />
           </div>
         )}
@@ -572,14 +567,8 @@ export default function ExprQuiz() {
               listening={listening}
               noSpeech={noSpeech}
               showKey={vzKeys}
-              onStart={() => {
-                setVzTouched(true);
-                void answerByVoice();
-              }}
-              onStop={() => {
-                setVzTouched(true);
-                stopListeningByTap();
-              }}
+              onStart={() => void answerByVoice()}
+              onStop={stopListeningByTap}
             />
             <button className="vz-btn left" onClick={hintStep} disabled={step >= 3 || answered}>
               {vzKeys && <span className="vz-key">1</span>}
@@ -611,9 +600,9 @@ function shownInput(input: string, answer: string): string {
 /** 도구줄의 '길이 보기' 그림: 둥근 네모 안의 ↔ (플립 실측: 23.33 x 18.67) */
 function QLength() {
   return (
-    <svg className="qi eq-len" viewBox="0 0 23.333 18.667" width="23.333" height="18.667" aria-hidden="true">
-      <rect x="0" y="0" width="23.333" height="18.667" rx="3.600" fill="currentColor" />
-      <path d="M6.600 9.333h10.133M9.300 6.300 6.200 9.333 9.300 12.367M14.033 6.300l3.100 3.033-3.100 3.034" fill="none" stroke="var(--q-toolbar)" strokeWidth="1.700" strokeLinecap="round" strokeLinejoin="round" />
+    <svg className="qi eq-len" viewBox="0 0 70 56" width="23.333" height="18.667" aria-hidden="true">
+      {/* 윤곽은 플립 캡처(2026-11-29)에서 땄다 — 기기 px, 화살표는 뚫린 자리 */}
+      <path fillRule="evenodd" d="M2.88 5.12L1.12 8.12L0.38 11.38L0.38 44.62L0.88 47.12L1.62 48.88L3.62 51.88L5.12 53.12L8.12 54.88L11.38 55.62L58.62 55.62L61.12 55.12L62.88 54.38L65.88 52.38L67.12 50.88L68.88 47.88L69.62 44.62L69.62 11.38L69.12 8.88L68.38 7.12L66.38 4.12L64.88 2.88L61.88 1.12L58.62 0.38L11.38 0.38L8.88 0.88L7.12 1.62L4.12 3.62ZM13.88 28.12L15.88 24.62L17.38 23.12L20.38 19.12L22.38 17.38L24.38 17.62L25.12 18.38L25.62 19.62L25.12 20.88L21.38 25.38L21.38 25.88L21.88 26.12L48.38 26.12L48.62 25.38L46.62 23.12L44.62 20.12L44.88 18.38L45.62 17.62L47.62 17.38L51.12 20.88L52.62 23.12L55.12 25.88L56.12 27.88L55.62 29.38L54.12 31.38L52.38 33.12L48.38 38.12L47.62 38.38L45.62 38.12L44.88 37.38L44.62 35.88L45.12 34.62L48.62 30.38L48.12 29.88L21.88 29.88L21.38 30.38L21.62 30.88L23.38 32.62L25.12 34.88L25.38 35.62L25.38 36.88L24.38 38.12L22.38 38.38L20.88 37.38L20.38 36.38L15.88 31.38L14.38 29.38Z" fill="currentColor" />
     </svg>
   );
 }
@@ -643,11 +632,9 @@ function ECard({ view, body, onToggleKo, onSpeak }: { view: CardView; /** 카드
     <div className={`qcard-wrap eq-wrap${answered ? ' done' : ''}`}>
       <div className="qcard-head eq-head">
         <div className="eq-band">
-          <svg viewBox="0 0 13 11" aria-hidden="true">
-            <path d="M2 0h9a2 2 0 0 1 2 2v4.600a2 2 0 0 1-2 2H5.600L2.600 11V8.600H2a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2z" fill="currentColor" />
-            <circle cx="3.700" cy="4.300" r="0.950" fill="var(--q-tab)" />
-            <circle cx="6.500" cy="4.300" r="0.950" fill="var(--q-tab)" />
-            <circle cx="9.300" cy="4.300" r="0.950" fill="var(--q-tab)" />
+          <svg viewBox="0 0 39 33" aria-hidden="true">
+            {/* 말풍선(점 셋은 뚫린 자리): 윤곽은 플립 캡처(2026-11-29)에서 땄다 — 기기 px */}
+            <path fillRule="evenodd" d="M0.62 10.62L0.12 12.38L0.12 32.12L0.62 32.62L2.38 31.88L5.62 29.62L7.62 28.62L26.38 28.62L26.62 28.38L28.38 28.38L31.12 27.38L35.12 24.38L36.62 22.38L38.38 18.38L38.38 16.62L38.62 16.38L38.38 10.88L36.88 7.38L35.88 5.88L33.38 3.38L31.38 2.12L29.38 1.38L28.12 0.38L11.12 0.38L9.88 1.38L7.88 2.12L5.62 3.62L2.88 6.62L1.38 9.88ZM27.88 11.88L29.12 11.88L30.12 12.38L31.38 14.12L31.38 15.38L30.88 16.38L29.38 17.62L27.12 17.38L25.88 16.12L25.38 15.12L25.88 13.38ZM18.88 11.88L20.38 11.88L21.38 12.38L22.62 14.12L22.62 15.38L22.12 16.38L20.38 17.62L18.38 17.38L16.62 15.38L16.62 14.38L17.12 13.38ZM9.88 11.88L11.38 11.88L12.38 12.38L13.62 14.12L13.38 15.88L12.38 17.12L11.38 17.62L9.62 17.62L8.62 16.88L7.62 15.38L7.88 13.62L8.88 12.38Z" fill="currentColor" />
           </svg>
           <span>
             <KoText text={pattern?.ko ?? ''} />

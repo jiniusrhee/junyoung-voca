@@ -74,6 +74,8 @@ Vite + React + TypeScript, Dexie(IndexedDB), ts-fsrs(복습 스케줄), vite-plu
 - 비교는 `bare`(아포스트로피 · 대소문자 무시), 칸 · 말풍선의 글자는 `shownWord`(정답의 꼴로). 등록되지 않은 오답은 확인을 눌러도 반응이 없다(실제 앱 그대로).
 - 진행 수는 힌트 · 정답 보기를 쓰지 않은 문제만 오른다(`counts: step < 2` → `ModeDay.solved`).
 - 아직 실제와 다른 곳: 코스 지도 화면(`ExprHome`), 표현 사전 판, 상황 사진 카드(데이터 없음).
+- 2026-11-29 재대조: 머리줄이 다른 학습 화면보다 10 위(`#root .expr-quiz > .quiz-top { top: -10px }`), 단축키 키캡 없음(`vzKeys = false`), 길이 보기 전에는 아포스트로피 키가 늘 보임, 카드 윗모서리가 둥글고 그 뒤로 띠가 비침(`.eq-wrap::before`).
+  **expr.css 에서 quiz.css 의 규칙을 덮을 때는 다크 규칙(`:root[data-theme='dark'] #root .vocab-quiz …`)까지 같은 꼴로 넣을 것** — 폰은 다크 테마라 그쪽이 이긴다(풍경 그림이 줄어 있던 원인).
 
 ## 2026-11-15 실전 회화 (수치는 docs/SPEC.md 맨 끝 "실전 회화" 절)
 

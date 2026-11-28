@@ -418,6 +418,8 @@
 }
 #root .vocab-quiz .badge-ago {
   background: var(--q-badge-ago);
+  /* 2026-11-29 다시 잼(어휘 '413일 전' · 표현 '14일 전'): 글자 양옆이 10 · 10.33 */
+  padding: 0 10px;
 }
 #root .vocab-quiz .badge-retry {
   background: var(--q-badge-retry);
@@ -3383,7 +3385,8 @@
 /* ================= 2026-11-29 플립 재대조 (자판 모드 맨 아랫줄 · 도구줄) =================
    실제 캡처 다섯 장에서 같은 값: 맨 아랫줄 키의 면은 y 815 ~ 852(높이 37 — 다른 줄보다 0.33 낮다),
    '확인' 체크 x 295 ~ 307.67 · y 829.33 ~ 838, 글자 x 312.67 ~ 335.33 · y 827.33 ~ 840. */
-#root .vocab-quiz .kb-row.bottom .kb-key {
+#root .vocab-quiz .kb-row.bottom .kb-key,
+#root .vocab-quiz .kb-row.bottom .kb-key.gray.wide {
   height: 37px;
   margin-top: 0.333px;
 }
@@ -3395,9 +3398,14 @@
   padding-left: 2.333px;
 }
 #root .vocab-quiz .kb-row.bottom .kb-key.gray.wide .qi-ok {
-  width: 12.533px;
+  width: 12.667px;
+  height: 8.667px;
   margin-top: -0.767px;
 }
 #root .vocab-quiz .kb-row.bottom .kb-key.space .space-glyph {
   margin-top: -0.5px;
+}
+/* 대문자 자판(표현 퀴즈의 첫 글자): 글자가 소문자 때보다 1.33 아래에 놓인다 (2026-11-29 — 스물여섯 글자 모두 기기 px 4칸 차이였다) */
+#root .vocab-quiz .kb-key.upper:not(.gray):not(.space) {
+  padding: 0 0 0.333px;
 }

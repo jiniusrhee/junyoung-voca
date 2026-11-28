@@ -4,10 +4,18 @@
 #root .expr-quiz {
   --scene-h: 92.667px;
 }
+/* quiz.css 의 다크 규칙(`:root[data-theme='dark'] #root .vocab-quiz .scene-layer`)보다 우선하도록 같은 꼴을 넣는다.
+   빠져 있어서 다크에서는 그림이 79% 로 줄고 12 아래에 있었다(2026-11-29 발견) */
 #root .expr-quiz .scene-layer,
-#root .expr-quiz > .scene-layer.dino-bg {
+#root .expr-quiz > .scene-layer.dino-bg,
+:root[data-theme='dark'] #root .vocab-quiz.expr-quiz .scene-layer {
   bottom: 212px;
   height: 165px;
+}
+
+/* 머리줄은 다른 학습 화면보다 10 위에 있다 (2026-11-29 실측: 뒤로 화살표 y 38.33 ~ 56.33 — 어휘 · 문법 · 리스닝은 48.33 ~ 66.33. 동그라미가 상태 막대 바로 아래에 닿는다) */
+#root .expr-quiz > .quiz-top {
+  top: -10px;
 }
 
 /* ---------- 띠: 카드 폭 전체, 말풍선 그림 + 패턴의 뜻 ---------- */
@@ -21,12 +29,13 @@
   display: flex;
   align-items: center;
   gap: 3.667px;
-  padding: 0.667px 90px 0 11.667px;
-  border-radius: 11px 11px 0 0;
+  padding: 1.333px 90px 0 11.667px;
+  border-radius: 13.333px 13.333px 0 0;
   background: var(--q-tab);
   color: #deead8;
-  font-size: 11px;
-  font-weight: 500;
+  /* 띠 글자는 굵은 33/1080(선언 12.138) — 2026-11-29 다시 잼(글자 높이 10.33, 첫 글자 x 41.67) */
+  font-size: 12.138px;
+  font-weight: 700;
   line-height: 1;
   white-space: nowrap;
   overflow: hidden;
@@ -52,8 +61,18 @@
 }
 
 /* ---------- 카드 ---------- */
+/* 카드의 윗모서리도 둥글다(반지름 13.33) — 그 뒤로 띠의 색이 비친다 (2026-11-29: 카드 윗변 y 179.67, x 16 에서 경계가 y 184.83) */
 #root .expr-quiz .eq-card {
-  border-radius: 0 0 28px 28px;
+  border-radius: 13.333px 13.333px 28px 28px;
+}
+#root .expr-quiz .eq-wrap:has(> .eq-card:not([hidden]))::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 23px;
+  height: 14px;
+  background: var(--q-tab);
 }
 #root .expr-quiz .eq-card .qcard-top.eq-top {
   position: relative;
@@ -62,7 +81,7 @@
   height: 128.667px;
   min-height: 128.667px;
   padding: 0;
-  border-radius: 0;
+  border-radius: 13.333px 13.333px 0 0;
 }
 /* 상대: 캐릭터(왼쪽 13.33, 세로 가운데 68.33) + 말풍선 x 99~331.67 · 위에서 11.67 (232.67 x 105.33, #2f3134 + 테두리 #34383c) */
 #root .expr-quiz .eq-avatar {
@@ -181,6 +200,8 @@
 
 /* 도구줄의 '길이 보기' 그림 */
 #root .expr-quiz .toolbar .tool-btn .qi.eq-len {
+  position: relative;
+  left: -0.333px;
   width: 23.333px;
   height: 18.667px;
   margin: 1.333px 0;

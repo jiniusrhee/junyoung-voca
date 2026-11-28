@@ -124,8 +124,9 @@ export function QBackspace() {
 /** 자판 확인 키의 체크: 11.7 × 8, 획 1.4 */
 export function QOk() {
   return (
-    <svg className="qi qi-ok" viewBox="0 0 11.700 8" width="11.700" height="8" aria-hidden="true">
-      <polyline points="0.700,4.400 4.200,7.300 11,0.700" fill="none" stroke="currentColor" strokeWidth="1.400" strokeLinecap="round" strokeLinejoin="round" />
+    <svg className="qi qi-ok" viewBox="0 0 38 26" width="12.667" height="8.667" aria-hidden="true">
+      {/* 윤곽은 플립 캡처(2026-11-29)에서 땄다 — 기기 px (12.67 x 8.67) */}
+      <path d="M37.38 1.38L36.62 0.38L34.62 0.62L14.12 21.12L13.12 21.12L3.88 11.88L2.88 11.38L1.62 11.62L0.88 12.62L1.12 14.38L12.62 25.88L14.38 25.88L36.88 3.38L37.38 2.38Z" fill="currentColor" />
     </svg>
   );
 }

@@ -81,7 +81,7 @@ export default function Keyboard({ onChar, onBackspace, onSpace, onEnter, onShif
               <button className="kb-key gray kb-blank" onPointerDown={blank} aria-hidden="true" tabIndex={-1} />
             ))}
           {row.split('').map((c) => (
-            <button key={c} className="kb-key" onPointerDown={press(() => onChar(shift ? c.toUpperCase() : c))} {...release} aria-label={c}>
+            <button key={c} className={`kb-key${shift ? ' upper' : ''}`} onPointerDown={press(() => onChar(shift ? c.toUpperCase() : c))} {...release} aria-label={c}>
               {shift ? c.toUpperCase() : c}
             </button>
           ))}
