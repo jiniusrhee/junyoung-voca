@@ -101,6 +101,16 @@ Vite + React + TypeScript, Dexie(IndexedDB), ts-fsrs(복습 스케줄), vite-plu
 - 탭 화면 머리줄의 ☰ · 종은 `components/HeadGlyphs.tsx`(홈 · 학습 통계 · 전체 학습 공용), 통계 타일 그림은 `components/StatsIcons.tsx`, 전체 학습 목록 그림은 `components/allRowArt.ts`(캡처에서 딴 윤곽 · 색).
 - 홈: 머리줄은 스크롤해도 위에 붙어 있다(`.home-head` sticky, 높이 43.67). 모드 탭 기둥의 모양은 `styles/home.css` 의 clip-path(윗변이 비스듬한 직선, 고른 탭은 카드와 한 덩어리), '지금 측정가능' 단추는 잰 지 30일이 지나야 보인다.
 
+## 2026-11-28 기록 옮기기 (수치는 docs/SPEC.md 맨 끝 "2026-11-28" 절)
+
+- 말해보카 계정의 학습 기록은 `public/data/progress.json` 으로 옮긴다. 실제 앱에는 내보내기가 없어서 **화면에서 읽는다**: 그래프를 한 점씩 눌러 말풍선을 OCR(`scrape_chart.py` · `scrape_mode.py` · `scrape_measure.py`), 달력 · 연간 학습 칸은 캡처의 색(`calparse.py` · `heatparse.py` · `heatrecent.py`), 일별 단어는 `scrape_days.py` → `daysclean.py`. 모은 것을 `build_progress.py <rec 폴더> --write` 가 한 파일로 만든다(합계 · 단계가 맞는지 스스로 맞대어 보고 어긋나면 알린다). 그 뒤 `npm run content:manifest`.
+- 정확한 것: 최근 91일의 하루 문제 수 · 모드별 내용, 최근 30일의 하루 학습 시간, 모드별 누적(트로피 · 문제 · 시간), 연속 학습 달력의 표시, 측정 기록 27건. 그 앞의 하루 값은 주(1년) · 2주(전체) 합계와 연간 학습 단계에 맞춘 **추정값**이다(합계와 단계는 그대로 맞는다).
+- 앱 쪽: `lib/imported.ts` 의 `applyImportedDays` 가 날짜별 기록을 `db.daily` 에 넣는다. 한 줄 = 이 앱에서 푼 몫 + 옮겨온 몫이고, 옮겨온 몫은 `row.imp` 에 따로 적어 둔다 → 다시 들여오면 그 몫만 바뀐다. 이 앱의 몫만 필요하면 `localTotal(row)`.
+  연속 학습 수는 옮겨온 구간(`imp.streak`)으로 센다(달력 표시는 476칸인데 그 앱의 수는 475라서 하루 기록으로 세면 안 된다). 모드별 누적은 `imp.stats − 하루 기록으로 옮긴 몫` 을 더해 그 앱의 수와 맞춘다(`Stats.tsx` 의 `StudyModes`).
+- 실제 앱에서 새로 알아낸 규칙(모두 `lib/stats.ts`): 연간 학습 칸의 단계 = 그 페이지에서 학습한 날을 문제 수 순으로 세워 넷으로 나눈 것(`heatLevels`, 수가 같으면 늦은 날이 아래), 학습량 그래프는 문법 · 표현에서 한 번에 맞힌 문제만 센다(`dayAmount`), 정답률 = 복습 정답 / 복습(`accParts`, `rvCorrect`), 달력의 별 금화 = 두 모드 이상 목표 달성(`stampOf`), 하루 평균은 학습한 날로 나눈다, '년' = 53주 · '전체' = 2주씩(`periodKeys`).
+- 디버그 앱에 다시 넣어 보기: `oev "$(cat scripts/devtools/reimport.js)"`. 스크롤되는 화면을 실제 캡처에 맞춰 찍을 때는 `vshift.py`(세로 어긋남) → `scrollBy`.
+- 아직 실제와 다른 곳: 연속 학습 화면의 생김새(금화 크기 · 머리 부분 배치), 어휘력 탭(실제 앱은 '나의 어휘력' 금빛 카드 + 레벨별 · 숙련도별 그래프로 바뀌었다), '지금 측정가능' 규칙(실제: "새로운 어휘 N개 더 학습 후 측정 가능").
+
 ## 비교·캡처 도구
 
 `scripts/devtools/`(README 참고): 플립·에뮬레이터 캡처(cap.py), OCR 탭(tw.py), 말해보카 자판 입력(kb.py), 녹화·키프레임(rec.sh·kf.py·clip.py), WebView 조작(remote.mjs·drive.mjs), APK 없이 개발 서버 + 헤드리스 Chrome 캡처(shot.mjs). 실제 앱 캡처·영상은 `ref/flip/`(git 제외).

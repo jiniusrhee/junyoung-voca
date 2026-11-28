@@ -17,7 +17,7 @@ import { getTalkProgress } from '../lib/talk';
 import { isNativeApp, nativeNotifyRequest } from '../lib/nativeNotify';
 import { getImported, importedRange, inRange, type DayRange } from '../lib/imported';
 import { STREAK_GOALS } from './Streak';
-import { comprehension, computeStreak, dayTime, dayTotal, displayVocab, getRepairedDays, goalMet, reviewAccuracy, studied, vocabDateText, percentileOf, latestMeasure, daySolved } from '../lib/stats';
+import { comprehension, computeStreak, dayTime, dayTotal, displayVocab, getRepairedDays, goalMet, reviewAccuracy, stampOf, studied, vocabDateText, percentileOf, latestMeasure, daySolved } from '../lib/stats';
 import { WEEKDAYS_KO, dayOfWeek, formatClock, shiftDate, studyDateOf } from '../lib/time';
 import type { ImportedProgress, DailyRow, StudyMode } from '../types';
 
@@ -167,7 +167,17 @@ export default function Home() {
         </button>
       </header>
 
-      <StreakCard today={today} byDate={byDate} goal={settings.dailyGoal} streak={streak ?? 0} range={importedRange(imp)} target={settings.streakGoal} repaired={repaired} />
+      <StreakCard
+        today={today}
+        byDate={byDate}
+        goal={settings.dailyGoal}
+        goals={{ vocab: settings.dailyGoal, grammar: settings.grammarGoal, expr: settings.exprGoal, talk: settings.talkGoal, listening: settings.listeningGoal }}
+        marks={imp?.marks}
+        streak={streak ?? 0}
+        range={importedRange(imp)}
+        target={settings.streakGoal}
+        repaired={repaired}
+      />
 
       <section className="main-card">
         <div className="main-body">
@@ -359,7 +369,27 @@ export default function Home() {
   );
 }
 
-function StreakCard({ today, byDate, goal, streak, range, target: manual, repaired }: { today: string; byDate: Map<string, DailyRow>; goal: number; streak: number; range: DayRange | null; target?: number; repaired?: Set<string> }) {
+function StreakCard({
+  today,
+  byDate,
+  goal,
+  goals,
+  marks,
+  streak,
+  range,
+  target: manual,
+  repaired,
+}: {
+  today: string;
+  byDate: Map<string, DailyRow>;
+  goal: number;
+  goals: Partial<Record<StudyMode, number>>;
+  marks?: Record<string, 'T' | 'S' | 'R'>;
+  streak: number;
+  range: DayRange | null;
+  target?: number;
+  repaired?: Set<string>;
+}) {
   // 말해보카(플립 360px 폭 실측): 지난 5일 + 오늘 + 내일 = 7칸 (오늘 아래 ▲, 목표 달성 🏆, 학습만 한 날 ★, 안 한 날·미래는 요일 글자)
   const week = Array.from({ length: 7 }, (_, i) => shiftDate(today, i - 5));
   const did = (d: string) => studied(byDate.get(d)) || inRange(range, d) || !!repaired?.has(d);
@@ -393,7 +423,7 @@ function StreakCard({ today, byDate, goal, streak, range, target: manual, repair
               .join(' ');
             return (
               <span key={d} className={cls}>
-                {goalMet(row, goal) || (!row && inRange(range, d)) ? (
+                {(goalMet(row, goal) || (!row && inRange(range, d)) || (did(d) && !!marks?.[d] && marks[d] !== 'R')) && stampOf(row, marks?.[d], goals) === 'gold' ? (
                   <span className="stamp gold">
                     <HCoin />
                   </span>

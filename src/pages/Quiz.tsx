@@ -423,7 +423,7 @@ export default function Quiz({ mode }: { mode: 'study' | 'test' }) {
             sentenceIdx: l.q.sentenceIdx,
             wrongs: l.wrongs,
           });
-          const d = (await db.daily.get(date)) ?? { date, total: 0, newWords: 0, reviews: 0, correct: 0, timeMs: 0 };
+          const d = (await db.daily.get(date)) ?? { date, total: 0, newWords: 0, reviews: 0, correct: 0, timeMs: 0, rvCorrect: 0 };
           if (d.solved == null) d.solved = d.total;
           const before = d.solved;
           d.total += 1;
@@ -433,6 +433,8 @@ export default function Quiz({ mode }: { mode: 'study' | 'test' }) {
           else d.reviews += 1;
           if (known) d.knownNew = (d.knownNew ?? 0) + 1;
           if (clean) d.correct += 1;
+          // 정답률은 복습 문제로만 낸다(말해보카). 이 수를 세기 전의 줄은 그대로 둔다
+          if (clean && !l.q.isNew && d.rvCorrect != null) d.rvCorrect += 1;
           d.timeMs += Math.min(outcome.elapsedMs, 5 * 60_000);
           d.goal = s.dailyGoal;
           await db.daily.put(d);

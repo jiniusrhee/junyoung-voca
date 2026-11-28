@@ -1,5 +1,5 @@
 import { db } from '../db';
-import type { ImportedProgress, Settings } from '../types';
+import type { DailyRow, ImportedProgress, ModeDay, Settings, StudyMode } from '../types';
 import { knownCardRow } from './scheduler';
 import { saveSettings } from './settings';
 import { shiftDate, studyDateOf } from './time';
@@ -28,6 +28,114 @@ export function inRange(r: DayRange | null | undefined, date: string): boolean {
 
 const norm = (s: string) => s.toLowerCase().replace(/[^a-z' -]/g, '').trim();
 
+type Part = Omit<DailyRow, 'imp'>;
+const DAY_MODES: StudyMode[] = ['grammar', 'expr', 'talk', 'listening'];
+/** 모드별 문제당 평균 시간(초) — 하루 학습 시간을 모드에 나눌 때의 비중 (말해보카 누적 시간 / 누적 문제) */
+const SEC_PER_Q: Record<string, number> = { vocab: 21.7, grammar: 24.7, expr: 16.2, talk: 307, listening: 39.8 };
+
+/** 들여온 하루 기록 한 줄 → 이 앱의 하루 기록 꼴 */
+export function importedDayPart(p: ImportedProgress, date: string): Part | null {
+  const a = p.days?.[date];
+  if (!a) return null;
+  const [sec, vq, vNew, vKnown, vRev, vRc] = a;
+  const det = p.dayDetail?.[date];
+  const modeQ = DAY_MODES.map((_, i) => a[6 + i] ?? 0);
+  // 하루 학습 시간은 모드별 (문제 수 x 문제당 평균 시간) 비율로 나눈다
+  const weights = [vq * SEC_PER_Q.vocab, ...DAY_MODES.map((m, i) => (det?.[m]?.[0] ?? modeQ[i]) * SEC_PER_Q[m])];
+  const wsum = weights.reduce((s, w) => s + w, 0) || 1;
+  const ms = weights.map((w) => Math.round((sec * 1000 * w) / wsum));
+  const part: Part = { date, total: vq, newWords: vNew + vKnown, knownNew: vKnown, reviews: vRev, correct: vNew + vKnown + vRc, rvCorrect: vRc, timeMs: ms[0], solved: vq, goal: p.goal ?? 20 };
+  const byMode: Partial<Record<StudyMode, ModeDay>> = {};
+  DAY_MODES.forEach((m, i) => {
+    const d = det?.[m];
+    const solved = d ? d[4] : modeQ[i];
+    const total = d ? d[0] : modeQ[i];
+    if (!total) return;
+    const fresh = m === 'talk' || m === 'listening' ? total : Math.round(total * 0.3);
+    byMode[m] = d
+      ? { total, solved, newItems: d[1], reviews: d[2], correct: Math.min(total, solved), rvCorrect: d[3], timeMs: ms[i + 1] }
+      : { total, solved, newItems: fresh, reviews: total - fresh, correct: total, timeMs: ms[i + 1] };
+  });
+  if (Object.keys(byMode).length) part.byMode = byMode;
+  return part;
+}
+
+const NUMS = ['total', 'newWords', 'reviews', 'correct', 'timeMs'] as const;
+const OPT = ['knownNew', 'solved', 'rvCorrect'] as const;
+const MNUMS = ['total', 'newItems', 'reviews', 'correct', 'timeMs'] as const;
+const MOPT = ['solved', 'rvCorrect'] as const;
+
+/** 하루 기록에 몫을 더하거나(sign 1) 뺀다(sign -1). 빼서 0 아래로 내려가지는 않는다 */
+export function addPart(row: Part, part: Part, sign: 1 | -1): Part {
+  const out: Part = { ...row };
+  for (const k of NUMS) out[k] = Math.max(0, row[k] + sign * part[k]);
+  for (const k of OPT) {
+    if (row[k] == null && part[k] == null) continue;
+    // solved 가 없는 옛 줄은 total 이 곧 solved 다
+    const base = row[k] ?? (k === 'solved' ? row.total : 0);
+    const add = part[k] ?? (k === 'solved' ? part.total : 0);
+    out[k] = Math.max(0, base + sign * add);
+  }
+  const modes = new Set([...Object.keys(row.byMode ?? {}), ...Object.keys(part.byMode ?? {})]) as Set<StudyMode>;
+  if (modes.size) {
+    const byMode: Partial<Record<StudyMode, ModeDay>> = {};
+    for (const m of modes) {
+      const a = row.byMode?.[m];
+      const b = part.byMode?.[m];
+      if (!b) {
+        if (a) byMode[m] = a;
+        continue;
+      }
+      const o: ModeDay = { total: 0, newItems: 0, reviews: 0, correct: 0, timeMs: 0, ...(a ?? {}) };
+      for (const k of MNUMS) o[k] = Math.max(0, (a?.[k] ?? 0) + sign * b[k]);
+      for (const k of MOPT) {
+        if (a?.[k] == null && b[k] == null) continue;
+        const base = a?.[k] ?? (k === 'solved' ? (a?.total ?? 0) : 0);
+        const add = b[k] ?? (k === 'solved' ? b.total : 0);
+        o[k] = Math.max(0, base + sign * add);
+      }
+      if (o.total > 0 || sign === 1) byMode[m] = o;
+    }
+    if (Object.keys(byMode).length) out.byMode = byMode;
+    else delete out.byMode;
+  }
+  if (sign === 1 && part.goal != null && row.goal == null) out.goal = part.goal;
+  return out;
+}
+
+const emptyPart = (date: string): Part => ({ date, total: 0, newWords: 0, reviews: 0, correct: 0, timeMs: 0 });
+
+/**
+ * 들여온 날짜별 기록을 하루 기록(db.daily)에 넣는다.
+ * 이 앱에서 푼 몫은 그대로 두고 옮겨온 몫(imp)만 새것으로 바꾼다 — 여러 번 들여와도 두 번 더해지지 않는다.
+ */
+export async function applyImportedDays(p: ImportedProgress): Promise<number> {
+  const days = p.days ?? {};
+  const rows = await db.daily.toArray();
+  const byDate = new Map(rows.map((r) => [r.date, r]));
+  const dates = new Set([...Object.keys(days), ...rows.filter((r) => r.imp).map((r) => r.date)]);
+  const put: DailyRow[] = [];
+  const del: string[] = [];
+  for (const date of dates) {
+    const cur = byDate.get(date);
+    const { imp: oldImp, ...curPart } = cur ?? { ...emptyPart(date), imp: undefined };
+    const local = oldImp ? addPart(curPart, oldImp, -1) : curPart;
+    const part = importedDayPart(p, date);
+    if (!part) {
+      // 더는 들여온 기록에 없는 날: 이 앱의 몫만 남긴다
+      if (local.total > 0 || Object.keys(local.byMode ?? {}).length) put.push(local);
+      else del.push(date);
+      continue;
+    }
+    put.push({ ...addPart(local, part, 1), imp: part });
+  }
+  await db.transaction('rw', db.daily, async () => {
+    if (del.length) await db.daily.bulkDelete(del);
+    if (put.length) await db.daily.bulkPut(put);
+  });
+  return put.length;
+}
+
 /** 들여온 '학습한 단어' 중 이 앱에 있는 단어를 아는 단어 카드로 만든다 (이미 카드가 있으면 건드리지 않음) */
 export async function applyImportedKnown(p?: ImportedProgress | null): Promise<number> {
   const data = p ?? (await getImported());
@@ -43,9 +151,10 @@ export async function applyImportedKnown(p?: ImportedProgress | null): Promise<n
 
 /** 새 progress.json 을 받았을 때 한 번 적용: 레벨, 아는 단어 */
 export async function applyImported(data: ImportedProgress, now: Date = new Date()): Promise<void> {
-  // 처음 들여올 때 기록일(asOf)이 어제보다 이전이면, 그 사이에도 말해보카에서 매일 공부한 것으로 보고 연속 학습을 어제까지 이어 준다
-  // (앱을 처음 여는 날까지 기록이 끊기지 않게). 두 번째 이후 갱신에서는 손대지 않는다.
-  const first = (await db.kv.get(KEY)) == null;
+  // 새 기록을 처음 받을 때 기록일(asOf)이 어제보다 이전이면, 그 사이에도 말해보카에서 매일 공부한 것으로 보고 연속 학습을 어제까지 이어 준다
+  // (앱을 여는 날까지 기록이 끊기지 않게). 같은 기록을 다시 적용할 때는 손대지 않는다.
+  const prev = (await db.kv.get(KEY))?.value as ImportedProgress | undefined;
+  const first = prev == null || prev.asOf < data.asOf;
   if (first && data.streak && data.streak.days > 0) {
     const yesterday = shiftDate(studyDateOf(now), -1);
     if (data.streak.asOf < yesterday) {
@@ -64,5 +173,14 @@ export async function applyImported(data: ImportedProgress, now: Date = new Date
   }
   if (Object.keys(patch).length) await saveSettings(patch);
   if (data.repairPens != null && (await db.kv.get('repairPens')) == null) await db.kv.put({ key: 'repairPens', value: data.repairPens });
+  // 복구펜으로 채운 날
+  const fixed = Object.entries(data.marks ?? {})
+    .filter(([, v]) => v === 'R')
+    .map(([d]) => d);
+  if (fixed.length) {
+    const have = ((await db.kv.get('repairedDays'))?.value as string[] | undefined) ?? [];
+    await db.kv.put({ key: 'repairedDays', value: [...new Set([...have, ...fixed])] });
+  }
+  await applyImportedDays(data);
   await applyImportedKnown(data);
 }

@@ -111,6 +111,8 @@ export interface ModeDay {
   newItems: number;
   reviews: number;
   correct: number;
+  /** 복습 문제 가운데 맞힌 수 (정답률 = rvCorrect / reviews). 없으면 correct / total */
+  rvCorrect?: number;
   timeMs: number;
 }
 
@@ -257,8 +259,15 @@ export interface DailyRow {
   solved?: number;
   /** 그날의 하루 목표 (트로피 판정용) */
   goal?: number;
+  /** 복습 문제 가운데 맞힌 수 (말해보카의 정답률 = 복습 정답 / 복습). 없으면 correct / total 로 본다 */
+  rvCorrect?: number;
   /** 어휘 외 모드별 기록 */
   byMode?: Partial<Record<StudyMode, ModeDay>>;
+  /**
+   * 말해보카에서 옮겨온 몫. 위의 값들에 이미 더해져 있다(이 앱에서 푼 것 = 전체 − imp).
+   * 다시 들여올 때 이 몫만 새것으로 바꾼다.
+   */
+  imp?: Omit<DailyRow, 'imp'>;
 }
 
 export interface PackRow {
@@ -352,13 +361,30 @@ export interface ImportedProgress {
   percentile?: number;
   /** 어휘 이해도 (0~1) */
   comprehension?: number;
-  vocabHistory?: { date: string; vocab: number; level?: number }[];
+  /** 어휘력 측정 기록. pct = 상위 N%, grade = 등급(B2+ 등) */
+  vocabHistory?: { date: string; vocab: number; level?: number; pct?: number; grade?: string }[];
   learnedCount?: number;
   /** 보유한 복구펜 */
   repairPens?: number;
   learnedWords?: string[];
   /** 날짜별(YYYY-MM-DD) 학습한 단어 */
   learnedDays?: Record<string, string[]>;
+  /** 학습별 탭의 누적(기록을 읽은 날까지). days 로 옮긴 몫이 여기 들어 있다 */
   stats?: Partial<Record<StudyMode, { trophies?: number; questions?: number; timeMs?: number }>>;
+  /** 등급(B2+ 등) */
+  grade?: string;
+  /** 총 학습 단어의 숙련도별 수 */
+  mastery?: { master: number; solid: number; weak: number; relearn: number };
+  /** 그 기록의 어휘 하루 목표 */
+  goal?: number;
+  /**
+   * 날짜별 기록: [학습 시간(초), 어휘 문제, 새로 배운, 이미 아는, 복습, 복습 정답, 문법, 표현, 실전 회화, 리스닝].
+   * 모드 칸은 학습량 그래프가 세는 수(문법 · 표현은 한 번에 맞힌 문제).
+   */
+  days?: Record<string, number[]>;
+  /** 모드별 내용을 정확히 아는 날: [전체, 새로 배운, 복습, 복습 정답, 한 번에 맞힌 수] */
+  dayDetail?: Record<string, Partial<Record<StudyMode, number[]>>>;
+  /** 연속 학습 달력의 표시: T 금화(한 모드 목표 달성) · S 별 금화(두 모드 이상) · R 복구펜으로 채운 날 */
+  marks?: Record<string, 'T' | 'S' | 'R'>;
   notes?: string[];
 }

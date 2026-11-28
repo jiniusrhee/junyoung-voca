@@ -365,9 +365,10 @@
   margin-right: 0.33px;
   color: var(--muted);
 }
+/* 플립 실측 2026-11-28: 세모 5.33 x 8.67 (왼쪽 256.33, 오른쪽 311.67), 넘길 수 있는 쪽 #50575d · 없는 쪽 #313539, 글자 34/1080 */
 .screen.stats .heat-pager b {
-  margin: 0 13.2px 0 12.4px;
-  font-size: 13px;
+  margin: 0 15.2px 0 15.6px;
+  font-size: 12.506px;
   line-height: 20px;
   font-weight: 700;
   color: var(--text);
@@ -376,37 +377,47 @@
   display: block;
 }
 :root[data-theme='dark'] .screen.stats .heat-pager {
-  color: #52585f;
+  color: #50575d;
+}
+:root[data-theme='dark'] .screen.stats .heat-pager button.off {
+  opacity: 1;
+  color: #313539;
 }
 :root[data-theme='dark'] .screen.stats .heat-pager b {
   color: #d6d7d6;
 }
+/* 범례 (플립 실측 2026-11-28): 점 다섯(0~4단계) 지름 6, 간격 11.33, 첫 점 69.5 · More 127 */
 .screen.stats .heat-legend {
   display: flex;
   align-items: center;
-  gap: 4.67px;
+  gap: 0;
   margin: 8.52px 0 0;
-  font-size: 12.3px;
+  font-size: 11.77px; /* 32/1080 */
+  letter-spacing: -0.08px;
   line-height: 16px;
   color: var(--sub);
 }
 .screen.stats .heat-legend .less {
-  margin-right: -1.67px; /* 폰 글꼴의 Less 가 실제 앱보다 4.5px 넓어 점 위치를 절반쯤 당긴다 */
+  width: 26.5px;
 }
 .screen.stats .heat-legend .more {
-  margin-left: -0.3px;
+  margin-left: 0.33px;
+  color: inherit; /* styles.css 의 옛 .more 규칙이 색을 바꾼다 */
 }
-.screen.stats .heat-legend i {
-  width: 6.67px;
-  height: 6.67px;
+.screen.stats .heat-legend i.hc {
+  width: 6px;
+  height: 6px;
+  margin: 0 5.333px 0 0;
   border-radius: 50%;
+  transform: none;
 }
 :root[data-theme='dark'] .screen.stats .heat-legend {
   color: #939294;
 }
 .screen.stats .heat-block {
   display: grid;
-  grid-template-columns: 24.73px 250.33px;
+  /* 플립 실측 2026-11-28: 27열(첫 열은 모자랄 수 있다), 열 간격 9.667 */
+  grid-template-columns: 15.06px 260px;
   grid-template-rows: 12px 66.67px;
   row-gap: 4.49px;
   margin: 9.1px 0 0 -2.4px;
@@ -428,7 +439,7 @@
   grid-column: 2;
   grid-row: 1;
   display: grid;
-  grid-template-columns: repeat(26, 8.67px);
+  grid-template-columns: repeat(27, 8.67px);
   column-gap: 1px;
   font-size: 9.1px;
   line-height: 12px;
@@ -446,7 +457,7 @@
   grid-column: 2;
   grid-row: 2;
   display: grid;
-  grid-template-columns: repeat(26, 8.67px);
+  grid-template-columns: repeat(27, 8.67px);
   column-gap: 1px;
 }
 .screen.stats .heat-col {
@@ -454,12 +465,32 @@
   grid-template-rows: repeat(7, 8.67px);
   row-gap: 1px;
 }
+/* 칸: 7.82 x 7.82, 모서리 2.73 (플립 실측 2026-11-28) — 9.667 간격의 자리 한가운데.
+   크기를 그대로 주면 기기 픽셀에 맞춰 24 x 23 으로 잘리므로, 8px 로 그리고 줄여서 가장자리가 실제 앱처럼 번지게 한다. */
 .screen.stats .hc {
   display: block;
-  width: 8.67px;
-  height: 8.67px;
+  width: 8px;
+  height: 8px;
+  margin: 0.5px 0 0 0.333px;
   aspect-ratio: auto;
-  border-radius: 3.5px;
+  border-radius: 2.8px;
+  transform: scale(0.9775);
+}
+.screen.stats .heat-pager button {
+  position: relative;
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+}
+.screen.stats .heat-pager button::before {
+  content: '';
+  position: absolute;
+  inset: -12px -10px;
+}
+.screen.stats .heat-pager button.off {
+  opacity: 0.45;
 }
 .screen.stats .hc.lx {
   background: transparent;
@@ -542,16 +573,23 @@
   background: #242629;
   color: #a1a2a4;
 }
+/* 글자 크기 (플립 실측 2026-11-28, 폭으로 확인): 제목 40/1080, 설명 32/1080 */
 .screen.stats .tc-title {
   display: block;
   margin-top: 12.9px;
-  font-size: 15.2px;
+  font-size: 14.713px;
   line-height: 20px;
   font-weight: 700;
 }
+.screen.stats .timechart .tc-title {
+  margin-top: 13.23px;
+}
+.screen.stats .timechart .tc-range {
+  margin-top: 6.77px;
+}
 .screen.stats .tc-desc {
-  margin: 4.77px 0 0;
-  font-size: 13px;
+  margin: 5.27px 0 0;
+  font-size: 11.77px;
   line-height: 18px;
   color: var(--text);
 }
@@ -566,7 +604,7 @@
   display: block;
   width: 100%;
   height: 99px;
-  margin-top: 11.33px;
+  margin-top: 11.17px;
   border: none;
   border-radius: 0;
 }
@@ -581,7 +619,7 @@
 .screen.stats .tc-line {
   fill: none;
   stroke: #a08cf7;
-  stroke-width: 2;
+  stroke-width: 1.667;
   stroke-linejoin: round;
   stroke-linecap: round;
   vector-effect: non-scaling-stroke;
@@ -605,7 +643,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0 13.67px;
-  margin: 8px 0 0;
+  margin: 7.5px 0 0;
   padding: 0;
   list-style: none;
   font-size: 11.9px;
@@ -615,12 +653,15 @@
 .screen.stats .am-legend li {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 5.67px;
   white-space: nowrap;
 }
+/* 점: 지름 5.33 (플립 실측 2026-11-28) */
 .screen.stats .am-legend i {
-  width: 6.67px;
-  height: 6.67px;
+  position: relative;
+  top: -0.33px;
+  width: 5.333px;
+  height: 5.333px;
   border-radius: 50%;
 }
 :root[data-theme='dark'] .screen.stats .am-legend {
@@ -634,7 +675,8 @@
   margin-top: 9px;
 }
 .screen.stats .am-bars.many {
-  gap: 3px;
+  gap: 0;
+  justify-content: space-between;
 }
 .screen.stats .am-col {
   display: flex;
@@ -644,15 +686,24 @@
   min-width: 0;
   height: 100%;
 }
+.screen.stats .am-bars.many .am-col {
+  flex: 0 0 var(--bw);
+}
+/* 막대: 모드마다 따로 둥근 토막 — 위에서부터 어휘 · 문법 · 표현 · 회화 · 리스닝 (플립 실측 2026-11-28) */
 .screen.stats .am-bar {
   display: flex;
-  flex-direction: column-reverse;
-  border-radius: 4px;
-  overflow: hidden;
+  flex-direction: column;
 }
 .screen.stats .am-bar span {
   display: block;
-  min-height: 0;
+  border-radius: var(--br, 1.667px);
+}
+.screen.stats .am-bar.zero {
+  border-radius: 99px;
+  background: #e4e5e8;
+}
+:root[data-theme='dark'] .screen.stats .am-bar.zero {
+  background: #36383b;
 }
 .screen.stats .am-x {
   display: flex;

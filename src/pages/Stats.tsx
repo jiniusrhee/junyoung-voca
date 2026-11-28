@@ -10,7 +10,7 @@ import { getSettings, useSettings } from '../lib/settings';
 import { useCachedQuery, useKeptQuery } from '../lib/liveCache';
 import { useStatusBarColor } from '../lib/statusBar';
 import { getImported } from '../lib/imported';
-import { comprehension, dayTime, dayTotal, displayVocab, goalMet, reviewAccuracy, vocabDateText, percentileOf, latestMeasure } from '../lib/stats';
+import { accParts, comprehension, dayAmount, dayTime, dayTotal, displayVocab, goalMet, heatLevels, reviewAccuracy, vocabDateText, percentileOf, latestMeasure } from '../lib/stats';
 import { WEEKDAYS_KO, dayOfWeek, formatClock, shiftDate, studyDateOf } from '../lib/time';
 import type { DailyRow, ImportedProgress, StudyMode, ReviewRow } from '../types';
 
@@ -189,14 +189,32 @@ function PeriodTab({ byDate, daily, today, acc }: { byDate: Map<string, DailyRow
 }
 
 function Heatmap({ byDate, today }: { byDate: Map<string, DailyRow>; today: string }) {
-  // 최근 52주를 26주씩 두 블록으로. 말해보카처럼 각 열은 월요일에서 시작해 일요일로 끝난다
-  const end = shiftDate(today, (7 - dayOfWeek(today)) % 7);
-  const start = shiftDate(end, -(52 * 7) + 1);
-  const max = Math.max(1, ...[...byDate.values()].map((d) => dayTotal(d)));
-  const level = (n: number) => (n <= 0 ? 0 : n < max * 0.25 ? 1 : n < max * 0.5 ? 2 : n < max * 0.75 ? 3 : 4);
-  const blocks = [0, 1].map((b) =>
-    Array.from({ length: 26 }, (_, w) => Array.from({ length: 7 }, (_, d) => shiftDate(start, (b * 26 + w) * 7 + d))),
-  );
+  // 말해보카(2026-11-28 실측): '최근' = 오늘까지 365일, ◀ 로 넘기면 해마다(1월 1일 ~ 12월 31일, 남은 날은 빈 칸).
+  // 열은 월요일에서 시작해 일요일로 끝나고(첫 열 · 끝 열은 모자랄 수 있다), 앞의 27열과 나머지로 두 블록.
+  // 단계는 그 페이지에서 학습한 날을 문제 수 순으로 세워 넷으로 나눈 것(heatLevels).
+  const [page, setPage] = useState<number | 'recent'>('recent');
+  const thisYear = Number(today.slice(0, 4));
+  const firstYear = Math.min(thisYear, Number(([...byDate.keys()].sort()[0] ?? today).slice(0, 4)));
+  const pages: (number | 'recent')[] = ['recent', ...Array.from({ length: thisYear - firstYear + 1 }, (_, i) => thisYear - i)];
+  const idx = pages.indexOf(page);
+  const from = page === 'recent' ? shiftDate(today, -364) : `${page}-01-01`;
+  const to = page === 'recent' ? today : `${page}-12-31`;
+  const amounts = new Map<string, number>();
+  for (let d = from; d <= to && d <= today; d = shiftDate(d, 1)) {
+    const n = dayAmount(byDate.get(d));
+    if (n > 0) amounts.set(d, n);
+  }
+  const lv = heatLevels(amounts);
+  const cols: (string | null)[][] = [];
+  for (let c = shiftDate(from, -((dayOfWeek(from) + 6) % 7)); c <= to; c = shiftDate(c, 7)) {
+    cols.push(
+      Array.from({ length: 7 }, (_, r) => {
+        const d = shiftDate(c, r);
+        return d >= from && d <= to ? d : null;
+      }),
+    );
+  }
+  const blocks = [cols.slice(0, 27), cols.slice(27)];
   const MONTHS = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
   const DAYS = ['월', '화', '수', '목', '금', '토', '일'];
   return (
@@ -204,21 +222,26 @@ function Heatmap({ byDate, today }: { byDate: Map<string, DailyRow>; today: stri
       <div className="heat-head">
         <b>연간 학습</b>
         <span className="heat-pager">
-          <svg className="st-tri" width="6" height="9.33" viewBox="0 0 6 9.33" aria-hidden="true">
-            <path d="M6 0v9.33L0 4.67z" fill="currentColor" />
-          </svg>
-          <b>최근</b>
-          <svg className="st-tri" width="6" height="9.33" viewBox="0 0 6 9.33" aria-hidden="true">
-            <path d="M0 0v9.33l6-4.66z" fill="currentColor" />
-          </svg>
+          <button className={idx < pages.length - 1 ? '' : 'off'} onClick={() => idx < pages.length - 1 && setPage(pages[idx + 1])} aria-label="이전 해">
+            <svg className="st-tri" width="5.33" height="8.67" viewBox="0 0 6 9.33" aria-hidden="true">
+              <path d="M6 0v9.33L0 4.67z" fill="currentColor" />
+            </svg>
+          </button>
+          <b lang={page === 'recent' ? undefined : 'en'}>{page === 'recent' ? '최근' : page}</b>
+          <button className={idx > 0 ? '' : 'off'} onClick={() => idx > 0 && setPage(pages[idx - 1])} aria-label="다음 해">
+            <svg className="st-tri" width="5.33" height="8.67" viewBox="0 0 6 9.33" aria-hidden="true">
+              <path d="M0 0v9.33l6-4.66z" fill="currentColor" />
+            </svg>
+          </button>
         </span>
       </div>
       <div className="heat-legend">
         <span className="less">Less</span>
-        <i className="h1" />
-        <i className="h2" />
-        <i className="h3" />
-        <i className="h4" />
+        <i className="hc l0" />
+        <i className="hc l1" />
+        <i className="hc l2" />
+        <i className="hc l3" />
+        <i className="hc l4" />
         <span className="more">More</span>
       </div>
       {blocks.map((weeks, bi) => (
@@ -230,15 +253,15 @@ function Heatmap({ byDate, today }: { byDate: Map<string, DailyRow>; today: stri
           </div>
           <div className="heat-months">
             {weeks.map((wk, i) => {
-              const first = wk.find((d) => d.endsWith('-01') || (i === 0 && d === wk[0]));
-              return <span key={i}>{first && first.endsWith('-01') ? MONTHS[Number(first.slice(5, 7)) - 1] : ''}</span>;
+              const first = wk.find((d) => d?.endsWith('-01'));
+              return <span key={i}>{first ? MONTHS[Number(first.slice(5, 7)) - 1] : ''}</span>;
             })}
           </div>
           <div className="heat-grid">
             {weeks.map((wk, i) => (
               <div key={i} className="heat-col">
-                {wk.map((d) => (
-                  <i key={d} className={`hc l${d > today ? 'x' : level(dayTotal(byDate.get(d)))}`} title={d} />
+                {wk.map((d, r) => (
+                  <i key={r} className={`hc l${d ? (lv.get(d) ?? 0) : 'x'}`} />
                 ))}
               </div>
             ))}
@@ -266,23 +289,21 @@ function periodKeys(range: Range, today: string, byDate: Map<string, DailyRow>):
       return { label: d, dates: [d] };
     });
   }
-  const months = new Map<string, string[]>();
-  for (const d of byDate.keys()) months.set(d.slice(0, 7), [...(months.get(d.slice(0, 7)) ?? []), d]);
-  const want = range === 'year' ? 12 : Math.max(months.size, 1);
-  const list: string[] = [];
-  let [y, m] = today.slice(0, 7).split('-').map(Number);
-  for (let i = 0; i < want; i++) {
-    list.unshift(`${y}-${String(m).padStart(2, '0')}`);
-    m -= 1;
-    if (m === 0) {
-      m = 12;
-      y -= 1;
-    }
+  // 말해보카(2026-11-28 말풍선 실측): '년' = 이번 주까지 53주(월~일, 첫 주 2025.11.24), '전체' = 처음 학습한 때까지 2주씩(끝 묶음은 지난주 + 이번 주, 첫 묶음 2023.11.20 ~ 12.03).
+  // 전체가 늘 2주씩인지는 이 계정(3년, 79묶음) 하나로만 봤다.
+  const monday = shiftDate(today, -((dayOfWeek(today) + 6) % 7));
+  const run = (start: string, n: number) => ({ label: start, dates: Array.from({ length: n }, (_, k) => shiftDate(start, k)) });
+  if (range === 'year') return Array.from({ length: 53 }, (_, i) => run(shiftDate(monday, (i - 52) * 7), 7));
+  const first = [...byDate.keys()].sort()[0] ?? today;
+  const out: { label: string; dates: string[] }[] = [];
+  for (let s = shiftDate(monday, -7); out.length < 400; s = shiftDate(s, -14)) {
+    out.unshift(run(s, 14));
+    if (s <= first) break;
   }
-  return list.map((k) => ({ label: k, dates: months.get(k) ?? [] }));
+  return out;
 }
 
-const RANGE_UNIT: Record<Range, string> = { week: '최근 한 주, 하루', month: '최근 한 달, 하루', year: '한 달', all: '한 달' };
+const RANGE_UNIT: Record<Range, string> = { week: '최근 한 주, 하루', month: '최근 한 달, 하루', year: '최근 일 년, 하루', all: '지금까지, 하루' };
 
 function RangeSeg({ value, onChange }: { value: Range; onChange: (r: Range) => void }) {
   return (
@@ -298,8 +319,11 @@ function RangeSeg({ value, onChange }: { value: Range; onChange: (r: Range) => v
 
 function TimeChart({ byDate, today }: { byDate: Map<string, DailyRow>; today: string }) {
   const [range, setRange] = useState<Range>('week');
-  const points = periodKeys(range, today, byDate).map((p) => ({ label: p.label, ms: p.dates.reduce((s, d) => s + dayTime(byDate.get(d)), 0) }));
-  const avg = points.reduce((s, p) => s + p.ms, 0) / Math.max(1, points.length);
+  const keys = periodKeys(range, today, byDate);
+  const points = keys.map((p) => ({ label: p.label, ms: p.dates.reduce((s, d) => s + dayTime(byDate.get(d)), 0) }));
+  // 하루 평균은 학습한 날로 나눈다 (말해보카 2026-11-28: 한 주 43분 44초 · 학습한 날 6일 → 7분 17초, 한 달 613문제 · 29일 → 21개)
+  const active = keys.reduce((s, p) => s + p.dates.filter((d) => dayTime(byDate.get(d)) > 0).length, 0);
+  const avg = points.reduce((s, p) => s + p.ms, 0) / Math.max(1, active);
   // 말해보카 실측: 그래프 상자 274 x 98.33 (CSS px), 세로 6칸·가로 4칸 격자, 첫·끝 점은 양쪽 테두리 위
   const W = 274;
   const H = 98.33;
@@ -315,40 +339,50 @@ function TimeChart({ byDate, today }: { byDate: Map<string, DailyRow>; today: st
         {RANGE_UNIT[range]} 평균 학습 시간은 <em>{avgText}</em>예요.
       </p>
       <svg viewBox={`0 0 ${W} ${H}`} className="tc-svg" preserveAspectRatio="none">
-        {[0, 1, 2, 3, 4, 5, 6].map((i) => (
+        {/* 바깥 테두리는 모서리가 둥글다(반지름 3.33, 플립 실측 2026-11-28) */}
+        <rect x={0.5} y={0.5} width={W - 1} height={H - 1} rx={3.333} className="tc-grid" fill="none" />
+        {[1, 2, 3, 4, 5].map((i) => (
           <line key={`v${i}`} x1={0.5 + (i * (W - 1)) / 6} x2={0.5 + (i * (W - 1)) / 6} y1={0} y2={H} className="tc-grid" />
         ))}
-        {[0, 1, 2, 3, 4].map((j) => (
+        {[1, 2, 3].map((j) => (
           <line key={`h${j}`} x1={0} x2={W} y1={0.5 + (j * (H - 1)) / 4} y2={0.5 + (j * (H - 1)) / 4} className="tc-grid" />
         ))}
         {xy.length > 1 && <polyline points={xy.map((p) => p.join(',')).join(' ')} className="tc-line" />}
       </svg>
       <div className="tc-range">
         <span>{points[0]?.label.replace(/-/g, '.')}</span>
-        <span className="em">{points[points.length - 1]?.label.replace(/-/g, '.')}</span>
+        <span className="em">{today.replace(/-/g, '.')}</span>
       </div>
     </div>
   );
 }
 
 const AMOUNT_MODES: { key: SMode; label: string; color: string }[] = [
-  { key: 'vocab', label: '어휘', color: '#9d81e8' },
+  { key: 'vocab', label: '어휘', color: '#aa81f8' },
   { key: 'grammar', label: '문법', color: '#74acd1' },
-  { key: 'expr', label: '표현', color: '#df7f96' },
+  { key: 'expr', label: '표현', color: '#e07f96' },
   { key: 'talk', label: '실전 회화', color: '#9fb864' },
-  { key: 'listening', label: '리스닝', color: '#e59a5c' },
+  { key: 'listening', label: '리스닝', color: '#f2a25f' },
 ];
 
 /** 학습량: 기간별 문제 수 막대 (모드별 색으로 쌓음) */
 function AmountChart({ byDate, today }: { byDate: Map<string, DailyRow>; today: string }) {
   const [range, setRange] = useState<Range>('week');
-  const points = periodKeys(range, today, byDate).map((p) => {
-    const by = AMOUNT_MODES.map((m) => p.dates.reduce((s, d) => s + dayTotal(byDate.get(d), m.key), 0));
+  const keys = periodKeys(range, today, byDate);
+  const points = keys.map((p) => {
+    const by = AMOUNT_MODES.map((m) => p.dates.reduce((s, d) => s + dayAmount(byDate.get(d), m.key), 0));
     return { label: p.label, by, total: by.reduce((s, n) => s + n, 0) };
   });
-  const avg = Math.round(points.reduce((s, p) => s + p.total, 0) / Math.max(1, points.length));
+  const active = keys.reduce((s, p) => s + p.dates.filter((d) => dayAmount(byDate.get(d)) > 0).length, 0);
+  const avg = Math.round(points.reduce((s, p) => s + p.total, 0) / Math.max(1, active));
   const max = Math.max(1, ...points.map((p) => p.total));
   const many = points.length > 7;
+  // 막대 (플립 실측 2026-11-28, 그래프 폭 274.67 · 높이 103.33): 주 30.2(사이 10.67) · 월 5.17 · 년 2.5 · 전체(79묶음) 1.83, 양 끝 막대가 그래프의 양 끝에 닿는다.
+  // 모드마다 따로 둥근 토막(위에서부터 어휘 · 문법 · 표현 · 회화 · 리스닝, 사이 1.5), 0 인 칸은 바닥의 회색 토막.
+  const barW = range === 'week' ? 30.2 : range === 'month' ? 5.167 : range === 'year' ? 2.5 : Math.max(1.833, Math.min(5.167, (274.67 / points.length) * 0.527));
+  const GAP = 1.5;
+  const segMin = range === 'week' ? 6 : barW * 1.15;
+  const stubH = Math.max(1.333, Math.min(8, barW * 0.62));
   const xLabel = (label: string) => (label === today ? '오늘' : range === 'week' ? WEEKDAYS_KO[dayOfWeek(label)] : '');
 
   return (
@@ -366,19 +400,26 @@ function AmountChart({ byDate, today }: { byDate: Map<string, DailyRow>; today: 
           </li>
         ))}
       </ul>
-      <div className={`am-bars ${many ? 'many' : ''}`}>
-        {points.map((p) => (
-          <div key={p.label} className="am-col">
-            <div className="am-bar" style={{ height: `${(p.total / max) * 100}%` }}>
-              {p.by.map((n, i) => (n > 0 ? <span key={AMOUNT_MODES[i].key} style={{ flex: n, background: AMOUNT_MODES[i].color }} /> : null))}
+      <div className={`am-bars ${many ? 'many' : ''}`} style={{ '--bw': `${barW}px`, '--br': `${range === 'week' ? 2.667 : Math.min(1.667, barW / 2)}px` } as React.CSSProperties}>
+        {points.map((p) => {
+          const segs = p.by.filter((n) => n > 0).length;
+          return (
+            <div key={p.label} className="am-col">
+              {p.total > 0 ? (
+                <div className="am-bar" style={{ height: `min(100%, calc(${(p.total / max) * 100}% + ${(segs - 1) * GAP}px))`, gap: GAP }}>
+                  {p.by.map((n, i) => (n > 0 ? <span key={AMOUNT_MODES[i].key} style={{ flex: `${n} 1 0`, minHeight: Math.min(segMin, 103.33 / segs), background: AMOUNT_MODES[i].color }} /> : null))}
+                </div>
+              ) : (
+                <div className="am-bar zero" style={{ height: stubH }} />
+              )}
             </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
       {many ? (
         <div className="tc-range am-range">
           <span>{points[0]?.label.replace(/-/g, '.')}</span>
-          <span className="em">{points[points.length - 1]?.label.replace(/-/g, '.')}</span>
+          <span className="em">{today.replace(/-/g, '.')}</span>
         </div>
       ) : (
         <div className="am-x">
@@ -403,13 +444,21 @@ const MODE_ICON = { grammar: 'gbook', expr: 'chat', talk: 'talk', listening: 'he
 function viewOf(d: DailyRow, mode: SMode, goal: number): DailyRow {
   if (mode === 'vocab') return d;
   const m = d.byMode?.[mode];
-  return { date: d.date, total: m?.total ?? 0, newWords: m?.newItems ?? 0, reviews: m?.reviews ?? 0, correct: m?.correct ?? 0, timeMs: m?.timeMs ?? 0, knownNew: 0, goal };
+  return { date: d.date, total: m?.total ?? 0, solved: m?.solved, newWords: m?.newItems ?? 0, reviews: m?.reviews ?? 0, correct: m?.correct ?? 0, rvCorrect: m?.rvCorrect, timeMs: m?.timeMs ?? 0, knownNew: 0, goal };
 }
 
 function StudyModes({ daily, today, goals, imp }: { daily: DailyRow[]; today: string; goals: Record<SMode, number>; imp: ImportedProgress | null }) {
   const [mode, setMode] = useState<SMode>('vocab');
   const rows = daily.map((d) => viewOf(d, mode, goals[mode]));
   const byDate = new Map(rows.map((d) => [d.date, d]));
+  // 누적(트로피 · 문제 · 시간)은 말해보카의 수를 그대로 쓴다: 그 앱의 누적 − 하루 기록으로 옮겨 온 몫 = 하루 기록에 없는 나머지
+  const st = imp?.stats?.[mode];
+  const moved = daily.filter((d) => d.imp).map((d) => viewOf(d.imp as DailyRow, mode, goals[mode]));
+  const extra = st && {
+    trophies: (st.trophies ?? 0) - moved.filter((d) => goalMet(d, goals[mode])).length,
+    questions: (st.questions ?? 0) - moved.reduce((s, d) => s + d.total, 0),
+    timeMs: (st.timeMs ?? 0) - moved.reduce((s, d) => s + d.timeMs, 0),
+  };
   return (
     <>
       {/* 머리띠에 이어지는 회색 띠 안의 글자 칩 (고른 칩만 어두운 둥근 네모) */}
@@ -420,7 +469,7 @@ function StudyModes({ daily, today, goals, imp }: { daily: DailyRow[]; today: st
           </button>
         ))}
       </div>
-      <StudyTab key={mode} mode={mode} byDate={byDate} daily={rows} today={today} goal={goals[mode]} extra={imp?.stats?.[mode]} />
+      <StudyTab key={mode} mode={mode} byDate={byDate} daily={rows} today={today} goal={goals[mode]} extra={extra} />
     </>
   );
 }
@@ -431,9 +480,9 @@ function StudyTab({ mode, byDate, daily, today, goal, extra }: { mode: SMode; by
   const label = SMODE_LABEL[mode];
   const unit = mode === 'vocab' ? '단어' : mode === 'expr' ? '표현' : '문장';
   const [offset, setOffset] = useState(0);
-  const trophies = daily.filter((d) => goalMet(d, goal)).length + (extra?.trophies ?? 0);
-  const totalQ = daily.reduce((s, d) => s + d.total, 0) + (extra?.questions ?? 0);
-  const totalTime = daily.reduce((s, d) => s + d.timeMs, 0) + (extra?.timeMs ?? 0);
+  const trophies = Math.max(0, daily.filter((d) => d.total > 0 && goalMet(d, goal)).length + (extra?.trophies ?? 0));
+  const totalQ = Math.max(0, daily.reduce((s, d) => s + d.total, 0) + (extra?.questions ?? 0));
+  const totalTime = Math.max(0, daily.reduce((s, d) => s + d.timeMs, 0) + (extra?.timeMs ?? 0));
   const end = shiftDate(today, -offset * 7);
   const days = Array.from({ length: 7 }, (_, i) => shiftDate(end, i - 6));
   const rows = days.map((d) => byDate.get(d));
@@ -441,7 +490,8 @@ function StudyTab({ mode, byDate, daily, today, goal, extra }: { mode: SMode; by
   const tot = (k: 'newWords' | 'reviews' | 'knownNew') => rows.reduce((s, r) => s + (r?.[k] ?? 0), 0);
   const newLearned = Math.max(0, tot('newWords') - tot('knownNew'));
   const reviewRows = rows.filter((r): r is DailyRow => !!r && r.total > 0);
-  const accAll = reviewRows.length ? Math.round((reviewRows.reduce((s, r) => s + r.correct, 0) / reviewRows.reduce((s, r) => s + r.total, 0)) * 100) : null;
+  const accDen = reviewRows.reduce((s, r) => s + accParts(r)[1], 0);
+  const accAll = accDen ? Math.round((reviewRows.reduce((s, r) => s + accParts(r)[0], 0) / accDen) * 100) : null;
   /** 실전 회화·리스닝: 결과(Perfect/Excellent·Great/Good/Nice Try)별 막대 (말해보카) */
   const resultMode = mode === 'talk' || mode === 'listening';
   const resStat = useLiveQuery(async () => {
@@ -511,7 +561,7 @@ function StudyTab({ mode, byDate, daily, today, goal, extra }: { mode: SMode; by
     return { x: X0 + i * PITCH, segs };
   });
   // 복습 정답률 꺾은선: 100% 가 맨 위(-1.67), 1% 마다 1.9 아래
-  const accPts = rows.map((r, i) => (r && r.total ? { x: X0 + i * PITCH + BAR_W / 2, y: -1.667 + (1 - r.correct / r.total) * 190 } : null)).filter((p): p is { x: number; y: number } => !!p);
+  const accPts = rows.map((r, i) => (r && accParts(r)[1] ? { x: X0 + i * PITCH + BAR_W / 2, y: -1.667 + (1 - accParts(r)[0] / accParts(r)[1]) * 190 } : null)).filter((p): p is { x: number; y: number } => !!p);
 
   return (
     <>
@@ -672,8 +722,8 @@ function StudyTab({ mode, byDate, daily, today, goal, extra }: { mode: SMode; by
 /* ---------------- 어휘력 ---------------- */
 
 /** 어휘력 측정 결과: 측정일별 상위 % 꺾은선 (말해보카: ‹ 전체 › + 날짜 알약 + 선택 점에 세로 막대) */
-function VocabHistoryChart({ history, imp }: { history: { date: string; vocab: number; level?: number }[]; imp: ImportedProgress | null }) {
-  const pts = [...history].sort((a, b) => a.date.localeCompare(b.date)).map((h) => ({ ...h, pct: imp && h.vocab === imp.vocabSize && imp.percentile != null ? imp.percentile : percentileOf(h.vocab) }));
+function VocabHistoryChart({ history, imp }: { history: { date: string; vocab: number; level?: number; pct?: number }[]; imp: ImportedProgress | null }) {
+  const pts = [...history].sort((a, b) => a.date.localeCompare(b.date)).map((h) => ({ ...h, pct: h.pct ?? (imp && h.vocab === imp.vocabSize && imp.percentile != null ? imp.percentile : percentileOf(h.vocab)) }));
   const [sel, setSel] = useState(pts.length - 1);
   const cur = pts[Math.min(sel, pts.length - 1)];
   const W = 300;

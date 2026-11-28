@@ -85,6 +85,8 @@ export async function recordModeAnswer(mode: StudyMode, itemId: string, o: ModeO
     if (isNew) m.newItems += 1;
     else m.reviews += 1;
     if (o.clean) m.correct += 1;
+    if (m.total === 1 && m.rvCorrect == null) m.rvCorrect = 0;
+    if (o.clean && !isNew && m.rvCorrect != null) m.rvCorrect += 1;
     m.timeMs += Math.min(o.elapsedMs, 5 * 60_000);
     byMode[mode] = m;
     await db.daily.put({ ...d, byMode });

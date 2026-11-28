@@ -41,3 +41,20 @@ Git Bash 에서 `/sdcard/...` 나 `"/all"` 같은 인자는 경로로 바뀌므�
 - `fonts.mjs "<선택자>"…`: 그 요소의 글자가 실제로 어떤 글꼴 파일로 그려지는지(CSS.getPlatformFontsForNode). `fontinject.mjs 이름=파일|굵기[|size-adjust|ascent|descent]…`: 시험용 글꼴을 WebView 에 넣는다(새로고침하면 사라짐).
   `ttfinfo.py <ttf>…`(이름 표 · 라이선스 · 세로 치수) · `fontfit.py "<글자>" <ttf> <px>`(PIL 로 그려 낱자 상자).
 - `trace_multi.py <이름> x,y,w,h <바탕색> <색1> <색2>…`: 여러 색으로 된 작은 그림을 색별 path 로(통계의 연필, 전체 학습의 오답노트 아이콘). `gen_all_icons.py` 는 전체 학습 목록 아이콘을 따서 `src/components/allRowArt.ts` 를 만든다.
+
+## 기록 옮기기 (2026-11-28)
+
+실제 앱에는 내보내기가 없어서 화면에서 읽는다. 결과는 스크래치패드의 `rec/` 에 쌓고 `build_progress.py` 로 묶는다.
+
+| 도구 | 하는 일 |
+| --- | --- |
+| `scrape_chart.py` | 기간별 그래프를 한 점씩 눌러 말풍선(날짜 · 값)을 읽는다. `--bars` 면 막대의 색 구간 높이도 |
+| `scrape_mode.py` | 학습별 '학습 정보' 그래프의 막대를 눌러 아래 표를 읽는다(91일까지) |
+| `scrape_measure.py` | 어휘력 측정 결과 그래프를 가로로 훑어 측정 기록을 읽는다 |
+| `scrape_days.py` → `daysclean.py` | 일별 학습 어휘를 하루씩 읽고, 공개 낱말 목록으로 OCR 오류를 고친다 |
+| `digits.py` | 숫자 읽기(공개 Pretendard 글꼴로 만든 본과 맞대기) — Windows OCR 이 한두 자리 숫자를 놓쳐서 |
+| `calparse.py` | 연속 학습 달력 캡처 → 날짜별 표시(T · S · R) |
+| `heatparse.py` · `heatrecent.py` | 연간 학습 캡처 → 칸의 색 → 날짜별 단계 |
+| `build_progress.py <rec> [--write]` | 위의 것을 모아 `public/data/progress.json` 을 만든다. 합계 · 단계를 맞대어 보고 어긋난 곳을 알린다 |
+| `reimport.js` | 디버그 앱의 하루 기록을 비우고 progress.json 을 다시 들여온다 |
+| `vshift.py` | 같은 화면을 찍은 두 캡처의 세로 어긋남 — 스크롤되는 화면을 겹쳐 비교할 때 |

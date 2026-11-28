@@ -6,7 +6,7 @@ import { db } from '../db';
 import { getImported, importedRange, inRange } from '../lib/imported';
 import { saveSettings, useSettings } from '../lib/settings';
 import { useCachedQuery, useKeptQuery } from '../lib/liveCache';
-import { computeStreak, getRepairedDays, goalMet, repairDay, studied } from '../lib/stats';
+import { computeStreak, getRepairedDays, repairDay, stampOf, studied } from '../lib/stats';
 import { WEEKDAYS_KO, dayOfWeek, shiftDate, studyDateOf } from '../lib/time';
 
 export const STREAK_GOALS = [7, 14, 30, 50, 100, 150, 200, 300, 365, 500, 700, 1000, 1500, 2000];
@@ -36,7 +36,10 @@ export default function Streak() {
   const byDate = new Map(daily.map((d) => [d.date, d]));
   const range = importedRange(imp);
   const did = (d: string) => studied(byDate.get(d)) || inRange(range, d) || !!repaired?.has(d);
-  const trophy = (d: string) => goalMet(byDate.get(d), s.dailyGoal) || (!byDate.get(d) && inRange(range, d));
+  const goals = { vocab: s.dailyGoal, grammar: s.grammarGoal, expr: s.exprGoal, talk: s.talkGoal, listening: s.listeningGoal };
+  // 금화(한 모드 목표 달성) / 별 금화(두 모드 이상). 복구펜으로 채운 날은 띠 안에 날짜 숫자만 남는다(말해보카 2026-11-28)
+  const stamp = (d: string) => stampOf(byDate.get(d), imp?.marks?.[d], goals);
+  const fixed = (d: string) => !!repaired?.has(d);
   const goal = s.streakGoal ?? (STREAK_GOALS.find((g) => g > streak) ?? streak + 100);
   const [y, m] = month.split('-').map(Number);
   const first = `${month}-01`;
@@ -50,7 +53,8 @@ export default function Streak() {
   // 어제가 비어서 연속이 끊긴 경우에만 복구펜을 쓸 수 있다
   const yesterday = shiftDate(today, -1);
   const canRepair = (pens ?? 0) > 0 && !did(yesterday) && did(shiftDate(today, -2));
-  const dLeft = Math.max(0, goal - streak);
+  // 선물까지 남은 날: 오늘 학습까지 친 수 (말해보카 2026-11-28: 475일 · 목표 500 · 오늘 학습 전 → D-24)
+  const dLeft = Math.max(0, goal - streak - (did(today) ? 0 : 1));
 
   return (
     <div className="screen streak-page">
@@ -114,9 +118,9 @@ export default function Streak() {
               const cls = ['cal-cell', on ? 'on' : '', on && !prev ? 'start' : '', on && !next ? 'end' : '', d === today ? 'today' : '', d > today ? 'future' : ''].filter(Boolean).join(' ');
               return (
                 <span key={d} className={cls}>
-                  {on ? (
-                    <span className={`stamp ${trophy(d) ? 'gold' : 'star'}`}>
-                      <Icon name={trophy(d) ? 'trophy' : 'star'} size={18} />
+                  {on && !fixed(d) ? (
+                    <span className={`stamp ${stamp(d)}`}>
+                      <Icon name={stamp(d) === 'gold' ? 'trophy' : 'star'} size={18} />
                     </span>
                   ) : (
                     <span className="cal-num">{Number(d.slice(8))}</span>

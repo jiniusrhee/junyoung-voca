@@ -1,5 +1,5 @@
 import { db } from '../db';
-import type { DailyRow, ImportedProgress, StudyMode } from '../types';
+import type { DailyRow, ImportedProgress, ModeDay, StudyMode } from '../types';
 import { getImported, importedRange, inRange, type DayRange } from './imported';
 import { isKnownOrSolid } from './scheduler';
 import { STREAK_MIN_QUESTIONS, shiftDate, studyDateOf } from './time';
@@ -10,6 +10,60 @@ export function dayTotal(d: DailyRow | undefined, mode?: StudyMode): number {
   if (mode === 'vocab') return d.total;
   if (mode) return d.byMode?.[mode]?.total ?? 0;
   return d.total + Object.values(d.byMode ?? {}).reduce((s, m) => s + (m?.total ?? 0), 0);
+}
+
+/**
+ * 학습량 그래프 · 연간 학습 칸이 세는 수 (말해보카 실측 2026-11-28: 주 합계와 학습별 탭을 맞대어 확인).
+ * 어휘는 푼 문제 전부, 다른 모드는 목표에 쳐 주는 수(문법 · 표현은 한 번에 맞힌 문제)만 센다.
+ */
+export function dayAmount(d: Pick<DailyRow, 'total' | 'byMode'> | undefined, mode?: StudyMode): number {
+  if (!d) return 0;
+  const m1 = (m: ModeDay | undefined) => m?.solved ?? m?.total ?? 0;
+  if (mode === 'vocab') return d.total;
+  if (mode) return m1(d.byMode?.[mode]);
+  return d.total + Object.values(d.byMode ?? {}).reduce((s, m) => s + m1(m), 0);
+}
+
+/** 이 앱에서 푼 문제 수 (말해보카에서 옮겨온 몫을 뺀 것) */
+export function localTotal(d: DailyRow | undefined): number {
+  return d ? Math.max(0, dayTotal(d) - dayTotal(d.imp as DailyRow | undefined)) : 0;
+}
+
+/**
+ * 연간 학습 칸의 단계 (말해보카 실측 2026-11-28): 그 페이지에서 학습한 날을 문제 수가 적은 순으로 세워 넷으로 나눈다.
+ * 수가 같으면 늦은 날이 아래다. 학습한 날이 n 일이면 k 번째(1부터) 날의 단계 = ceil(4k / n).
+ * (331일: 82 · 83 · 83 · 83, 144일: 36씩 — 하루 20문제인 날이 반을 넘어도 고르게 갈리는 까닭)
+ */
+export function heatLevels(amounts: Map<string, number>): Map<string, number> {
+  const days = [...amounts.entries()].filter(([, n]) => n > 0).sort((a, b) => a[1] - b[1] || (a[0] < b[0] ? 1 : -1));
+  const out = new Map<string, number>();
+  days.forEach(([d], k) => out.set(d, Math.ceil(((k + 1) * 4) / days.length)));
+  return out;
+}
+
+/** 그날 목표를 채운 모드의 수 (연속 학습 달력: 하나면 금화, 둘 이상이면 별 금화) */
+export function goalsMet(d: DailyRow | undefined, goals: Partial<Record<StudyMode, number>>): number {
+  if (!d) return 0;
+  let n = goalMet(d, goals.vocab ?? 20) && daySolved(d) > 0 ? 1 : 0;
+  for (const [m, v] of Object.entries(d.byMode ?? {}) as [StudyMode, ModeDay][]) {
+    const g = goals[m];
+    if (g && (v.solved ?? v.total) >= g) n++;
+  }
+  return n;
+}
+
+/**
+ * 연속 학습 달력 · 홈 주간 줄의 표시 (말해보카 실측 2026-11-28: 별 금화 185일 ≈ 문법 트로피 181개 — 두 모드 이상 목표를 채운 날).
+ * 옮겨온 날은 그 앱의 표시(mark)를 그대로 쓴다.
+ */
+export function stampOf(d: DailyRow | undefined, mark: 'T' | 'S' | 'R' | undefined, goals: Partial<Record<StudyMode, number>>): 'gold' | 'star' {
+  if (mark && localTotal(d) === 0) return mark === 'S' ? 'star' : 'gold';
+  return mark === 'S' || goalsMet(d, goals) >= 2 ? 'star' : 'gold';
+}
+
+/** 정답률의 분자 · 분모: 복습 정답 / 복습 (말해보카). 복습 정답을 따로 세지 않은 옛 기록은 맞힌 수 / 전체 */
+export function accParts(d: Pick<DailyRow, 'correct' | 'total' | 'reviews' | 'rvCorrect'>): [number, number] {
+  return d.rvCorrect != null ? [Math.min(d.rvCorrect, d.reviews), d.reviews] : [d.correct, d.total];
 }
 
 /** 그날 모든 모드의 학습 시간 */
@@ -61,7 +115,8 @@ export async function computeStreak(now: Date = new Date()): Promise<number> {
   const rows = await db.daily.toArray();
   const range = importedRange(await getImported());
   const repaired = await getRepairedDays();
-  const totals = new Map(rows.map((r) => [r.date, dayTotal(r)]));
+  // 옮겨온 날은 옮겨온 연속 학습 구간(range)으로만 센다 — 말해보카의 수와 어긋나지 않게 (그 앱은 475일, 달력의 표시는 476칸)
+  const totals = new Map(rows.map((r) => [r.date, localTotal(r)]));
   const ok = (d: string) => (totals.get(d) ?? 0) >= STREAK_MIN_QUESTIONS || inRange(range, d) || repaired.has(d);
   let date = studyDateOf(now);
   // 오늘 아직 기준을 못 채웠으면 어제부터 센다 (오늘은 아직 끊긴 게 아님)
@@ -75,7 +130,7 @@ export async function computeStreak(now: Date = new Date()): Promise<number> {
 }
 
 export function bestStreak(rows: DailyRow[], range?: DayRange | null): number {
-  const set = new Set(rows.filter(studied).map((r) => r.date));
+  const set = new Set(rows.filter((r) => localTotal(r) >= STREAK_MIN_QUESTIONS).map((r) => r.date));
   if (range) for (let d = range.from; d <= range.to; d = shiftDate(d, 1)) set.add(d);
   const days = [...set].sort();
   let best = 0;
