@@ -33,11 +33,14 @@ import { sfx } from '../lib/sfx';
 import { favNoteKey, toggleFavNote, useFavNotes } from '../lib/favnotes';
 import { pushInbox } from '../lib/inbox';
 import { markPronunciation } from '../lib/learned';
-import { canRecognize, heardNothing, recognizeOnce, speak, stopListeningByTap, stopSpeaking, voiceErrorMessage } from '../lib/speech';
+import { canRecognize, cancelListening, recognizeOnce, speak, speakAsync, stopSpeaking, voiceErrorMessage, type SpeakEnd } from '../lib/speech';
+import { getSpeechEngine } from '../lib/speechEngine';
+import { bindLifecycle, createHandsFreeRunner, type HandsFreeRunner, type HfIo, type HfUi } from '../lib/handsFree';
+import { judgeVoice } from '../lib/handsFreeRules';
 import { finishWithStreakPop } from '../lib/streakPop';
-import { answerWords, containsAnswer, evaluate, feedbackFor, fullSentence, normalize, revealPrefix, speechMatchRate, typoOf } from '../lib/text';
+import { answerWords, evaluate, feedbackFor, fullSentence, normalize, revealPrefix, speechMatchRate, typoOf } from '../lib/text';
 import { toggleWordbook, useWordbook } from '../lib/wordbook';
-import { useNavBarColor, useStatusBarColor } from '../lib/statusBar';
+import { keepScreenOn, useNavBarColor, useStatusBarColor } from '../lib/statusBar';
 import { formatAfter, formatAgo, studyDateOf } from '../lib/time';
 import { POS_KO, type Settings, type StoredWord, type Tone, type WrongNote } from '../types';
 
@@ -104,11 +107,19 @@ export default function Quiz({ mode }: { mode: 'study' | 'test' }) {
   const [modeSwitched, setModeSwitched] = useState(false);
   /** 음성 모드의 키캡(Enter · 1 · 0 · H)은 첫 카드에서, 화면을 누르기 전까지만 보인다. 입력 방식을 바꾸면 다시 보인다 (실제 앱 그대로) */
   const [vzTouched, setVzTouched] = useState(false);
-  const setInputMode = (m: 'keyboard' | 'voice') => {
+  const applyInputMode = (m: 'keyboard' | 'voice') => {
     setInputModeRaw(m);
     setVzTouched(false);
     setModeSwitched(true);
     window.setTimeout(() => setModeSwitched(false), 320);
+    setHeard(null);
+    // 자판 모드로 가면 듣던 것을 끊고(핸즈프리도 꺼진다), 음성 모드로 오면 곧 듣기 시작한다
+    hfRef.current?.send({ t: 'MODE', voice: m === 'voice' });
+  };
+  const setInputMode = (m: 'keyboard' | 'voice') => {
+    if (m === 'keyboard' || !hfRef.current) return applyInputMode(m);
+    // 음성 모드: 마이크 권한을 먼저 확인한다 (거절하면 자판 모드에 머문다)
+    void hfRef.current.permit().then((ok) => (ok ? applyInputMode('voice') : showToast('마이크 권한을 허용해 주세요.')));
   };
   const [todayTotal, setTodayTotal] = useState(0);
   const [testAsked, setTestAsked] = useState(0);
@@ -118,18 +129,20 @@ export default function Quiz({ mode }: { mode: 'study' | 'test' }) {
   const [sayResult, setSayResult] = useState<{ tone: Tone; msg: string } | null>(null);
   // 말해보기에서 아무 말도 못 들었으면 정답 말풍선을 감춘다 (다음 카드에서 되돌림)
   const [saidNothing, setSaidNothing] = useState(false);
-  const [listening, setListening] = useState(false);
-  const [voiceError, setVoiceError] = useState<string | null>(null);
-  /** 말해보카 실측: 몇 초 안에 못 들으면 마이크 원이 어두워지고 '다시 해 보세요' */
-  const [noSpeech, setNoSpeech] = useState(false);
-  const [handsTip, setHandsTip] = useState(false);
+  /** 말해보기(정답 뒤)로 듣는 중 */
+  const [saying, setSaying] = useState(false);
+  /**
+   * 문제 단계의 듣기는 컨트롤러(lib/handsFree.ts)가 맡고, 화면은 그 모습만 받아 그린다:
+   * hands = 핸즈프리 켜짐, listening = 마이크 원이 '듣는 중', pill = 알약 글, notice = '듣지 못했어요' 또는 오류
+   */
+  const [hf, setHf] = useState<HfUi>({ hands: false, listening: false, pill: null, notice: null, noticeSeq: 0 });
   const [heard, setHeard] = useState<string | null>(null);
   const [showSettings, setShowSettings] = useState(false);
   /** 이 학습을 시작할 때 이미 풀어 둔 수. 하루 목표를 이번 학습 중에 채웠을 때만 '학습 완료' 단추가 뜬다 */
   const [startTotal, setStartTotal] = useState<number | null>(null);
   const [toast, setToast] = useState<string | null>(null);
   const [speaking, setSpeaking] = useState(false);
-  const speakTimer = useRef<number | undefined>(undefined);
+  const speakSeq = useRef(0);
   const toastTimer = useRef<number | undefined>(undefined);
   const [levelHelp, setLevelHelp] = useState(false);
   const [cardKey, setCardKey] = useState(0);
@@ -226,6 +239,56 @@ export default function Quiz({ mode }: { mode: 'study' | 'test' }) {
   const finalizing = useRef(false);
   /** '학습 완료'를 눌러 나가는 중 (두 번 눌리지 않게) */
   const leaving = useRef(false);
+  /**
+   * 늦게 도착하는 것들(음성 인식 결과 · 타이머)이 '지금' 상태를 보도록 ref 로도 들고 있는다.
+   * 예전에는 듣기를 시작할 때의 live 를 9초 뒤에 그대로 써서, 그 사이 누른 힌트가 사라지거나 지난 카드가 채점됐다.
+   */
+  const liveRef = useRef<Live | null>(null);
+  liveRef.current = live;
+  const phaseRef = useRef<Phase>('loading');
+  phaseRef.current = phase;
+  const answeredRef = useRef<Answered | null>(null);
+  answeredRef.current = answered;
+  const putLive = (l: Live) => {
+    liveRef.current = l;
+    setLive(l);
+  };
+  /** 카드 번호 (cardKey 와 같은 값, 바로 읽을 수 있게) */
+  const cardSeq = useRef(0);
+  /** 이번 카드가 목표를 채운 마지막 카드인가 ('학습 완료') · 다음 문제로 넘어가는 중인가 */
+  const finishRef = useRef(false);
+  const nexting = useRef(false);
+  const advanceRef = useRef<((src: 'tap' | 'key' | 'auto') => void) | null>(null);
+  const hfIo = useRef<HfIo | null>(null);
+  const hfRef = useRef<HandsFreeRunner | null>(null);
+  if (!hfRef.current) {
+    hfRef.current = createHandsFreeRunner({
+      engine: getSpeechEngine,
+      now: () => Date.now(),
+      setTimer: (fn, ms) => window.setTimeout(fn, ms),
+      clearTimer: (h) => window.clearTimeout(h as number),
+      io: () => hfIo.current as HfIo,
+      // 개발 서버에서만: 듣기의 시작 · 끝을 window.__hfLog 에 남긴다 (기기에서 실제 인식기의 움직임을 볼 때)
+      log: import.meta.env.DEV
+        ? (m) => {
+            const w = window as unknown as { __hfLog?: string[] };
+            (w.__hfLog ??= []).push(`${(performance.now() / 1000).toFixed(2)} ${m}`);
+          }
+        : undefined,
+    });
+  }
+  const hfr = hfRef.current;
+  // 화면을 떠나면(뒤로 · 사전 · 단어 정보 · 학습 완료) 듣기 · 읽기를 멈춘다. 앱이 뒤로 가거나 화면이 꺼질 때도.
+  useEffect(() => {
+    const un = bindLifecycle(hfr.send);
+    return () => {
+      un();
+      hfr.dispose();
+      cancelListening();
+      stopSpeaking();
+      keepScreenOn(false);
+    };
+  }, [hfr]);
 
   /** 자판 → 정답 패널: 패널이 올라와 자판을 덮는 0.12초 동안만 자판을 남겨 두고, 말풍선이 자리 잡을 때까지 'enter' */
   const toPanel = () => {
@@ -244,22 +307,24 @@ export default function Quiz({ mode }: { mode: 'study' | 'test' }) {
 
   const present = (q: Question, keepStill = false) => {
     finalizing.current = false;
-    setLive(freshLive(q));
+    putLive(freshLive(q));
     setAnswered(null);
+    answeredRef.current = null;
     setOverlay(null);
     setSayResult(null);
     setSaidNothing(false);
-    setVoiceError(null);
     setHeard(null);
     setFlash(null);
     setLevelHelp(false);
-    setCardKey((k) => k + 1);
+    const card = ++cardSeq.current;
+    setCardKey(card);
     setHistIdx(null);
     setSlideBack(false);
     setStill(keepStill);
     setSpeaking(false);
     setPeek(null);
     setUpcoming(null);
+    upcomingRef.current = null;
     prefetching.current = null;
     setPanelReady(false);
     setRevealDue(false);
@@ -267,6 +332,9 @@ export default function Quiz({ mode }: { mode: 'study' | 'test' }) {
     setInfoOpen(false);
     setSkipAsk(false);
     setPhase('question');
+    phaseRef.current = 'question';
+    // 지난 카드의 듣기를 버리고, 음성 모드면 이 카드의 듣기를 시작한다
+    hfRef.current?.send({ t: 'CARD', card });
   };
 
   const finishTest = useCallback(async (t: LevelTest) => {
@@ -309,12 +377,17 @@ export default function Quiz({ mode }: { mode: 'study' | 'test' }) {
    * 레벨 조정 → 미뤄 둔 카드 → 출제기 순서는 '다음 문제'를 눌렀을 때와 같다.
    */
   const prefetchNext = useCallback((): Promise<void> => {
+    // 기다리던 쪽이 바로 읽을 수 있게 ref 에도 적는다 (다시 그리기 전에 읽으면 비어 있어 '다음 문제'가 헛돌았다)
+    const putUpcoming = (u: NonNullable<typeof upcoming>) => {
+      upcomingRef.current = u;
+      setUpcoming(u);
+    };
     const run = async () => {
       if (mode === 'test') {
         const t = testRef.current;
         if (!t) return;
         const q = t.done ? null : await t.pick();
-        setUpcoming(q ? { q } : { q: null, testDone: true });
+        putUpcoming(q ? { q } : { q: null, testDone: true });
         return;
       }
       let msg: string | undefined;
@@ -327,11 +400,11 @@ export default function Quiz({ mode }: { mode: 'study' | 'test' }) {
       const due = deferred.current.find((d) => d.after <= cardsSeen.current);
       if (due) {
         deferred.current = deferred.current.filter((d) => d !== due);
-        setUpcoming({ q: due.q, msg });
+        putUpcoming({ q: due.q, msg });
         return;
       }
       const q = (await pickerRef.current?.next()) ?? deferred.current.shift()?.q ?? null;
-      setUpcoming({ q, msg });
+      putUpcoming({ q, msg });
     };
     const p = run().catch((e) => console.error('prefetch failed', e));
     prefetching.current = p;
@@ -341,12 +414,15 @@ export default function Quiz({ mode }: { mode: 'study' | 'test' }) {
   useEffect(() => {
     if (!settings || started.current) return;
     started.current = true;
-    setInputModeRaw(settings.inputMode);
     (async () => {
       if ((await db.words.count()) === 0) {
         setPhase('nowords');
         return;
       }
+      // 음성 모드로 시작: 인식기가 있고 마이크 권한이 있을 때만
+      const voice = settings.inputMode === 'voice' && canRecognize() && (await hfr.permit());
+      setInputModeRaw(voice ? 'voice' : 'keyboard');
+      hfr.send({ t: 'MODE', voice });
       const solved0 = daySolved(await db.daily.get(studyDateOf()));
       setTodayTotal(solved0);
       setStartTotal(solved0);
@@ -365,15 +441,16 @@ export default function Quiz({ mode }: { mode: 'study' | 'test' }) {
 
   const sentenceOf = (q: Question) => q.word.sentences[q.sentenceIdx];
 
-  const speakSentence = (q: Question, slow?: boolean) => {
+  /** 문장을 읽어 준다. 어떻게 끝났는지(다 읽음 · 끊김 · 실패 · 소리 없음)를 알려 준다 — 핸즈프리는 다 읽은 뒤에 다음 문제로 넘어간다 */
+  const speakSentence = (q: Question, slow?: boolean): Promise<SpeakEnd> => {
     const s = sentenceOf(q);
-    // 읽는 동안 '다시 듣기' 스피커의 호가 차례로 켜진다 (말해보카). 끝났다는 신호가 안 오는 기기를 대비해 8초 뒤에는 멈춘다
+    // 읽는 동안 '다시 듣기' 스피커의 호가 차례로 켜진다 (말해보카). 끝났다는 신호가 안 오는 기기는 speakAsync 가 글 길이로 어림해 끝낸다
+    const id = ++speakSeq.current;
     setSpeaking(true);
-    window.clearTimeout(speakTimer.current);
-    speakTimer.current = window.setTimeout(() => setSpeaking(false), 8000);
-    speak(fullSentence(s.en, s.answer), slow ?? settingsRef.current?.speechRate === 'slow', 1, () => {
-      window.clearTimeout(speakTimer.current);
-      setSpeaking(false);
+    return speakAsync(fullSentence(s.en, s.answer), slow ?? settingsRef.current?.speechRate === 'slow').done.then((end) => {
+      // 그 사이 다른 읽기가 시작됐으면 그쪽이 끝날 때 끈다
+      if (speakSeq.current === id) setSpeaking(false);
+      return end;
     });
   };
 
@@ -382,6 +459,8 @@ export default function Quiz({ mode }: { mode: 'study' | 'test' }) {
       const s = settingsRef.current;
       if (!s || finalizing.current) return;
       finalizing.current = true;
+      const card = cardSeq.current;
+      let shown = false;
       try {
         const now = new Date();
         const outcome: Outcome = {
@@ -404,13 +483,18 @@ export default function Quiz({ mode }: { mode: 'study' | 'test' }) {
           setTestAsked(testRef.current.asked);
         }
         if (counts) setTodayTotal((t) => t + 1);
-        setLive({ ...l, feedback: null, typoLive: false });
+        putLive({ ...l, feedback: null, typoLive: false });
         const item: Answered = { q: l.q, outcome, known, due: row.due, wrongs: l.wrongs };
         setAnswered(item);
+        answeredRef.current = item;
         setHistory((h) => [...h.slice(-19), item]);
         setFlash({ kind: 'correct', key: Date.now() });
         sfx('correct');
         setPhase('answered');
+        phaseRef.current = 'answered';
+        shown = true;
+        // 듣던 것을 끊는다 (자판으로 풀었어도 — 음성 모드로 바꿔도 이 카드는 더 듣지 않는다)
+        hfRef.current?.send({ t: 'ACCEPTED', card });
         // 익룡은 정답 0.6초 뒤 진행 막대 아래로 (말해보카)
         window.setTimeout(() => setFlights((f) => f + 1), 600);
 
@@ -461,8 +545,10 @@ export default function Quiz({ mode }: { mode: 'study' | 'test' }) {
         // 채점·저장 중 예외가 나도 화면이 그대로 멈추지 않게: 잠금을 풀고 알린다 (2026-11-11: 들여온 단어 카드에서 FSRS 예외로 멈춘 적 있음)
         finalizing.current = false;
         console.error('finalize failed', err);
-        setToast('채점 중 문제가 생겼어요. 확인을 한 번 더 눌러 주세요.');
+        setToast(m === 'voice' ? '채점 중 문제가 생겼어요. 다시 말해 보세요.' : '채점 중 문제가 생겼어요. 확인을 한 번 더 눌러 주세요.');
         window.setTimeout(() => setToast(null), 2650);
+        // 정답 화면으로 넘어가기 전에 실패했으면 다시 듣는다
+        if (!shown) hfRef.current?.send({ t: 'FINALIZE_FAILED', card });
       }
     },
     [mode, prefetchNext],
@@ -556,7 +642,7 @@ export default function Quiz({ mode }: { mode: 'study' | 'test' }) {
     mask?: { text: string; bad: boolean }[],
     opts: { typo?: boolean; bonus?: boolean } = {},
   ) => {
-    setLive({
+    putLive({
       ...l,
       feedback: showPill ? { tone, msg, mask } : null,
       typoLive: !!opts.typo,
@@ -570,7 +656,8 @@ export default function Quiz({ mode }: { mode: 'study' | 'test' }) {
   };
 
   const submit = () => {
-    if (!live || phase !== 'question') return;
+    const live = liveRef.current;
+    if (!live || phaseRef.current !== 'question') return;
     if (!live.input.trim()) {
       // 말해보카 실측(2026-11-11): 아무것도 안 치고 확인·띄어쓰기를 눌러도 느낌표 도장이 찍히고 카드가 붉어진다. 오답으로 세지는 않는다(그 뒤에도 미루기 가능)
       setFlash({ kind: 'wrong', key: Date.now() });
@@ -591,51 +678,72 @@ export default function Quiz({ mode }: { mode: 'study' | 'test' }) {
   };
 
   const hint = () => {
-    if (!live || phase !== 'question' || live.showedAnswer) return;
+    // 늦게 불려도(말로 "yes") 지금의 카드 상태에 적용되게 ref 에서 읽는다
+    const live = liveRef.current;
+    if (!live || phaseRef.current !== 'question' || live.showedAnswer) return;
     const answer = sentenceOf(live.q).answer;
     if (live.bonusReady) {
       // 보너스 힌트: 지금까지 보여 준 것보다 한 글자 더 (힌트 전이면 1글자, 힌트 2글자 뒤면 3글자). 쓰고 나면 버튼은 원래 단계로
       const n = live.revealed + 1;
       const pre = revealPrefix(answer, n);
-      setLive({ ...live, hints: live.hints + 1, revealed: n, hintText: pre, bonusReady: false, input: pre, feedback: null, typoLive: false });
+      putLive({ ...live, hints: live.hints + 1, revealed: n, hintText: pre, bonusReady: false, input: pre, feedback: null, typoLive: false });
     } else if (!live.hintUsed) {
       // 힌트 보기: 두 글자 더 (보너스 1글자 뒤면 3글자). 치던 글자는 힌트 글자로 바뀌고, 힌트 글자도 지울 수 있다(다 지우면 칸에 주황 고스트로 남음)
       const n = live.revealed + 2;
       const pre = revealPrefix(answer, n);
-      setLive({ ...live, hints: live.hints + 1, hintUsed: true, revealed: n, hintText: pre, input: pre, feedback: null, typoLive: false });
+      putLive({ ...live, hints: live.hints + 1, hintUsed: true, revealed: n, hintText: pre, input: pre, feedback: null, typoLive: false });
     } else {
       // 정답 보기: 입력이 비워지고 캐럿이 칸 맨 앞으로, 정답 전체가 비친다(힌트 글자 초록 + 나머지 주황). 처음부터 다시 쳐야 한다
-      setLive({ ...live, showedAnswer: true, input: '', feedback: null, typoLive: false });
+      putLive({ ...live, showedAnswer: true, input: '', feedback: null, typoLive: false });
     }
   };
 
-  const answerByVoice = async () => {
-    if (!live || listening) return;
-    setVoiceError(null);
-    setNoSpeech(false);
-    setListening(true);
-    try {
-      const alts = await recognizeOnce();
-      const s = sentenceOf(live.q);
-      // 말해보카 핸즈프리: "yes"라고 말하면 힌트
-      if (alts.some((a) => /^(yes|예스)\.?$/i.test(a.trim()))) {
-        setListening(false);
+  /** 음성 모드의 힌트 단추: 듣기가 멈추고 '듣지 못했어요' 안내가 뜬 뒤 힌트가 나온다 (실제 앱 2026-12-07 — 핸즈프리 중이면 핸즈프리도 꺼진다) */
+  const voiceHint = () => {
+    hfr.send({ t: 'TOOL' });
+    hint();
+  };
+
+  /**
+   * 컨트롤러가 화면에 시키는 일. 렌더할 때마다 새로 만들어 ref 에 넣는다(늘 지금의 함수 · 상태를 쓴다).
+   * judge: 들은 말을 지금 카드에 채점한다 — 카드가 바뀌었거나 이미 풀었으면 버린다('stale').
+   */
+  hfIo.current = {
+    judge: (alts, card) => {
+      const l = liveRef.current;
+      if (card !== cardSeq.current || phaseRef.current !== 'question' || !l || finalizing.current) return 'stale';
+      const s = sentenceOf(l.q);
+      const v = judgeVoice(alts, s.answer, l.q.word.word);
+      if (v.kind === 'noise') return 'noise';
+      if (v.kind === 'hint') {
+        // 말해보카 핸즈프리: "yes"라고 말하면 힌트 (→ 한 번 더 말하면 정답 보기)
+        setHeard(null);
         hint();
-        return;
+        return 'hint';
       }
-      setHeard(alts[0] ?? null);
-      if (containsAnswer(alts, s.answer, live.q.word.word)) {
-        await finalize(live, 'voice');
-      } else {
-        const heard = alts[0] ?? '';
-        markWrong(live, heard || '(인식 안 됨)', 'red', `'${heard}'(이)라고 들렸어요. 다시 말해 보세요.`, true);
+      setHeard(v.heard);
+      if (v.kind === 'correct') {
+        void finalize(l, 'voice');
+        return 'correct';
       }
-    } catch (e) {
-      if (heardNothing(e)) setNoSpeech(true);
-      else if (!(e instanceof Error && e.message === 'aborted')) setVoiceError(voiceErrorMessage(e));
-    } finally {
-      setListening(false);
-    }
+      // 한두 낱말의 답 시도만 오답으로 센다. 길게 들린 주변 말소리는 말풍선에 보여 주기만 한다
+      if (v.penalize) markWrong(l, v.heard, 'red', `'${v.heard}'(이)라고 들렸어요. 다시 말해 보세요.`, true);
+      return 'wrong';
+    },
+    speak: () => {
+      const a = answeredRef.current;
+      return a ? speakSentence(a.q) : Promise.resolve<SpeakEnd>('skipped');
+    },
+    stopSpeak: stopSpeaking,
+    advance: (card) => {
+      if (card === cardSeq.current) advanceRef.current?.('auto');
+    },
+    wait: () => settingsRef.current?.handsFreeWait ?? 'short',
+    onUi: setHf,
+    onOff: (reason, code) => {
+      if (reason === 'error' && code === 'next') showToast('다음 문제를 불러오지 못했어요.');
+    },
+    screen: keepScreenOn,
   };
 
   const favNotes = useFavNotes();
@@ -647,13 +755,19 @@ export default function Quiz({ mode }: { mode: 'study' | 'test' }) {
 
   const sayIt = async () => {
     const target = shown;
-    if (!target || listening) return;
+    if (!target || saying) return;
     setOverlay(null);
     setSayResult(null);
     setSaidNothing(false);
-    setListening(true);
+    setSaying(true);
+    const card = cardSeq.current;
     try {
+      // 읽어 주던 문장을 멈추고, 그 소리가 마이크에 들어가지 않게 잠깐 기다렸다가 듣는다
+      stopSpeaking();
+      await getSpeechEngine().whenQuiet(200, 1500);
       const alts = await recognizeOnce();
+      // 듣는 사이 다음 카드로 넘어갔으면 버린다
+      if (card !== cardSeq.current) return;
       const s = sentenceOf(target.q);
       const full = fullSentence(s.en, s.answer);
       let best = 0;
@@ -674,10 +788,11 @@ export default function Quiz({ mode }: { mode: 'study' | 'test' }) {
     } catch (e) {
       // 정지 버튼(□)으로 멈춘 경우는 결과 없이 조용히 돌아간다.
       // 아무 말도 못 들은 경우(약 9.6초 뒤)도 실제 앱은 알림 없이 도구줄로 돌아가고, 정답 말풍선만 사라진다 (2026-11-13 녹화)
+      if (card !== cardSeq.current) return;
       if (e instanceof Error && e.message === 'no-speech') setSaidNothing(true);
       else if (!(e instanceof Error && e.message === 'aborted')) setSayResult({ tone: 'red', msg: voiceErrorMessage(e) });
     } finally {
-      setListening(false);
+      setSaying(false);
     }
   };
 
@@ -688,15 +803,33 @@ export default function Quiz({ mode }: { mode: 'study' | 'test' }) {
    */
   const next = useCallback(
     async (fromDrag = false) => {
-      if (phase !== 'answered') return;
-      stopSpeaking();
-      setMoreOpen(false);
-      setOverlay(null);
-      if (prefetching.current) await prefetching.current;
-      else if (!upcomingRef.current) await prefetchNext();
+      // 두 군데서(자동 넘김 + 손으로 누름) 같이 불려도 한 번만 넘어간다
+      if (phase !== 'answered' || phaseRef.current !== 'answered' || nexting.current) return;
+      nexting.current = true;
+      const card = cardSeq.current;
+      try {
+        stopSpeaking();
+        // 말해보기로 듣던 중이면 그만 듣는다
+        cancelListening();
+        setMoreOpen(false);
+        setOverlay(null);
+        if (prefetching.current) await prefetching.current;
+        if (!upcomingRef.current) await prefetchNext();
+        // 그래도 없으면(고르다 오류) 한 번 더
+        if (!upcomingRef.current) await prefetchNext();
+      } finally {
+        nexting.current = false;
+      }
       // 기다리는 사이 다른 경로로 이미 넘어갔으면 그만
+      if (card !== cardSeq.current) return;
       const up = upcomingRef.current;
-      if (!up) return;
+      if (!up) {
+        showToast('다음 문제를 불러오지 못했어요.');
+        hfRef.current?.send({ t: 'HANDS_OFF', reason: 'error' });
+        return;
+      }
+      // 더 낼 문제가 없으면 핸즈프리도 여기서 끝난다
+      if (up.testDone || !up.q) hfRef.current?.send({ t: 'HANDS_OFF', reason: 'end' });
       if (answered && !fromDrag) {
         const snap = { key: cardKey, item: answered };
         setExiting(snap);
@@ -708,11 +841,13 @@ export default function Quiz({ mode }: { mode: 'study' | 'test' }) {
       if (up.msg) showToast(up.msg);
       if (up.testDone) {
         setUpcoming(null);
+        upcomingRef.current = null;
         if (testRef.current) await finishTest(testRef.current);
         return;
       }
       if (!up.q) {
         setUpcoming(null);
+        upcomingRef.current = null;
         setPhase('empty');
         return;
       }
@@ -749,7 +884,17 @@ export default function Quiz({ mode }: { mode: 'study' | 'test' }) {
     const t2 = window.setTimeout(() => {
       setPanelReady(true);
       toPanel();
-      if (settingsRef.current?.autoSpeak && answered) speakSentence(answered.q);
+      const a = answeredRef.current;
+      if (hfr.isOn()) {
+        // 핸즈프리: 문장을 읽어 준 뒤(또는 '음성 건너뛰기'면 곧바로) 저절로 다음 문제로 넘어간다 — 이때는 핸즈프리의 설정만 따른다.
+        // 목표를 채운 마지막 카드('학습 완료')에서는 넘어가지 않고 핸즈프리가 끝난다 (실제 앱: 다음 학습으로 저절로 이어지지 않는다)
+        if (!finishRef.current) {
+          hfr.send({ t: 'PANEL_READY', card: cardSeq.current, audio: settingsRef.current?.handsFreeAudio === 'skip' ? 'skip' : 'play' });
+          return;
+        }
+        hfr.send({ t: 'HANDS_OFF', reason: 'end' });
+      }
+      if (settingsRef.current?.autoSpeak && a) void speakSentence(a.q);
     }, 700);
     return () => {
       window.clearTimeout(t1);
@@ -794,29 +939,30 @@ export default function Quiz({ mode }: { mode: 'study' | 'test' }) {
     return () => window.clearTimeout(t);
   }, []);
 
-  // 말해보카: 음성 모드에서는 문제가 나오면 바로 듣기 시작
+  // 음성 모드에서 문제가 나오면 바로 듣기 시작하는 일은 컨트롤러가 한다(present → CARD). 실제 앱은 음성 막대가 올라오는 동안 이미 '듣고 있어요' 상태다.
+  // 덮는 창(설정 · 나가기 확인 · 이전 카드 보기 …)이 떠 있는 동안에는 듣지 않는다: 한 번 듣기는 닫힌 뒤 다시 듣고, 핸즈프리는 꺼진다
+  const hfBlocked = showSettings || guard.asking || histIdx != null || levelHelp || infoOpen || skipAsk || favTip > 0 || moreOpen || overlay != null;
   useEffect(() => {
-    if (inputMode !== 'voice' || phase !== 'question' || !live || listening || live.showedAnswer || !canRecognize()) return;
-    // 실제 앱은 음성 모드 화면이 올라오는 동안 이미 '듣고 있어요' 상태다 (60fps 녹화) → 올라오는 0.2초만 기다린다
-    const t = window.setTimeout(() => void answerByVoice(), 200);
-    return () => window.clearTimeout(t);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [cardKey, inputMode, phase]);
+    hfr.send({ t: 'BLOCK', on: hfBlocked });
+  }, [hfBlocked, hfr]);
 
   // 실제 키보드(블루투스/PC)도 지원
   useEffect(() => {
     const h = (e: KeyboardEvent) => {
       if (e.ctrlKey || e.metaKey || e.altKey || showSettings) return;
       if (phase === 'question' && inputMode === 'voice') {
-        if (e.key === '1') hint();
+        if (e.key === '1') voiceHint();
         else if (e.key === '0') setInputMode('keyboard');
-        else if (e.key === 'Enter') void answerByVoice();
+        else if (e.key === 'Enter') hfr.send({ t: 'MIC_TAP' });
+        else if (e.key === 'h' || e.key === 'H') void hfr.toggle();
         return;
       }
       if (phase === 'answered') {
         if (e.key === 'Enter') {
           e.preventDefault();
-          void next();
+          hfr.send({ t: 'TOUCH' });
+          // 단추를 누른 것과 같은 길로 (이전 카드 보기 · 학습 완료 포함)
+          advanceRef.current?.('key');
         }
         return;
       }
@@ -1034,6 +1180,8 @@ export default function Quiz({ mode }: { mode: 'study' | 'test' }) {
       }
       d.side = decideSide(dx);
       if (d.side) setPeek(d.side);
+      // 카드를 손으로 넘기기 시작하면 핸즈프리는 꺼진다
+      hfr.send({ t: 'TOUCH' });
     }
     if (!d.side) return;
     const ok = d.side === 'prev' ? dx > 0 : dx < 0;
@@ -1194,6 +1342,30 @@ export default function Quiz({ mode }: { mode: 'study' | 'test' }) {
   const showPanel = !!isAnswered && (panelReady || !!hist);
   /** 목표를 채운 마지막 카드: '다음 문제' 대신 초록 '학습 완료' (말해보카) */
   const finish = reachedTarget && !hist;
+  finishRef.current = finish;
+  /**
+   * 다음으로: 단추('tap') · Enter 키('key') · 핸즈프리의 자동 넘김('auto')이 같은 길을 쓴다.
+   * 자동 넘김은 '다음 문제'만 한다 — 이전 카드를 보고 있거나 '학습 완료' 차례면 넘기지 않고 핸즈프리가 끝난다.
+   */
+  advanceRef.current = (src) => {
+    if (src === 'auto') {
+      if (hist || finish) hfr.send({ t: 'HANDS_OFF', reason: 'end' });
+      else void next();
+      return;
+    }
+    if (hist) {
+      setPeek('next');
+      window.setTimeout(() => commitFlip('next', 0), 34);
+    } else if (finish) {
+      // 그날 처음 연속 학습을 달성했다면 "N 연속 학습!" 이 학습 화면 위에 뜨고, 닫힌 뒤에 홈으로 (말해보카 2026-11-28)
+      if (leaving.current) return;
+      leaving.current = true;
+      stopSpeaking();
+      cancelListening();
+      hfr.send({ t: 'HANDS_OFF', reason: 'end' });
+      void finishWithStreakPop().then(() => nav('/'));
+    } else void next();
+  };
   // 힌트 버튼 (말해보카 실측 2026-11-10): 힌트 보기(?) → 정답 보기(✓). 맞는 다른 답(초록 말풍선)을 내면 잠깐 '보너스 힌트'(상자)가 되고, 쓰면 원래 단계로 돌아간다
   const hintLabel = live.bonusReady ? '보너스 힌트' : !live.hintUsed ? '힌트 보기' : '정답 보기';
   const hintIcon = live.bonusReady ? <QBonus /> : !live.hintUsed ? <QHint /> : <QReveal />;
@@ -1221,7 +1393,15 @@ export default function Quiz({ mode }: { mode: 'study' | 'test' }) {
     : [];
 
   return (
-    <div className={`quiz-screen vocab-quiz theme-${settings.studyTheme}${isAnswered ? ' answered' : ''}${notePanel ? ' notes-open' : ''}${infoCard ? ' examples-open' : ''}`}>
+    <div
+      className={`quiz-screen vocab-quiz theme-${settings.studyTheme}${isAnswered ? ' answered' : ''}${notePanel ? ' notes-open' : ''}${infoCard ? ' examples-open' : ''}`}
+      // 핸즈프리 중에 단추를 누르면 핸즈프리가 꺼지고 그 동작을 한다 (실제 앱 2026-12-07: 힌트 보기를 누르면 알약이 사라지고 힌트가 뜬다). 손 단추 자신은 뺀다
+      onPointerDownCapture={(e) => {
+        if (!hfr.isOn()) return;
+        const el = e.target as HTMLElement | null;
+        if (el?.closest?.('button, a, input, label, .dict-pop') && !el.closest('[data-hf-keep]')) hfr.send({ t: 'TOUCH' });
+      }}
+    >
       {settings.studyTheme === 'sky' ? (
         <Backdrop theme="sky" />
       ) : (
@@ -1319,32 +1499,46 @@ export default function Quiz({ mode }: { mode: 'study' | 'test' }) {
                   />
                 )}
                 {notePanel}
-                {inputMode === 'voice' && phase === 'question' && !hist && (
-                  <>
-                    {/* 핸즈프리 버튼 (말해보카: 카드 오른쪽 아래 밖, 지름 34.67 어두운 동그라미에 손 그림 + 꺼짐 빗금, 위에 'H' 키캡)
-                        2026-11-29 실측: 고리 반지름 14.5 · 굵기 2.3(#3c3e41), 빗금은 가운데를 지나는 39도 선, 손은 캡처에서 딴 윤곽 */}
-                    <button
-                      className="hands-btn"
-                      onClick={() => {
-                        setVzTouched(true);
-                        setHandsTip((v) => !v);
-                      }}
-                      aria-label="핸즈프리"
-                    >
-                      {vzKeys && <span className="vz-key">H</span>}
+                {inputMode === 'voice' && !hist && (phase === 'question' || hf.pill === 'next') && (
+                  // 핸즈프리 단추 (말해보카: 카드 오른쪽 아래 밖, 지름 34.67 어두운 동그라미에 '손 + 빗금'(손대지 않음) 그림, 위에 'H' 키캡)
+                  //   2026-11-29 실측: 고리 반지름 14.5 · 굵기 2.3(#3c3e41), 빗금은 가운데를 지나는 39도 선, 손은 캡처에서 딴 윤곽
+                  // 켜면(2026-12-07 실측) 같은 높이에 알약(x 45.33~314.67 · 높이 32.67 · #252627)이 되고 그림이 보라로 켜진다:
+                  //   문제 단계 "힌트를 보고 싶다면 yes라고 말해보세요." / 정답 뒤 "자동으로 다음 화면으로 넘어가요."
+                  <button
+                    className={`hands-btn${hf.hands ? ' on' : ''}`}
+                    data-hf-keep
+                    // 손 단추를 눌러도 키캡(Enter · 1 · 0)은 그대로 남는다 (실제 앱 2026-12-07)
+                    onClick={() => void hfr.toggle()}
+                    aria-label={hf.hands ? '핸즈프리 끄기' : '핸즈프리 켜기'}
+                    aria-pressed={hf.hands}
+                  >
+                    {vzKeys && !hf.hands && <span className="vz-key">H</span>}
+                    {hf.hands ? (
+                      <>
+                        <svg className="hf-ic" width="23.667" height="23.667" viewBox="0 0 34.667 34.667" aria-hidden="true">
+                          <circle cx="17.333" cy="17.333" r="14.500" fill="none" stroke="#4a475f" strokeWidth="2.300" />
+                          <path d="M6.064 8.208L28.602 26.458" fill="none" stroke="#4a475f" strokeWidth="2.300" />
+                          <path d={VOICE_HAND_D} transform="translate(1.333 1.933) scale(0.33333)" fill="#9e92e2" />
+                        </svg>
+                        <span className="hf-text">
+                          {hf.pill === 'next' ? (
+                            '자동으로 다음 화면으로 넘어가요.'
+                          ) : (
+                            <>
+                              힌트를 보고 싶다면 <span lang="en">yes</span>라고 말해보세요.
+                            </>
+                          )}
+                        </span>
+                      </>
+                    ) : (
                       <svg width="34.667" height="34.667" viewBox="0 0 34.667 34.667" aria-hidden="true">
                         <circle cx="17.333" cy="17.333" r="17.333" fill="#252627" />
                         <circle cx="17.333" cy="17.333" r="14.500" fill="none" stroke="#3c3e41" strokeWidth="2.300" />
                         <path d="M6.064 8.208L28.602 26.458" fill="none" stroke="#3c3e41" strokeWidth="2.300" />
                         <path d={VOICE_HAND_D} transform="translate(1.333 1.933) scale(0.33333)" fill="#70777c" />
                       </svg>
-                    </button>
-                    {handsTip && (
-                      <div className="hands-tip" onClick={() => setHandsTip(false)}>
-                        힌트를 보고 싶다면 <b>yes</b>라고 말해보세요.
-                      </div>
                     )}
-                  </>
+                  </button>
                 )}
               </div>
             </div>
@@ -1382,9 +1576,9 @@ export default function Quiz({ mode }: { mode: 'study' | 'test' }) {
               typedPop && bubbleHit ? <DictPop word={bubbleHit} onClose={() => setTypedPop(false)} onSearch={() => nav(`/dict?q=${encodeURIComponent(bubbleHit.word)}`)} /> : undefined
             }
             wrongCount={(sentenceOf(panelItem.q).alts ?? []).length}
-            listening={listening && showPanel}
+            listening={saying && showPanel}
             hideBubble={saidNothing}
-            onStopListening={() => window.dispatchEvent(new Event('voca:stop-listening'))}
+            onStopListening={() => cancelListening('tap')}
             examplesOpen={overlay === 'examples'}
             wrongsOpen={overlay === 'wrongs'}
             onExamples={() => {
@@ -1399,20 +1593,9 @@ export default function Quiz({ mode }: { mode: 'study' | 'test' }) {
             onInfo={() => nav(`/words/${encodeURIComponent(q.word.id)}`)}
             onWordbook={() => void toggleWordbook(q.word.id).then((on) => showToast(on ? '내 단어장에 담았어요.' : '내 단어장에서 뺐어요.'))}
             inWordbook={inWordbook}
-            onSlow={() => speakSentence(q, true)}
-            onReplay={() => speakSentence(q)}
-            onNext={() => {
-              if (hist) {
-                setPeek('next');
-                window.setTimeout(() => commitFlip('next', 0), 34);
-              } else if (finish) {
-                // 그날 처음 연속 학습을 달성했다면 "N 연속 학습!" 이 학습 화면 위에 뜨고, 닫힌 뒤에 홈으로 (말해보카 2026-11-28)
-                if (leaving.current) return;
-                leaving.current = true;
-                stopSpeaking();
-                void finishWithStreakPop().then(() => nav('/'));
-              } else void next();
-            }}
+            onSlow={() => void speakSentence(q, true)}
+            onReplay={() => void speakSentence(q)}
+            onNext={() => advanceRef.current?.('tap')}
             finish={finish}
             onMore={() => setMoreOpen((v) => !v)}
             moreOpen={moreOpen && showPanel}
@@ -1478,8 +1661,8 @@ export default function Quiz({ mode }: { mode: 'study' | 'test' }) {
               <path d={VOICE_BAR_D} />
             </svg>
             <div className="voice-bubble-row">
-              {voiceError ? (
-                <span className="voice-error">{voiceError}</span>
+              {hf.notice && hf.notice !== 'nospeech' ? (
+                <span className="voice-error">{voiceErrorMessage(hf.notice.error)}</span>
               ) : heard || live.input ? (
                 <span className="bubble link">{heard ?? live.input}</span>
               ) : (
@@ -1487,19 +1670,20 @@ export default function Quiz({ mode }: { mode: 'study' | 'test' }) {
               )}
             </div>
             <VoiceMic
-              listening={listening}
-              noSpeech={noSpeech}
+              listening={hf.listening}
+              noSpeech={hf.notice === 'nospeech'}
+              noSpeechKey={hf.noticeSeq}
               showKey={vzKeys}
               onStart={() => {
                 setVzTouched(true);
-                void answerByVoice();
+                hfr.send({ t: 'MIC_TAP' });
               }}
               onStop={() => {
                 setVzTouched(true);
-                stopListeningByTap();
+                hfr.send({ t: 'MIC_TAP' });
               }}
             />
-            <button className="vz-btn left" onClick={hint} disabled={live.showedAnswer}>
+            <button className="vz-btn left" onClick={voiceHint} disabled={live.showedAnswer}>
               {vzKeys && <span className="vz-key">1</span>}
               {hintIcon}
               <span>{hintLabel}</span>

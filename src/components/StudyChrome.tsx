@@ -59,7 +59,7 @@ export function Backdrop({ theme }: { theme: 'sky' | 'dino' }) {
 /** 학습 화면 상단: 뒤로 + 오늘 진행 막대 + 설정 */
 
 /** 학습 중 나가기: 오늘 5문제 미만이면 말해보카처럼 한 번 붙잡는다 */
-export function useLeaveGuard(onLeave: () => void): { leave: () => void; modal: ReactNode } {
+export function useLeaveGuard(onLeave: () => void): { leave: () => void; modal: ReactNode; asking: boolean } {
   const [ask, setAsk] = useState(false);
   const leave = () => {
     void db.daily.get(studyDateOf()).then((row) => {
@@ -87,7 +87,7 @@ export function useLeaveGuard(onLeave: () => void): { leave: () => void; modal: 
       </div>
     </div>
   ) : null;
-  return { leave, modal };
+  return { leave, modal, asking: ask };
 }
 
 /** 학습 화면 상단: 진행 배지 아이콘은 모드별 (어휘 트로피, 리스닝 헤드폰 등 — 말해보카) */

@@ -37,6 +37,25 @@ public class SystemUiPlugin extends Plugin {
         });
     }
 
+    /**
+     * 화면이 저절로 꺼지지 않게 한다 (핸즈프리 학습 중: 화면을 건드리지 않으므로 그대로 두면 화면이 꺼지며 학습이 끊긴다).
+     * 창의 FLAG_KEEP_SCREEN_ON 이라 앱이 뒤로 가면 저절로 풀린다.
+     */
+    @PluginMethod
+    public void keepScreenOn(PluginCall call) {
+        final boolean on = Boolean.TRUE.equals(call.getBoolean("on", false));
+        getActivity().runOnUiThread(() -> {
+            try {
+                Window w = getActivity().getWindow();
+                if (on) w.addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+                else w.clearFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+                call.resolve();
+            } catch (Exception e) {
+                call.reject(e.getMessage());
+            }
+        });
+    }
+
     @PluginMethod
     public void setNavigationBarColor(PluginCall call) {
         final String color = call.getString("color", "#000000");

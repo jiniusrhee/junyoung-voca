@@ -25,6 +25,7 @@ import './styles/talk.css';
 import './styles/streakpop.css';
 import './styles/streakpop-anim.css';
 import './styles/streak.css';
+import './styles/radiodlg.css';
 import { installNativeBack } from './lib/nativeBack';
 import { reassertBars, setStatusBar } from './lib/statusBar';
 
@@ -41,5 +42,12 @@ import('@capacitor/core').then(({ Capacitor }) => {
 });
 
 void installNativeBack();
+
+// 개발 서버에서만: `localStorage.fakeSpeech = '1'` 이면 마이크 대신 가짜 음성 엔진을 쓴다 (기기에서 핸즈프리 흐름을 소리 없이 점검 — lib/fakeSpeech.ts)
+if (import.meta.env.DEV && typeof localStorage !== 'undefined' && localStorage.getItem('fakeSpeech') === '1') {
+  void import('./lib/fakeSpeech').then(({ createFakeEngine }) => {
+    (window as unknown as { __fakeSpeech?: unknown }).__fakeSpeech = createFakeEngine();
+  });
+}
 
 createRoot(document.getElementById('root')!).render(<App />);

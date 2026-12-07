@@ -11,12 +11,15 @@ import { VOICE_MIC_D } from './voiceBarArt';
 export default function VoiceMic({
   listening,
   noSpeech,
+  noSpeechKey = 0,
   showKey,
   onStart,
   onStop,
 }: {
   listening: boolean;
   noSpeech: boolean;
+  /** 같은 안내를 다시 띄울 때 바꿔 준다 (움직임이 처음부터 다시 돈다) */
+  noSpeechKey?: number;
   showKey: boolean;
   onStart: () => void;
   onStop: () => void;
@@ -40,8 +43,12 @@ export default function VoiceMic({
             </svg>
             {noSpeech && (
               <>
-                <small className="vz-miss m1">듣지 못했어요</small>
-                <small className="vz-miss m2">다시 해 보세요</small>
+                <small className="vz-miss m1" key={`m1-${noSpeechKey}`}>
+                  듣지 못했어요
+                </small>
+                <small className="vz-miss m2" key={`m2-${noSpeechKey}`}>
+                  다시 해 보세요
+                </small>
               </>
             )}
           </>

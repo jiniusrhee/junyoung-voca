@@ -1,9 +1,11 @@
 import { useState, type ReactNode } from 'react';
 import { clampLevel } from '../lib/levelLogic';
+import { handsFreeSummary } from '../lib/handsFreeRules';
 import { saveSettings } from '../lib/settings';
 import type { Settings } from '../types';
 import GoalModal from './GoalModal';
 import Icon from './Icon';
+import RadioDialog from './RadioDialog';
 
 type Option<T extends string> = [T, string];
 
@@ -39,6 +41,15 @@ const SPEED_OPTS: Option<Settings['speechRate']>[] = [
   ['real', '실전 속도'],
   ['slow', '듣기평가 속도'],
 ];
+/** 핸즈프리 모드 옵션 (실제 앱 2026-12-07: 이름은 그대로, 설명글은 직접 썼다) */
+const HF_WAIT: { value: Settings['handsFreeWait']; label: string; desc: string }[] = [
+  { value: 'short', label: '짧은 대기시간', desc: '말이 끝나면 곧바로 듣기를 마쳐요.' },
+  { value: 'long', label: '긴 대기시간', desc: '말이 끝난 뒤에도 조금 더 기다렸다가 듣기를 마쳐요.' },
+];
+const HF_AUDIO: { value: Settings['handsFreeAudio']; label: string; desc: string }[] = [
+  { value: 'play', label: '음성 재생하기', desc: '문제를 풀면 문장을 소리 내어 읽어 줘요.' },
+  { value: 'skip', label: '음성 건너뛰기', desc: '문제를 풀면 읽지 않고 다음 문제로 넘어가요.' },
+];
 
 interface Props {
   s: Settings;
@@ -52,10 +63,54 @@ export default function VocabSettings({ s, onBack, onRetest, onReset }: Props) {
   const [help, setHelp] = useState(true);
   const [picker, setPicker] = useState<null | { title: string; value: string; options: Option<string>[]; onPick: (v: string) => void }>(null);
   const [goalOpen, setGoalOpen] = useState(false);
+  /** '핸즈프리 모드 옵션' 하위 화면 · 그 안의 고르기 창 */
+  const [sub, setSub] = useState<null | 'handsfree'>(null);
+  const [hfDlg, setHfDlg] = useState<null | 'wait' | 'audio'>(null);
   const set = (patch: Partial<Settings>) => void saveSettings(patch);
   const label = <T extends string>(opts: Option<T>[], v: T) => opts.find((o) => o[0] === v)?.[1] ?? v;
   const open = <T extends string>(title: string, value: T, options: Option<T>[], onPick: (v: T) => void) =>
     setPicker({ title, value, options, onPick: (v) => onPick(v as T) });
+
+  if (sub === 'handsfree') {
+    // 실제 앱: 줄 둘(음성 인식 대기시간 · 문장 음성 재생), 누르면 가운데 창에서 고르고 '결정'
+    return (
+      <div className="vs-page vs-hf">
+        <header className="vs-head">
+          <button className="vs-back" onClick={() => setSub(null)}>
+            <Icon name="back" size={22} /> 핸즈프리 모드 옵션
+          </button>
+        </header>
+        <section className="vs-sec">
+          <Row label="음성 인식 대기시간" value={HF_WAIT.find((o) => o.value === s.handsFreeWait)?.label} onClick={() => setHfDlg('wait')} />
+          <Row label="문장 음성 재생" value={HF_AUDIO.find((o) => o.value === s.handsFreeAudio)?.label} onClick={() => setHfDlg('audio')} />
+        </section>
+        {hfDlg === 'wait' && (
+          <RadioDialog
+            title="음성 인식 대기시간을 선택해 주세요."
+            value={s.handsFreeWait}
+            options={HF_WAIT}
+            onCancel={() => setHfDlg(null)}
+            onConfirm={(v) => {
+              set({ handsFreeWait: v });
+              setHfDlg(null);
+            }}
+          />
+        )}
+        {hfDlg === 'audio' && (
+          <RadioDialog
+            title="문장 음성 재생여부를 선택해 주세요."
+            value={s.handsFreeAudio}
+            options={HF_AUDIO}
+            onCancel={() => setHfDlg(null)}
+            onConfirm={(v) => {
+              set({ handsFreeAudio: v });
+              setHfDlg(null);
+            }}
+          />
+        )}
+      </div>
+    );
+  }
 
   return (
     <div className="vs-page">
@@ -80,6 +135,8 @@ export default function VocabSettings({ s, onBack, onRetest, onReset }: Props) {
         <h3>학습 설정</h3>
         <Row label="퀴즈 방식" value={label(INPUT_OPTS, s.inputMode)} onClick={() => open('퀴즈 방식', s.inputMode, INPUT_OPTS, (v) => set({ inputMode: v }))} />
         {help && <Help>퀴즈를 시작할 때 키보드로 입력할지, 말로 답할지 정할 수 있어요. 학습 화면에서도 언제든 바꿀 수 있어요.</Help>}
+        <Row label="핸즈프리 모드 옵션" value={handsFreeSummary(s)} onClick={() => setSub('handsfree')} />
+        {help && <Help>음성 모드의 손 단추를 켜면 화면을 누르지 않고 말로만 학습해요. 그때의 듣기 · 읽기 방식을 여기서 정할 수 있어요.</Help>}
         <Row label="발음인식 기준" value={label(SPEECH_OPTS, s.speechLevel)} onClick={() => open('발음인식 기준', s.speechLevel, SPEECH_OPTS, (v) => set({ speechLevel: v }))} />
         {help && <Help>말해보기에서 발음을 얼마나 엄격하게 채점할지 정해요.</Help>}
         <Row

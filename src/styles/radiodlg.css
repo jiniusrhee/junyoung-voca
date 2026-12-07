@@ -1,0 +1,109 @@
+/* radiodlg.css: 화면 가운데의 고르기 창 (components/RadioDialog.tsx) — 실제 앱 '핸즈프리 모드 옵션'의 두 창을 플립에서 잼(2026-12-07, 폭 360 기준).
+   창 335.67 x 322.33 (#242629, 모서리 14, 화면 x 12 ~ 347.67), 뒤는 검정 61%.
+   제목 실제 16px(선언 17.655), 가운데가 위에서 35.83. 칸 둘 309.33 x 82.33 (위에서 66.67 · 160, 테두리 1.33 — 고른 칸 #735cf4, 아닌 칸 #454752, 모서리 8.67):
+   동그라미 13.33(칸 왼쪽에서 14.67, 고르면 가운데에 보라 점 8) · 이름 실제 13.33px 굵게(왼쪽 38.67) · 설명 실제 12px #888990(줄 간격 15.67, 이름 가운데에서 21.5 아래) — 이름과 설명을 한 덩어리로 칸 가운데에 둔다.
+   취소(#404446) / 결정(#8661eb) 148.67 x 49, 위에서 258, 사이 11.33 */
+.modal-dim.rdlg-dim {
+  padding: 0;
+  background: rgba(0, 0, 0, 0.61);
+  animation: fadeIn 0.1s linear both;
+}
+.rdlg {
+  position: relative;
+  /* 실제 창은 왼쪽 12 · 오른쪽 12.33 */
+  left: -0.167px;
+  flex: none;
+  box-sizing: border-box;
+  width: 335.667px;
+  padding: 0 13.333px 15.333px;
+  border-radius: 14px;
+  background: #242629;
+  color: #d6d6d6;
+}
+.rdlg .rdlg-title {
+  margin: 0;
+  padding: 24.333px 0 19.333px;
+  font-size: 17.655px;
+  line-height: 23px;
+  font-weight: 400;
+  text-align: center;
+  color: #d6d6d6;
+}
+.rdlg .rdlg-opt {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  box-sizing: border-box;
+  width: 309.333px;
+  height: 82.333px;
+  margin: 0 0 11px -0.333px;
+  padding: 0 12px 0 38px;
+  border: 1.333px solid #454752;
+  border-radius: 8.667px;
+  background: none;
+  text-align: left;
+  color: #d6d6d6;
+  -webkit-tap-highlight-color: transparent;
+}
+.rdlg .rdlg-opt.sel {
+  border-color: #735cf4;
+  background: #24262a;
+}
+.rdlg .rdlg-dot {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  box-sizing: border-box;
+  width: 13.333px;
+  height: 13.333px;
+  margin-top: -6.667px;
+  border: 1px solid #454752;
+  border-radius: 50%;
+}
+.rdlg .rdlg-opt.sel .rdlg-dot {
+  background: radial-gradient(circle, #735cf4 0 3.7px, transparent 4.3px);
+}
+.rdlg .rdlg-opt b {
+  font-size: 14.713px;
+  line-height: 20px;
+  font-weight: 700;
+  color: #d6d6d6;
+}
+.rdlg .rdlg-opt span {
+  margin-top: 3.667px;
+  font-size: 13.241px;
+  line-height: 15.667px;
+  color: #888990;
+}
+.rdlg .rdlg-actions {
+  display: flex;
+  gap: 11.333px;
+  /* 위 칸의 아래 여백(11)과 겹쳐진다 → 칸 아래에서 15.67 */
+  margin: 15.667px 0 0 0.333px;
+}
+.rdlg .rdlg-btn {
+  flex: none;
+  width: 148.667px;
+  height: 49px;
+  padding: 0;
+  border: 0;
+  border-radius: 7px;
+  background: #404446;
+  /* 실제 16px */
+  font-size: 17.655px;
+  font-weight: 400;
+  color: #fff;
+}
+.rdlg .rdlg-btn.ok {
+  background: #8661eb;
+}
+.rdlg .rdlg-btn:active {
+  filter: brightness(1.12);
+}
+
+/* '핸즈프리 모드 옵션' 하위 화면 (components/VocabSettings.tsx 의 .vs-hf): 제목 없는 구역 하나 — 첫 줄이 머리줄 아래 20.33 에서 시작한다(줄 가운데 y 117.33 · 163.33) */
+.vs-page.vs-hf > .vs-sec {
+  padding-top: 20.333px;
+}

@@ -1,6 +1,8 @@
 import { Capacitor, registerPlugin } from '@capacitor/core';
-import { isNativeApp, nativeRecognizeOnce } from './nativeSpeech';
+import { isNativeApp, nativeEnsurePermission, nativeListen } from './nativeSpeech';
 import { ttsVolume, voicePref } from './sfx';
+import { endedHandle, getSpeechEngine, makeHandle, registerRealEngine, type ListenEnd, type ListenHandle, type ListenOptions, type SpeechEngine } from './speechEngine';
+
 interface RecognitionResultLike {
   length: number;
   [index: number]: { transcript: string };
@@ -16,6 +18,7 @@ interface RecognitionLike {
   onerror: ((e: { error?: string }) => void) | null;
   onend: (() => void) | null;
   start(): void;
+  stop(): void;
   abort(): void;
 }
 type RecognitionCtor = new () => RecognitionLike;
@@ -26,21 +29,126 @@ function ctor(): RecognitionCtor | null {
   return w.SpeechRecognition ?? w.webkitSpeechRecognition ?? null;
 }
 
-export function canRecognize(): boolean {
-  if (isNativeApp()) return true;
-  return !!ctor();
+/** 웹 Speech API 의 오류 이름을 한 가지 뜻으로 가른다 */
+export function classifyWebError(code: string | undefined): ListenEnd {
+  switch (code) {
+    case 'no-speech':
+      return { kind: 'silence' };
+    case 'aborted':
+      return { kind: 'cancelled', by: 'controller' };
+    case 'not-allowed':
+    case 'service-not-allowed':
+      return { kind: 'error', code: 'not-allowed', retryable: false, raw: code };
+    case 'network':
+      return { kind: 'error', code: 'network', retryable: true, raw: code };
+    case 'audio-capture':
+      return { kind: 'error', code: 'audio', retryable: true, raw: code };
+    case 'language-not-supported':
+      return { kind: 'error', code: 'unsupported', retryable: false, raw: code };
+    default:
+      return { kind: 'error', code: 'unknown', retryable: true, raw: code };
+  }
 }
 
-/** 한 번 듣고 인식 후보 문장들을 돌려준다. 실패 시 Error(message=에러 코드)
- *  실제 앱은 아무 말도 없으면 약 9초 뒤에 듣기를 끝낸다(60fps 녹화 2026-11-29: 2.62초에 시작 → 11.60초에 끝) */
-const LISTEN_TIMEOUT_MS = 9000;
+function webListen(o: ListenOptions = {}): ListenHandle {
+  const C = ctor();
+  if (!C) return endedHandle({ kind: 'error', code: 'unsupported', retryable: false });
+  return makeHandle((finish) => {
+    const r = new C();
+    r.lang = o.lang ?? 'en-US';
+    r.interimResults = false;
+    r.maxAlternatives = 5;
+    // 어떤 길로 끝나든 처리기를 떼어 낸다 (예전에는 끝난 인식기가 듣기마다 하나씩 남았다)
+    const end = (e: ListenEnd) => {
+      r.onresult = null;
+      r.onerror = null;
+      r.onend = null;
+      finish(e);
+    };
+    r.onresult = (ev) => {
+      const res = ev.results[0];
+      const alts: string[] = [];
+      for (let i = 0; i < (res?.length ?? 0); i++) alts.push(res[i].transcript);
+      end(alts.length ? { kind: 'result', alts } : { kind: 'silence' });
+    };
+    r.onerror = (ev) => end(classifyWebError(ev.error));
+    r.onend = () => end({ kind: 'silence' });
+    try {
+      r.start();
+    } catch (e) {
+      end({ kind: 'error', code: 'client', retryable: true, raw: e instanceof Error ? e.message : String(e) });
+    }
+    return {
+      cancel: () => {
+        r.onresult = null;
+        r.onerror = null;
+        r.onend = null;
+        r.abort();
+      },
+      stop: () => r.stop(),
+    };
+  });
+}
+
+/** 읽기가 끝난 시각 · 읽는 중인 것들 — 듣기를 시작하기 전에 조용해질 때까지 기다리는 데 쓴다 */
+const speaking = new Set<Promise<SpeakEnd>>();
+let lastSpeakEnd = 0;
+const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
+
+async function whenQuiet(guardMs: number, maxWaitMs = 4000): Promise<void> {
+  const t0 = Date.now();
+  while (speaking.size && Date.now() - t0 < maxWaitMs) {
+    await Promise.race([...speaking, sleep(Math.max(1, maxWaitMs - (Date.now() - t0)))]);
+  }
+  const since = Date.now() - lastSpeakEnd;
+  if (since < guardMs) await sleep(guardMs - since);
+}
+
+/** 지금 듣고 있는 것 (한 번에 하나) */
+let active: ListenHandle | null = null;
+
+const realEngine: SpeechEngine = {
+  canListen: () => isNativeApp() || !!ctor(),
+  // 웹은 듣기를 시작할 때 브라우저가 묻는다
+  ensurePermission: () => (isNativeApp() ? nativeEnsurePermission() : Promise.resolve(!!ctor())),
+  listen(o) {
+    active?.cancel('controller');
+    const h = isNativeApp() ? nativeListen(o) : webListen(o);
+    active = h;
+    void h.done.then(() => {
+      if (active === h) active = null;
+    });
+    return h;
+  },
+  whenQuiet,
+};
+registerRealEngine(realEngine);
+
+export function canRecognize(): boolean {
+  return getSpeechEngine().canListen();
+}
+
+/** 한 번 듣는 길이. 실제 앱은 아무 말도 없으면 약 9초 뒤에 듣기를 끝낸다(60fps 녹화 2026-11-29: 2.62초에 시작 → 11.60초에 끝) */
+export const LISTEN_TIMEOUT_MS = 9000;
+/** 시간이 다 돼 멈춘 뒤, 말하던 것이 결과로 오기를 기다리는 길이 */
+export const LISTEN_GRACE_MS = 1500;
 
 /** 마이크 원을 눌러 듣기를 멈췄는가 — 실제 앱은 이때도 시간이 다 됐을 때처럼 '듣지 못했어요'를 보여 준다 */
 let tapStopped = false;
+/** `recognizeOnce` 로 듣고 있는 것 */
+let once: ListenHandle | null = null;
+
+/** 듣기를 그만둔다 (화면이 바뀔 때 등). 결과는 버려진다 */
+export function cancelListening(by: 'tap' | 'controller' = 'controller'): void {
+  once?.cancel(by);
+}
 export function stopListeningByTap(): void {
   tapStopped = true;
   window.dispatchEvent(new Event('voca:stop-listening'));
 }
+// 정답 패널의 정지 단추(□) · 마이크 원이 보내는 이벤트로 듣기를 멈춘다 (듣기마다 처리기를 붙였다 떼지 않고 하나만 둔다)
+if (typeof window !== 'undefined') window.addEventListener('voca:stop-listening', () => cancelListening('tap'));
+
 /** 듣기가 '못 들음'으로 끝났는가: 시간이 다 됐거나, 마이크 원을 눌러 멈췄다 */
 export function heardNothing(e: unknown): boolean {
   const byTap = tapStopped;
@@ -49,77 +157,33 @@ export function heardNothing(e: unknown): boolean {
   return e.message === 'no-speech' || (e.message === 'aborted' && byTap);
 }
 
-export function recognizeOnce(lang = 'en-US'): Promise<string[]> {
+/**
+ * 한 번 듣고 인식 후보 문장들을 돌려준다. 실패 시 Error(message=에러 코드: 'no-speech' · 'aborted' · 'not-allowed' · 'unsupported' · 'network' …)
+ * 어휘 퀴즈의 문제 단계는 이 함수 대신 핸즈프리 컨트롤러(lib/handsFree.ts)가 엔진을 직접 쓴다.
+ */
+export async function recognizeOnce(lang = 'en-US', maxMs = LISTEN_TIMEOUT_MS): Promise<string[]> {
   tapStopped = false;
-  if (isNativeApp()) return nativeRecognizeOnce(lang, LISTEN_TIMEOUT_MS);
-  return new Promise((resolve, reject) => {
-    const C = ctor();
-    if (!C) {
-      reject(new Error('unsupported'));
-      return;
-    }
-    const r = new C();
-    r.lang = lang;
-    r.interimResults = false;
-    r.maxAlternatives = 5;
-    let settled = false;
-    // 정답 패널의 정지 버튼(말해보카 □)이 보내는 이벤트로 듣기를 멈춘다
-    const onStop = () => {
-      if (settled) return;
-      settled = true;
-      window.removeEventListener('voca:stop-listening', onStop);
-      try {
-        r.abort();
-      } catch {
-        /* ignore */
-      }
-      reject(new Error('aborted'));
-    };
-    window.addEventListener('voca:stop-listening', onStop);
-    const timer = window.setTimeout(() => {
-      if (settled) return;
-      settled = true;
-      try {
-        r.abort();
-      } catch {
-        /* ignore */
-      }
-      reject(new Error('no-speech'));
-    }, LISTEN_TIMEOUT_MS);
-    r.onresult = (e) => {
-      window.clearTimeout(timer);
-      settled = true;
-      const res = e.results[0];
-      const alts: string[] = [];
-      for (let i = 0; i < res.length; i++) alts.push(res[i].transcript);
-      resolve(alts);
-    };
-    r.onerror = (e) => {
-      window.clearTimeout(timer);
-      if (settled) return;
-      settled = true;
-      reject(new Error(e.error ?? 'error'));
-    };
-    r.onend = () => {
-      window.clearTimeout(timer);
-      if (settled) return;
-      settled = true;
-      reject(new Error('no-speech'));
-    };
-    try {
-      r.start();
-    } catch (e) {
-      settled = true;
-      reject(e instanceof Error ? e : new Error('error'));
-    }
-  });
+  const eng = getSpeechEngine();
+  if (!eng.canListen()) throw new Error('unsupported');
+  if (!(await eng.ensurePermission())) throw new Error('not-allowed');
+  const h = eng.listen({ lang });
+  once = h;
+  const timer = setTimeout(() => h.stop(LISTEN_GRACE_MS), maxMs);
+  const end = await h.done;
+  clearTimeout(timer);
+  if (once === h) once = null;
+  if (end.kind === 'result') return end.alts;
+  if (end.kind === 'silence') throw new Error('no-speech');
+  if (end.kind === 'cancelled') throw new Error('aborted');
+  throw new Error(end.code);
 }
 
 export function voiceErrorMessage(e: unknown): string {
-  const code = e instanceof Error ? e.message : '';
+  const code = e instanceof Error ? e.message : typeof e === 'string' ? e : '';
   if (code === 'no-speech') return '음성이 들리지 않았어요. 다시 말해 보세요.';
   if (code === 'not-allowed' || code === 'service-not-allowed') return '마이크 권한을 허용해 주세요.';
-  if (code === 'unsupported') return '이 브라우저는 음성 인식을 지원하지 않아요.';
+  if (code === 'unsupported') return '이 기기에서는 음성 인식을 쓸 수 없어요.';
+  if (code === 'network') return '인터넷 연결을 확인해 주세요.';
   return '음성 인식에 실패했어요. 다시 시도해 주세요.';
 }
 
@@ -136,7 +200,8 @@ const Tts = registerPlugin<NativeTts>('Tts');
 const useNativeTts = () => typeof window !== 'undefined' && Capacitor.isNativePlatform() && !('speechSynthesis' in window);
 let nativeVoices: { name: string; lang: string }[] | null = null;
 
-async function nativeSpeak(text: string, rate: number): Promise<void> {
+/** 다 읽었으면 참, 도중에 끊겼으면(다른 읽기 · 멈춤) 거짓 */
+async function nativeSpeak(text: string, rate: number): Promise<boolean> {
   if (!nativeVoices) {
     try {
       const r = await Tts.voices();
@@ -154,12 +219,12 @@ async function nativeSpeak(text: string, rate: number): Promise<void> {
   const lang = v && /^en-[A-Z]{2}$/.test(v.lang) ? v.lang : voicePref().accent === 'uk' ? 'en-GB' : 'en-US';
   const opts = { text, rate, lang, volume: ttsVolume(), voice: v?.name };
   try {
-    await Tts.speak(opts);
+    return (await Tts.speak(opts))?.done !== false;
   } catch (e) {
     // 앱을 막 켠 직후에는 음성 엔진이 아직 준비 중일 수 있다 → 잠깐 뒤 한 번 더
     if (!String((e as Error)?.message ?? e).includes('tts-not-ready')) throw e;
     await new Promise((r) => setTimeout(r, 700));
-    await Tts.speak(opts);
+    return (await Tts.speak(opts))?.done !== false;
   }
 }
 
@@ -174,42 +239,80 @@ export function stopSpeaking(): void {
   else window.speechSynthesis?.cancel?.();
 }
 
-/** 폰 내장 음성으로 읽기. slow=듣기평가 속도, factor=추가 배속(0.5, 0.8) */
-export function speak(text: string, slow = false, factor = 1, onEnd?: () => void): void {
-  if (!canSpeak()) {
-    onEnd?.();
-    return;
+/** 읽기가 어떻게 끝났는가: 다 읽음 / 도중에 끊김(다른 읽기 · 멈춤) / 실패 / 읽지 않음(소리 0 · 음성 없음) */
+export type SpeakEnd = 'done' | 'interrupted' | 'failed' | 'skipped';
+export interface SpeakHandle {
+  done: Promise<SpeakEnd>;
+  cancel(): void;
+}
+
+/** 끝났다는 신호가 오지 않는 기기를 대비한 상한: 글자 수와 속도로 어림한다 */
+export function speakMaxMs(text: string, rate: number): number {
+  return Math.min(20000, Math.max(4000, Math.round(1500 + (110 * text.length) / Math.max(0.3, rate))));
+}
+
+/**
+ * 폰 내장 음성으로 읽고, 끝난 까닭을 알려 준다. slow=듣기평가 속도, factor=추가 배속(0.5, 0.8).
+ * `done` 은 거부되지 않고 반드시 한 번 끝난다.
+ */
+export function speakAsync(text: string, slow = false, factor = 1, opts: { maxMs?: number } = {}): SpeakHandle {
+  if (!canSpeak()) return { done: Promise.resolve('skipped'), cancel: () => undefined };
+  const rate = (slow ? 0.72 : 0.98) * factor;
+  if (useNativeTts() && ttsVolume() <= 0) return { done: Promise.resolve('skipped'), cancel: () => undefined };
+  let settled = false;
+  let settle!: (e: SpeakEnd) => void;
+  const done = new Promise<SpeakEnd>((res) => (settle = res));
+  const cap = setTimeout(() => finish('failed'), opts.maxMs ?? speakMaxMs(text, rate));
+  function finish(e: SpeakEnd) {
+    if (settled) return;
+    settled = true;
+    clearTimeout(cap);
+    speaking.delete(done);
+    lastSpeakEnd = Date.now();
+    settle(e);
   }
+  speaking.add(done);
   if (useNativeTts()) {
-    if (ttsVolume() <= 0) {
-      onEnd?.();
-      return;
-    }
-    void nativeSpeak(text, (slow ? 0.72 : 0.98) * factor).then(
-      () => onEnd?.(),
-      () => onEnd?.(),
+    nativeSpeak(text, rate).then(
+      (ok) => finish(ok ? 'done' : 'interrupted'),
+      () => finish('failed'),
     );
-    return;
-  }
-  try {
-    window.speechSynthesis.cancel();
-    const u = makeUtterance(text);
-    u.lang = 'en-US';
-    u.rate = (slow ? 0.72 : 0.98) * factor;
-    if (onEnd) u.onend = () => onEnd();
-    const voice = pickVoice(window.speechSynthesis.getVoices());
-    if (voice) {
-      u.voice = voice;
-      u.lang = voice.lang;
+  } else {
+    try {
+      window.speechSynthesis.cancel();
+      const u = makeUtterance(text);
+      u.lang = 'en-US';
+      u.rate = rate;
+      u.onend = () => finish('done');
+      u.onerror = (ev) => finish(ev.error === 'interrupted' || ev.error === 'canceled' ? 'interrupted' : 'failed');
+      const voice = pickVoice(window.speechSynthesis.getVoices());
+      if (voice) {
+        u.voice = voice;
+        u.lang = voice.lang;
+      }
+      window.speechSynthesis.speak(u);
+    } catch {
+      finish('failed');
     }
-    window.speechSynthesis.speak(u);
-  } catch {
-    /* 음성 재생 실패는 무시 */
   }
+  return {
+    done,
+    cancel() {
+      if (settled) return;
+      stopSpeaking();
+      finish('interrupted');
+    },
+  };
+}
+
+/** 폰 내장 음성으로 읽기. onEnd 는 어떻게 끝났든(끊겨도) 한 번 불린다 */
+export function speak(text: string, slow = false, factor = 1, onEnd?: () => void): void {
+  const h = speakAsync(text, slow, factor);
+  if (onEnd) void h.done.then(() => onEnd());
 }
 
 const FEMALE = /female|woman|girl|tpf|sfg|iog|iob|smtf\d|zira|aria|jenny|samantha|karen|moira|tessa|fiona|libby|sonia|ana|emma|olivia/i;
-const MALE = /male|man|tpd|iom|iol|tpc|smt[md]\d|david|mark|guy|ryan|daniel|oliver|fred|alex|george|thomas|arthur/i;
+const MALE = /male|man|tpd|iom|iol|tpc|smt[md]\d|david|mark|guy|ryan|daniel|oliver|fred|alex|george|thomas|arthur/i;
 
 /** 설정의 발음(미국식/영국식)·성별에 맞는 폰 내장 영어 음성 고르기 */
 export function pickVoice(voices: SpeechSynthesisVoice[]): SpeechSynthesisVoice | undefined {

@@ -3096,10 +3096,58 @@
   top: -11px;
   margin-left: -8.333px;
 }
-#root .vocab-quiz .hands-tip {
-  top: calc(100% + 51.333px);
-  bottom: auto;
-  right: -0.667px;
+/* 핸즈프리가 켜지면 같은 자리에서 알약이 된다 (실제 앱 2026-12-07, 약 0.05초 만에 바뀐다):
+   x 45.33~314.67(화면 가운데) · y 498.0~530.67(높이 32.67) · 바탕 #252627, 왼쪽에 보라로 켜진 그림(꺼진 단추 그림의 0.74배 = 그림 칸 25.67, 가운데 x 62.17),
+   글자 #9e92e2 는 x 89.67 부터. 정답 뒤에는 같은 알약에 "자동으로 다음 화면으로 넘어가요." */
+#root .vocab-quiz .hands-btn.on {
+  top: calc(100% + 11.267px);
+  left: 32px;
+  right: 32px;
+  width: auto;
+  height: 32.667px;
+  border-radius: 16.333px;
+  background: #252627;
+  animation: hfPillIn 0.05s linear both;
+}
+:root[data-theme='dark'] #root .vocab-quiz .hands-btn.on {
+  background: #252627;
+}
+@keyframes hfPillIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+#root .vocab-quiz .hands-btn.on .hf-ic {
+  position: absolute;
+  left: 4px;
+  top: 3.5px;
+  width: 25.667px;
+  height: 25.667px;
+}
+#root .vocab-quiz .hands-btn.on .hf-text {
+  position: absolute;
+  /* 글자는 그림 오른쪽 칸(알약 왼쪽에서 29.33 ~ 오른쪽에서 17.33)의 가운데 — 안내 글은 x 89.67 에서 시작한다 */
+  left: 29.333px;
+  right: 17.333px;
+  top: 0.333px;
+  height: 32.667px;
+  text-align: center;
+  white-space: pre;
+  font-family: var(--font-ui);
+  /* 실제 12px(= 36/1080 x 360). 실제 앱은 글자 폭을 기기 픽셀로 내림해 놓아 조금 좁다 */
+  font-size: 13.241px;
+  letter-spacing: -0.075px;
+  font-weight: 400;
+  line-height: 32.667px;
+  color: #9e92e2;
+}
+#root .vocab-quiz .hands-btn.on .hf-text > span {
+  font: inherit;
+  letter-spacing: -0.075px;
+  color: inherit;
 }
 
 /* 입력 방식을 바꿀 때 (60fps 녹화): 자판이 내려가고 음성 막대와 마이크 원이 아래에서 약 0.2초 만에 올라온다. 반대로 바꾸면 자판이 올라온다 */

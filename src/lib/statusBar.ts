@@ -10,6 +10,7 @@ import { useEffect } from 'react';
 interface SystemUiPlugin {
   setNavigationBarColor(o: { color: string; lightBackground?: boolean }): Promise<void>;
   haptic(o: { type?: number }): Promise<{ performed: boolean }>;
+  keepScreenOn(o: { on: boolean }): Promise<void>;
 }
 const SystemUi = registerPlugin<SystemUiPlugin>('SystemUi');
 
@@ -22,6 +23,35 @@ export function keyHaptic(): boolean {
   if (!Capacitor.isNativePlatform()) return false;
   void SystemUi.haptic({ type: 3 }).catch(() => undefined);
   return true;
+}
+
+/**
+ * 화면이 저절로 꺼지지 않게 한다 — 핸즈프리 학습 중에는 화면을 건드리지 않으므로 그대로 두면 화면이 꺼지며 학습이 끊긴다.
+ * 앱: 창에 FLAG_KEEP_SCREEN_ON, 웹: Screen Wake Lock (없으면 아무 일도 하지 않는다).
+ */
+let wake: { release(): Promise<void> } | null = null;
+let wantAwake = false;
+export function keepScreenOn(on: boolean): void {
+  if (on === wantAwake) return;
+  wantAwake = on;
+  if (Capacitor.isNativePlatform()) {
+    void SystemUi.keepScreenOn({ on }).catch(() => undefined);
+    return;
+  }
+  const nav = typeof navigator !== 'undefined' ? (navigator as Navigator & { wakeLock?: { request(type: 'screen'): Promise<{ release(): Promise<void> }> } }) : null;
+  if (on) {
+    void nav?.wakeLock
+      ?.request('screen')
+      .then((w) => {
+        // 그 사이 꺼 달라고 했으면 바로 놓는다
+        if (wantAwake) wake = w;
+        else void w.release().catch(() => undefined);
+      })
+      .catch(() => undefined);
+  } else {
+    void wake?.release().catch(() => undefined);
+    wake = null;
+  }
 }
 
 const isDark = () => document.documentElement.dataset.theme === 'dark';
