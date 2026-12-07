@@ -303,6 +303,10 @@ export interface Settings {
   newWordDifficulty: 'easy' | 'normal' | 'hard';
   /** 발음인식 기준 (말해보기 채점) */
   speechLevel: 'loose' | 'normal' | 'strict';
+  /** 핸즈프리 모드 옵션 — 음성 인식 대기시간: 말을 멈춘 뒤 인식이 끝나기까지 (짧게 / 길게) */
+  handsFreeWait: 'short' | 'long';
+  /** 핸즈프리 모드 옵션 — 문장 음성 재생: 문제를 풀면 문장을 읽어 줄지(play), 바로 다음 문제로 넘어갈지(skip) */
+  handsFreeAudio: 'play' | 'skip';
   /** 복습 단어 비율: 새 단어 대비 복습 출제 비중 */
   reviewRatio: 'less' | 'normal' | 'more';
   /** 음성 속도 및 크기 (말해보카): 0~1 */
@@ -383,6 +387,9 @@ export interface ImportedProgress {
   masteryHistory?: { end: string; days: number; at: number[]; master: number[]; solid: number[]; weak: number[]; relearn: number[] };
   /** 측정이 다시 열리는 데 필요한 새 단어 수 (마지막 측정 뒤) */
   measureNeed?: number;
+  /** 읽은 날(measureLeftAsOf)에 실제 앱이 보여 준 '새로운 어휘 N개 더 학습 후 측정 가능'의 N — 있으면 이 값에서 그 뒤로 이 앱에서 새로 배운 단어만 뺀다 */
+  measureLeft?: number;
+  measureLeftAsOf?: string;
   /** 그 기록의 어휘 하루 목표 */
   goal?: number;
   /** 연속 학습 목표를 정했을 때의 연속 학습일 (목표 막대가 여기서부터 찬다) */

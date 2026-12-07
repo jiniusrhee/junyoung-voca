@@ -28,7 +28,11 @@ def _norm(mask):
 def _templates(weight):
     if weight in _T:
         return _T[weight]
-    f = ImageFont.truetype(os.path.join(FONT_DIR, f'PretendardStd-{weight}.otf'), 96)
+    # 공개 OTF 가 없으면(임시 폴더는 지워질 수 있다) 저장소에 든 woff2 를 쓴다 — PIL(FreeType 2.14)이 woff2 를 바로 읽는다
+    cands = [os.path.join(FONT_DIR, f'PretendardStd-{weight}.otf'),
+             'c:/Data/(PROJECTS)/junyoung_voca/public/fonts/PretendardStd-%s.woff2' % weight,
+             'c:/Data/(PROJECTS)/junyoung_voca/public/fonts/PretendardStd-SemiBold.woff2']
+    f = ImageFont.truetype(next(c for c in cands if os.path.exists(c)), 96)
     t = {}
     for ch in CHARS:
         im = Image.new('L', (160, 180), 0)

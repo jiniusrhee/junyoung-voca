@@ -54,6 +54,21 @@ describe('어휘력 탭의 규칙', () => {
   it('기록이 없으면 새 단어 20개가 필요하다', async () => {
     expect(await newSinceMeasure(null)).toBe(20);
   });
+
+  it('실제 앱에서 읽어 온 남은 수가 있으면 그 값에서 이 앱의 새 단어만 뺀다', async () => {
+    // 2026-12-07: 12-03 에 잰 뒤 나흘을 더 배웠는데 그 앱은 "2개 더" 라고 했다(하루치를 세는 규칙을 화면만으로는 다 알 수 없다)
+    const p2: ImportedProgress = { ...prog, asOf: '2026-11-28', measureLeft: 2, measureLeftAsOf: '2026-11-28' };
+    await applyImported(p2);
+    expect(await newSinceMeasure(p2)).toBe(2);
+    const row = (await db.daily.get('2026-11-28'))!;
+    await db.daily.put({ ...row, total: row.total + 1, newWords: row.newWords + 1 });
+    expect(await newSinceMeasure(p2)).toBe(1);
+    await db.daily.put({ date: '2026-11-29', total: 3, newWords: 3, reviews: 0, correct: 3 } as never);
+    expect(await newSinceMeasure(p2)).toBe(0);
+    // 읽은 날 뒤에 이 앱에서 다시 재면 예전 규칙(새 단어 20개)으로 돌아간다
+    await db.kv.put({ key: 'measured', value: { date: '2026-11-29', vocab: 20800, percentile: 0.016, comprehension: 0.96, level: 30 } });
+    expect(await newSinceMeasure(p2)).toBe(20);
+  });
 });
 
 describe('"N 연속 학습!" 을 학습 화면에서 부르기', () => {

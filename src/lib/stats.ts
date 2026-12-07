@@ -271,6 +271,16 @@ export async function newSinceMeasure(imp?: ImportedProgress | null): Promise<nu
   const lastImp = hist.length ? hist[hist.length - 1].date : null;
   const last = m?.date && (!lastImp || m.date >= lastImp) ? m.date : lastImp;
   const rows = await db.daily.toArray();
+  // 실제 앱에서 읽어 온 남은 수가 있으면 그것이 기준이다(하루치를 어떻게 세는지 — 재도전 단어 · 덜 푼 날 — 는 화면만으로는 다 알 수 없다).
+  // 읽은 날 뒤로 이 앱에서 잰 적이 없을 때만 쓰고, 그 날부터 이 앱에서 새로 배운 단어를 뺀다
+  if (imp?.measureLeft != null && imp.measureLeftAsOf && (!m?.date || m.date < imp.measureLeftAsOf) && (!lastImp || lastImp <= imp.measureLeftAsOf)) {
+    let local = 0;
+    for (const r of rows) {
+      if (r.date < imp.measureLeftAsOf) continue;
+      local += Math.max(0, (r.newWords ?? 0) - (r.imp?.newWords ?? 0));
+    }
+    return Math.max(0, imp.measureLeft - local);
+  }
   let n = 0;
   for (const r of rows) {
     if (last && r.date <= last) continue;

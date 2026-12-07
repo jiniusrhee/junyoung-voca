@@ -12,6 +12,8 @@ export const DEFAULT_SETTINGS: Settings = {
   speechRate: 'real',
   newWordDifficulty: 'normal',
   speechLevel: 'loose',
+  handsFreeWait: 'short',
+  handsFreeAudio: 'play',
   reviewRatio: 'normal',
   ttsVolume: 1,
   sfxVolume: 1,
