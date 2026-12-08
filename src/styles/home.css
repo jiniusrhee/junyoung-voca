@@ -50,138 +50,220 @@
   display: block;
 }
 
-/* ---------- 연속 학습 카드 (333.3 x 86.7, r14) ---------- */
+/* ---------- 연속 학습 카드 — 2026-12 새단장(실제 앱 1.2.441, 플립 2026-12-07 실측) ----------
+   카드 333.33 x 98.67(r14, #242629), 화면 y 81.0 ~ 179.67. 큰 불꽃은 없어지고 한 줄 제목 + 불꽃 도장 일곱 칸.
+   제목 줄(글자 가운데가 카드 위에서 25.67): '연속 학습'(실제 16.67px 굵게, x 36 ~ 98.67) · 점(2.67, #50575d, x 105.67) ·
+     숫자(League Spartan 굵기 750 · 21px · 자간 0.833, #e283ff, x 115 ~) · '일'(숫자 오른쪽 2) … 깃발(13.33 x 12.67, x 223.67) · '내 목표'(#7b7c7e) · '500일'(#b2b3b3 굵게) · '>'(x 317.33 ~ 324)
+   도장: 29 x 33.67, 카드 위에서 50.33, 첫 칸 x 35.0 · 간격 43.444 (지난 6일 + 오늘 — 이제 줄이 오늘에서 끝난다). 오늘 칸 아래 ▲(카드 위에서 87.33).
+   오늘의 불꽃 위로 불티(가는 알약 · 작은 점)가 초속 16 쯤으로 올라가며 사라진다(60fps 녹화 sp1). */
 .home .streak-card {
-  align-items: flex-start;
-  gap: 17.333px;
-  height: 86.667px;
-  margin: 6.667px 0 22.667px;
-  padding: 15.333px 19px 0 22.667px;
+  position: relative;
+  display: block;
+  height: 98.667px;
+  margin: 6.667px 0 23px;
+  padding: 0;
+  gap: 0;
   border-radius: 14px;
   background: #242629;
 }
-/* 불꽃 40.67 x 48.67, 카드 세로 가운데 (카드 위에서 19) */
-.home .flame-big {
-  align-self: flex-start;
-  width: 40.667px;
-  height: 48.667px;
-  margin: 3.667px 0 0;
-  filter: none;
-}
-.home .flame-big svg {
-  display: block;
-}
-.home .streak-top {
-  gap: 0;
+.home .sk2-top {
+  position: absolute;
+  left: 22px;
+  right: 22.667px;
+  top: 15.667px;
+  display: flex;
+  align-items: center;
   height: 20px;
-  margin-bottom: 7.667px;
+  white-space: nowrap;
 }
-.home .streak-text {
-  position: relative;
-  top: -0.667px;
-  margin-left: 0;
-  font-size: 14.667px;
+.home .sk2-title,
+.home .sk2-unit {
+  font-family: var(--font-ui);
+  /* 실제 16.67px(50/1080) */
+  font-size: 18.391px;
   line-height: 20px;
   font-weight: 700;
   color: #d6d6d6;
 }
-.home .streak-text b {
-  position: relative;
-  top: 0.667px;
-  font-size: 15.333px;
-  color: #fa821f;
-  margin: 0 1.5px 0 2px;
+.home .sk2-dot {
+  flex: none;
+  width: 2.667px;
+  height: 2.667px;
+  margin: 0.333px 6.333px 0 7px;
+  border-radius: 50%;
+  background: #50575d;
 }
-.home .streak-goal {
+.home .sk2-num {
   position: relative;
-  top: -0.167px;
-  gap: 0;
-  font-size: 11.667px;
+  top: 1.167px;
+  font-family: var(--font-disp);
+  font-size: 21px;
+  line-height: 20px;
+  font-weight: 750;
+  letter-spacing: 1.333px;
+  color: #e283ff;
+}
+.home .sk2-unit {
+  /* 숫자 끝에도 자간(1.333)이 붙어 있다 → 그만큼 당긴다 ('일' 은 숫자 오른쪽 2.67) */
+  margin-left: -1px;
+}
+.home .sk2-goal {
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+  /* 실제 11.2px 쯤 */
+  font-size: 12.39px;
   line-height: 20px;
   color: #7b7c7e;
 }
-.home .streak-goal svg {
+.home .sk2-goal > span {
+  position: relative;
+  top: 0.167px;
+}
+.home .sk2-goal > b {
+  position: relative;
+  top: 0.5px;
+}
+.home .sk2-goal svg {
+  position: relative;
+  top: 0.333px;
   flex: none;
-  margin-right: 3.667px;
+  margin-right: 4px;
 }
 /* '500일' 은 한 라벨: 실제 크기 11.67(35/1080) 굵게 → 선언 12.875 */
-.home .streak-goal b {
-  margin-left: 4px;
-  font-size: 12.875px;
+.home .sk2-goal b {
+  margin-left: 4.333px;
+  font-size: 12.6px;
   font-weight: 700;
   letter-spacing: -0.12px;
   color: #b2b3b3;
 }
-.home .streak-top .h-chev {
+.home .sk2-top .h-chev {
   position: relative;
-  top: -0.667px;
-  margin: 0 5.667px 0 14.333px;
-}
-/* 요일 칸: 지름 24.3 원, 간격 34.83(2026-11-27 다시 잼: 첫 동전 94.33, 마지막 268.67, 토 303.33), 캡슐 높이 30 */
-.home .week-row {
-  margin-left: -4.917px;
-}
-.home .week-row .day {
-  flex: none;
-  width: 34.867px;
-  height: 30px;
-  padding: 0;
-  align-items: center;
-  background: none;
-}
-.home .week-row .day.on::before {
-  content: '';
-  position: absolute;
   top: 0.333px;
-  bottom: 0.333px;
-  left: 0;
-  right: 0;
-  background: #403d26;
+  margin: 0 0 0 7.667px;
 }
-.home .week-row .day.on.start::before {
-  left: 2.333px;
-  border-radius: 15px 0 0 15px;
+.home .sk2-week {
+  position: absolute;
+  left: 21.667px;
+  top: 50.333px;
+  display: flex;
 }
-.home .week-row .day.on.end::before {
-  right: 2.333px;
-  border-radius: 0 15px 15px 0;
-}
-.home .week-row .day.on.start.end::before {
-  border-radius: 15px;
-}
-.home .week-row .stamp {
+.home .sk2-day {
   position: relative;
-  width: 24.333px;
-  height: 24.333px;
-  padding: 0 0.667px 0 0;
-  /* 요일 글자는 UI 글꼴(나눔바른고딕 Bold)의 27/1080 — 2026-11-29 다시 잼('일' 6.67 x 8.33, y 134.67).
-     예전에는 영어 · 숫자 칸 글꼴로 잡혀 있어 한글이 폰 기본 글꼴로 작게 그려졌다 */
-  font-size: 9.931px;
-  font-weight: 700;
-  --ls: 0;
-  font-family: var(--font-ui);
-  background: #1d1e1f;
-  color: #535354;
+  flex: none;
+  width: 29px;
+  height: 33.667px;
+  margin-right: 14.444px;
 }
-.home .week-row .day.on .stamp {
-  background: transparent;
-}
-.home .week-row .stamp.gold {
-  padding: 0;
-  background: none !important;
-}
-.home .week-row .stamp.gold svg {
+.home .sk2-day svg.wk-flame {
   display: block;
 }
-/* 오늘 칸 아래 세모는 그림(HTodayMark)으로 그린다 */
-.home .week-row .day.today::after {
-  display: none;
-}
-.home .week-row .today-mark {
+.home .sk2-day .today-mark {
   position: absolute;
   left: 50%;
-  bottom: -5.667px;
-  margin-left: -2.667px;
+  top: 36.833px;
+  bottom: auto;
+  margin-left: -2.333px;
+}
+/* 불티: 오늘의 불꽃 위로 올라가며 사라진다. 흰 것은 둘레가 뿌옇게 빛난다 */
+.home .sk2-sparks {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.home .sk2-sparks i {
+  position: absolute;
+  width: 2.667px;
+  height: 7.333px;
+  border-radius: 1.333px;
+  opacity: 0;
+  animation: sk2Rise 1.5s linear infinite;
+}
+.home .sk2-sparks i.w {
+  background: #f4eefb;
+  box-shadow: 0 0 2.667px 0.667px rgba(255, 255, 255, 0.45);
+}
+.home .sk2-sparks i.p {
+  background: #a55ee6;
+}
+.home .sk2-sparks i.d {
+  background: #8a3bd6;
+}
+.home .sk2-sparks i.dot {
+  height: 2.667px;
+}
+.home .sk2-sparks i:nth-child(1) {
+  left: 5.667px;
+  top: 5px;
+  animation-duration: 1.45s;
+}
+.home .sk2-sparks i:nth-child(2) {
+  left: 9.333px;
+  top: 1px;
+  height: 6px;
+  animation-duration: 1.6s;
+  animation-delay: -0.55s;
+}
+.home .sk2-sparks i:nth-child(3) {
+  left: 21.667px;
+  top: 2.333px;
+  animation-duration: 1.7s;
+  animation-delay: -1.05s;
+}
+.home .sk2-sparks i:nth-child(4) {
+  left: 24.667px;
+  top: 6.333px;
+  animation-duration: 1.35s;
+  animation-delay: -0.3s;
+}
+.home .sk2-sparks i:nth-child(5) {
+  left: 14px;
+  top: -2px;
+  height: 8.667px;
+  animation-duration: 1.9s;
+  animation-delay: -1.4s;
+}
+.home .sk2-sparks i:nth-child(6) {
+  left: 1.667px;
+  top: 9px;
+  animation-duration: 1.55s;
+  animation-delay: -0.85s;
+}
+@keyframes sk2Rise {
+  0% {
+    opacity: 0;
+    transform: translateY(2px);
+  }
+  12% {
+    opacity: 1;
+  }
+  55% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-22px);
+  }
+}
+/* 방금 오늘의 연속 학습을 달성하고 돌아왔을 때: 어제 모습(숫자 N−1 · 꺼진 오늘 칸)으로 0.55초 보인 뒤 오늘의 불꽃이 튀어 오르듯 켜진다
+   (새 버전의 이 연출은 아직 녹화하지 못해 직접 정한 움직임이다) */
+.home .streak-card.gain .sk2-day.today svg.wk-flame {
+  transform-origin: 50% 70%;
+  animation: sk2Light 0.5s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+@keyframes sk2Light {
+  0% {
+    transform: scale(0.55);
+    opacity: 0.2;
+  }
+  60% {
+    transform: scale(1.14);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+  }
 }
 
 /* ---------- 큰 카드 (본체 13.3~303, 모드 탭 기둥 303~346.7) ---------- */
@@ -191,7 +273,7 @@
 .home .main-body {
   border-radius: 19px 0 19px 19px;
   padding: 0 15px 15px;
-  background: #2c3033;
+  background: #2c2f33;
 }
 /* 리본 (2026-11-27 다시 잼): 45.33 x 57.33, 아래 두 끝은 둥글고(반지름 2) 가운데가 6.5 파였다. 둘레에 옅은 그림자.
    그림자가 잘리지 않도록 면(.ribbon-face)만 오려 내고, 바깥 상자에 그림자를 건다. */
@@ -243,7 +325,7 @@
 }
 .home .acc-line .h-badge {
   flex: none;
-  --cut: #2c3033;
+  --cut: #2c2f33;
 }
 .home .acc-line .acc-chev {
   flex: none;
@@ -324,13 +406,13 @@
   stroke: #121212;
 }
 .home .gauge-fill {
-  stroke: #8e7bfc;
+  stroke: #a690fd;
 }
 .home .gauge-label {
   align-items: center;
   left: -0.833px;
   top: 0.5px;
-  color: #8e7bfc;
+  color: #a690fd;
   line-height: 1;
 }
 /* 고리 숫자: 실제 21(63/1080) 굵게, 자간 없음 */
@@ -358,14 +440,14 @@
   font-size: 19.667px;
   line-height: 24px;
   font-weight: 700;
-  background: #8e7bfc;
+  background: #8846ff;
   box-shadow: none;
 }
 /* 받침: 면보다 4 아래까지 내려온 같은 모양. 면이 3.33 내려가면 턱이 0.67 만 남는다 */
 .home .today-seat {
   position: relative;
   height: 59.333px;
-  --lip: #7141e6;
+  --lip: #581bba;
 }
 .home .today-seat::before {
   content: '';
@@ -377,55 +459,57 @@
   border-radius: 14px;
   background: var(--lip);
 }
-/* 모드마다 단추 면·턱·고리의 색이 다르다 (플립 실측 2026-11-14)
-   어휘 #8e7bfc / #7041e6 · 문법 #64b4ea / #3e7fab · 표현 #e67c95 / #c4526d · 회화 #99b554 / #667f2b · 리스닝 #e29e66 / #b8743b */
+/* 모드마다 단추 면·턱·고리의 색이 다르다 — 2026-12 새단장(실제 앱 1.2.441, 플립 2026-12-07 면 평균):
+   면 / 턱: 어휘 #8846ff / #581bba · 문법 #61c1eb / #1694c6 · 표현 #e383f1 / #bf4ad0 · 회화 #67c673 / #288a34 · 리스닝 #f5807d / #e65652
+   고리 · 탭 그림: 어휘 #a690fd(고리) · #9971fd(탭) · 문법 #74cef1 · 표현 #ea96f8 · 회화 #89cd92 · 리스닝 #ea7e7b
+   (그 전: 어휘 #8e7bfc / #7041e6 · 문법 #64b4ea / #3e7fab · 표현 #e67c95 / #c4526d · 회화 #99b554 / #667f2b · 리스닝 #e29e66 / #b8743b) */
 .home .today-seat.m-grammar {
-  --lip: #3e7fab;
+  --lip: #1694c6;
 }
 .home .today-seat.m-expr {
-  --lip: #c4526d;
+  --lip: #bf4ad0;
 }
 .home .today-seat.m-talk {
-  --lip: #667f2b;
+  --lip: #288a34;
 }
 .home .today-seat.m-listening {
-  --lip: #b8743b;
+  --lip: #e65652;
 }
 .home .today-btn.m-grammar {
-  background: #64b4ea;
+  background: #61c1eb;
 }
 .home .today-btn.m-expr {
-  background: #e67c95;
+  background: #e383f1;
 }
 .home .today-btn.m-talk {
-  background: #99b554;
+  background: #67c673;
 }
 .home .today-btn.m-listening {
-  background: #e29e66;
+  background: #f5807d;
 }
 .home.hm-grammar .gauge-fill {
-  stroke: #64b4ea;
+  stroke: #74cef1;
 }
 .home.hm-grammar .gauge-label {
-  color: #64b4ea;
+  color: #74cef1;
 }
 .home.hm-listening .gauge-fill {
-  stroke: #e29e66;
+  stroke: #ea7e7b;
 }
 .home.hm-listening .gauge-label {
-  color: #e29e66;
+  color: #ea7e7b;
 }
 .home.hm-expr .gauge-fill {
-  stroke: #e67c95;
+  stroke: #ea96f8;
 }
 .home.hm-expr .gauge-label {
-  color: #e67c95;
+  color: #ea96f8;
 }
 .home.hm-talk .gauge-fill {
-  stroke: #99b554;
+  stroke: #89cd92;
 }
 .home.hm-talk .gauge-label {
-  color: #99b554;
+  color: #89cd92;
 }
 .home .today-btn::before {
   content: '';
@@ -440,8 +524,9 @@
   transform-origin: 0 0;
   animation: btnShine 4.017s linear infinite;
 }
+/* 어휘 단추의 빛줄기: #9a64fe (2026-12 새단장, 60fps 녹화의 면 평균) */
 .home .today-btn.m-vocab::before {
-  background: #ab92ff;
+  background: #9a64fe;
 }
 /* 눌림 (말해보카 60fps 녹화 실측 2026-11-11): 누르는 동안 버튼 면이 3.33px 내려가 아래 턱이 거의 사라지고, 비스듬한 빛줄기도 사라진다. 손을 떼면 바로 돌아온다 */
 .home .today-btn:active {
@@ -483,41 +568,41 @@
   position: relative;
 }
 /* 그림마다의 자리(칸 가운데에서 벗어난 만큼)는 homeTabArt.ts 의 dx · dy 가 인라인으로 준다 */
-/* 고르지 않은 탭의 바탕 (실측 2026-11-27): 바탕색 어휘 #3b3649 · 문법 #2e3940 · 표현 #533940 · 회화 #393f2c · 리스닝 #4b3c30.
-   윗변 쪽이 조금 밝다 — 윗변에서 14.6 아래까지 156도 방향으로 옅어진다. 고른 탭은 카드 색 #2c2f33 한 가지. */
+/* 고르지 않은 탭의 바탕 — 2026-12 새단장: 어휘 #3c3a4d · 문법 #394c55 · 표현 #4e4256 · 회화 #3c4a43 · 리스닝 #45393c (한 가지 색, 윗변의 밝은 띠는 없어졌다).
+   고른 탭은 카드 색 #2c2f33. 그림 색은 고르든 아니든 같다. */
 .home .mode-tabs .mode-tab.vocab {
   z-index: 1;
-  --cut: #3b3649;
-  background: #3b3649;
-  color: #9c81e7;
+  --cut: #3c3a4d;
+  background: #3c3a4d;
+  color: #9971fd;
 }
 .home .mode-tabs .mode-tab.grammar {
   z-index: 2;
-  --cut: #2e3940;
-  background: linear-gradient(156deg, #344149 10.667px, #2e3940 25.300px);
-  color: #74acd1;
+  --cut: #394c55;
+  background: #394c55;
+  color: #74cef1;
 }
 .home .mode-tabs .mode-tab.expr {
   z-index: 3;
-  --cut: #533940;
-  background: linear-gradient(156deg, #5c3e46 10.667px, #533940 25.300px);
-  color: #e07f96;
+  --cut: #4e4256;
+  background: #4e4256;
+  color: #ea96f8;
 }
 .home .mode-tabs .mode-tab.talk {
   z-index: 4;
-  --cut: #393f2c;
-  background: linear-gradient(156deg, #464d34 10.667px, #393f2c 25.300px);
-  color: #9fb864;
+  --cut: #3c4a43;
+  background: #3c4a43;
+  color: #89cd92;
 }
 .home .mode-tabs .mode-tab.listen {
   z-index: 5;
-  --cut: #4b3c30;
-  background: linear-gradient(156deg, #554537 10.667px, #4b3c30 25.300px);
-  color: #f2a25f;
+  --cut: #45393c;
+  background: #45393c;
+  color: #ea7e7b;
 }
 .home .mode-tabs .mode-tab.active {
-  --cut: #2c3033;
-  background: #2c3033;
+  --cut: #2c2f33;
+  background: #2c2f33;
   filter: none;
   box-shadow: none;
 }
@@ -586,20 +671,21 @@
   margin-right: 5.333px;
   vertical-align: 0.333px;
 }
+/* 2026-12 새단장: 범례 · 막대의 색 — 어휘 #9a72ff · 문법 #74cef1 · 표현 #ea96f8 · 회화 #89cd92 · 리스닝 #ea7e7b */
 .home .mode-legend .m-voca::before {
-  background: #9d82e9;
+  background: #9a72ff;
 }
 .home .mode-legend .m-grammar::before {
-  background: #74acd1;
+  background: #74cef1;
 }
 .home .mode-legend .m-expr::before {
-  background: #e07f96;
+  background: #ea96f8;
 }
 .home .mode-legend .m-talk::before {
-  background: #9fb864;
+  background: #89cd92;
 }
 .home .mode-legend .m-listen::before {
-  background: #f2a25f;
+  background: #ea7e7b;
 }
 /* 막대: 너비 33.3, 간격 10.3, 가장 긴 막대 103.3, 요일 글자 10.3px, 점선은 막대 아래 34 */
 .home .week-bars {
@@ -619,12 +705,15 @@
   height: 1px;
   background: repeating-linear-gradient(90deg, #313236 0 1.667px, transparent 1.667px 4px);
 }
+/* 2026-12 새단장: 막대가 가늘어졌다 — 폭 10(칸 가운데, x 44 ~ 54 · 간격 43.67), 위아래 끝이 반원. 가장 긴 막대 103.33 */
 .home .wb-stack {
-  border-radius: 4.333px;
+  width: 10px;
+  margin: 0 auto;
+  border-radius: 5px;
 }
 .home .wb-stack.zero {
-  height: 8px;
-  border-radius: 4px;
+  height: 10px;
+  border-radius: 5px;
   background: #e4e5e8;
 }
 :root[data-theme='dark'] .home .wb-stack.zero {
@@ -1220,429 +1309,6 @@
   }
   96% {
     transform: scaleY(0.12);
-  }
-}
-
-/* ================= 연속 학습 달성 연출 (.streak-card.gain) — 플립 60fps 녹화 2026-11-28 =================
-   "N 연속 학습!" 창을 닫고 홈에 오면 카드가 어제 모습으로 0.55초 보인 뒤(Home.tsx 의 StreakCard, phase 0),
-   숫자 · 띠가 오늘 것으로 바뀌고(phase 1 — 아래 시간은 그 순간 기준):
-     불꽃: 0.08~0.2초 0.71배로 줄고, 0.217초에 불이 붙어, 0.35초에 제 크기 → 0.417초 1.22배 → 0.567초 제 크기. 0.48~0.77초 불티 셋.
-     금빛 고리: 오늘 칸을 중심으로 반지름 92 에서 0.07~0.4초 동안 밝아지고, 0.4~0.667초에 반지름 14 로 모인다(카드 밖으로는 넘치지 않는다).
-     금화: 0.7~0.85초에 금빛으로 나타나 빛살이 퍼졌다(0.95~1.05초에 가장 길다) 1.25초쯤 걷히고 흰 트로피가 드러난다. */
-.home .streak-card {
-  position: relative;
-}
-.home .flame-big {
-  position: relative;
-}
-/* 저녁까지 학습 전: 꺼진 불꽃 왼쪽 위의 빨간 느낌표 (동그라미 가운데 = 불꽃 상자 왼쪽 위에서 −1.67, 7.33) */
-.home .flame-big .flame-warn {
-  position: absolute;
-  left: -13.333px;
-  top: -4.333px;
-  --cut: #242629;
-}
-.home .sg-flame {
-  position: relative;
-  display: block;
-  width: 40.667px;
-  height: 48.667px;
-  transform-origin: 50% 50%;
-  animation: sgFlame 567ms linear both;
-}
-.home .sg-flame svg {
-  position: absolute;
-  left: 0;
-  top: 0;
-}
-.home .sg-flame svg:nth-child(1) {
-  animation: sgHide 1ms linear 217ms both;
-}
-.home .sg-flame svg:nth-child(2) {
-  animation: sgShow 1ms linear 217ms both;
-}
-@keyframes sgHide {
-  from {
-    opacity: 1;
-  }
-  to {
-    opacity: 0;
-  }
-}
-@keyframes sgShow {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-@keyframes sgFlame {
-  0% {
-    transform: scale(1);
-  }
-  14.6% {
-    transform: scale(0.993);
-  }
-  20.6% {
-    transform: scale(0.972);
-  }
-  23.5% {
-    transform: scale(0.936);
-  }
-  26.5% {
-    transform: scale(0.894);
-  }
-  29.4% {
-    transform: scale(0.74);
-  }
-  35.3%,
-  41.1% {
-    transform: scale(0.709);
-  }
-  44.1% {
-    transform: scale(0.73);
-  }
-  50% {
-    transform: scale(0.76);
-  }
-  52.9% {
-    transform: scale(0.794);
-  }
-  58.7% {
-    transform: scale(0.823);
-  }
-  61.7% {
-    transform: scale(1.02);
-  }
-  67.5% {
-    transform: scale(1.035);
-  }
-  70.5% {
-    transform: scale(1.1);
-  }
-  73.5% {
-    transform: scale(1.22);
-  }
-  76.4% {
-    transform: scale(1.135);
-  }
-  79.4% {
-    transform: scale(1.106);
-  }
-  82.4% {
-    transform: scale(1.078);
-  }
-  88.2% {
-    transform: scale(1.05);
-  }
-  94% {
-    transform: scale(1.03);
-  }
-  100% {
-    transform: scale(1);
-  }
-}
-/* 불티: 불꽃 색의 옅은 동그라미 셋이 위로 떠오르며 사라진다 (자리는 불꽃 가운데 20.33, 24.67 기준) */
-.home .sg-ember {
-  position: absolute;
-  left: 20.333px;
-  top: 24.667px;
-  border-radius: 50%;
-  background: #e8914a;
-  opacity: 0;
-}
-.home .sg-ember.e1 {
-  width: 7.5px;
-  height: 7.5px;
-  margin: -3.75px 0 0 -3.75px;
-  --x0: 0.5px;
-  --y0: -20px;
-  --x1: -2.9px;
-  --y1: -39.5px;
-  animation: sgEmber 290ms linear 483ms both;
-}
-.home .sg-ember.e2 {
-  width: 6.5px;
-  height: 6.5px;
-  margin: -3.25px 0 0 -3.25px;
-  --x0: -17px;
-  --y0: -9px;
-  --x1: -15.9px;
-  --y1: -25.1px;
-  animation: sgEmber 290ms linear 483ms both;
-}
-.home .sg-ember.e3 {
-  width: 8.5px;
-  height: 8.5px;
-  margin: -4.25px 0 0 -4.25px;
-  --x0: 17px;
-  --y0: -8px;
-  --x1: 13.7px;
-  --y1: -19.3px;
-  animation: sgEmber 290ms linear 483ms both;
-}
-@keyframes sgEmber {
-  0% {
-    opacity: 0;
-    transform: translate(var(--x0), var(--y0));
-  }
-  22% {
-    opacity: 0.42;
-  }
-  92% {
-    opacity: 0.14;
-  }
-  100% {
-    opacity: 0;
-    transform: translate(var(--x1), var(--y1));
-  }
-}
-/* 금빛 고리: 카드 모양으로 잘린다. 오늘 칸 가운데 = 카드 왼쪽 위에서 (267.5, 57.83) */
-.home .sg-clip {
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  overflow: hidden;
-  border-radius: 14px;
-  pointer-events: none;
-}
-.home .sg-halo {
-  position: absolute;
-  left: 267.5px;
-  top: 57.833px;
-  /* 고리의 반지름 95, 바깥으로 1.6배(152)까지 번진다. 안쪽은 고리의 0.55~0.63배 밝기로 차 있다 */
-  width: 304px;
-  height: 304px;
-  margin: -152px 0 0 -152px;
-  border-radius: 50%;
-  background: radial-gradient(
-    closest-side,
-    rgba(255, 217, 77, 0.5) 0%,
-    rgba(255, 217, 77, 0.424) 33%,
-    rgba(255, 217, 77, 0.416) 40%,
-    rgba(255, 217, 77, 0.464) 46%,
-    rgba(255, 217, 77, 0.61) 52.5%,
-    rgba(255, 217, 77, 0.776) 59%,
-    rgba(255, 217, 77, 0.8) 64%,
-    rgba(255, 217, 77, 0.72) 69%,
-    rgba(255, 217, 77, 0.64) 72.5%,
-    rgba(255, 217, 77, 0.376) 79%,
-    rgba(255, 217, 77, 0.152) 85.5%,
-    rgba(255, 217, 77, 0.056) 92%,
-    rgba(255, 217, 77, 0) 100%
-  );
-  animation: sgHalo 950ms linear both;
-}
-@keyframes sgHalo {
-  0.00% {
-    opacity: 0;
-    transform: scale(1);
-  }
-  7.05% {
-    opacity: 0;
-    transform: scale(1);
-  }
-  8.74% {
-    opacity: 0.03;
-    transform: scale(1);
-  }
-  14.00% {
-    opacity: 0.14;
-    transform: scale(1);
-  }
-  19.26% {
-    opacity: 0.27;
-    transform: scale(1);
-  }
-  24.53% {
-    opacity: 0.39;
-    transform: scale(1);
-  }
-  29.79% {
-    opacity: 0.49;
-    transform: scale(1);
-  }
-  35.05% {
-    opacity: 0.56;
-    transform: scale(1);
-  }
-  40.32% {
-    opacity: 0.66;
-    transform: scale(1);
-  }
-  42.11% {
-    opacity: 0.7;
-    transform: scale(0.98);
-  }
-  45.58% {
-    opacity: 0.76;
-    transform: scale(0.915);
-  }
-  47.37% {
-    opacity: 0.78;
-    transform: scale(0.89);
-  }
-  49.16% {
-    opacity: 0.8;
-    transform: scale(0.85);
-  }
-  52.63% {
-    opacity: 0.83;
-    transform: scale(0.83);
-  }
-  54.42% {
-    opacity: 0.87;
-    transform: scale(0.79);
-  }
-  56.11% {
-    opacity: 0.91;
-    transform: scale(0.66);
-  }
-  59.68% {
-    opacity: 0.94;
-    transform: scale(0.6);
-  }
-  61.37% {
-    opacity: 0.95;
-    transform: scale(0.53);
-  }
-  63.16% {
-    opacity: 0.97;
-    transform: scale(0.47);
-  }
-  64.95% {
-    opacity: 0.98;
-    transform: scale(0.38);
-  }
-  66.63% {
-    opacity: 1;
-    transform: scale(0.277);
-  }
-  68.42% {
-    opacity: 1;
-    transform: scale(0.17);
-  }
-  70.21% {
-    opacity: 0.9;
-    transform: scale(0.15);
-  }
-  71.89% {
-    opacity: 0.85;
-    transform: scale(0.15);
-  }
-  77.16% {
-    opacity: 0.75;
-    transform: scale(0.15);
-  }
-  82.42% {
-    opacity: 0.68;
-    transform: scale(0.15);
-  }
-  89.47% {
-    opacity: 0.5;
-    transform: scale(0.15);
-  }
-  100.00% {
-    opacity: 0;
-    transform: scale(0.15);
-  }
-}
-/* 오늘 칸의 금화: 요일 글자 위에 금빛으로 나타났다가 흰 트로피가 드러난다 */
-.home .week-row .sg-stamp {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 24.333px;
-  height: 24.333px;
-  margin: -12.167px 0 0 -12.167px;
-  animation: sgShow 150ms linear 700ms both;
-}
-.home .week-row .sg-stamp .stamp {
-  position: relative;
-}
-.home .week-row .sg-stamp::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background: #f2cd35;
-  animation: sgGild 567ms linear 700ms both;
-}
-@keyframes sgGild {
-  0% {
-    opacity: 0.8;
-  }
-  26.5% {
-    opacity: 0.6;
-  }
-  44% {
-    opacity: 0.65;
-  }
-  61.7% {
-    opacity: 0.82;
-  }
-  70.5% {
-    opacity: 0.67;
-  }
-  79.4% {
-    opacity: 0.49;
-  }
-  88.2% {
-    opacity: 0.31;
-  }
-  94% {
-    opacity: 0.14;
-  }
-  100% {
-    opacity: 0;
-  }
-}
-/* 빛살: 열네 갈래가 금화 둘레로 퍼졌다 걷힌다 */
-.home .week-row .sg-rays {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 108px;
-  height: 108px;
-  margin: -54px 0 0 -54px;
-  border-radius: 50%;
-  background:
-    radial-gradient(closest-side, rgba(255, 214, 70, 0.5) 0%, rgba(255, 214, 70, 0.38) 28%, rgba(255, 214, 70, 0.14) 52%, rgba(255, 214, 70, 0) 80%),
-    repeating-conic-gradient(from 4deg, rgba(255, 214, 70, 0) 0deg, rgba(255, 214, 70, 0.7) 3.5deg, rgba(255, 214, 70, 0.7) 13.5deg, rgba(255, 214, 70, 0) 17deg, rgba(255, 214, 70, 0) 25.714deg);
-  -webkit-mask-image: radial-gradient(closest-side, #000 0%, #000 24%, rgba(0, 0, 0, 0.62) 42%, rgba(0, 0, 0, 0.28) 68%, transparent 100%);
-  mask-image: radial-gradient(closest-side, #000 0%, #000 24%, rgba(0, 0, 0, 0.62) 42%, rgba(0, 0, 0, 0.28) 68%, transparent 100%);
-  opacity: 0;
-  animation: sgRays 550ms linear 720ms both;
-}
-@keyframes sgRays {
-  0% {
-    opacity: 0;
-    transform: scale(0.5) rotate(0deg);
-  }
-  12% {
-    opacity: 0.55;
-    transform: scale(0.62) rotate(4deg);
-  }
-  36% {
-    opacity: 0.8;
-    transform: scale(0.82) rotate(13deg);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1) rotate(18deg);
-  }
-  62% {
-    opacity: 1;
-    transform: scale(1) rotate(22deg);
-  }
-  80% {
-    opacity: 0.7;
-    transform: scale(0.8) rotate(29deg);
-  }
-  100% {
-    opacity: 0;
-    transform: scale(0.55) rotate(36deg);
   }
 }
 

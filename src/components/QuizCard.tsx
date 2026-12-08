@@ -118,7 +118,8 @@ export default function QuizCard(p: Props) {
   const ghostFull = showedAnswer && input === '';
 
   return (
-    <div className="qcard-wrap">
+    // qc2: 2026-12 새단장 뒤의 카드 머리 — 카드 뒤의 초록 받침(위로 6 비친다)에 레벨 탭이 달려 있고, 배지는 받침 위에 선 탭 모양이다 (styles/quiz.css 맨 끝)
+    <div className="qcard-wrap qc2">
       <div className="qcard-head">
         <button className="qcard-tab" onClick={p.onLevelHelp}>
           레벨 {word.level} <span className="tab-q">?</span>

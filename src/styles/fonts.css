@@ -56,6 +56,19 @@
   line-gap-override: 0%;
 }
 
+/* ---- 2026-12 새단장 뒤의 큰 숫자(연속 학습 N일 등): League Spartan(가변 글꼴)의 굵기 750.
+        그 앱의 숫자 글꼴(둥근 8 · 곧은 사선의 6 — Futura 계열)이 무엇인지는 알아내지 못해, 캡처의 '485' · '486' 과 공개 글꼴 50여 개를 맞대어
+        가장 가까운 것을 골랐다(scripts/devtools/numfit.py: 63/1080 크기 · 굵기 750 · 자간 +2.5/1080 에서 가장 잘 겹친다).
+        숫자와 몇 가지 부호만 쓴다. 글자 높이가 낮은 글꼴이라 같은 모양을 내려면 다른 숫자보다 크게 선언한다(연속 학습 숫자 21px). ---- */
+@font-face {
+  font-family: 'MB Disp';
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: block;
+  src: url('/fonts/LeagueSpartan-VF.woff2') format('woff2');
+  unicode-range: U+0025, U+002C-002F, U+0030-0039;
+}
+
 /* ---- 따로 크기를 준 숫자 라벨(lang="en" · --ls: 0 인 칸의 숫자): Pretendard 숫자.
         숫자 높이는 Roboto 와 같아서(0.72em) 크기 보정은 없다 — 선언한 px 이 곧 실제 앱의 크기(N/1080). 영문자는 뒤의 글꼴(Roboto)로 넘어간다. ---- */
 @font-face {
@@ -130,4 +143,6 @@
   --font-ui: 'MB UI', system-ui, -apple-system, Roboto, 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif;
   --font-en: 'MB Num', 'MB Roboto', 'MB UI', system-ui, -apple-system, Roboto, sans-serif;
   --font-lato: 'MB Lato', 'MB UI', system-ui, sans-serif;
+  /* 큰 숫자(연속 학습 N일 …): League Spartan 숫자(굵기 750 으로 쓴다), 그 밖의 글자는 UI 글꼴 */
+  --font-disp: 'MB Disp', 'MB UI', system-ui, sans-serif;
 }

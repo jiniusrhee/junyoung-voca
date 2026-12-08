@@ -3457,3 +3457,108 @@
 #root .vocab-quiz .kb-key.upper:not(.gray):not(.space) {
   padding: 0 0 0.333px;
 }
+
+/* ================= 2026-12 새단장: 어휘 카드의 머리 (.qcard-wrap.qc2 — 실제 앱 1.2.441, 플립 2026-12-07 실측) =================
+   카드(위 y 215.33, 위 두 모서리 반지름 21) 뒤에 초록 받침(#89a579)이 깔려 있다: 카드 양옆에서 4 안쪽, 카드 위로 6 비친다(오른쪽 위 모서리 15).
+   받침 왼쪽에 레벨 탭이 달려 있다: 카드 위로 24.33, 왼쪽 위 모서리 11, 오른쪽은 20.67 x 18.33 의 어깨 곡선을 타고 받침으로 내려온다.
+     '레벨 22' 는 받침 왼쪽에서 15.33, '?' 동그라미(13.33)는 글자 오른쪽 5, 그 오른쪽 3.33 에서 어깨가 시작된다. 글자 가운데는 카드 위 12.
+   배지는 받침 위에 선 탭(카드 위로 21.33, 위 모서리 9, 아래는 카드에 가린다), 오른쪽 끝이 카드 오른쪽에서 17.33:
+     'N일 전' #6a88d5 (글자 양옆 14.67) · 'New' #e56a77 (45.33) · 정답 뒤 '♥'(#3b3d42, 39.67) + 3.33 + 'N 뒤 복습'(#288090, 82). 꼬리는 없어졌다. */
+#root .vocab-quiz .qc2 .qcard-head::before {
+  content: '';
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  top: 13.333px;
+  height: 30px;
+  border-radius: 0 15px 0 0;
+  background: var(--q-tab);
+  z-index: 0;
+}
+#root .vocab-quiz .qc2 .qcard-tab {
+  left: 4px;
+  top: -5px;
+  height: 46px;
+  padding: 0 3.333px 20.333px 15.333px;
+  gap: 4.333px;
+  border-radius: 11px 0 0 0;
+  /* 실제 9.5px 쯤, 굵게 ('레벨 22' 의 폭 30.67) */
+  font-size: 10.5px;
+  font-weight: 700;
+}
+/* 어깨: 탭의 평평한 윗변에서 받침의 윗변(18.33 아래)으로 내려오는 곡선 (캡처의 경계를 따서 맞춘 3차 곡선 둘) */
+#root .vocab-quiz .qc2 .qcard-tab::after {
+  content: '';
+  position: absolute;
+  left: calc(100% - 0.333px);
+  top: 0;
+  width: 21px;
+  height: 46px;
+  background: var(--q-tab);
+  clip-path: path('M0 0H0.333C6.523 1.59 12.053 5.91 14.333 12C15.413 14.93 17.733 17.85 21 18.333V46H0Z');
+}
+#root .vocab-quiz .qc2 .qcard-tab .tab-q {
+  position: relative;
+  top: -0.667px;
+  width: 13.333px;
+  height: 13.333px;
+  color: #89a579;
+  font-size: 10px;
+  font-weight: 700;
+}
+#root .vocab-quiz .qc2 .qcard-badges {
+  right: 17.333px;
+  top: -2px;
+  height: 30px;
+  gap: 3.333px;
+  z-index: 0;
+}
+#root .vocab-quiz .qc2 .badge-new,
+#root .vocab-quiz .qc2 .badge-ago,
+#root .vocab-quiz .qc2 .badge-retry,
+#root .vocab-quiz .qc2 .badge-due {
+  height: 30px;
+  margin-top: 0;
+  padding: 0 14.667px 7px;
+  border-radius: 9px 9px 0 0;
+  /* 탭이 되면서 글자가 작아졌다: 실제 8.5px 쯤 ('11일 전' 의 폭 24.67 · '5분 뒤 복습' 40.33) */
+  font-size: 9.42px;
+}
+#root .vocab-quiz .qc2 .badge-new {
+  padding: 0 14.333px 7px;
+}
+#root .vocab-quiz .qc2 .badge-retry {
+  padding: 0 8px 7px 14.333px;
+}
+#root .vocab-quiz .qc2 .badge-due {
+  min-width: 82px;
+  padding: 0 8px 7px;
+  background: #288090;
+}
+#root .vocab-quiz .qc2 .badge-new::after,
+#root .vocab-quiz .qc2 .badge-ago::after,
+#root .vocab-quiz .qc2 .badge-retry::after {
+  display: none;
+}
+#root .vocab-quiz .qc2 .heart-btn {
+  width: 39.667px;
+  height: 30px;
+  margin-top: 0;
+  padding: 0 0 8.667px;
+  border-radius: 9px 9px 0 0;
+  background: #3b3d42;
+  color: #626568;
+}
+#root .vocab-quiz .qc2 .heart-btn svg {
+  width: 13.667px;
+  height: 13.667px;
+}
+#root .vocab-quiz .qc2 .heart-btn.on {
+  color: var(--q-heart-on);
+}
+#root .vocab-quiz .qc2 .qcard {
+  border-radius: 21px 21px 28px 28px;
+}
+#root .vocab-quiz .qc2 .qcard-top {
+  border-radius: 21px 21px 0 0;
+}

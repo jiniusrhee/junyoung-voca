@@ -1,10 +1,13 @@
 import { TAB_ART, type TabArt } from './homeTabArt';
+import { WEEK_CHECK, WEEK_FILLS, WEEK_FLAMES, WEEK_FLAME_H, WEEK_FLAME_W } from './weekFlameArt';
 
 /**
  * 홈 아래쪽 카드 전용 그림 (말해보카 플립 캡처에서 잰 크기 그대로의 SVG, 2026-11-11).
  * 모양은 직접 그렸고, 크기·색만 실측에 맞췄다. 어두운 부분은 카드 바탕색(#242629)으로 파낸다.
  */
 const CUT = '#242629';
+/** 맨 아래 바로가기 줄의 그림 색 — 2026-12 새단장: 네 그림이 모두 같은 보라(#aa80f8) 한 가지다 (그 전: 파랑 · 분홍 · 주황 · 남보라) */
+const SHORT = '#aa80f8';
 
 /** 카드 오른쪽 '>' : 6.67 x 11.33, 선 1.67 */
 export function HChevron() {
@@ -30,45 +33,45 @@ export function HTrophy() {
 export function HDict() {
   return (
     <svg className="h-dict" width="26.667" height="24.667" viewBox="0 0 26.667 24.667" aria-hidden="true">
-      <path d="M5.500 0h15.400c0.550 0 1.000 0.450 1.000 1.000v22.500c0 0.550-0.450 1.000-1.000 1.000H5.000a5 5 0 0 1-5-5V5.500A5.500 5.500 0 0 1 5.500 0z" fill="#769dcf" />
+      <path d="M5.500 0h15.400c0.550 0 1.000 0.450 1.000 1.000v22.500c0 0.550-0.450 1.000-1.000 1.000H5.000a5 5 0 0 1-5-5V5.500A5.500 5.500 0 0 1 5.500 0z" fill={SHORT} />
       <path d="M5.300 20.900h8.500" fill="none" stroke={CUT} strokeWidth="2.100" strokeLinecap="round" />
       <circle cx="18.250" cy="15.750" r="7.900" fill={CUT} />
       <path d="M22.300 19.800l3.250 3.250" fill="none" stroke={CUT} strokeWidth="4.300" strokeLinecap="round" />
-      <circle cx="18.250" cy="15.750" r="5.480" fill="none" stroke="#769dcf" strokeWidth="1.600" />
-      <path d="M22.300 19.800l3.300 3.300" fill="none" stroke="#769dcf" strokeWidth="1.700" strokeLinecap="round" />
+      <circle cx="18.250" cy="15.750" r="5.480" fill="none" stroke={SHORT} strokeWidth="1.600" />
+      <path d="M22.300 19.800l3.300 3.300" fill="none" stroke={SHORT} strokeWidth="1.700" strokeLinecap="round" />
     </svg>
   );
 }
 
-/** 내 단어장: 25.33 x 21.33 분홍 하트 */
+/** 내 단어장: 25.33 x 21.33 하트 */
 export function HHeart() {
   return (
     <svg className="h-heart" width="25.333" height="21.333" viewBox="0 0 25.333 21.333" aria-hidden="true">
       <path
         d="M12.667 3.400C11.300 1.200 9.300 0 7.000 0 3.100 0 0 3.200 0 7.300c0 5.600 6.100 10.300 12.000 13.850a1.300 1.300 0 0 0 1.333 0C19.233 17.600 25.333 12.900 25.333 7.300 25.333 3.200 22.233 0 18.333 0c-2.300 0-4.300 1.200-5.666 3.400z"
-        fill="#d987a7"
+        fill={SHORT}
       />
     </svg>
   );
 }
 
-/** 오답노트: 21 x 25 주황 공책에 'W' (우리 앱에만 있는 바로가기 — 실제 앱의 같은 자리 그림과 크기·색 무게를 맞춤) */
+/** 오답노트: 21 x 25 공책에 'W' (우리 앱에만 있는 바로가기 — 실제 앱의 같은 자리 그림과 크기·색 무게를 맞춤) */
 export function HNote() {
   return (
     <svg width="21" height="25" viewBox="0 0 21 25" aria-hidden="true">
-      <path d="M2.500 0h16A2.500 2.500 0 0 1 21 2.500v20a2.500 2.500 0 0 1-2.500 2.500h-16A2.500 2.500 0 0 1 0 22.500v-20A2.500 2.500 0 0 1 2.500 0z" fill="#e6b05f" />
+      <path d="M2.500 0h16A2.500 2.500 0 0 1 21 2.500v20a2.500 2.500 0 0 1-2.500 2.500h-16A2.500 2.500 0 0 1 0 22.500v-20A2.500 2.500 0 0 1 2.500 0z" fill={SHORT} />
       <path d="M4.900 8.300l2.300 8.400 3.300-6.900 3.300 6.900 2.300-8.400" fill="none" stroke={CUT} strokeWidth="2.100" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }
 
-/** 학습한 어휘: 22 x 25 보라 모래시계 */
+/** 학습한 어휘: 22 x 25 모래시계 */
 export function HLearned() {
   return (
     <svg width="22" height="25" viewBox="0 0 22 25" aria-hidden="true">
-      <rect x="0" y="0" width="22" height="3.600" rx="1.800" fill="#867de0" />
-      <rect x="0" y="21.400" width="22" height="3.600" rx="1.800" fill="#867de0" />
-      <path d="M3.200 2.800h15.600c0 5.000-5.000 7.200-5.000 9.700s5.000 4.700 5.000 9.700H3.200c0-5.000 5.000-7.200 5.000-9.700S3.200 7.800 3.200 2.800z" fill="#867de0" />
+      <rect x="0" y="0" width="22" height="3.600" rx="1.800" fill={SHORT} />
+      <rect x="0" y="21.400" width="22" height="3.600" rx="1.800" fill={SHORT} />
+      <path d="M3.200 2.800h15.600c0 5.000-5.000 7.200-5.000 9.700s5.000 4.700 5.000 9.700H3.200c0-5.000 5.000-7.200 5.000-9.700S3.200 7.800 3.200 2.800z" fill={SHORT} />
       <path d="M7.600 6.700h6.800c-0.900 1.500-2.300 2.500-3.400 3.800-1.100-1.300-2.500-2.300-3.400-3.800z" fill={CUT} />
     </svg>
   );
@@ -106,7 +109,7 @@ export function HRibbonTrophy() {
 
 /* ===== 홈 위쪽 (연속 학습 카드·큰 카드) — 플립 실측 2026-11-11 =====
    파낸 부분은 그림이 놓인 자리의 바탕색을 따라가도록 CSS 변수 --cut 으로 칠한다. */
-const cutLine = { stroke: 'var(--cut, #2c3033)' } as const;
+const cutLine = { stroke: 'var(--cut, #2c2f33)' } as const;
 
 /** 연속 학습 불꽃: 40.67 x 48.67. off 면 한 가지 회색 */
 export function HFlame({ off = false }: { off?: boolean }) {
@@ -139,15 +142,29 @@ export function HFlameWarn() {
 
 /**
  * '내 목표' 앞의 기울어진 깃발 — 실측(2026-11-27, 기기 픽셀 단위로 따라 그림).
- * 굵은 회색 깃대(굵기 1.67, 끝이 둥글다) + 마름모꼴 깃발(앞면 #df626b) + 오른쪽으로 비껴 겹친 뒷면(#ce4852).
- * 그림은 14 x 13 이지만 자리는 예전 그대로 12 x 11.33 을 차지한다(넘치는 부분은 밖으로 그린다).
+ * 굵은 깃대(굵기 1.67, 끝이 둥글다) + 마름모꼴 깃발 + 오른쪽으로 비껴 겹친 뒷면.
+ * 2026-12 새단장: 빨강이던 깃발이 회색이 됐다(앞면 #a8b0b8 · 뒷면 #9098a4 · 깃대 #bcc0c4), 크기 13.33 x 12.67 (x 223.67 ~ 237 · y 100.67 ~ 113.33).
  */
 export function HFlag() {
   return (
-    <svg width="12" height="11.333" viewBox="3.540 2.100 36 34" overflow="visible" aria-hidden="true">
-      <path d="M27.750 7.190L34.560 14 26.250 22.310 19.440 15.500z" fill="#ce4852" stroke="#ce4852" strokeWidth="8.400" strokeLinejoin="round" />
-      <path d="M21 6.440L27.810 13.250 19.750 21.310 12.940 14.500z" fill="#df626b" stroke="#df626b" strokeWidth="8.400" strokeLinejoin="round" />
-      <path d="M5.300 16.300L22.900 34" fill="none" stroke="#bebebe" strokeWidth="5.400" strokeLinecap="round" />
+    <svg className="h-flag" width="13.333" height="12.706" viewBox="2.600 2.240 36.160 34.460" aria-hidden="true">
+      <path d="M27.750 7.190L34.560 14 26.250 22.310 19.440 15.500z" fill="#9098a4" stroke="#9098a4" strokeWidth="8.400" strokeLinejoin="round" />
+      <path d="M21 6.440L27.810 13.250 19.750 21.310 12.940 14.500z" fill="#a8b0b8" stroke="#a8b0b8" strokeWidth="8.400" strokeLinejoin="round" />
+      <path d="M5.300 16.300L22.900 34" fill="none" stroke="#bcc0c4" strokeWidth="5.400" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+/**
+ * 연속 학습의 불꽃 도장 (29 x 33.67, 2026-12 새단장): 학습한 날은 흰 체크가 든 보라 불꽃, 아닌 날은 어두운 불꽃.
+ * pos = 홈의 칸 번호(0 왼쪽 … 6 오늘) — 칸마다 모양이 조금씩 다르고 오늘로 올수록 색이 짙다. 그림은 weekFlameArt.ts(직접 그린 것).
+ */
+export function WeekFlame({ pos, lit = true, color }: { pos: number; lit?: boolean; color?: string }) {
+  const i = Math.max(0, Math.min(WEEK_FLAMES.length - 1, pos));
+  return (
+    <svg className={`wk-flame${lit ? ' lit' : ''}`} width={WEEK_FLAME_W} height={WEEK_FLAME_H} viewBox={`0 0 ${WEEK_FLAME_W} ${WEEK_FLAME_H}`} aria-hidden="true">
+      <path d={WEEK_FLAMES[i]} fill={lit ? (color ?? WEEK_FILLS[i]) : '#34373c'} />
+      {lit && <path d={WEEK_CHECK} fill="#fff" />}
     </svg>
   );
 }

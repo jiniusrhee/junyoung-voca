@@ -5,8 +5,7 @@ import ExtraStudySheet from '../components/ExtraStudySheet';
 import ModeStart from '../components/ModeStart';
 import GaugeRing from '../components/GaugeRing';
 import GoalModal, { MODE_PRESETS, VOCAB_PRESETS } from '../components/GoalModal';
-import Icon from '../components/Icon';
-import { HBadge, HBell, HBookOpen, HChevron, HCoin, HDict, HFlag, HFlame, HFlameWarn, HGear, HHeart, HLearned, HNote, HPencil, HRibbonTrophy, HStar, HTabExpr, HTabGrammar, HTabListen, HTabTalk, HTabVocab, HTodayMark, HTrophy } from '../components/HomeIcons';
+import { HBadge, HBell, HBookOpen, HChevron, HDict, HFlag, HGear, HHeart, HLearned, HNote, HPencil, HRibbonTrophy, HStar, HTabExpr, HTabGrammar, HTabListen, HTabTalk, HTabVocab, HTodayMark, HTrophy, WeekFlame } from '../components/HomeIcons';
 import { BellGlyph, MenuGlyph } from '../components/HeadGlyphs';
 import KoText from '../components/KoText';
 import Mascot from '../components/Mascot';
@@ -17,7 +16,7 @@ import { getTalkProgress } from '../lib/talk';
 import { isNativeApp, nativeNotifyRequest } from '../lib/nativeNotify';
 import { getImported, importedRange, inRange, type DayRange } from '../lib/imported';
 import { STREAK_GOALS } from './Streak';
-import { comprehension, computeStreak, dayTime, dayTotal, displayVocab, getRepairedDays, goalMet, reviewAccuracy, stampOf, studied, vocabDateText, percentileOf, latestMeasure, daySolved, newSinceMeasure } from '../lib/stats';
+import { comprehension, computeStreak, dayTime, dayTotal, displayVocab, getRepairedDays, reviewAccuracy, studied, vocabDateText, percentileOf, latestMeasure, daySolved, newSinceMeasure } from '../lib/stats';
 import { STREAK_GAIN_KEY } from '../lib/streakPop';
 import { WEEKDAYS_KO, dayOfWeek, formatClock, shiftDate, studyDateOf } from '../lib/time';
 import type { ImportedProgress, DailyRow, StudyMode } from '../types';
@@ -32,13 +31,13 @@ const MODE_TABS: { key: string; icon: ReactNode; label: string; mode?: StudyMode
 const MODE_BTN: Record<string, string> = { vocab: '어휘', grammar: '문법', listening: '리스닝', expr: '표현', talk: '회화' };
 const MODE_TITLE: Record<string, string> = { vocab: '어휘 학습', grammar: '문법 학습', listening: '리스닝 학습', expr: '표현 학습', talk: '실전 회화 학습' };
 const HOME_MODES: StudyMode[] = ['vocab', 'grammar', 'listening', 'expr', 'talk'];
-// 말해보카 홈 '학습 정보' 범례·막대 색 (플립 다크 모드 캡처 실측)
+// 말해보카 홈 '학습 정보' 범례·막대 색 (플립 다크 모드 캡처 실측 — 2026-12 새단장 뒤의 값)
 const BAR_MODES: [StudyMode, string][] = [
-  ['vocab', '#9d81e9'],
-  ['grammar', '#74acd1'],
-  ['expr', '#df7f96'],
-  ['talk', '#9fb864'],
-  ['listening', '#f3a25f'],
+  ['vocab', '#9a72ff'],
+  ['grammar', '#74cef1'],
+  ['expr', '#ea96f8'],
+  ['talk', '#89cd92'],
+  ['listening', '#ea7e7b'],
 ];
 
 /** 홈 어휘력 카드: 들여온 백분위가 있으면 그대로, 아니면 어휘 수로 추정 (말해보카: '어휘력 상위 0.25%') */
@@ -150,7 +149,8 @@ export default function Home() {
   const vocabTotal = daySolved(t);
   const total = homeMode === 'vocab' ? vocabTotal : modeSolved(t?.byMode?.[homeMode]);
   const goal = homeMode === 'grammar' ? settings.grammarGoal : homeMode === 'listening' ? settings.listeningGoal : homeMode === 'expr' ? settings.exprGoal : homeMode === 'talk' ? settings.talkGoal : settings.dailyGoal;
-  const pct = Math.round((total / goal) * 100);
+  // 고리의 숫자는 100% 에서 멈춘다 (실제 앱 2026-12-07: 목표 20에 21문제 → 100%)
+  const pct = Math.min(100, Math.round((total / goal) * 100));
   const met = total >= goal;
   const last7 = Array.from({ length: 7 }, (_, i) => shiftDate(today, i - 6));
   // 복습 정답률: 오늘의 하루 기록(복습 정답 / 복습)으로 — 옮겨온 날도 같은 값이 나온다. 그 수를 세기 전의 줄이면 복습 기록으로
@@ -188,9 +188,6 @@ export default function Home() {
       <StreakCard
         today={today}
         byDate={byDate}
-        goal={settings.dailyGoal}
-        goals={{ vocab: settings.dailyGoal, grammar: settings.grammarGoal, expr: settings.exprGoal, talk: settings.talkGoal, listening: settings.listeningGoal }}
-        marks={imp?.marks}
         streak={streak ?? 0}
         range={importedRange(imp)}
         target={settings.streakGoal}
@@ -396,9 +393,6 @@ export default function Home() {
 function StreakCard({
   today,
   byDate,
-  goal,
-  goals,
-  marks,
   streak,
   range,
   target: manual,
@@ -407,9 +401,6 @@ function StreakCard({
 }: {
   today: string;
   byDate: Map<string, DailyRow>;
-  goal: number;
-  goals: Partial<Record<StudyMode, number>>;
-  marks?: Record<string, 'T' | 'S' | 'R'>;
   streak: number;
   range: DayRange | null;
   target?: number;
@@ -417,8 +408,9 @@ function StreakCard({
   /** 방금 오늘의 연속 학습을 달성하고 돌아왔다: 어제 모습에서 오늘 모습으로 바뀌는 연출을 한 번 보여 준다 */
   gain?: boolean;
 }) {
-  // 말해보카(플립 360px 폭 실측): 지난 5일 + 오늘 + 내일 = 7칸 (오늘 아래 ▲, 목표 달성 🏆, 학습만 한 날 ★, 안 한 날·미래는 요일 글자)
-  const week = Array.from({ length: 7 }, (_, i) => shiftDate(today, i - 5));
+  // 말해보카 1.2.441(2026-12 새단장, 플립 실측): 지난 6일 + 오늘 = 7칸(줄이 오늘에서 끝난다). 학습한 날은 흰 체크가 든 보라 불꽃 —
+  // 왼쪽 칸이 옅고 오늘이 가장 짙다. 오늘 칸 아래 ▲, 오늘의 불꽃 위로 불티가 오른다. 예전의 큰 불꽃 · 금화 · 요일 글자는 없어졌다
+  const week = Array.from({ length: 7 }, (_, i) => shiftDate(today, i - 6));
   /** 연출의 단계: 0 = 어제 모습(0.55초 동안), 1 = 바뀌는 중, 2 = 평소 */
   const [phase, setPhase] = useState(gain ? 0 : 2);
   useEffect(() => {
@@ -427,88 +419,43 @@ function StreakCard({
     return () => window.clearTimeout(t);
   }, [gain]);
   const pre = phase === 0;
+  // 오늘 아직 학습 전이면(또는 어제 모습을 보여 주는 동안) 오늘 칸은 꺼진 불꽃이다
   const did = (d: string) => (d === today && pre ? false : studied(byDate.get(d)) || inRange(range, d) || !!repaired?.has(d));
-  // 오늘 아직 학습 전이면 띠는 어제에서 끝나고 오늘 칸은 빈 동그라미다 (말해보카 2026-11-28)
-  const inRun = (d: string) => d <= today && did(d);
   const target = manual ?? (STREAK_GOALS.find((g) => g > streak) ?? streak + 100);
-  // 저녁까지 오늘 학습을 안 했으면 꺼진 불꽃에 빨간 느낌표가 붙는다 (플립: 17:13 에는 없고 21:04 에는 있다 — 경계는 확인하지 못해 18시로 둔다)
-  const hour = new Date().getHours();
-  const warn = !did(today) && (hour >= 18 || hour < 4);
   return (
     <Link to="/streak" className={`streak-card${phase === 1 ? ' gain' : ''}`}>
-      <span className={`flame-big ${did(today) ? '' : 'off'}`}>
-        {phase === 1 ? (
-          <>
-            <span className="sg-flame">
-              <HFlame off />
-              <HFlame />
-            </span>
-            <i className="sg-ember e1" />
-            <i className="sg-ember e2" />
-            <i className="sg-ember e3" />
-          </>
-        ) : (
-          <HFlame off={!did(today)} />
-        )}
-        {warn && <HFlameWarn />}
-      </span>
-      {phase === 1 && (
-        <span className="sg-clip" aria-hidden="true">
-          <i className="sg-halo" />
+      <div className="sk2-top">
+        <span className="sk2-title">연속 학습</span>
+        <i className="sk2-dot" />
+        <span className="sk2-num">{pre ? Math.max(0, streak - 1) : streak}</span>
+        <span className="sk2-unit">일</span>
+        <span className="sk2-goal">
+          <HFlag />
+          <span>내 목표</span>
+          <b>{target}일</b>
         </span>
-      )}
-      <div className="streak-main">
-        <div className="streak-top">
-          <p className="streak-text">
-            연속 학습 <b lang="en">{pre ? Math.max(0, streak - 1) : streak}</b>일
-          </p>
-          <span className="streak-goal">
-            <HFlag /> 내 목표{' '}
-            <b>{target}일</b>
-          </span>
-          <HChevron />
-        </div>
-        <div className="week-row">
-          {week.map((d, i) => {
-            const on = inRun(d);
-            const prev = i > 0 && inRun(week[i - 1]);
-            const nextOn = i < week.length - 1 && inRun(week[i + 1]);
-            // 어제 모습일 때는 오늘 칸이 아직 비어 있다
-            const row = d === today && pre ? undefined : byDate.get(d);
-            const cls = ['day', on ? 'on' : '', on && !prev ? 'start' : '', on && !nextOn ? 'end' : '', d === today ? 'today' : '', d > today ? 'future' : '']
-              .filter(Boolean)
-              .join(' ');
-            const stamp =
-              (goalMet(row, goal) || (!row && inRange(range, d)) || (did(d) && !!marks?.[d] && marks[d] !== 'R')) && stampOf(row, marks?.[d], goals) === 'gold' ? (
-                <span className="stamp gold">
-                  <HCoin />
+        <HChevron />
+      </div>
+      <div className="sk2-week">
+        {week.map((d, i) => {
+          const on = did(d);
+          return (
+            <span key={d} className={`sk2-day${on ? ' on' : ''}${d === today ? ' today' : ''}`}>
+              <WeekFlame pos={i} lit={on} />
+              {d === today && on && (
+                <span className="sk2-sparks" aria-hidden="true">
+                  <i className="w" />
+                  <i className="p" />
+                  <i className="d" />
+                  <i className="p dot" />
+                  <i className="d" />
+                  <i className="w dot" />
                 </span>
-              ) : did(d) ? (
-                <span className="stamp star">
-                  <Icon name="star" size={16} />
-                </span>
-              ) : (
-                <span className="stamp">{WEEKDAYS_KO[dayOfWeek(d)]}</span>
-              );
-            return (
-              <span key={d} className={cls}>
-                {d === today && phase === 1 ? (
-                  // 바뀌는 중: 요일 글자 위에 금화가 빛살과 함께 나타난다
-                  <>
-                    <span className="stamp">{WEEKDAYS_KO[dayOfWeek(d)]}</span>
-                    <span className="sg-stamp">
-                      <i className="sg-rays" />
-                      {stamp}
-                    </span>
-                  </>
-                ) : (
-                  stamp
-                )}
-                {d === today && <HTodayMark />}
-              </span>
-            );
-          })}
-        </div>
+              )}
+              {d === today && <HTodayMark />}
+            </span>
+          );
+        })}
       </div>
     </Link>
   );
