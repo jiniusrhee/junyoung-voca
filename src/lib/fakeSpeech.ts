@@ -11,9 +11,9 @@ export interface FakeEngine extends SpeechEngine {
   permission: boolean;
   /** 지금 듣고 있는가 */
   listening: boolean;
-  /** 지금까지 시작된 듣기 수 · 동시에 열려 있던 최대 수(1 을 넘으면 안 된다) */
+  /** 지금까지 시작된 듣기 수 · 앞의 듣기가 아직 열려 있는데 새로 시작한 횟수(0 이어야 한다 — 컨트롤러는 늘 먼저 끊고 시작한다) */
   listens: number;
-  maxActive: number;
+  overlaps: number;
   cancels: number;
   stops: number;
   lastOptions: ListenOptions | null;
@@ -22,6 +22,8 @@ export interface FakeEngine extends SpeechEngine {
   log: string[];
   /** 인식 결과가 왔다 */
   say(...alts: string[]): boolean;
+  /** 말소리가 들리기 시작했다 (결과는 아직) */
+  beginSpeech(): void;
   /** 아무 말 없이 끝났다 */
   silence(): boolean;
   error(code: ListenErrorCode, retryable?: boolean): boolean;
@@ -30,8 +32,7 @@ export interface FakeEngine extends SpeechEngine {
 }
 
 export function createFakeEngine(now: () => number = () => Date.now()): FakeEngine {
-  let cur: { finish(e: ListenEnd): void; open: boolean } | null = null;
-  let active = 0;
+  let cur: { finish(e: ListenEnd): void; open: boolean; speech: boolean } | null = null;
   let quiet: (() => void)[] = [];
   const t0 = now();
   const note = (m: string) => f.log.push(`${now() - t0} ${m}`);
@@ -48,7 +49,7 @@ export function createFakeEngine(now: () => number = () => Date.now()): FakeEngi
     permission: true,
     listening: false,
     listens: 0,
-    maxActive: 0,
+    overlaps: 0,
     cancels: 0,
     stops: 0,
     lastOptions: null,
@@ -57,30 +58,32 @@ export function createFakeEngine(now: () => number = () => Date.now()): FakeEngi
     canListen: () => true,
     ensurePermission: async () => f.permission,
     listen(o = {}): ListenHandle {
-      // 듣기는 한 번에 하나: 앞의 것은 취소된다
-      if (cur?.open) cur.finish({ kind: 'cancelled', by: 'controller' });
+      // 듣기는 한 번에 하나: 앞의 것이 열려 있으면 취소된다 — 그런 일이 있었는지 세어 둔다
+      if (cur?.open) {
+        f.overlaps += 1;
+        cur.finish({ kind: 'cancelled', by: 'controller' });
+      }
       let resolve!: (e: ListenEnd) => void;
       const done = new Promise<ListenEnd>((r) => (resolve = r));
       const me = {
         open: true,
+        speech: false,
         finish(e: ListenEnd) {
           if (!me.open) return;
           me.open = false;
-          active -= 1;
-          f.listening = active > 0;
+          f.listening = false;
           note(`end ${e.kind}${e.kind === 'error' ? ':' + e.code : ''}`);
           resolve(e);
         },
       };
       cur = me;
-      active += 1;
       f.listens += 1;
-      f.maxActive = Math.max(f.maxActive, active);
       f.listening = true;
       f.lastOptions = o;
       note(`listen ${o.silence ?? '-'}`);
       return {
         done,
+        speechBegan: () => me.speech,
         cancel(by = 'controller') {
           if (!me.open) return;
           f.cancels += 1;
@@ -97,6 +100,9 @@ export function createFakeEngine(now: () => number = () => Date.now()): FakeEngi
     },
     whenQuiet: () => (f.speaking ? new Promise<void>((r) => quiet.push(r)) : Promise.resolve()),
     say: (...alts) => settle({ kind: 'result', alts }),
+    beginSpeech() {
+      if (cur?.open) cur.speech = true;
+    },
     silence: () => settle({ kind: 'silence' }),
     error: (code, retryable = code !== 'not-allowed' && code !== 'unsupported') => settle({ kind: 'error', code, retryable }),
     endSpeech() {

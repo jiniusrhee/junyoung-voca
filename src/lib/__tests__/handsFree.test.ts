@@ -40,6 +40,29 @@ describe('핸즈프리 상태 기계 (순수 함수)', () => {
     expect(hfUi(a.s).listening).toBe(true);
   });
 
+  it('첫 카드가 뜨기 전에는 음성 모드여도 듣지 않는다 (불러오는 화면 · 풀 문제가 없는 화면에서 마이크가 켜지지 않게)', () => {
+    const m = hfReduce(hfInit(), { t: 'MODE', voice: true, now: 0 });
+    expect(m.s.phase).toBe('idle');
+    expect(m.out).toEqual([]);
+    expect(hfReduce(m.s, { t: 'MIC_TAP', now: 10 }).out).toEqual([]);
+    expect(hfReduce(m.s, { t: 'HANDS_ON', now: 10 }).s.hands).toBe(false);
+    // 카드가 뜨면 듣는다
+    expect(hfReduce(m.s, { t: 'CARD', card: 1, now: 500 }).s.phase).toBe('arming');
+  });
+
+  it('덮는 창이 아직 닫히지 않은 채 새 카드가 떠도, 창이 닫히면 그 카드를 듣는다', () => {
+    // 화면은 창을 닫으며 카드를 바꾸는데 "닫혔다"는 사건이 카드보다 늦게 온다 (오답 노트를 연 채 카드를 밀어 넘길 때 · 건너뛰기 막대)
+    const blocked = hfReduce(listening(), { t: 'BLOCK', on: true, now: 1000 }).s;
+    const card = hfReduce(blocked, { t: 'CARD', card: 2, now: 1500 });
+    expect(card.s).toMatchObject({ phase: 'idle', resume: true, deadline: null });
+    expect(cmds(card.out, 'listen')).toEqual([]);
+    const open = hfReduce(card.s, { t: 'BLOCK', on: false, now: 1600 });
+    expect(open.s).toMatchObject({ phase: 'arming', deadline: 10600, resume: false });
+    // 앱이 뒤로 가 있는 동안 뜬 카드는 돌아와도 저절로 듣지 않는다
+    const bg = hfReduce(listening(), { t: 'BACKGROUND', now: 1000 }).s;
+    expect(hfReduce(bg, { t: 'CARD', card: 2, now: 1500 }).s.resume).toBe(false);
+  });
+
   it('자판 모드에서는 듣지 않는다', () => {
     const a = feed(hfInit(), [{ t: 'CARD', card: 1, now: 0 }]);
     expect(a.s.phase).toBe('idle');
@@ -224,6 +247,11 @@ describe('핸즈프리 상태 기계 (순수 함수)', () => {
     const l2 = hfReduce(n1.s, { t: 'TIMER', id: 'arm', now: 900 }).s;
     const n2 = hfReduce(l2, { t: 'LISTEN_END', session: l2.session, end: { kind: 'error', code: 'network', retryable: true }, now: 1500 });
     expect(n2.s).toMatchObject({ hands: false, phase: 'idle', notice: { error: 'network' } });
+    // 사이에 멀쩡한 듣기가 있었으면 다시 센다 (통신이 잠깐 끊겼다 돌아온 것으로 핸즈프리가 꺼지지 않게)
+    const ok = hfReduce(l2, { t: 'LISTEN_END', session: l2.session, end: { kind: 'silence' }, now: 6000 }).s;
+    const l3 = hfReduce(ok, { t: 'TIMER', id: 'arm', now: 6200 }).s;
+    const n3 = hfReduce(l3, { t: 'LISTEN_END', session: l3.session, end: { kind: 'error', code: 'network', retryable: true }, now: 9000 });
+    expect(n3.s).toMatchObject({ hands: true, phase: 'arming', netErrors: 1 });
   });
 
   it('시작하자마자 끝나는 듣기가 되풀이되면(인식기 고장) 바쁘게 돌지 않고 간격을 늘린다', () => {
@@ -335,13 +363,15 @@ describe('핸즈프리 상태 기계 (순수 함수)', () => {
     expect(m.out).toContainEqual({ c: 'off', reason: 'mode', code: undefined });
   });
 
-  it('채점 저장에 실패하면 다시 듣는다', () => {
+  it('채점 저장에 실패하면 다시 듣는다 — 화면이 보내는 순서 그대로(채점 중에 실패 → 그 뒤에 "정답" 판정)', () => {
     const on = hfReduce(listening(), { t: 'HANDS_ON', now: 0 }).s;
-    const s = feed(on, [
-      { t: 'ACCEPTED', card: 1, now: 3000 },
-      { t: 'FINALIZE_FAILED', card: 1, now: 3100 },
-    ]).s;
-    expect(s).toMatchObject({ answered: false, phase: 'arming', hands: true });
+    const judging = hfReduce(on, { t: 'LISTEN_END', session: on.session, end: { kind: 'result', alts: ['apple'] }, now: 3000 }).s;
+    const failed = hfReduce(judging, { t: 'FINALIZE_FAILED', card: 1, now: 3000 });
+    expect(failed.s).toMatchObject({ answered: false, phase: 'arming', hands: true });
+    // 뒤따라 오는 '정답' 판정은 이미 다시 듣기로 돌아갔으므로 무시된다
+    const late = hfReduce(failed.s, { t: 'VERDICT', session: judging.session, kind: 'correct', now: 3000 });
+    expect(late.s).toEqual(failed.s);
+    expect(late.out).toEqual([]);
   });
 
   it('치운 뒤에는 어떤 사건에도 아무 일도 하지 않는다', () => {
@@ -362,6 +392,7 @@ describe('핸즈프리 실행기 (가짜 엔진 + 가짜 시계)', () => {
   let offs: string[];
   let verdict: HfVerdict;
   let judged: string[][];
+  let judgedCards: number[];
   let advanced: number[];
   let speakEnd: ((e: SpeakEnd) => void) | null;
   let screens: boolean[];
@@ -373,8 +404,9 @@ describe('핸즈프리 실행기 (가짜 엔진 + 가짜 시계)', () => {
       clearTimer: (h) => clearTimeout(h as ReturnType<typeof setTimeout>),
       cfg,
       io: (): HfIo => ({
-        judge: (alts) => {
+        judge: (alts, card) => {
           judged.push(alts);
+          judgedCards.push(card);
           return verdict;
         },
         speak: () => new Promise<SpeakEnd>((r) => (speakEnd = r)),
@@ -394,6 +426,7 @@ describe('핸즈프리 실행기 (가짜 엔진 + 가짜 시계)', () => {
     ui = [];
     offs = [];
     judged = [];
+    judgedCards = [];
     advanced = [];
     screens = [];
     verdict = 'wrong';
@@ -421,12 +454,17 @@ describe('핸즈프리 실행기 (가짜 엔진 + 가짜 시계)', () => {
       expect(hf.ui().notice).toBeNull();
     }
     expect(hf.isOn()).toBe(true);
-    await tick(5000);
+    await tick(4900);
+    // 29.9초까지는 켜져 있고
+    expect(hf.isOn()).toBe(true);
+    expect(eng.listening).toBe(true);
+    await tick(100);
     // 30초: 마지막 듣기에 마무리를 부탁하고(가짜 엔진은 곧 조용함으로 끝난다) 꺼진다
     expect(hf.isOn()).toBe(false);
     expect(offs).toEqual(['timeout']);
     expect(hf.ui()).toMatchObject({ listening: false, notice: 'nospeech', pill: null });
-    expect(eng.maxActive).toBe(1);
+    // 앞의 듣기가 열려 있는데 새 듣기를 시작한 적이 없다
+    expect(eng.overlaps).toBe(0);
     expect(eng.listening).toBe(false);
     expect(screens).toEqual([true, false]);
     expect(eng.lastOptions).toEqual({ silence: 'long' });
@@ -481,7 +519,7 @@ describe('핸즈프리 실행기 (가짜 엔진 + 가짜 시계)', () => {
     expect(eng.listens).toBe(1);
   });
 
-  it('치우면 타이머가 남지 않고, 그 뒤에 온 결과는 채점되지 않는다', async () => {
+  it('치우면 타이머가 남지 않고 인식기가 닫힌다. 그 뒤의 사건은 아무 일도 하지 않는다', async () => {
     const hf = make();
     hf.send({ t: 'MODE', voice: true });
     hf.send({ t: 'CARD', card: 1 });
@@ -498,6 +536,37 @@ describe('핸즈프리 실행기 (가짜 엔진 + 가짜 시계)', () => {
     expect(eng.listens).toBe(1);
   });
 
+  it('인식기를 켜기 전의 기다림(문장 읽기가 끝나기를 기다림) 중에 치우거나 카드가 바뀌면, 기다림이 끝나도 그 듣기는 시작되지 않는다', async () => {
+    const hf = make();
+    eng.speaking = true;
+    hf.send({ t: 'MODE', voice: true });
+    hf.send({ t: 'CARD', card: 1 });
+    await tick(300);
+    expect(eng.listens).toBe(0);
+    // 카드가 바뀐다: 앞 카드의 듣기는 버려지고, 새 카드의 듣기만 (기다림이 풀린 뒤) 한 번 시작된다
+    hf.send({ t: 'CARD', card: 2 });
+    await tick(300);
+    eng.endSpeech();
+    await tick(0);
+    expect(eng.listens).toBe(1);
+    expect(eng.overlaps).toBe(0);
+    eng.say('pear');
+    await tick(0);
+    expect(judgedCards).toEqual([2]);
+    // 치운 뒤에 풀리는 기다림
+    const eng2 = createFakeEngine();
+    eng = eng2;
+    const hf2 = make();
+    eng2.speaking = true;
+    hf2.send({ t: 'MODE', voice: true });
+    hf2.send({ t: 'CARD', card: 1 });
+    await tick(300);
+    hf2.dispose();
+    eng2.endSpeech();
+    await tick(100);
+    expect(eng2.listens).toBe(0);
+  });
+
   it('카드가 바뀌면 듣던 것을 버리고 새로 듣는다 — 지난 카드의 말이 새 카드에 채점되지 않는다', async () => {
     const hf = make();
     hf.send({ t: 'MODE', voice: true });
@@ -510,7 +579,9 @@ describe('핸즈프리 실행기 (가짜 엔진 + 가짜 시계)', () => {
     eng.say('pear');
     await tick(0);
     expect(judged).toEqual([['pear']]);
-    expect(eng.maxActive).toBe(1);
+    // 채점은 새 카드의 번호로 불린다
+    expect(judgedCards).toEqual([2]);
+    expect(eng.overlaps).toBe(0);
   });
 
   it('권한을 거절하면 듣지 않고 안내를 띄운다', async () => {
@@ -539,14 +610,12 @@ describe('핸즈프리 실행기 (가짜 엔진 + 가짜 시계)', () => {
     expect(eng.listens).toBe(1);
   });
 
-  it('채점하는 동안 화면이 보낸 ACCEPTED 가 먼저 처리된다 (순서대로)', async () => {
+  it('채점하는 동안 화면이 다시 사건을 보내도(ACCEPTED) 상태가 꼬이지 않고, 그 카드는 더 듣지 않는다', async () => {
     const hf = make();
     hf.send({ t: 'MODE', voice: true });
     hf.send({ t: 'CARD', card: 1 });
     await tick(200);
     await hf.toggle();
-    const io = (hf as unknown as { __io?: never }).__io;
-    expect(io).toBeUndefined();
     verdict = 'correct';
     // judge 안에서 ACCEPTED 를 보내는 화면을 흉내 낸다
     const orig = judged.push.bind(judged);

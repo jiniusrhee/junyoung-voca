@@ -26,7 +26,7 @@ import java.util.ArrayList;
  *   - silenceMs: 말이 끝난 뒤 인식을 끝내기까지 기다리는 길이 (설정 '음성 인식 대기시간'). 인식기에 주는 귀띔이라 기기에 따라 무시될 수 있다.
  *   - 오류는 이름으로 알려 준다: no-speech · no-match · busy · client · network · audio · server · not-allowed · unsupported · cancelled
  *
- *   start({ lang, maxResults, silenceMs? }) → 결과가 오면 { matches: [...] }, 아니면 reject(이름)
+ *   start({ lang, maxResults, silenceMs? }) → 결과가 오면 { matches: [...] }, 아니면 reject(이름). 말소리가 시작되면 'speech' 사건.
  *   stop() · cancel() · available() → { available }
  *   권한: checkPermissions() / requestPermissions() → { mic: 'granted' | 'denied' | 'prompt' }
  */
@@ -201,8 +201,12 @@ public class VoiceRecPlugin extends Plugin {
         @Override
         public void onReadyForSpeech(Bundle params) {}
 
+        /** 말소리가 들리기 시작했다 → 웹에 알린다 (시간이 다 됐을 때 말하는 중이면 끊지 않으려고) */
         @Override
-        public void onBeginningOfSpeech() {}
+        public void onBeginningOfSpeech() {
+            if (my != session) return;
+            notifyListeners("speech", new JSObject());
+        }
 
         @Override
         public void onRmsChanged(float rmsdB) {}

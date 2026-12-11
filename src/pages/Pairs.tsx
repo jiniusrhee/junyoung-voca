@@ -223,7 +223,12 @@ export function PairQuiz() {
       return;
     }
     setPlaying(0);
-    speak(q.cards[0], slow, 1, () => {
+    speak(q.cards[0], slow, 1, (end) => {
+      // 첫 낱말을 다 읽었을 때만 둘째를 잇는다 (카드를 눌러 다른 소리가 나오는 중이면 끼어들지 않는다)
+      if (end !== 'done' && end !== 'skipped') {
+        setPlaying((p) => (p === 0 ? null : p));
+        return;
+      }
       window.setTimeout(() => {
         setPlaying(1);
         speak(q.cards[1], slow, 1, () => setPlaying(null));

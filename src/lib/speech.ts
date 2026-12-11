@@ -17,6 +17,7 @@ interface RecognitionLike {
   onresult: ((e: RecognitionEventLike) => void) | null;
   onerror: ((e: { error?: string }) => void) | null;
   onend: (() => void) | null;
+  onspeechstart: (() => void) | null;
   start(): void;
   stop(): void;
   abort(): void;
@@ -53,16 +54,18 @@ export function classifyWebError(code: string | undefined): ListenEnd {
 function webListen(o: ListenOptions = {}): ListenHandle {
   const C = ctor();
   if (!C) return endedHandle({ kind: 'error', code: 'unsupported', retryable: false });
-  return makeHandle((finish) => {
+  return makeHandle((finish, _isDone, markSpeech) => {
     const r = new C();
     r.lang = o.lang ?? 'en-US';
     r.interimResults = false;
     r.maxAlternatives = 5;
+    r.onspeechstart = markSpeech;
     // 어떤 길로 끝나든 처리기를 떼어 낸다 (예전에는 끝난 인식기가 듣기마다 하나씩 남았다)
     const end = (e: ListenEnd) => {
       r.onresult = null;
       r.onerror = null;
       r.onend = null;
+      r.onspeechstart = null;
       finish(e);
     };
     r.onresult = (ev) => {
@@ -83,6 +86,7 @@ function webListen(o: ListenOptions = {}): ListenHandle {
         r.onresult = null;
         r.onerror = null;
         r.onend = null;
+        r.onspeechstart = null;
         r.abort();
       },
       stop: () => r.stop(),
@@ -132,6 +136,8 @@ export function canRecognize(): boolean {
 export const LISTEN_TIMEOUT_MS = 9000;
 /** 시간이 다 돼 멈춘 뒤, 말하던 것이 결과로 오기를 기다리는 길이 */
 export const LISTEN_GRACE_MS = 1500;
+/** 말하는 중이면 9초가 지나도 끊지 않는다 — 인식기가 스스로 끝낼 때까지, 길어도 이만큼 */
+export const LISTEN_HARD_MS = 20000;
 
 /** 마이크 원을 눌러 듣기를 멈췄는가 — 실제 앱은 이때도 시간이 다 됐을 때처럼 '듣지 못했어요'를 보여 준다 */
 let tapStopped = false;
@@ -168,13 +174,25 @@ export async function recognizeOnce(lang = 'en-US', maxMs = LISTEN_TIMEOUT_MS): 
   if (!(await eng.ensurePermission())) throw new Error('not-allowed');
   const h = eng.listen({ lang });
   once = h;
-  const timer = setTimeout(() => h.stop(LISTEN_GRACE_MS), maxMs);
+  let timedOut = false;
+  let hard: ReturnType<typeof setTimeout> | undefined;
+  const timer = setTimeout(() => {
+    if (h.speechBegan()) {
+      // 말하는 중: 끊으면 문장이 잘린 채 채점된다 → 인식기가 스스로 끝낼 때까지 둔다 (끝을 못 잡는 경우에만 한참 뒤에 마무리)
+      hard = setTimeout(() => h.stop(LISTEN_GRACE_MS), Math.max(1000, LISTEN_HARD_MS - maxMs));
+    } else {
+      // 아무 말도 없었다: 예전처럼 '못 들음'으로 끝낸다
+      timedOut = true;
+      h.cancel('controller');
+    }
+  }, maxMs);
   const end = await h.done;
   clearTimeout(timer);
+  if (hard != null) clearTimeout(hard);
   if (once === h) once = null;
   if (end.kind === 'result') return end.alts;
   if (end.kind === 'silence') throw new Error('no-speech');
-  if (end.kind === 'cancelled') throw new Error('aborted');
+  if (end.kind === 'cancelled') throw new Error(timedOut ? 'no-speech' : 'aborted');
   throw new Error(end.code);
 }
 
@@ -305,10 +323,13 @@ export function speakAsync(text: string, slow = false, factor = 1, opts: { maxMs
   };
 }
 
-/** 폰 내장 음성으로 읽기. onEnd 는 어떻게 끝났든(끊겨도) 한 번 불린다 */
-export function speak(text: string, slow = false, factor = 1, onEnd?: () => void): void {
+/**
+ * 폰 내장 음성으로 읽기. onEnd 는 어떻게 끝났든 한 번 불리고, 끝난 까닭을 받는다 —
+ * 이어서 다른 것을 읽는 쪽(발음 구분 연습)은 'done' 일 때만 잇는다(다른 읽기에 끊긴 것까지 '끝'으로 보면 엉뚱한 소리가 이어진다).
+ */
+export function speak(text: string, slow = false, factor = 1, onEnd?: (end: SpeakEnd) => void): void {
   const h = speakAsync(text, slow, factor);
-  if (onEnd) void h.done.then(() => onEnd());
+  if (onEnd) void h.done.then((end) => onEnd(end));
 }
 
 const FEMALE = /female|woman|girl|tpf|sfg|iog|iob|smtf\d|zira|aria|jenny|samantha|karen|moira|tessa|fiona|libby|sonia|ana|emma|olivia/i;

@@ -27,6 +27,8 @@ export interface ListenHandle {
   done: Promise<ListenEnd>;
   cancel(by?: 'tap' | 'controller'): void;
   stop(graceMs?: number): void;
+  /** 말소리가 들리기 시작했는가 — 시간이 다 됐을 때 말하는 중이면 끊지 않으려고 본다 (알 수 없는 엔진은 늘 거짓) */
+  speechBegan(): boolean;
 }
 
 export interface SpeechEngine {
@@ -54,7 +56,7 @@ export function setSpeechEngine(e: SpeechEngine | null): void {
 const NONE: SpeechEngine = {
   canListen: () => false,
   ensurePermission: async () => false,
-  listen: () => ({ done: Promise.resolve({ kind: 'error', code: 'unsupported', retryable: false }), cancel: () => undefined, stop: () => undefined }),
+  listen: () => ({ done: Promise.resolve({ kind: 'error', code: 'unsupported', retryable: false }), cancel: () => undefined, stop: () => undefined, speechBegan: () => false }),
   whenQuiet: async () => undefined,
 };
 
@@ -66,12 +68,15 @@ export function getSpeechEngine(): SpeechEngine {
 
 /** 이미 끝난 손잡이 (지원하지 않을 때 등) */
 export function endedHandle(end: ListenEnd): ListenHandle {
-  return { done: Promise.resolve(end), cancel: () => undefined, stop: () => undefined };
+  return { done: Promise.resolve(end), cancel: () => undefined, stop: () => undefined, speechBegan: () => false };
 }
 
 /** 손잡이 만들기 도우미: 한 번만 끝나게 한다 */
-export function makeHandle(start: (finish: (e: ListenEnd) => void, isDone: () => boolean) => { cancel(): void; stop(): void }): ListenHandle {
+export function makeHandle(
+  start: (finish: (e: ListenEnd) => void, isDone: () => boolean, markSpeech: () => void) => { cancel(): void; stop(): void },
+): ListenHandle {
   let settled = false;
+  let speech = false;
   let settle!: (e: ListenEnd) => void;
   let grace: ReturnType<typeof setTimeout> | undefined;
   const done = new Promise<ListenEnd>((res) => (settle = res));
@@ -81,9 +86,16 @@ export function makeHandle(start: (finish: (e: ListenEnd) => void, isDone: () =>
     if (grace != null) clearTimeout(grace);
     settle(e);
   };
-  const ctl = start(finish, () => settled);
+  const ctl = start(
+    finish,
+    () => settled,
+    () => {
+      if (!settled) speech = true;
+    },
+  );
   return {
     done,
+    speechBegan: () => speech,
     cancel(by = 'controller') {
       if (settled) return;
       finish({ kind: 'cancelled', by });

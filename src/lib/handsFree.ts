@@ -237,7 +237,8 @@ export function hfReduce(prev: HfState, e: HfEvent, c: HfConfig = HF_CONFIG): { 
     s.phase = 'idle';
     s.notice = { error: code };
   };
-  const canListen = () => s.voice && !stopped() && !s.answered;
+  /** 들을 수 있는 때: 음성 모드 · 카드가 떠 있음 · 아직 안 풂 · 덮는 창 없음 (첫 카드가 뜨기 전에는 듣지 않는다) */
+  const canListen = () => s.voice && s.card > 0 && !stopped() && !s.answered;
   /** 문제 단계에서 듣기를 (다시) 시작한다 */
   const begin = (ms: number) => {
     window();
@@ -270,11 +271,17 @@ export function hfReduce(prev: HfState, e: HfEvent, c: HfConfig = HF_CONFIG): { 
       s.errors = 0;
       s.netErrors = 0;
       s.notice = null;
-      s.resume = false;
       out.push({ c: 'clearTimer', id: 'next' }, { c: 'clearTimer', id: 'advance' });
       s.phase = 'idle';
-      if (canListen()) begin(c.startMs);
-      else noWindow();
+      if (canListen()) {
+        s.resume = false;
+        begin(c.startMs);
+      } else {
+        noWindow();
+        // 덮는 창이 아직 닫히지 않은 채 새 카드가 떴다(화면은 창을 닫으며 카드를 바꾸는데, '닫혔다'는 사건이 한 박자 늦게 온다)
+        // → 닫히는 대로 이 카드를 듣는다. 예전에는 여기서 기억을 지워 새 카드가 끝내 듣지 않았다.
+        s.resume = s.voice && s.blocked && !s.bg;
+      }
       break;
     }
     case 'HANDS_ON': {
@@ -422,9 +429,10 @@ export function hfReduce(prev: HfState, e: HfEvent, c: HfConfig = HF_CONFIG): { 
         break;
       }
       if (end.kind === 'error' && end.code === 'network') {
+        // 잇따라 두 번이면 그만둔다 (사이에 멀쩡한 듣기가 있었으면 다시 센다)
         s.netErrors += 1;
         if (s.netErrors >= 2) failed('network');
-        else arm(backoff());
+        else arm(c.restartMs * 2);
         break;
       }
       // 되풀이해도 되는 오류, 뜻밖의 취소, 그리고 시작하자마자 끝난 듣기는 간격을 늘려 가며 다시 시도한다
@@ -435,6 +443,7 @@ export function hfReduce(prev: HfState, e: HfEvent, c: HfConfig = HF_CONFIG): { 
         else arm(backoff());
       } else {
         s.errors = 0;
+        s.netErrors = 0;
         arm(c.restartMs);
       }
       break;

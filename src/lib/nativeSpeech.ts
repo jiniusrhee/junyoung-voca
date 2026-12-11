@@ -17,9 +17,22 @@ interface VoiceRecPlugin {
   cancel(): Promise<void>;
   checkPermissions(): Promise<{ mic: string }>;
   requestPermissions(): Promise<{ mic: string }>;
+  /** 'speech': 지금 듣기에서 말소리가 들리기 시작했다 */
+  addListener(event: 'speech', cb: () => void): Promise<{ remove(): Promise<void> }>;
 }
 const VoiceRec = registerPlugin<VoiceRecPlugin>('VoiceRec');
 const hasVoiceRec = () => Capacitor.isPluginAvailable('VoiceRec');
+
+/** 지금 듣기의 '말소리 시작' 표시 (플러그인의 사건 하나를 계속 구독하고, 듣기마다 받는 쪽만 바꾼다) */
+let onSpeech: (() => void) | null = null;
+let speechHooked = false;
+function hookSpeech(): void {
+  if (speechHooked) return;
+  speechHooked = true;
+  VoiceRec.addListener('speech', () => onSpeech?.()).catch(() => {
+    speechHooked = false;
+  });
+}
 
 /** 예전 껍데기 앱(우리 플러그인이 없는 APK)에서는 커뮤니티 플러그인으로 듣는다 */
 type Community = typeof import('@capacitor-community/speech-recognition').SpeechRecognition;
@@ -90,7 +103,9 @@ const errText = (e: unknown) => (e instanceof Error ? e.message : String(e));
 export function nativeListen(o: ListenOptions = {}): ListenHandle {
   const lang = o.lang ?? 'en-US';
   if (hasVoiceRec()) {
-    return makeHandle((finish, isDone) => {
+    return makeHandle((finish, isDone, markSpeech) => {
+      hookSpeech();
+      onSpeech = markSpeech;
       VoiceRec.start({ lang, maxResults: 5, ...(o.silence ? { silenceMs: SILENCE_MS[o.silence] } : {}) }).then(
         (r) => {
           const m = (r?.matches ?? []).filter((t) => typeof t === 'string');

@@ -261,6 +261,10 @@ export default function Quiz({ mode }: { mode: 'study' | 'test' }) {
   const advanceRef = useRef<((src: 'tap' | 'key' | 'auto') => void) | null>(null);
   const hfIo = useRef<HfIo | null>(null);
   const hfRef = useRef<HandsFreeRunner | null>(null);
+  /** 말해보기의 번호: 듣기를 시작하기 전의 짧은 기다림 중에 멈춤 · 다음 문제 · 화면 떠남이 오면 시작하지 않는다 */
+  const sayTok = useRef(0);
+  const inputModeRef = useRef(inputMode);
+  inputModeRef.current = inputMode;
   if (!hfRef.current) {
     hfRef.current = createHandsFreeRunner({
       engine: getSpeechEngine,
@@ -281,9 +285,17 @@ export default function Quiz({ mode }: { mode: 'study' | 'test' }) {
   // 화면을 떠나면(뒤로 · 사전 · 단어 정보 · 학습 완료) 듣기 · 읽기를 멈춘다. 앱이 뒤로 가거나 화면이 꺼질 때도.
   useEffect(() => {
     const un = bindLifecycle(hfr.send);
+    // 새로 만든 실행기인데 화면은 이미 카드가 떠 있다(개발 서버에서 코드를 고쳐 화면만 다시 그려진 경우) → 지금 상태를 알려 준다
+    if (cardSeq.current > 0 && hfr.state().card === 0) {
+      hfr.send({ t: 'MODE', voice: inputModeRef.current === 'voice' });
+      if (phaseRef.current === 'question') hfr.send({ t: 'CARD', card: cardSeq.current });
+    }
     return () => {
       un();
       hfr.dispose();
+      // 치운 실행기는 다시 쓸 수 없다 → 화면이 살아 있으면(Fast Refresh) 다음에 새로 만든다
+      if (hfRef.current === hfr) hfRef.current = null;
+      sayTok.current += 1;
       cancelListening();
       stopSpeaking();
       keepScreenOn(false);
@@ -761,10 +773,13 @@ export default function Quiz({ mode }: { mode: 'study' | 'test' }) {
     setSaidNothing(false);
     setSaying(true);
     const card = cardSeq.current;
+    const tok = ++sayTok.current;
     try {
       // 읽어 주던 문장을 멈추고, 그 소리가 마이크에 들어가지 않게 잠깐 기다렸다가 듣는다
       stopSpeaking();
       await getSpeechEngine().whenQuiet(200, 1500);
+      // 기다리는 사이 멈춤 단추 · 다음 문제 · 화면 떠남이 있었으면 마이크를 켜지 않는다
+      if (tok !== sayTok.current || card !== cardSeq.current) return;
       const alts = await recognizeOnce();
       // 듣는 사이 다음 카드로 넘어갔으면 버린다
       if (card !== cardSeq.current) return;
@@ -807,9 +822,11 @@ export default function Quiz({ mode }: { mode: 'study' | 'test' }) {
       if (phase !== 'answered' || phaseRef.current !== 'answered' || nexting.current) return;
       nexting.current = true;
       const card = cardSeq.current;
+      // 끝날 때까지 잠가 둔다 (레벨 테스트의 마지막 문제에서 두 번 눌리면 결과가 두 번 저장되던 틈 포함)
       try {
         stopSpeaking();
-        // 말해보기로 듣던 중이면 그만 듣는다
+        // 말해보기로 듣던 중(또는 듣기를 시작하려던 참)이면 그만둔다
+        sayTok.current += 1;
         cancelListening();
         setMoreOpen(false);
         setOverlay(null);
@@ -817,41 +834,42 @@ export default function Quiz({ mode }: { mode: 'study' | 'test' }) {
         if (!upcomingRef.current) await prefetchNext();
         // 그래도 없으면(고르다 오류) 한 번 더
         if (!upcomingRef.current) await prefetchNext();
+        // 기다리는 사이 다른 경로로 이미 넘어갔으면 그만
+        if (card !== cardSeq.current) return;
+        const up = upcomingRef.current;
+        if (!up) {
+          showToast('다음 문제를 불러오지 못했어요.');
+          hfRef.current?.send({ t: 'HANDS_OFF', reason: 'error' });
+          return;
+        }
+        // 더 낼 문제가 없으면 핸즈프리도 여기서 끝난다
+        if (up.testDone || !up.q) hfRef.current?.send({ t: 'HANDS_OFF', reason: 'end' });
+        if (answered && !fromDrag) {
+          const snap = { key: cardKey, item: answered };
+          setExiting(snap);
+          window.setTimeout(() => setExiting((e) => (e?.key === snap.key ? null : e)), 300);
+        }
+        setNoDelay(fromDrag);
+        setPanelLeaving(true);
+        window.setTimeout(() => setPanelLeaving(false), 300);
+        if (up.msg) showToast(up.msg);
+        if (up.testDone) {
+          setUpcoming(null);
+          upcomingRef.current = null;
+          if (testRef.current) await finishTest(testRef.current);
+          return;
+        }
+        if (!up.q) {
+          setUpcoming(null);
+          upcomingRef.current = null;
+          setPhase('empty');
+          phaseRef.current = 'empty';
+          return;
+        }
+        present(up.q, fromDrag);
       } finally {
         nexting.current = false;
       }
-      // 기다리는 사이 다른 경로로 이미 넘어갔으면 그만
-      if (card !== cardSeq.current) return;
-      const up = upcomingRef.current;
-      if (!up) {
-        showToast('다음 문제를 불러오지 못했어요.');
-        hfRef.current?.send({ t: 'HANDS_OFF', reason: 'error' });
-        return;
-      }
-      // 더 낼 문제가 없으면 핸즈프리도 여기서 끝난다
-      if (up.testDone || !up.q) hfRef.current?.send({ t: 'HANDS_OFF', reason: 'end' });
-      if (answered && !fromDrag) {
-        const snap = { key: cardKey, item: answered };
-        setExiting(snap);
-        window.setTimeout(() => setExiting((e) => (e?.key === snap.key ? null : e)), 300);
-      }
-      setNoDelay(fromDrag);
-      setPanelLeaving(true);
-      window.setTimeout(() => setPanelLeaving(false), 300);
-      if (up.msg) showToast(up.msg);
-      if (up.testDone) {
-        setUpcoming(null);
-        upcomingRef.current = null;
-        if (testRef.current) await finishTest(testRef.current);
-        return;
-      }
-      if (!up.q) {
-        setUpcoming(null);
-        upcomingRef.current = null;
-        setPhase('empty');
-        return;
-      }
-      present(up.q, fromDrag);
     },
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [phase, answered, cardKey, prefetchNext, finishTest],
@@ -941,7 +959,8 @@ export default function Quiz({ mode }: { mode: 'study' | 'test' }) {
 
   // 음성 모드에서 문제가 나오면 바로 듣기 시작하는 일은 컨트롤러가 한다(present → CARD). 실제 앱은 음성 막대가 올라오는 동안 이미 '듣고 있어요' 상태다.
   // 덮는 창(설정 · 나가기 확인 · 이전 카드 보기 …)이 떠 있는 동안에는 듣지 않는다: 한 번 듣기는 닫힌 뒤 다시 듣고, 핸즈프리는 꺼진다
-  const hfBlocked = showSettings || guard.asking || histIdx != null || levelHelp || infoOpen || skipAsk || favTip > 0 || moreOpen || overlay != null;
+  // '편집' 시트(moreOpen)는 정답 패널이 보일 때만 뜬다 — 이전 카드에서 열어 둔 채 문제로 돌아오면 값만 남아 있으므로 보이는 때만 친다
+  const hfBlocked = showSettings || guard.asking || histIdx != null || levelHelp || infoOpen || skipAsk || favTip > 0 || (moreOpen && phase === 'answered') || overlay != null;
   useEffect(() => {
     hfr.send({ t: 'BLOCK', on: hfBlocked });
   }, [hfBlocked, hfr]);
@@ -1112,6 +1131,7 @@ export default function Quiz({ mode }: { mode: 'study' | 'test' }) {
         // 문제를 풀던 중이면 자판 → 패널
         if (phase === 'question') toPanel();
         setOverlay(null);
+        setMoreOpen(false);
         setHistIdx(past.length - 1);
         setStill(true);
         setPeek(null);
@@ -1122,6 +1142,7 @@ export default function Quiz({ mode }: { mode: 'study' | 'test' }) {
           window.setTimeout(() => setPanelLeaving(false), 300);
         }
         setOverlay(null);
+        setMoreOpen(false);
         setHistIdx(null);
         setStill(true);
         setPeek(null);
@@ -1361,6 +1382,7 @@ export default function Quiz({ mode }: { mode: 'study' | 'test' }) {
       if (leaving.current) return;
       leaving.current = true;
       stopSpeaking();
+      sayTok.current += 1;
       cancelListening();
       hfr.send({ t: 'HANDS_OFF', reason: 'end' });
       void finishWithStreakPop().then(() => nav('/'));
@@ -1578,7 +1600,10 @@ export default function Quiz({ mode }: { mode: 'study' | 'test' }) {
             wrongCount={(sentenceOf(panelItem.q).alts ?? []).length}
             listening={saying && showPanel}
             hideBubble={saidNothing}
-            onStopListening={() => cancelListening('tap')}
+            onStopListening={() => {
+              sayTok.current += 1;
+              cancelListening('tap');
+            }}
             examplesOpen={overlay === 'examples'}
             wrongsOpen={overlay === 'wrongs'}
             onExamples={() => {
