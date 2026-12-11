@@ -78,21 +78,6 @@
   font-weight: 600;
   color: #d6d6d6;
 }
-#root .streak-page .streak-mascot {
-  position: absolute;
-  left: 201px;
-  top: 70px;
-  display: block;
-  width: 60px;
-  height: 60px;
-  margin: 0;
-}
-#root .streak-page .sk-medal {
-  position: absolute;
-  left: 255px;
-  top: 0;
-  display: block;
-}
 #root .streak-page .streak-close {
   position: absolute;
   left: 335.667px;
@@ -383,24 +368,6 @@
 #root .streak-page .cal-cell.today:not(.on) .cal-num {
   color: #6f5fc6;
 }
-#root .streak-page .cal-dleft {
-  position: absolute;
-  right: 14px;
-  bottom: 11.5px;
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  margin: 0;
-  --ls: 0;
-  font-family: var(--font-en);
-  font-size: 13px;
-  line-height: 16px;
-  color: #767778;
-}
-#root .streak-page .cal-dleft svg {
-  width: 12px;
-  height: 12px;
-}
 
 /* ---------- 이달의 학습 메달: 높이 94.67 ---------- */
 #root .streak-page .medal-card {
@@ -518,4 +485,215 @@
   font-style: normal;
   font-weight: 700;
   color: #242629;
+}
+
+/* ================= 2026-12 새단장 (실제 앱 1.2.441, 플립 2026-12-07 · 12-08 실측) =================
+   머리: 해 · 달이 화면 가운데로(예전에는 왼쪽에 있고 오른쪽에 캐릭터가 있었다), 캐릭터는 없다. 달 숫자는 가늘어졌다.
+   카드(테두리 1 #2a2b2f 포함): 172 ~ 274 · 284 ~ 581.33 · 591.33 ~ 688 · 698 ~ 770, 사이 10.
+   요약: 숫자는 보라(#e283ff) 큰 숫자 글꼴 + 흰 '일', 불꽃 그림 없음. '내 목표' · '일' 은 보통 굵기. 목표 막대 채움 #593c69 · 글자 #e283ff.
+   달력: 학습한 날 = 체크가 든 보라 불꽃(29 x 33.67, 요일 칸마다 모양 · 색), 띠 #3b2e52(높이 35, 불꽃 양옆 4), 오늘 = 40 x 40 테두리(#9d72cf),
+         아닌 날 = 어두운 불꽃(#35383c) 위에 날짜(#d6d6d6), 목표를 이루는 날 = 선물 상자. 줄 간격 43.33, 첫 줄의 불꽃은 선 아래 2.67.
+   메달: 셋(가운데 x 127 · 220.33 · 313.67, 높이 32), 막대 채움 #7c5393. 복구펜은 연보라 형광펜 그림. */
+#root .streak-page {
+  min-height: 100vh;
+  padding-bottom: 24px;
+}
+#root .streak-page .streak-head {
+  height: 141.333px;
+}
+#root .streak-page .streak-ym {
+  left: 130px;
+}
+#root .streak-page .streak-ym span {
+  top: 34.333px;
+  font-size: 13.93px;
+}
+/* 달 숫자: 글자는 예전 크기 그대로인데 두 숫자 사이가 벌어지고(자간 4.67) 가늘어졌다 */
+#root .streak-page .streak-ym b {
+  left: 2px;
+  right: 0;
+  top: 51.333px;
+  padding-left: 4.667px;
+  font-size: 48.1px;
+  font-weight: 400;
+  letter-spacing: 4.667px;
+}
+#root .streak-page .s-card {
+  margin-top: 10px;
+  box-shadow: inset 0 0 0 1px #2a2b2f;
+}
+#root .streak-page .streak-sum {
+  height: 102px;
+  margin-top: 0;
+}
+#root .streak-page .streak-sum .ss-left > span {
+  left: 33px;
+  top: 25.667px;
+  font-size: 13px;
+}
+/* '485일': 숫자는 League Spartan 굵기 750 · 31px(자간 2), '일' 은 보통 굵기 */
+#root .streak-page .streak-sum .ss-left > b {
+  left: 26.667px;
+  top: 42.167px;
+  display: flex;
+  align-items: baseline;
+  gap: 0;
+  font-family: var(--font-ui);
+  font-size: 26.6px;
+  line-height: 34px;
+  font-weight: 400;
+  color: #d6d6d6;
+}
+#root .streak-page .streak-sum .ss-left > b .sk-num {
+  /* 두 글꼴의 밑줄이 달라 숫자만 3.67 내린다 ('일' 은 y 221.67 ~ 243.33, 숫자는 222.67 ~ 243.33) */
+  position: relative;
+  top: 3.667px;
+  margin-right: -0.5px;
+  font-family: var(--font-disp);
+  font-size: 31px;
+  font-weight: 750;
+  letter-spacing: 1.5px;
+  color: #e283ff;
+}
+#root .streak-page .streak-sum::before {
+  top: 34.333px;
+}
+#root .streak-page .streak-sum .ss-right > span:first-child {
+  top: 26.667px;
+  /* 실제 16px, 보통 굵기 */
+  font-size: 17.655px;
+  font-weight: 400;
+}
+#root .streak-page .streak-sum .ss-right > span:first-child svg {
+  width: 18px;
+  height: 17.153px;
+  margin-right: 3.333px;
+}
+#root .streak-page .streak-sum .ss-right > span:first-child b {
+  font-size: 17.655px;
+  font-weight: 400;
+}
+#root .streak-page .streak-sum .ss-bar {
+  top: 59.667px;
+}
+#root .streak-page .streak-sum .ss-bar i {
+  background: #593c69;
+}
+#root .streak-page .streak-sum .ss-bar em {
+  color: #e283ff;
+}
+
+/* ---------- 달력 ---------- */
+#root .streak-page .streak-cal,
+#root .streak-page .streak-cal.past {
+  padding: 0 0 45.5px;
+}
+#root .streak-page .cal-head {
+  height: 37.333px;
+  line-height: 42px;
+}
+#root .streak-page .cal-row:first-of-type,
+#root .streak-page .cal-head + .cal-row {
+  margin-top: -2.167px;
+}
+/* 띠: 불꽃(위 4.83 ~ 38.5)보다 1.67 아래에서 시작해 높이 35, 이어진 날의 양 끝은 불꽃에서 4 밖 */
+#root .streak-page .cal-cell.on::before {
+  top: 6.5px;
+  height: 35px;
+  background: #3b2e52;
+}
+#root .streak-page .cal-cell.on.start::before {
+  left: 4.528px;
+  border-radius: 17.5px 0 0 17.5px;
+}
+#root .streak-page .cal-cell.on.end::before {
+  right: 4.194px;
+  border-radius: 0 17.5px 17.5px 0;
+}
+#root .streak-page .cal-cell.on.start.end::before {
+  border-radius: 17.5px;
+}
+#root .streak-page .cal-cell .stamp {
+  width: 29px;
+  height: 33.667px;
+  border-radius: 0;
+}
+#root .streak-page .cal-cell .stamp.off .cal-num {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 11.667px;
+  text-align: center;
+  font-size: 11.2px;
+  line-height: 16px;
+  color: #d6d6d6;
+}
+/* 오늘: 학습했든 아니든 40 x 40 테두리(띠와 같은 높이 가운데) */
+#root .streak-page .cal-cell.today::after,
+#root .streak-page .cal-cell.today:not(.on)::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 4px;
+  width: 40px;
+  height: 40px;
+  margin: 0 0 0 -20px;
+  border: 1px solid #9d72cf;
+  border-radius: 5.333px;
+  box-sizing: border-box;
+}
+#root .streak-page .cal-cell.today:not(.on) .cal-num {
+  color: #d6d6d6;
+}
+#root .streak-page .cal-cell .sk-gift {
+  position: relative;
+  top: 1.833px;
+  display: block;
+}
+
+/* ---------- 메달 · 복구펜 ---------- */
+#root .streak-page .medal-card {
+  height: 96.667px;
+}
+#root .streak-page .medal-head {
+  top: 15.333px;
+}
+#root .streak-page .medal-head b,
+#root .streak-page .pen-card > b {
+  font-size: 14.87px;
+}
+#root .streak-page .medal-bar {
+  left: 21.333px;
+  top: 58.667px;
+  width: 293.333px;
+  height: 15.333px;
+  border-radius: 7.667px;
+}
+#root .streak-page .medal-bar > i {
+  border-radius: 7.667px;
+  background: #7c5393;
+}
+#root .streak-page .medal-bar .medal {
+  top: -10.667px;
+  width: 27px;
+  height: 32px;
+  margin: 0 0 0 -13.5px;
+}
+#root .streak-page .pen-card {
+  height: 72px;
+}
+#root .streak-page .pen-card.use {
+  height: 120px;
+}
+#root .streak-page .pen-card > b {
+  top: 24.333px;
+}
+#root .streak-page .pen-card .pen-count {
+  right: 28.333px;
+  top: 21px;
+  gap: 10.667px;
+}
+#root .streak-page .pen-card .pen-count .sk-pen {
+  position: relative;
+  top: 0;
 }

@@ -1,78 +1,86 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import Icon from '../components/Icon';
-import { HFlag, HFlame } from '../components/HomeIcons';
-import Mascot from '../components/Mascot';
+import { HFlag, WeekFlame } from '../components/HomeIcons';
 import { db } from '../db';
 import { getImported, importedRange, inRange } from '../lib/imported';
 import { saveSettings, useSettings } from '../lib/settings';
 import { useCachedQuery, useKeptQuery } from '../lib/liveCache';
-import { computeStreak, getRepairedDays, repairDay, stampOf, studied } from '../lib/stats';
+import { computeStreak, getRepairedDays, repairDay, studied } from '../lib/stats';
 import { WEEKDAYS_KO, dayOfWeek, shiftDate, studyDateOf } from '../lib/time';
 
 export const STREAK_GOALS = [7, 14, 30, 50, 100, 150, 200, 300, 365, 500, 700, 1000, 1500, 2000];
-/** 이달의 학습 메달 기준(학습한 날 수) */
-type Tier = 'bronze' | 'silver' | 'gold' | 'perfect';
+/**
+ * 이달의 학습 메달 기준(학습한 날 수) — 2026-12 새단장 뒤 메달이 셋이 됐다(그 전: 브론즈 10 · 실버 20 · 골드 25 · 퍼펙트 골드).
+ * 브론즈 10 · 실버 20 은 화면의 "브론즈까지 N일 남음"으로 확인했고, 골드는 막대 위 자리(10일마다 93.33)로 보아 30일로 둔다
+ * (30일이 안 되는 달은 그 달의 모든 날).
+ */
+type Tier = 'bronze' | 'silver' | 'gold';
 const MEDALS: { key: Tier; days: number; label: string }[] = [
   { key: 'bronze', days: 10, label: '브론즈' },
   { key: 'silver', days: 20, label: '실버' },
-  { key: 'gold', days: 25, label: '골드' },
-  // 퍼펙트 골드 = 그 달의 모든 날 (days 는 달마다 채운다)
-  { key: 'perfect', days: 31, label: '퍼펙트 골드' },
+  { key: 'gold', days: 30, label: '골드' },
 ];
-/** 메달 막대에서 메달이 놓이는 자리(%): 103.3 · 173.3 · 243.3 · 313.3 / 막대 33.33 ~ 328.67 (플립 실측 2026-11-28) */
-const MEDAL_AT = [24.2, 47.35, 71.05, 94.8];
-const TIER_COL: Record<Tier, [string, string]> = { bronze: ['#b88360', '#d39f7e'], silver: ['#b6c4cb', '#e1f0f8'], gold: ['#f5b72d', '#ffe458'], perfect: ['#f5b72d', '#ffe458'] };
+/** 메달 막대(폭 293.33, 화면 x 33.67 ~ 327)에서 메달 가운데가 놓이는 자리: 93.33 · 186.67 · 280 (플립 실측 2026-12-07) */
+const MEDAL_X = [93.333, 186.667, 280];
+const MEDAL_BAR = 293.333;
+const TIER_COL: Record<Tier, [string, string, string]> = { bronze: ['#b07a58', '#c99273', '#e2b091'], silver: ['#b9c7cd', '#d9e6ec', '#f3f9fc'], gold: ['#f3b229', '#ffd23f', '#fff0a8'] };
 
-/** 메달: 보라 리본 + 둥근 판 + 별 (직접 그림). 28 x 35.67 기준 */
-function Medal({ tier, size = 28 }: { tier: Tier; size?: number }) {
-  const [rim, face] = TIER_COL[tier];
+/**
+ * 막대의 채움 길이. 두 날을 쟀다(2026-12): 7일 → 48.0, 8일 → 59.33 — 하루에 11.33 씩 늘고 10일에 메달의 왼쪽 가장자리(82)에 닿는다.
+ * 그 뒤 구간은 확인하지 못해 다음 메달의 같은 자리까지 고르게 채운다. 골드를 받으면 끝까지.
+ */
+export function medalFillPx(done: number, goldDays: number): number {
+  if (done <= 0) return 0;
+  if (done >= goldDays) return MEDAL_BAR;
+  const edge = (i: number) => MEDAL_X[i] - 11.333;
+  if (done <= 10) return Math.max(15.333, edge(0) - (10 - done) * 11.333);
+  if (done <= 20) return edge(0) + ((done - 10) / 10) * (edge(1) - edge(0));
+  return edge(1) + ((done - 20) / Math.max(1, goldDays - 20)) * (edge(2) - edge(1));
+}
+
+/** 메달: 보라 리본 + 둥근 판 + 별 (직접 그림). 27 x 32 — 판의 지름 27, 리본은 판 위로 5 */
+function Medal({ tier, size = 27 }: { tier: Tier; size?: number }) {
+  const [rim, face, star] = TIER_COL[tier];
   return (
-    <svg width={size} height={(size * 35.667) / 28} viewBox="0 0 28 35.667" aria-hidden="true">
-      <path d="M6.500 0h5.800L14 6.500 15.700 0h5.800l-4.300 12h-6.400z" fill="#7b5fd0" />
-      <circle cx="14" cy="22.500" r="12.500" fill={rim} />
-      <circle cx="14" cy="22.500" r="9.700" fill={face} />
-      <path d="M14 16.300l1.900 3.800 4.200.6-3 3 .7 4.200L14 25.900l-3.800 2 .7-4.200-3-3 4.200-.6z" fill={tier === 'silver' ? '#f7fbfd' : '#fff6d6'} stroke={tier === 'silver' ? '#f7fbfd' : '#fff6d6'} strokeWidth="1.200" strokeLinejoin="round" />
-      {tier === 'perfect' && <rect x="2" y="30.200" width="24" height="5" rx="1.200" fill="#7b5fd0" />}
+    <svg width={size} height={(size * 32) / 27} viewBox="0 0 27 32" aria-hidden="true">
+      <path d="M5.200 0h5.300l3 5.800L10.900 9.800z" fill="#7a3fc0" />
+      <path d="M21.800 0h-5.300l-3 5.800 2.600 4z" fill="#8d55d6" />
+      <circle cx="13.500" cy="18.500" r="13.500" fill={rim} />
+      <circle cx="13.500" cy="18.500" r="10.200" fill={face} />
+      <path d="M13.500 12.500l1.800 3.700 4.100.6-3 2.900.7 4.100-3.600-1.900-3.600 1.900.7-4.100-3-2.900 4.100-.6z" fill={star} stroke={star} strokeWidth="1.400" strokeLinejoin="round" />
     </svg>
   );
 }
 
-/**
- * 달력의 금화 (플립 실측 2026-11-28, 지름 26.67): 금화 = 테 #eacb24 + 면 #d8ad1d + 흰 트로피,
- * 별 금화 = 세 갈래(위 금 · 왼쪽 아래 파랑 · 오른쪽 아래 분홍) + 흰 별.
- */
-function CalCoin({ kind }: { kind: 'gold' | 'star' }) {
-  if (kind === 'gold') {
-    return (
-      <svg width="26.667" height="26.667" viewBox="0 0 80 80" aria-hidden="true">
-        <circle cx="40" cy="40" r="40" fill="#eacb24" />
-        <circle cx="40" cy="40" r="33" fill="#d8ad1d" />
-        <g transform="translate(18.200 21) scale(1.120)" fill="#f7f7f7">
-          <path d="M7 0h25l2 2v2.600l-1 .400v5.500l-1 .500v3.500l-1 1-1 1.500v2c0 2.500-1.500 3-4 3.500l-1.500 1.500H14l-1.500-1.500c-2.500-.500-4-1-4-3.500v-2l-1-1.500-1-1v-3.500l-1-.500V5l-1-.400V2z" />
-          <path d="M6 4.100H2.200Q.600 4.100.600 6v3.500C.600 13 2.800 16.500 8 19.600M33 4.100h3.800q1.600 0 1.600 1.900v3.500c0 3.500-2.200 7-7.400 10.100" fill="none" stroke="#f7f7f7" strokeWidth="2.300" strokeLinecap="round" />
-          <path d="M17 23h5v4h-5zM16.500 27h6l3.500 3.500h1.300q.500 0 .500.500v3H11v-3q0-.500.500-.500H13z" />
-        </g>
-      </svg>
-    );
-  }
-  const sector = (r: number, a: [number, number], b: [number, number]) => `M40 40L${a[0]} ${a[1]}A${r} ${r} 0 0 1 ${b[0]} ${b[1]}Z`;
-  const pts = (r: number): [number, number][] => [
-    [40 - 0.866 * r, 40 - 0.5 * r],
-    [40 + 0.866 * r, 40 - 0.5 * r],
-    [40, 40 + r],
-  ];
-  const o = pts(40);
-  const n = pts(33);
+/** 달력의 선물 상자(목표를 이루는 날) — 직접 그림: 24.67 x 25.33, 주황 상자 + 밝은 리본 */
+function Gift() {
   return (
-    <svg width="26.667" height="26.667" viewBox="0 0 80 80" aria-hidden="true">
-      <path d={sector(40, o[0], o[1])} fill="#e6bc2e" />
-      <path d={sector(40, o[1], o[2])} fill="#d682c2" />
-      <path d={sector(40, o[2], o[0])} fill="#84b5d6" />
-      <path d={sector(33, n[0], n[1])} fill="#d3a91e" />
-      <path d={sector(33, n[1], n[2])} fill="#cd67b4" />
-      <path d={sector(33, n[2], n[0])} fill="#69a4cd" />
-      <path d="M40 24L45 34.120 56.170 35.750 48.080 43.630 49.990 54.750 40 49.500 30.010 54.750 31.920 43.630 23.830 35.750 35 34.120Z" fill="#f7f7f7" stroke="#f7f7f7" strokeWidth="6" strokeLinejoin="round" />
+    <svg className="sk-gift" width="24.667" height="25.333" viewBox="0 0 24.667 25.333" aria-hidden="true">
+      <path d="M8.300 4.600C6.200 4.100 5.300 2.700 5.900 1.500 6.600.200 8.600.300 9.900 1.500c.9.800 1.700 2 2.400 3.100zM16.400 4.600c2.100-.5 3-1.900 2.400-3.100-.7-1.300-2.700-1.200-4 0-.9.800-1.700 2-2.400 3.100z" fill="#f8c880" />
+      <rect x="0" y="4.600" width="24.667" height="7.400" rx="1.900" fill="#e89040" />
+      <path d="M1.500 12h21.667v10.400a2.900 2.900 0 0 1-2.900 2.900H4.400a2.900 2.900 0 0 1-2.900-2.900z" fill="#e89040" />
+      <rect x="1.500" y="12" width="21.667" height="1.700" fill="#d88038" />
+      <rect x="9.300" y="4.600" width="6.067" height="20.733" fill="#f8c880" />
+      <rect x="9.300" y="12" width="6.067" height="1.700" fill="#f0b266" />
+    </svg>
+  );
+}
+
+/** 복구펜 — 직접 그림: 비스듬히 누운 연보라 형광펜이 보라 줄을 긋는다 (27 x 28.33) */
+function RepairPen() {
+  return (
+    <svg className="sk-pen" width="27.333" height="28.333" viewBox="0 0 27.333 28.333" aria-hidden="true">
+      <rect x="0.300" y="25" width="22.700" height="2.300" rx="1.150" fill="#7c5f8c" />
+      <path d="M23.800 19.200l1 2.300 2.300 1-2.300 1-1 2.300-1-2.300-2.300-1 2.300-1z" fill="#7c5f8c" />
+      <g transform="rotate(42 13 14)">
+        <rect x="8.200" y="-2.600" width="10.600" height="6.400" rx="2.600" fill="#55606a" />
+        <rect x="6.800" y="2.400" width="13.400" height="17.400" rx="1.400" fill="#dcc3ec" />
+        <rect x="6.800" y="2.400" width="13.400" height="2.900" fill="#c58fe4" />
+        <rect x="6.800" y="16.900" width="13.400" height="2.900" fill="#c58fe4" />
+        <path d="M8.300 19.800h10.400l-1.900 5.400h-6.600z" fill="#55606a" />
+        <path d="M10.800 25.200h5.400l-.9 3.600h-3.600z" fill="#b84ed8" />
+        <path d="M14.200 6.500c.5 1.700 2.600 2.600 2.600 5.100a3.300 3.300 0 0 1-6.600 0c0-1.300.6-2.200 1.400-3 .1.900.5 1.500 1.100 1.600-.2-1.400.4-2.900 1.500-3.700z" fill="#a24fd6" />
+      </g>
     </svg>
   );
 }
@@ -102,10 +110,6 @@ export default function Streak() {
   const byDate = new Map(daily.map((d) => [d.date, d]));
   const range = importedRange(imp);
   const did = (d: string) => studied(byDate.get(d)) || inRange(range, d) || !!repaired?.has(d);
-  const goals = { vocab: s.dailyGoal, grammar: s.grammarGoal, expr: s.exprGoal, talk: s.talkGoal, listening: s.listeningGoal };
-  // 금화(한 모드 목표 달성) / 별 금화(두 모드 이상). 복구펜으로 채운 날은 띠 안에 날짜 숫자만 남는다(말해보카 2026-11-28)
-  const stamp = (d: string) => stampOf(byDate.get(d), imp?.marks?.[d], goals);
-  const fixed = (d: string) => !!repaired?.has(d);
   const goal = s.streakGoal ?? (STREAK_GOALS.find((g) => g > streak) ?? streak + 100);
   const [y, m] = month.split('-').map(Number);
   const first = `${month}-01`;
@@ -114,23 +118,19 @@ export default function Streak() {
   const cells: (string | null)[] = [...Array<null>(lead).fill(null), ...Array.from({ length: daysInMonth }, (_, i) => `${month}-${String(i + 1).padStart(2, '0')}`)];
   while (cells.length % 7) cells.push(null);
   const monthDone = Array.from({ length: daysInMonth }, (_, i) => `${month}-${String(i + 1).padStart(2, '0')}`).filter((d) => d <= today && did(d)).length;
-  const tiers = MEDALS.map((md) => (md.key === 'perfect' ? { ...md, days: daysInMonth } : md));
+  const tiers = MEDALS.map((md) => (md.key === 'gold' ? { ...md, days: Math.min(md.days, daysInMonth) } : md));
   const nextMedal = tiers.find((md) => monthDone < md.days);
-  const medalText = nextMedal ? `${nextMedal.label}까지 ${nextMedal.days - monthDone}일 남음` : '퍼펙트 골드 달성!';
-  const earned = [...tiers].reverse().find((md) => monthDone >= md.days);
-  // 메달 막대: 메달 자리 사이를 고르게 채운다
-  const stops = [0, ...tiers.map((md) => md.days)];
-  const seg = Math.max(0, stops.findIndex((d) => monthDone < d) - 1);
-  const medalFill =
-    monthDone >= daysInMonth ? 100 : [0, ...MEDAL_AT][seg] + ((monthDone - stops[seg]) / Math.max(1, stops[seg + 1] - stops[seg])) * ([0, ...MEDAL_AT][seg + 1] - [0, ...MEDAL_AT][seg]);
+  const medalText = nextMedal ? `${nextMedal.label}까지 ${nextMedal.days - monthDone}일 남음` : '골드 달성!';
+  const medalFill = medalFillPx(monthDone, tiers[2].days);
   // 목표 막대: 목표를 정했을 때의 연속 학습일에서부터 찬다 (말해보카 2026-11-28: 475일 · 목표 500 에서 64%)
   const goalFrom = Math.min(s.streakGoalFrom ?? imp?.streakGoalFrom ?? ([...STREAK_GOALS].reverse().find((g) => g < goal) ?? 0), goal - 1);
   const goalFill = Math.min(100, Math.max(0, ((streak - goalFrom) / (goal - goalFrom)) * 100));
   // 어제가 비어서 연속이 끊긴 경우에만 복구펜을 쓸 수 있다
   const yesterday = shiftDate(today, -1);
   const canRepair = (pens ?? 0) > 0 && !did(yesterday) && did(shiftDate(today, -2));
-  // 선물까지 남은 날: 오늘 학습까지 친 수 (말해보카 2026-11-28: 475일 · 목표 500 · 오늘 학습 전 → D-24)
+  // 목표를 이루는 날에 선물 상자가 놓인다 (말해보카 2026-12-07: 485일 · 목표 500 · 오늘 학습함 → 15일 뒤인 22일). 오늘 학습 전이면 하루 덜 남는다
   const dLeft = Math.max(0, goal - streak - (did(today) ? 0 : 1));
+  const giftDay = dLeft > 0 ? shiftDate(today, dLeft) : null;
 
   return (
     <div className="screen streak-page">
@@ -145,14 +145,6 @@ export default function Streak() {
         <button className="sk-arrow next" onClick={() => setMonth((mm) => (mm < today.slice(0, 7) ? shiftMonth(mm, 1) : mm))} aria-label="다음 달" disabled={month >= today.slice(0, 7)}>
           <Tri dir="r" />
         </button>
-        <span className="streak-mascot">
-          <Mascot size={60} mood="cheer" />
-        </span>
-        {earned && (
-          <span className="sk-medal">
-            <Medal tier={earned.key} size={56} />
-          </span>
-        )}
         <button className="streak-close" onClick={() => nav(-1)} aria-label="닫기">
           <svg width="8.333" height="8.333" viewBox="0 0 8.333 8.333" aria-hidden="true">
             <path d="M.700.700l6.933 6.933M7.633.700L.700 7.633" stroke="currentColor" strokeWidth="1.400" strokeLinecap="round" fill="none" />
@@ -168,15 +160,15 @@ export default function Streak() {
               ?
             </i>
           </span>
-          <b lang="en">
-            <HFlame off={!did(today)} /> {streak}
+          <b>
+            <span className="sk-num">{streak}</span>일
           </b>
         </div>
         <button className="ss-right" onClick={() => setGoalOpen(true)}>
           <span>
             <HFlag /> 내 목표{' '}
             <b>
-              <i lang="en">{goal}</i>일
+              <i>{goal}</i>일
             </b>
           </span>
           <span className="ss-bar">
@@ -203,41 +195,42 @@ export default function Streak() {
               const prev = on && i > 0 && cells[r * 7 + i - 1] != null && did(cells[r * 7 + i - 1]!);
               const next = on && i < 6 && cells[r * 7 + i + 1] != null && cells[r * 7 + i + 1]! <= today && did(cells[r * 7 + i + 1]!);
               const cls = ['cal-cell', on ? 'on' : '', on && !prev ? 'start' : '', on && !next ? 'end' : '', d === today ? 'today' : '', d > today ? 'future' : ''].filter(Boolean).join(' ');
+              // 2026-12 새단장: 학습한 날은 체크가 든 보라 불꽃(요일 칸마다 모양 · 색이 다르다), 아닌 날은 어두운 불꽃 위에 날짜. 목표를 이루는 날에는 선물 상자
               return (
                 <span key={d} className={cls}>
-                  {on && !fixed(d) ? (
-                    <span className={`stamp ${stamp(d)}`}>
-                      <CalCoin kind={stamp(d)} />
+                  {on ? (
+                    <span className="stamp">
+                      <WeekFlame pos={i} />
                     </span>
+                  ) : d === giftDay ? (
+                    <Gift />
                   ) : (
-                    <span className="cal-num">{Number(d.slice(8))}</span>
+                    <span className="stamp off">
+                      <WeekFlame pos={3} lit={false} />
+                      <span className="cal-num">{Number(d.slice(8))}</span>
+                    </span>
                   )}
                 </span>
               );
             })}
           </div>
         ))}
-        {month === today.slice(0, 7) && (
-          <p className="cal-dleft">
-            <Icon name="gift" size={16} /> D-{dLeft}
-          </p>
-        )}
       </section>
 
       <section className="s-card medal-card" hidden={month !== today.slice(0, 7)}>
         <div className="medal-head">
           <b>
             이달의 학습 메달{' '}
-            <i className="qmark" onClick={() => setHelp('이번 달에 학습한 날이 10일이면 브론즈, 20일이면 실버, 25일이면 골드, 하루도 빠지지 않으면 퍼펙트 골드예요.')}>
+            <i className="qmark" onClick={() => setHelp('이번 달에 학습한 날이 10일이면 브론즈, 20일이면 실버, 30일이면 골드 메달을 받아요.')}>
               ?
             </i>
           </b>
           <span>{medalText}</span>
         </div>
         <div className="medal-bar">
-          <i style={{ width: `${medalFill}%` }} />
+          <i style={{ width: `${medalFill}px` }} />
           {tiers.map((md, i) => (
-            <span key={md.key} className={`medal ${md.key} ${monthDone >= md.days ? 'got' : ''}`} style={{ left: `${MEDAL_AT[i]}%` }}>
+            <span key={md.key} className={`medal ${md.key} ${monthDone >= md.days ? 'got' : ''}`} style={{ left: `${MEDAL_X[i]}px` }}>
               <Medal tier={md.key} />
             </span>
           ))}
@@ -252,7 +245,7 @@ export default function Streak() {
           </i>
         </b>
         <span className="pen-count">
-          <Icon name="pencil" size={24} /> <span lang="en">{pens ?? 0}</span>
+          <RepairPen /> <span lang="en">{pens ?? 0}</span>
         </span>
         {canRepair && (
           <button className="btn primary pen-use" onClick={() => void repairDay(yesterday)}>
