@@ -1,5 +1,5 @@
 import { BellGlyph, MenuGlyph } from '../components/HeadGlyphs';
-import { StClock, StPencil } from '../components/StatsIcons';
+import { StArt, StClock, StPencil } from '../components/StatsIcons';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
@@ -118,7 +118,7 @@ function PeriodTab({ byDate, daily, today, acc }: { byDate: Map<string, DailyRow
           return (
             <div key={m} className={`mode-sum m-${m}`}>
               <span className="ms-icon">
-                <Icon name={m === 'vocab' ? 'bookPerson' : MODE_ICON[m]} size={18} />
+                {m === 'vocab' ? <StArt name="reader" /> : <Icon name={MODE_ICON[m]} size={18} />}
               </span>
               <div className="ms-body">
                 <div className="ms-head">
@@ -156,14 +156,8 @@ function PeriodTab({ byDate, daily, today, acc }: { byDate: Map<string, DailyRow
       </div>
       <div className="s-card habit">
         <span className="habit-icon">
-          {/* 달력 아이콘 (직접 그림): 27 x 24.33 CSS px */}
-          <svg width="27" height="24.33" viewBox="0 0 27 24.33" aria-hidden="true">
-            <rect x="0" y="3.5" width="27" height="20.83" rx="3.4" fill="#5f5d80" />
-            <path d="M0 6.9A3.4 3.4 0 0 1 3.4 3.5h20.2A3.4 3.4 0 0 1 27 6.9v3.4H0z" fill="#8a86b7" />
-            <rect x="5.4" y="0" width="2.7" height="6.6" rx="1.35" fill="#b6b1e8" />
-            <rect x="18.9" y="0" width="2.7" height="6.6" rx="1.35" fill="#b6b1e8" />
-            <path d="M8.4 16l3.4 3.2 6.8-6.7" fill="none" stroke="#cdc7f6" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
+          {/* 달력 (캡처에서 딴 그림): 27 x 24.67 */}
+          <StArt name="calendar" />
         </span>
         <div>
           <b>보통 {WEEKDAYS_KO[dow]}요일에는?</b>

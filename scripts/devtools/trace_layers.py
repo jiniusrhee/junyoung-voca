@@ -1,7 +1,7 @@
 """trace_layers.py : 여러 색 그림을 색별 SVG path 로 — trace_multi 의 고친 판.
 trace_multi 는 픽셀을 "가장 가까운 색"으로만 나눠서, 어두운 바탕 위 밝은 면의 가장자리(반쯤 섞인 색)가 같은 계열의 어두운 색으로 잘못 갈린다
 (분홍 스피커 둘레에 물결 색 테가 생김 — 2026-12-12 설정 아이콘에서 확인). 여기서는
-  1) 색마다 '심'(그 색에 가깝고, 같은 색 줄기에서 더 밝은 이웃이 없는 픽셀)을 찾고
+  1) 색마다 '심'(그 색에 가깝고, 둘레 0.5 기기 px 안에서 밝기가 거의 고른 픽셀 — 가장자리의 비탈이 아니라 면의 안쪽)을 찾고
   2) 픽셀은 심이 가까이(R 기기 px) 있는 색과 바탕 가운데서만 가장 가까운 색을 고른다.
   3) 아래 층은 그 위에 얹히는 색(맞닿은 덩어리)까지 덮어 그린다 — 두 path 의 이음매로 바탕이 비치지 않게.
 사용: from trace_layers import trace_layers;  t = trace_layers(이름, (x, y, w, h css), 바탕 rrggbb, [색 …](아래 층부터), eps)
@@ -41,8 +41,10 @@ def trace_layers(name, box, bg, colors, eps=0.4, K=4, tol=42, R=1.3, src=None):
         s = rel @ u
         res = np.linalg.norm(rel - s[..., None] * u, axis=2)
         dist = np.linalg.norm(big - c, axis=2)
-        smax = cv2.dilate(np.where(res < 30, s, 0).astype(np.float32), _disk(1.2 * K))
-        core = ((dist < tol) & (smax <= n * 1.12)).astype(np.uint8)
+        # 면의 안쪽인지: 바탕→이 색 방향의 밝기가 둘레에서 고른가 (가장자리의 섞인 픽셀은 비탈이라 걸러진다)
+        sf = s.astype(np.float32)
+        flat = (cv2.dilate(sf, _disk(0.5 * K)) - cv2.erode(sf, _disk(0.5 * K))) < n * 0.3
+        core = ((dist < tol) & flat).astype(np.uint8)
         near = cv2.dilate(core, _disk(R * K)) > 0
         cost.append(np.where(near, dist, INF))
     lab = np.stack(cost, axis=2).argmin(axis=2)

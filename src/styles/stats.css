@@ -156,6 +156,10 @@
 .screen.stats .s-tile-icon svg {
   display: block;
 }
+/* 연필은 시계보다 0.33 오른쪽 · 아래 (1.2.441 실측: x 203~224.33) */
+.screen.stats .s-tile-icon.pencil svg {
+  margin: 0.333px 0 0 0.333px;
+}
 .screen.stats .s-tile div {
   display: flex;
   flex-direction: column;
@@ -199,14 +203,14 @@
   flex: none;
   width: 32.67px;
   height: 32.67px;
-  margin-top: 1.13px;
+  margin-top: 1.463px;
   border-radius: 8.33px;
   background: var(--surface-2);
   color: #42414a;
 }
 :root[data-theme='dark'] .screen.stats .ms-icon {
-  background: #1b1b1f;
-  color: #42414a;
+  background: #191a1d;
+  color: #3d3f46;
 }
 .screen.stats .ms-body {
   flex: 1;
@@ -306,7 +310,7 @@
   display: flex;
   flex: none;
   width: 27px;
-  height: 24.33px;
+  height: 24.667px;
   border-radius: 0;
   background: none;
 }
@@ -1114,11 +1118,11 @@
 }
 .screen.stats .vh-card .nb-date button::before {
   content: '';
-  border: 4.333px solid transparent;
+  border: 4.334px solid transparent;
   border-left: 0;
-  border-right: 5.333px solid #50575d;
+  border-right: 5.334px solid #50575d;
 }
 .screen.stats .vh-card .nb-date button:last-child::before {
   border-right: 0;
-  border-left: 5.333px solid #50575d;
+  border-left: 5.334px solid #50575d;
 }

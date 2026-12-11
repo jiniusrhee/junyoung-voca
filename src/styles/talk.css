@@ -447,7 +447,7 @@
   bottom: -6.667px;
   border-left: 6.667px solid transparent;
   border-right: 6.667px solid transparent;
-  border-top: 7.333px solid #2f3237;
+  border-top: 7.334px solid #2f3237;
 }
 #root .talk2 .tk-tip {
   position: absolute;
@@ -1040,7 +1040,7 @@
   content: '';
   position: absolute;
   top: 0;
-  border-top: 7.333px solid;
+  border-top: 7.334px solid;
 }
 #root .talk2 .tk-dnpc::before {
   left: -6.333px;

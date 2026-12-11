@@ -186,3 +186,23 @@ Vite + React + TypeScript, Dexie(IndexedDB), ts-fsrs(복습 스케줄), vite-plu
 - 코드 변경 후 `npm test`와 `npm run build`가 통과해야 push한다. 커밋 조건은 반드시 명령 자체의 종료 코드(`T=$?`, `[ "$T" = 0 ]`)로 건다. "Tests N passed" 줄을 grep 하는 방식은 "1 failed | 58 passed" 에도 걸리므로 쓰지 않는다 (2026-10-25 실제로 실패 테스트가 push 된 적 있음).
 - push 한 뒤에는 `gh run list --limit 3` 으로 배포 워크플로가 성공했는지 본다(실패하면 사용자에게 메일이 간다). 2026-11-14 에 0.3.9 커밋이 CI 에서만 첫 스모크 테스트 시간 초과로 실패했다 — 로컬에서는 통과했고 원인은 특정하지 못했다. 스모크 테스트의 `answerCurrent()` 가 다시 쳐 보고, 끝내 실패하면 입력 상태를 남긴다. 또 실패하면 그 메시지부터 볼 것(`gh run view <id> --log-failed`).
 
+
+## 2026-12-07 ~ 12 실제 앱 1.2.441(새단장) 대조 · 핸즈프리 (수치는 docs/SPEC.md 맨 끝 절)
+
+- 실제 앱이 2026-12-03 에 1.2.441 로 새단장됐다. 그 캡처는 `ref/flip/u1207/`(이름 `u7_*` · `u8_*`). 맞춘 화면: 홈(연속 학습 카드 · 색), 어휘 카드의 머리, 연속 학습 화면, 시작 창,
+  학습 통계 세 탭, 전체 학습, 설정 메뉴, 하위 화면 공통 머리줄(`styles/subhead.css`), 어휘 학습 설정, 알림함 머리줄.
+  **12-11 ~ 12 의 것은 폰 없이 헤드리스 Chrome 으로만 확인했다 — 폰이 연결되면 기기에서 다시 볼 것.** 아직 못 본 것: 통계 그래프의 월 · 년 · 전체 모양, 목표 창 · "N 연속 학습!" 창의 새 모습, 알림 알약의 켜진 색.
+- 헤드리스로 맞댈 때 Chrome 은 반드시 `--force-device-scale-factor=3 --disable-lcd-text` 로 띄운다(없으면 상자가 CSS px 로 맞춰지고 글자에 색 번짐이 생겨 1 ~ 2px 씩 틀리게 재진다).
+  `shot.mjs` 는 화면 상태(열린 창 · 고른 탭)를 다음 캡처까지 들고 간다 — 탭은 매번 `--click` 으로 다시 고른다.
+- **테두리의 `N.333px` 은 기기에서 1px 얇게 그려진다**(Chrome 이 기기 px 로 내림: 1.333 → 3px). 테두리는 `N.334px` 로 적는다. 같은 까닭으로 띠 두께도 9.34.
+- `Icon` 의 글리프 가운데 획 굵기를 속성으로 가진 것(back 의 polyline 2.6)은 svg 에 준 `stroke-width` 가 먹지 않는다 — 그 도형을 직접 잡아 준다(subhead.css).
+- 캡처에서 여러 색 그림을 딸 때는 `scripts/devtools/trace_layers.py`(trace_multi 는 가장자리에 어두운 테가 생긴다). 만든 파일: `components/menuArt.ts`(← `gen_menu_icons.py`: 설정 줄 그림 · P 배지 · 알림함 톱니),
+  `components/statsArt.ts`(← `gen_stats_icons.py`: 연필 · 읽는 사람 · 달력), `components/weekFlameArt.ts`(← `gen_week_flames.py`: 홈의 불꽃 도장 — 그 앱의 상징과 같은 계열이라 윤곽을 따지 않고 직접 그린 것).
+- 설정 메뉴(`pages/Settings.tsx` 의 `MenuRow`): 그림은 `MENU_ART_OF` 로 고르고, 실제 앱에 없는 줄(어휘력 측정 · 업데이트 히스토리)은 `OWN_ART`(직접 그림). 다섯째 줄부터는 `far`(꺾쇠가 3.33 오른쪽).
+- 어휘 학습 설정(`components/VocabSettings.tsx`): '학습 설정' 구역만 `.vs-sec.study`(줄 46.33). 설명 상자의 글은 직접 쓴 글만 쓴다(실제 앱의 글과 같던 것 하나를 12-12 에 바꿨다).
+- 핸즈프리: 문제 단계의 듣기는 `lib/handsFree.ts`(순수 상태 기계 + 실행기) 한 군데서 맡고, 판정 순서는 `lib/handsFreeRules.ts`(정답 → yes → 오답), 듣기 · 읽기의 손잡이와 오류 분류는 `lib/speechEngine.ts`.
+  앱에서는 `VoiceRecPlugin`(진짜 취소 · 말 끝난 뒤 기다림 · 'speech' 사건), 화면 켜 두기는 `SystemUi.keepScreenOn`. 소리 없이 흐름을 돌려 볼 때는 `localStorage.fakeSpeech`(`lib/fakeSpeech.ts`).
+  한 번 듣기(문법 · 표현 · 리스닝 · 회화 · 말해보기)는 9초지만 말하는 중이면 끊지 않는다.
+- 연속 학습 숫자의 글꼴은 League Spartan(OFL, `public/fonts/LeagueSpartan-VF.woff2`, `--font-disp`) — 실제 글꼴을 알아내지 못해 캡처의 숫자와 가장 가까운 공개 글꼴을 골랐다(`numfit.py`).
+- 학습 기록을 며칠치 덧붙일 때: `scripts/devtools/update_progress.py`(실제 화면에서 읽은 facts.json 을 progress.json 에 얹는다).
+- 무선 디버깅: 페어링이 되어도 폰이 연결용 포트를 알리지 않을 때가 있다(12-11). `adb mdns services` 에 플립이 없으면 무선 디버깅 화면의 "IP 주소 및 포트"(페어링 창의 포트와 다르다)를 사용자에게 받아 `adb connect` 한다.
