@@ -60,7 +60,7 @@
   position: relative;
   display: block;
   height: 98.667px;
-  margin: 6.667px 0 23px;
+  margin: 6.667px 0 22.667px;
   padding: 0;
   gap: 0;
   border-radius: 14px;
@@ -267,13 +267,27 @@
 }
 
 /* ---------- 큰 카드 (본체 13.3~303, 모드 탭 기둥 303~346.7) ---------- */
+/* 2026-12-12 새단장판(u7_*)에서 다시 잼: 위 카드와 22.77 떨어져 있고 높이 351.53, 아래 칸과 22.73.
+   단추 면은 카드 위에서 277.3 ~ 333.23(높이 55.93), 턱 4, 그 아래 여백 14.3 */
 .home .main-card {
-  margin-bottom: 22.333px;
+  margin-bottom: 22.667px;
 }
 .home .main-body {
   border-radius: 19px 0 19px 19px;
-  padding: 0 15px 15px;
+  padding: 0 15px 14.333px;
   background: #2c2f33;
+}
+/* 어휘가 아닌 탭을 고르면 본체의 오른쪽 위 모서리가 둥글어지고 그 뒤로 어휘 탭의 색이 비친다.
+   원의 중심은 모서리에서 (-19.50, 19.74), 반지름 20.10 (기기 px 로 맞춘 원: 잔차 0.14px) */
+.home:not(.hm-vocab) .main-body::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 16px;
+  height: 15px;
+  background: radial-gradient(circle at -3.497px 19.743px, transparent 19.94px, #3c3a4d 20.27px);
+  pointer-events: none;
 }
 /* 리본 (2026-11-27 다시 잼): 45.33 x 57.33, 아래 두 끝은 둥글고(반지름 2) 가운데가 6.5 파였다. 둘레에 옅은 그림자.
    그림자가 잘리지 않도록 면(.ribbon-face)만 오려 내고, 바깥 상자에 그림자를 건다. */
@@ -305,7 +319,7 @@
   gap: 4px;
 }
 .home .main-text {
-  padding: 0 0 14px 10.667px;
+  padding: 0 0 13.667px 10.667px;
   min-width: 0;
 }
 .home .acc-line {
@@ -332,7 +346,7 @@
   margin-left: 2px;
 }
 .home .main-text h2 {
-  margin: 1.8px 0 0 0;
+  margin: 1.467px 0 0.333px 0;
   font-size: 21.333px;
   line-height: 24px;
   font-weight: 700;
@@ -346,7 +360,7 @@
 .home .main-text h2 .beta {
   position: relative;
   top: -11.333px;
-  margin-left: 5.333px;
+  margin-left: 3.733px;
   font-size: 9.667px;
   line-height: 1;
   font-weight: 400;
@@ -359,23 +373,23 @@
 .home .sub-line {
   display: flex;
   align-items: center;
-  margin: 3px 0 0 -1px;
+  margin: 3px 0 0 0;
   overflow: hidden;
-  font-size: 12.333px;
+  font-size: 13.241px;
   line-height: 20px;
   color: #77787a;
   white-space: nowrap;
 }
 .home .sub-line > i {
   flex: none;
-  width: 0.667px;
+  width: 1px;
   height: 9.333px;
-  margin: 0 8px 0 8.333px;
-  background: #55585c;
+  margin: 0 7.333px 0 7.667px;
+  background: #4e5154;
 }
 .home.hm-expr .main-text,
 .home.hm-talk .main-text {
-  padding-bottom: 15px;
+  padding-bottom: 14.667px;
 }
 .home .goal-line-btn {
   gap: 0;
@@ -399,7 +413,7 @@
 }
 /* 진행률 링: 지름 63.3, 선 4.7, 라벨 20px */
 .home .gauge {
-  margin: -4px 10.333px 4px 0;
+  margin: -3.5px 10.333px 3.5px 0;
 }
 /* 바탕 고리는 거의 검정이다 (2026-11-29, 0% 상태에서 잼: #121212) */
 .home .gauge-track {
@@ -410,8 +424,8 @@
 }
 .home .gauge-label {
   align-items: center;
-  left: -0.833px;
-  top: 0.5px;
+  left: -2.7px;
+  top: 2.167px;
   color: #a690fd;
   line-height: 1;
 }
@@ -423,20 +437,22 @@
 }
 .home .gauge-label small {
   position: relative;
-  top: 1.667px;
+  top: 1px;
   margin: 0 -3px 0 1px;
   font-size: 10px;
-  font-weight: 600;
+  font-weight: 400;
 }
 /* 큰 보라 버튼: 260 x 56, r14, 아래 4px 그림자. 빛줄기는 가만히 있을 때 보이지 않고 4초마다 한 번 지나간다(아래 '가만히 있을 때의 움직임') */
 .home .today-btn {
   isolation: isolate;
   overflow: hidden;
-  height: 55.333px;
+  height: 56px;
   margin-top: 0;
-  padding-top: 1.333px;
+  /* 글자의 중심은 단추 가운데에서 13.42 오른쪽에 있다(글자 수와 무관 — 2026-12-12 다섯 상태에서 확인: 514.5 ~ 515px).
+     그림은 폭 0 인 칸에서 왼쪽으로 내밀어, 글자 왼쪽 8.67(책) · 9(별) 앞에서 끝난다 */
+  padding: 0.667px 0 0 28.167px;
   border-radius: 14px;
-  gap: 8px;
+  gap: 0;
   font-size: 19.667px;
   line-height: 24px;
   font-weight: 700;
@@ -446,7 +462,7 @@
 /* 받침: 면보다 4 아래까지 내려온 같은 모양. 면이 3.33 내려가면 턱이 0.67 만 남는다 */
 .home .today-seat {
   position: relative;
-  height: 59.333px;
+  height: 60px;
   --lip: #581bba;
 }
 .home .today-seat::before {
@@ -949,11 +965,13 @@
 }
 .home .today-btn .btn-ic {
   display: flex;
+  justify-content: flex-end;
+  width: 0;
   margin-top: -3px;
 }
 /* 책(학습 전)은 별보다 0.67 아래 (그림 윗변 y 488) */
 .home .today-btn .btn-ic:not(.spin) {
-  margin-top: -1.667px;
+  margin-top: -1px;
 }
 /* 누르는 동안 단추의 움직임이 멈췄다가 떼면 처음부터 다시 돈다 — 그림의 움직임도 같이 멈춰야 박자가 어긋나지 않는다 */
 .home .today-btn:active .btn-ic,
@@ -966,6 +984,7 @@
 }
 /* 커졌다 줄며 도는 것은 별(목표를 채운 뒤)뿐이다. 책(학습 전)은 크기가 그대로이고 책장이 넘어간다 */
 .home .today-btn .btn-ic.spin {
+  transform-origin: -17.5px 50%;
   animation: btnIcScale 4.017s linear infinite;
 }
 /* 책 그림 (60fps 녹화 2026-11-29, 홈 · 시작 창 공통): 4.017초 주기에서 빛줄기가 지나갈 때 오른쪽 책장이 왼쪽으로 두 번 넘어간다.
@@ -1042,6 +1061,11 @@
 }
 .home .today-btn .btn-ic svg {
   display: block;
+  flex: none;
+  margin-right: 8.667px;
+}
+.home .today-btn .btn-ic.spin svg {
+  margin-right: 9px;
 }
 .home .today-btn .btn-ic.spin svg {
   animation: btnIcSpin 4.017s linear infinite;
@@ -1205,34 +1229,69 @@
   }
 }
 
-/* ================= 학습 알림 알약 (54.33 x 27.67, 카드 위에서 19, 오른쪽에서 14.33) ================= */
-/* 2026-11-27 다시 잼: 알약 234.33~288.67 x 209.67~237.33, 손잡이 239~258.33 x 214~233.33, OFF 263.67~280.67 x 219.67~226.67 */
+/* ================= 학습 알림 알약 ================= */
+/* 2026-12-12 새단장판(u7_hg, 기기 px)에서 다시 잼: 면 702.3~866.7 x 665~747(54.8 x 27.67, #1b1d1f), 그 둘레에 0.62 굵기의 옅은 테(#313236),
+   손잡이는 지름 59.5(19.83) · 중심 (746, 706.5), OFF 는 790.5~842.4 x 693.7~717.2 (대문자 높이 23.5 → 10.67px 보통 굵기).
+   꺼져 있을 때 손잡이는 4.017초마다 오른쪽으로 두 번 4.63 씩 밀렸다 돌아온다(60fps 녹화 sp1: 나갈 때 0.5초 · 0.42초 점점 빠르게, 돌아올 때 0.28초 고르게.
+   시작 단추의 첫 내려앉기보다 0.22초 먼저 시작한다) */
 .home .notify-pill {
   position: absolute;
-  top: 19.333px;
-  right: 14.333px;
+  top: 18.667px;
+  right: 13.333px;
   display: flex;
   align-items: center;
-  width: 54.333px;
-  height: 27.667px;
-  padding: 0 7.667px 0 4.667px;
-  border-radius: 14px;
+  box-sizing: border-box;
+  width: 56.333px;
+  height: 29px;
+  padding: 0 8.667px 0 4.667px;
+  border: 0.67px solid #313236;
+  border-radius: 14.5px;
   background: #1b1d1f;
 }
+/* 손잡이: 20 x 20 상자를 면 위에서 3.667(11px) 아래에 둔다. 원 · 종은 그 안의 svg 가 그린다(HBell) */
 .home .np-knob {
   position: relative;
   flex: none;
-  width: 19.333px;
-  height: 19.333px;
-  border-radius: 50%;
-  background: #3b3e42;
+  align-self: flex-start;
+  width: 20px;
+  height: 20px;
+  margin-top: 3.667px;
   --knob: #3b3e42;
+}
+.home .notify-pill:not(.on) .np-knob {
+  animation: npNudge 4.017s linear -0.15s infinite;
+}
+@keyframes npNudge {
+  0% {
+    transform: translateX(0);
+    animation-timing-function: cubic-bezier(0.333, 0, 0.667, 0.333);
+  }
+  12.45% {
+    transform: translateX(4.633px);
+    animation-timing-function: linear;
+  }
+  19.5%,
+  27.18% {
+    transform: translateX(0);
+    animation-timing-function: cubic-bezier(0.333, 0, 0.667, 0.333);
+  }
+  37.34% {
+    transform: translateX(4.633px);
+    animation-timing-function: linear;
+  }
+  43.98%,
+  100% {
+    transform: translateX(0);
+  }
 }
 .home .np-knob svg {
   position: absolute;
-  left: 2px;
+  left: 0;
   top: 0;
   display: block;
+}
+.home .h-bell .hb-knob {
+  fill: var(--knob);
 }
 .home .h-bell .hb-body {
   fill: #b7b7b7;
@@ -1240,30 +1299,30 @@
 .home .h-bell .hb-dim {
   fill: #9a9a9a;
 }
-.home .h-bell .hb-gap {
-  stroke: var(--knob);
-}
 .home .h-bell .hb-clap {
   fill: #6f7276;
 }
+/* OFF: 영어 칸의 글꼴(Roboto)이 아니라 UI 글꼴(나눔바른고딕 굵게)의 영문자다 — 실제 9.67px, 글자 폭을 기기 px 로 내림한 만큼 좁다.
+   (헤드리스 Chrome 에는 Roboto 가 없어 영어 칸의 영문자가 UI 글꼴로 그려진다 — 영어 칸의 글자는 헤드리스에서 재지 말 것) */
 .home .np-text {
   flex: 1;
   position: relative;
   top: 0.333px;
   text-align: right;
-  font-size: 10px;
+  font-family: var(--font-ui);
+  font-size: 10.667px;
   line-height: 12px;
-  font-weight: 600;
+  font-weight: 700;
+  letter-spacing: -0.29px;
   color: #4f5051;
 }
 /* 켜짐: 손잡이가 오른쪽으로 가고 보라색이 된다 (실제 앱의 켜진 모습은 확인하지 못해 같은 틀로 그림) */
 .home .notify-pill.on {
   flex-direction: row-reverse;
-  padding: 0 5px 0 8px;
+  padding: 0 4.667px 0 8.667px;
 }
 .home .notify-pill.on .np-knob {
   /* 켠 상태의 색은 새단장 뒤의 화면을 보지 못했다(계정의 알림이 꺼져 있다) — 다른 보라들이 바뀐 것에 맞춰 둔다 */
-  background: #8846ff;
   --knob: #8846ff;
 }
 .home .notify-pill.on .h-bell .hb-body {

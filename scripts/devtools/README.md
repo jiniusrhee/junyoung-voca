@@ -43,6 +43,7 @@ Git Bash 에서 `/sdcard/...` 나 `"/all"` 같은 인자는 경로로 바뀌므�
 - `trace_multi.py <이름> x,y,w,h <바탕색> <색1> <색2>…`: 여러 색으로 된 작은 그림을 색별 path 로(통계의 연필, 전체 학습의 오답노트 아이콘). `gen_all_icons.py` 는 전체 학습 목록 아이콘을 따서 `src/components/allRowArt.ts` 를 만든다.
 - `trace_layers.py`(다른 스크립트에서 `from trace_layers import trace_layers`): trace_multi 의 고친 판 — 면의 안쪽을 먼저 찾아 가장자리가 어두운 색으로 잘못 갈리지 않게 하고, 아래 층이 위 층 밑까지 덮어 그린다. 새로 딸 때는 이것을 쓴다.
   `gen_menu_icons.py` → `src/components/menuArt.ts`(설정 줄 그림 · P 배지 · 알림함 톱니), `gen_stats_icons.py` → `src/components/statsArt.ts`(통계의 연필 · 읽는 사람 · 달력).
+- `gen_home_bell.py` — 홈 학습 알림 알약의 종을 캡처에서 따서 `src/components/homeBellArt.ts` 를 만든다(2026-12-12).
 - `cardcmp.py <실제 긴 캡처> <우리 긴 캡처> [--oy N] [--x 970] [--bg 1a]`: 카드의 위아래 끝 · 높이 · 간격과 카드 안 글자 줄을 나란히(모서리에서 떨어진 x 에서 잰다).
 - `vmetrics.py`: public/fonts 글꼴의 세로 치수(hhea · typo · win)와 PC · 폰에서 글자 자리가 달라지는 양.
 - 폰 없이 맞댈 때 Chrome 은 `--headless=new --remote-debugging-port=9333 --force-device-scale-factor=3 --disable-lcd-text --window-size=360,848` 로 띄운다(`shot.mjs` 가 배율이 다르면 알려 준다).

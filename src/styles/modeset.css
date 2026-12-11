@@ -386,6 +386,11 @@
 .home.lefty .main-body {
   border-radius: 0 19px 19px 19px;
 }
+.home.lefty:not(.hm-vocab) .main-body::after {
+  right: auto;
+  left: 0;
+  transform: scaleX(-1);
+}
 .home.lefty .mode-tabs .mode-tab {
   transform: scaleX(-1);
 }

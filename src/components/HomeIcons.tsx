@@ -1,3 +1,4 @@
+import { HOME_BELL } from './homeBellArt';
 import { TAB_ART, type TabArt } from './homeTabArt';
 import { WEEK_CHECK, WEEK_FILLS, WEEK_FLAMES, WEEK_FLAME_H, WEEK_FLAME_W } from './weekFlameArt';
 
@@ -78,16 +79,19 @@ export function HLearned() {
 }
 
 /**
- * 학습 알림 알약의 기울어진 종 — 실측(2026-11-27, 기기 픽셀 단위로 따라 그림): 16 x 16 칸 안에 10.3 x 12.
- * 밝은 몸통(#b7b7b7) + 비스듬히 누운 타원 입(#9a9a9a) + 짙은 추(#6f7276). 몸통과 입 사이에는 손잡이 색의 틈(1)이 있다.
+ * 학습 알림 알약의 손잡이(원) + 기울어진 종 — 2026-12-12 새단장판 캡처에서 윤곽을 땄다(homeBellArt.ts ← gen_home_bell.py).
+ * 상자는 20 x 20(60 기기 px), 원은 중심 (30, 30.5) · 반지름 29.75 — 실제 앱의 원이 기기 px 에 딱 맞지 않아서 원까지 svg 로 그린다.
+ * 밝은 몸통(.hb-body) + 비스듬히 누운 입(.hb-dim) + 짙은 추(.hb-clap). 색은 home.css 가 준다(켜지면 바뀐다).
  */
 export function HBell() {
   return (
-    <svg className="h-bell" width="16" height="16" viewBox="-0.700 -1.800 48 48" aria-hidden="true">
-      <circle cx="16" cy="14.200" r="3.100" className="hb-dim" />
-      <path d="M14.500 39.500C12 36 10 32 10 28v-4.500C10.200 20 13 16.200 17 14.800c2-.800 7-1.200 10.500-.800 3.500.800 6 3.500 7.500 6.500.700 1.500 1.500 2.700 3.500 4.500l.300 1.300L28 37z" className="hb-body" />
-      <ellipse cx="28" cy="36.400" rx="14.900" ry="6" transform="rotate(-33 28 36.400)" className="hb-dim hb-gap" strokeWidth="6" paintOrder="stroke" />
-      <circle cx="26.800" cy="34.200" r="3.900" className="hb-clap" />
+    <svg className="h-bell" width="20" height="20" viewBox="0 0 60 60" aria-hidden="true">
+      <circle cx="30" cy="30.5" r="29.75" className="hb-knob" />
+      <g transform={`translate(${HOME_BELL.x} ${HOME_BELL.y})`}>
+        {HOME_BELL.layers.map(([cls, d]) => (
+          <path key={cls} className={cls} fillRule="evenodd" d={d} />
+        ))}
+      </g>
     </svg>
   );
 }
