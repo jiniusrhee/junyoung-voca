@@ -280,7 +280,6 @@ function MasteryCard({ imp, now }: { imp: ImportedProgress | null; now: { master
 
 export default function VocabTab({ level, imp }: { level: number; imp: ImportedProgress | null }) {
   const nav = useNavigate();
-  const [oldOpen, setOldOpen] = useState(false);
   const comp = useLiveQuery(() => comprehension(), []);
   const testDate = useLiveQuery(async () => (await db.kv.get('levelTestDate'))?.value as string | undefined, []);
   const measured = useLiveQuery(() => latestMeasure(imp), [imp?.asOf]);
@@ -344,28 +343,7 @@ export default function VocabTab({ level, imp }: { level: number; imp: ImportedP
 
   return (
     <div className="vt">
-      <button className="vt-banner" onClick={() => nav('/guide')}>
-        <b>더 정확해진 어휘력!</b>
-        <span>어떻게 정확해졌는지 다시 보기 →</span>
-        {/* 꺾은선과 돋보기 (직접 그림) */}
-        <svg className="vt-banner-art" width="134.667" height="43" viewBox="0 0 134.667 43" aria-hidden="true">
-          <defs>
-            <linearGradient id="vtBanG" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stopColor="#7a6be0" stopOpacity="0.5" />
-              <stop offset="1" stopColor="#7a6be0" stopOpacity="0" />
-            </linearGradient>
-          </defs>
-          <path d="M0 38C6 36 10 35 14.700 33.300C26 29 34 20 46.700 20C58 20 66 29.300 77.300 29.300C90 29.300 100 20 114 14.700V43H0z" fill="url(#vtBanG)" />
-          <path d="M0 38C6 36 10 35 14.700 33.300C26 29 34 20 46.700 20C58 20 66 29.300 77.300 29.300C90 29.300 100 20 114 14.700" fill="none" stroke="#8a78ee" strokeWidth="2" strokeLinecap="round" />
-          <path d="M14.700 37v6M46.700 24v19M77.300 33v10M114 19v24" stroke="#8a8fb0" strokeWidth="0.800" strokeDasharray="2.300 2.300" />
-          <circle cx="14.700" cy="33.300" r="2.700" fill="#c9bfff" stroke="#8a78ee" strokeWidth="1.200" />
-          <circle cx="46.700" cy="20" r="2.700" fill="#c9bfff" stroke="#8a78ee" strokeWidth="1.200" />
-          <circle cx="77.300" cy="29.300" r="2.700" fill="#c9bfff" stroke="#8a78ee" strokeWidth="1.200" />
-          <circle cx="114" cy="14.700" r="13" fill="rgba(138, 120, 238, 0.2)" stroke="#8a78ee" strokeWidth="2.300" />
-          <circle cx="114" cy="14.700" r="2.900" fill="#c9bfff" stroke="#8a78ee" strokeWidth="1.200" />
-          <path d="M124 25l7.200 7.200" stroke="#9a90ec" strokeWidth="4.300" strokeLinecap="round" />
-        </svg>
-      </button>
+      {/* 2026-12 새단장(1.2.441) 뒤로 '더 정확해진 어휘력!' · '어휘력 개편 이전 기록 보기' 띠는 없다 — 금빛 카드가 탭 줄 바로 아래에서 시작한다 */}
 
       <section className="vt-gold">
         <div className="vt-gold-in">
@@ -414,21 +392,6 @@ export default function VocabTab({ level, imp }: { level: number; imp: ImportedP
 
       {pts.length > 0 && <MeasureCard pts={pts} />}
 
-      <button className="vt-banner vt-banner-old" onClick={() => setOldOpen(true)} disabled={!pts.length}>
-        <b>어휘력 개편 이전 기록 보기</b>
-        <span>어휘력 개편 이전 기록 보기 →</span>
-        {/* 되감는 화살표와 시계 (직접 그림) */}
-        <svg className="vt-banner-art" width="83.5" height="58" viewBox="0 0 72 50" aria-hidden="true">
-          <path d="M12 30A27 27 0 0 1 62 22" fill="none" stroke="#7c58a7" strokeWidth="7.500" strokeLinecap="round" opacity="0.9" />
-          <path d="M3 24l9.500 12 7.500-13.500z" fill="#8a63b8" />
-          <circle cx="44" cy="45" r="18" fill="#454b54" />
-          <circle cx="44" cy="45" r="13.500" fill="#353a42" />
-          <path d="M44 34.500v2.500M34 45h2.500M54 45h-2.500" stroke="#8c9299" strokeWidth="1.300" strokeLinecap="round" />
-          <path d="M39 40.500l5 4.500 8-6.500" fill="none" stroke="#9a8bf9" strokeWidth="2.400" strokeLinecap="round" strokeLinejoin="round" />
-          <circle cx="44" cy="45" r="1.800" fill="#c5bdff" />
-        </svg>
-      </button>
-
       <div className="vt-card vt-levels">
         <div className="vt-head">
           <b className="vt-title">어휘 레벨별 학습 현황</b>
@@ -471,17 +434,6 @@ export default function VocabTab({ level, imp }: { level: number; imp: ImportedP
             어휘력 측정하기
           </button>
         ))}
-
-      {oldOpen && pts.length > 0 && (
-        <div
-          className="modal-dim vt-old-dim"
-          onClick={(e) => {
-            if (e.target === e.currentTarget) setOldOpen(false);
-          }}
-        >
-          <MeasureCard pts={pts} old comp={compShown} onClose={() => setOldOpen(false)} />
-        </div>
-      )}
     </div>
   );
 }

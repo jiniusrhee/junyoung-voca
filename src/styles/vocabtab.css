@@ -11,7 +11,8 @@
 
 .screen.stats .vt {
   margin: 0 -20px;
-  padding: 27px 0 80.333px;
+  /* 2026-12 새단장: 위의 안내 띠가 없어져 금빛 카드가 탭 줄에서 27.33 아래에서 시작한다 */
+  padding: 27.333px 0 80.333px;
 }
 
 /* ---------- 안내 띠 ---------- */
@@ -64,8 +65,9 @@
 /* ---------- 금빛 '나의 어휘력' ---------- */
 .screen.stats .vt-gold {
   width: 320px;
-  height: 376.667px;
-  margin: 13.333px 0 0 20px;
+  /* 2026-12-07 재실측: 카드 377.33, 안의 검은 판은 위 104.33 · 아래 12 */
+  height: 377.333px;
+  margin: 0 0 0 20px;
   padding: 4px;
   box-sizing: border-box;
   border-radius: 15px;
@@ -74,7 +76,7 @@
 .screen.stats .vt-gold-in {
   position: relative;
   width: 312px;
-  height: 368.667px;
+  height: 369.333px;
   border-radius: 11.5px;
   overflow: hidden;
   background: linear-gradient(180deg, #8c7646 0%, #887343 22%, #7a683e 34%, #5b4f35 52%, #473f2f 78%, #3b352b 100%);
@@ -130,8 +132,8 @@
   position: absolute;
   left: 13.333px;
   right: 13.333px;
-  top: 104.667px;
-  bottom: 15px;
+  top: 104.333px;
+  bottom: 12px;
   border-radius: 13px;
   background: #252627;
   text-align: center;
@@ -177,7 +179,8 @@
 .screen.stats .vt-card {
   position: relative;
   width: 320px;
-  margin: 14.333px 0 0 20px;
+  /* 카드 사이 13.33~13.67 (2026-12-07 재실측: 40 · 41 · 40 기기 px) */
+  margin: 13.333px 0 0 20px;
   padding: 0 22.667px;
   box-sizing: border-box;
   border-radius: 14px;
@@ -188,8 +191,9 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  height: 39px;
-  padding-top: 22px;
+  /* 제목 글자의 윗변이 카드 위에서 23(기기 69px) — 2026-12-07 재실측으로 1.33 올렸다(아래 것은 제자리) */
+  height: 37.667px;
+  padding-top: 20.667px;
   box-sizing: border-box;
 }
 .screen.stats .vt-title {
@@ -237,12 +241,13 @@
 }
 .screen.stats .vt-pill {
   height: 28.333px;
-  margin-top: 13px;
+  margin-top: 14.333px;
   border-radius: 6px;
   background: #1a1c1e;
   font-size: 11.667px;
   font-weight: 600;
-  line-height: 28.333px;
+  /* 날짜 글자는 칸의 한가운데(숫자 윗변이 칸 위에서 9.67) — 줄 높이를 조금 늘려 내린다 (2026-12-07 재실측) */
+  line-height: 29px;
   text-align: center;
   color: #d6d6d6;
 }
@@ -250,7 +255,7 @@
 /* ---------- 어휘력 측정 결과 ---------- */
 .screen.stats .vt-chart {
   display: block;
-  margin-top: 4.333px;
+  margin-top: 3.667px;
   overflow: visible;
 }
 .screen.stats .vt-selbar {
@@ -311,8 +316,8 @@
 .screen.stats .vt-note {
   position: relative;
   height: 67.333px;
-  margin: 10.333px -22.667px 0;
-  padding: 16px 20px 0 49.333px;
+  margin: 11px -22.667px 0;
+  padding: 17px 20px 0 49.333px;
   box-sizing: border-box;
   background: #1d1e20;
   font-size: 13.241px;
@@ -328,11 +333,11 @@
 /* ---------- 어휘 레벨별 학습 현황 ---------- */
 .screen.stats .vt-levels {
   height: 261.333px;
-  margin-top: 13.333px;
+  margin-top: 13.667px;
 }
 .screen.stats .vt-legend {
   margin: 0;
-  padding: 9.667px 0 0;
+  padding: 10.333px 0 1px;
   list-style: none;
 }
 .screen.stats .vt-legend li {
@@ -403,12 +408,12 @@
 
 /* ---------- 어휘 숙련도별 학습 현황 ---------- */
 .screen.stats .vt-mastery {
-  margin-top: 13.667px;
-  padding-bottom: 16px;
+  margin-top: 13.333px;
+  padding-bottom: 17.667px;
 }
 .screen.stats .vt-area {
   display: block;
-  margin: 13.667px 0 0 3px;
+  margin: 14px 0 0 3px;
   overflow: visible;
 }
 .screen.stats .vt-selbar2 {
@@ -419,7 +424,7 @@
 }
 .screen.stats .vt-legend2 {
   margin: 0;
-  padding: 9px 0 0;
+  padding: 9.333px 0 0;
   list-style: none;
 }
 .screen.stats .vt-legend2 li {
@@ -454,8 +459,8 @@
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  margin-top: 8.667px;
-  padding-top: 12px;
+  margin-top: 9px;
+  padding-top: 11.333px;
   border-top: 1.333px solid #2a2c2f;
   font-size: 14.713px;
   color: #a0a2a3;

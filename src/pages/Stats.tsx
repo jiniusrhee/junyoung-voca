@@ -358,11 +358,12 @@ function TimeChart({ byDate, today }: { byDate: Map<string, DailyRow>; today: st
 }
 
 const AMOUNT_MODES: { key: SMode; label: string; color: string }[] = [
-  { key: 'vocab', label: '어휘', color: '#aa81f8' },
-  { key: 'grammar', label: '문법', color: '#74acd1' },
-  { key: 'expr', label: '표현', color: '#e07f96' },
-  { key: 'talk', label: '실전 회화', color: '#9fb864' },
-  { key: 'listening', label: '리스닝', color: '#f2a25f' },
+  // 2026-12 새단장 뒤의 색(홈의 '학습 정보' 막대와 같다)
+  { key: 'vocab', label: '어휘', color: '#9a72ff' },
+  { key: 'grammar', label: '문법', color: '#74cef1' },
+  { key: 'expr', label: '표현', color: '#ea96f8' },
+  { key: 'talk', label: '실전 회화', color: '#89cd92' },
+  { key: 'listening', label: '리스닝', color: '#ea7e7b' },
 ];
 
 /** 학습량: 기간별 문제 수 막대 (모드별 색으로 쌓음) */
@@ -379,10 +380,12 @@ function AmountChart({ byDate, today }: { byDate: Map<string, DailyRow>; today: 
   const many = points.length > 7;
   // 막대 (플립 실측 2026-11-28, 그래프 폭 274.67 · 높이 103.33): 주 30.2(사이 10.67) · 월 5.17 · 년 2.5 · 전체(79묶음) 1.83, 양 끝 막대가 그래프의 양 끝에 닿는다.
   // 모드마다 따로 둥근 토막(위에서부터 어휘 · 문법 · 표현 · 회화 · 리스닝, 사이 1.5), 0 인 칸은 바닥의 회색 토막.
-  const barW = range === 'week' ? 30.2 : range === 'month' ? 5.167 : range === 'year' ? 2.5 : Math.max(1.833, Math.min(5.167, (274.67 / points.length) * 0.527));
+  // 2026-12 새단장: '주' 의 막대가 가늘어졌다 — 칸(30.2)의 가운데에 폭 9.67, 위아래 끝이 반원(가장 긴 막대 102.67). 월 · 년 · 전체는 새 화면을 보지 못해 그대로 둔다.
+  const week = range === 'week';
+  const barW = week ? 9.667 : range === 'month' ? 5.167 : range === 'year' ? 2.5 : Math.max(1.833, Math.min(5.167, (274.67 / points.length) * 0.527));
   const GAP = 1.5;
-  const segMin = range === 'week' ? 6 : barW * 1.15;
-  const stubH = Math.max(1.333, Math.min(8, barW * 0.62));
+  const segMin = week ? barW : barW * 1.15;
+  const stubH = week ? barW : Math.max(1.333, Math.min(8, barW * 0.62));
   const xLabel = (label: string) => (label === today ? '오늘' : range === 'week' ? WEEKDAYS_KO[dayOfWeek(label)] : '');
 
   return (
@@ -400,7 +403,7 @@ function AmountChart({ byDate, today }: { byDate: Map<string, DailyRow>; today: 
           </li>
         ))}
       </ul>
-      <div className={`am-bars ${many ? 'many' : ''}`} style={{ '--bw': `${barW}px`, '--br': `${range === 'week' ? 2.667 : Math.min(1.667, barW / 2)}px` } as React.CSSProperties}>
+      <div className={`am-bars ${many ? 'many' : ''} ${week ? 'week' : ''}`} style={{ '--bw': `${barW}px`, '--br': `${week ? barW / 2 : Math.min(1.667, barW / 2)}px` } as React.CSSProperties}>
         {points.map((p) => {
           const segs = p.by.filter((n) => n > 0).length;
           return (

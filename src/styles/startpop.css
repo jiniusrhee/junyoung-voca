@@ -24,7 +24,8 @@
 
 /* 머리줄: 높이 51, 제목 16px 가운데, × 11.67 (오른쪽·위에서 20), 아래 0.67 선 */
 .start-pop .sp-head {
-  height: 51px;
+  /* 선은 창 위에서 51 ~ 51.67 (기기 153 · 154번째 줄, 2026-12-07 재실측) */
+  height: 51.667px;
   border-bottom: 0.667px solid #313236;
   text-align: center;
   font-size: 16px;
@@ -320,8 +321,8 @@
   width: 208.667px;
   height: 55.333px;
   border-radius: 14px;
-  background: #8e7bfc;
-  box-shadow: 0 3.667px 0 #7041e6;
+  background: #8b43ff;
+  box-shadow: 0 3.667px 0 #6824d7;
   font-size: 19.65px;
 }
 .start-pop .sp-start.extra svg {
@@ -375,10 +376,11 @@
   height: 531.667px;
 }
 .start-pop.listen .sp-head {
-  height: 52.667px;
-  border-bottom: 0.667px solid #2a2c2f;
+  height: 53px;
+  /* 2026-12 새단장 뒤: 머리줄이 창과 같은 색(#242629), 선은 #313236 (그 전에는 #1e2022 · #2a2c2f) */
+  border-bottom: 0.667px solid #313236;
   border-radius: 14px 14px 0 0;
-  background: #1e2022;
+  background: #242629;
   line-height: 54px;
 }
 .start-pop.listen .sp-close {
@@ -535,15 +537,17 @@
 }
 
 /* ================= 시작 단추 (플립 실측 2026-11-28 — 2026-11-18 업데이트 뒤 모양) =================
-   세 시작 창 모두 홈의 시작 단추와 같은 단추다: 면 #8e7bfc 299.33 x 55.67(반지름 14) + 4 아래의 턱 #7041e6.
+   세 시작 창 모두 홈의 시작 단추와 같은 단추다: 면 299.33 x 55.67(반지름 14) + 4 아래의 턱.
+     색은 2026-12 새단장 뒤 면 #8b43ff · 턱 #6824d7 (그 전: #8b43ff · #6824d7). 세 창 모두 보라다(문법 · 리스닝 창도).
      어휘(목표 전) 창 330 x 481 · 단추 (15.33, 403.33) / 문법 창 330 x 404.33 · 단추 (15.33, 326.67) / 리스닝 창 335.33 x 539.67 · 단추 (18, 463.33)
      글: 책 그림 18.67 폭 + 9 + '오늘의 학습'(19.65px), 창이 뜬 뒤 4초 주기로 면이 두 번 내려앉고(0.13~0.93초) 2.0~2.5초에 폭 60 빛줄기가 지나간다.
    목표를 채운 뒤의 '추가 학습'(208.67 x 55.33, 턱 3.67)은 2026-11-27 실측 그대로 두고 움직임만 같게 한다. */
 .start-pop.pre {
   height: 481px;
 }
+/* 문법 창은 2026-12-07 재실측으로 403 (기기 1209px) */
 .start-pop.mode {
-  height: 404.333px;
+  height: 403px;
 }
 .start-pop.listen {
   height: 539.667px;
@@ -564,7 +568,7 @@
   top: var(--lip-y);
   bottom: 0;
   border-radius: 14px;
-  background: #7041e6;
+  background: #6824d7;
 }
 .start-pop.mode .sp-seat {
   top: 326.667px;
@@ -594,7 +598,7 @@
   height: 55.667px;
   padding: 0 0 0 0.333px;
   border-radius: 14px;
-  background: #8e7bfc;
+  background: #8b43ff;
   box-shadow: none;
   font-size: 19.65px;
   font-weight: 700;
@@ -614,7 +618,7 @@
   bottom: 0;
   left: 0;
   width: 60px;
-  background: #ab92ff;
+  background: #9c62fe;
   transform: translateX(-60px) skewX(-40.4deg);
   transform-origin: 0 0;
   animation: spShine 4.017s linear infinite;
@@ -672,9 +676,10 @@
   left: 181px;
   top: 341.333px;
 }
-/* 목표를 채운 뒤의 창(2026-11-28 다시 잼): 높이 474.33, 값 칸은 창 위에서 413, '추가 학습' 면 208.67 x 55.67 은 400 + 턱 4 */
+/* 목표를 채운 뒤의 창(2026-11-28 다시 잼): 높이 474.33, 값 칸은 창 위에서 413, '추가 학습' 면 208.67 x 55.67 은 400 + 턱 4
+   2026-12 새단장(1.2.441): 창의 아래쪽만 6.67 늘어 481 이 됐다(목표 전 창과 같은 높이, 안의 자리는 그대로) */
 .start-pop {
-  height: 474.333px;
+  height: 481px;
 }
 .start-pop .sp-step {
   top: 413px;
@@ -705,13 +710,13 @@
 .start-pop.mode .sp-rows span {
   font-weight: 700;
 }
-/* 리스닝 창: 높이 538.33 (화면 y 178~716.33), 헤드폰 그림은 6% 크게 */
+/* 리스닝 창: 높이 538.33 (화면 y 178~716.33), 헤드폰 그림은 6% 크게 — 2026-12-07 재실측 537.67(기기 1613px), 단추는 461.67 */
 .start-pop.listen {
-  height: 538.333px;
+  height: 537.667px;
 }
 .start-pop.mode .sp-count {
   top: 266px;
 }
 .start-pop.listen .sp-seat {
-  top: 462px;
+  top: 461.667px;
 }

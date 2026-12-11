@@ -161,7 +161,7 @@ export default function AllLearning() {
         <Row to="/grammar-dict" icon="search" tint="salmon" label="문법 사전" />
       </ul>
 
-      <h2 className="al-title">기타</h2>
+      <h2 className="al-title al-etc">기타</h2>
       <ul className="al-list">
         <Row to="/pairs" icon="mic" tint="purple" label="발음 구분 연습" />
         <Row to="/guide" icon="note" tint="pink" label="사용 설명서" />

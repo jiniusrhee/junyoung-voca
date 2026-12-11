@@ -702,6 +702,17 @@
   border-radius: 99px;
   background: #e4e5e8;
 }
+/* 학습 시간 카드와 학습량 카드 사이는 12.33 (다른 카드 사이 13.33 보다 1 좁다 — 2026-12-07 낱장 캡처 37 · 38px) */
+.screen.stats .s-card.timechart {
+  margin-bottom: 12.333px;
+}
+/* 2026-12 새단장: '주' 의 막대는 칸 가운데의 가는 알약(폭 --bw = 9.67) */
+.screen.stats .am-bars.week .am-col {
+  align-items: center;
+}
+.screen.stats .am-bars.week .am-bar {
+  width: var(--bw);
+}
 :root[data-theme='dark'] .screen.stats .am-bar.zero {
   background: #36383b;
 }

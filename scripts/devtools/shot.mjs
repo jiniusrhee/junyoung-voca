@@ -32,7 +32,11 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 await send('Page.enable');
 await send('Runtime.enable');
-await send('Emulation.setDeviceMetricsOverride', { width: W, height: H, deviceScaleFactor: DPR, mobile: true });
+// 배율: Chrome 을 `--force-device-scale-factor=3` 으로 띄웠으면(= 폰과 같은 조건) 그 배율을 그대로 쓴다.
+// 에뮬레이션 배율(deviceScaleFactor: 3)은 상자를 CSS px 단위로 맞춰 그려서(기기 px 로는 3 의 배수 자리에만 놓인다) 폰과 ±1.5px 씩 어긋난다 (2026-12-12 확인).
+const nativeDpr = Number(await ev('devicePixelRatio'));
+if (nativeDpr !== DPR) console.log(`주의: Chrome 의 배율이 ${nativeDpr} 이다 — 에뮬레이션 배율 ${DPR} 로 찍는다(상자 자리가 CSS px 로 반올림된다). --force-device-scale-factor=${DPR} 로 띄울 것`);
+await send('Emulation.setDeviceMetricsOverride', { width: W, height: H, deviceScaleFactor: nativeDpr === DPR ? 0 : DPR, mobile: true });
 await send('Emulation.setTouchEmulationEnabled', { enabled: true });
 await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: dark ? 'dark' : 'light' }] });
 await send('Page.addScriptToEvaluateOnNewDocument', { source: `

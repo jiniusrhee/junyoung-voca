@@ -105,5 +105,5 @@
 
 /* '핸즈프리 모드 옵션' 하위 화면 (components/VocabSettings.tsx 의 .vs-hf): 제목 없는 구역 하나 — 첫 줄이 머리줄 아래 20.33 에서 시작한다(줄 가운데 y 117.33 · 163.33) */
 .vs-page.vs-hf > .vs-sec {
-  padding-top: 20.333px;
+  padding-top: 20.667px;
 }

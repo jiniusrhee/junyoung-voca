@@ -1262,8 +1262,9 @@
   padding: 0 5px 0 8px;
 }
 .home .notify-pill.on .np-knob {
-  background: #8e7bfc;
-  --knob: #8e7bfc;
+  /* 켠 상태의 색은 새단장 뒤의 화면을 보지 못했다(계정의 알림이 꺼져 있다) — 다른 보라들이 바뀐 것에 맞춰 둔다 */
+  background: #8846ff;
+  --knob: #8846ff;
 }
 .home .notify-pill.on .h-bell .hb-body {
   fill: #fff;

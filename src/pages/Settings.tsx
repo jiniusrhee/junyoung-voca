@@ -1,8 +1,9 @@
 import { useLiveQuery } from 'dexie-react-hooks';
-import { useRef, useState } from 'react';
+import { useRef, useState, type ReactElement } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import Icon, { type IconName } from '../components/Icon';
 import Mascot from '../components/Mascot';
+import { MENU_ART } from '../components/menuArt';
 import VocabSettings from '../components/VocabSettings';
 import { db } from '../db';
 import { exportBackup, importBackup, resetAll } from '../lib/backup';
@@ -55,7 +56,11 @@ export default function Settings() {
           <b>{s.nickname}</b>
           <span>
             <i className="p-badge" aria-hidden="true">
-              P
+              <svg viewBox={MENU_ART.pbadge.vb} style={{ width: MENU_ART.pbadge.w, height: MENU_ART.pbadge.h }}>
+                {MENU_ART.pbadge.layers.map(([fill, d]) => (
+                  <path key={fill} fillRule="evenodd" d={d} fill={fill} />
+                ))}
+              </svg>
             </i>
             준영보카 {days}일째!
           </span>
@@ -68,23 +73,68 @@ export default function Settings() {
       <MenuRow icon="bell" tint="#e0ba4b" title="알림" desc="학습 시간 알림, 방해 금지 시간" onClick={() => nav('/settings/mode/notice')} />
       <MenuRow icon="speaker" tint="#e1809f" title="음성 및 효과음" desc="학습 음성 및 효과음 설정" onClick={() => nav('/settings/mode/voice')} />
       <MenuRow icon="star" tint="#e9c252" title="즐겨찾기" desc="홈에 표시할 학습 모드 설정" onClick={() => nav('/settings/mode/favorites')} />
-      <MenuRow icon="bookPerson" tint="#7664d4" title="어휘 학습" desc="퀴즈 방식, 단어장 변경, 난이도 및 복습 단어 비율 조정" onClick={() => nav('/settings/vocab')} />
-      <MenuRow icon="gbook" tint="#e18f7f" title="문법 학습" desc="일일 학습 목표, 음성 속도 및 볼륨 설정" onClick={() => nav('/settings/mode/grammar')} />
-      <MenuRow icon="chat" tint="#daa262" title="표현 학습" desc="학습 설정, 음성 속도 및 볼륨 설정" onClick={() => nav('/settings/mode/expr')} />
-      <MenuRow icon="talk" tint="#7664d4" title="실전 회화 학습" desc="학습 설정, 음성 및 효과음 볼륨 설정" onClick={() => nav('/settings/mode/talk')} />
-      <MenuRow icon="headphones" tint="#e0ba4b" title="리스닝 학습" desc="학습 모드, 발음 인식 기준, 발음 구분 연습 설정" onClick={() => nav('/settings/mode/listening')} />
-      <MenuRow icon="chart" tint="#87c4d8" title="어휘력 측정" desc="레벨 테스트 다시 하기" onClick={() => nav('/test')} />
-      <MenuRow icon="note" tint="#e1809f" title="계정 관리" desc="학습 기록 백업과 복원, 단어 데이터 업데이트, 초기화" onClick={() => nav('/settings/data')} />
-      <MenuRow icon="clock" tint="#adaaad" title="업데이트 히스토리" desc={`앱 버전: ${__APP_VERSION__}`} onClick={() => nav('/settings/mode/updates')} />
+      <MenuRow icon="bookPerson" tint="#7664d4" title="어휘 학습" far desc="퀴즈 방식, 단어장 변경, 난이도 및 복습 단어 비율 조정" onClick={() => nav('/settings/vocab')} />
+      <MenuRow icon="gbook" tint="#e18f7f" title="문법 학습" far desc="일일 학습 목표, 음성 속도 및 볼륨 설정" onClick={() => nav('/settings/mode/grammar')} />
+      <MenuRow icon="chat" tint="#daa262" title="표현 학습" far desc="학습 설정, 음성 속도 및 볼륨 설정" onClick={() => nav('/settings/mode/expr')} />
+      <MenuRow icon="talk" tint="#7664d4" title="실전 회화 학습" far desc="학습 설정, 음성 및 효과음 볼륨 설정" onClick={() => nav('/settings/mode/talk')} />
+      <MenuRow icon="headphones" tint="#e0ba4b" title="리스닝 학습" far desc="학습 모드, 발음 인식 기준, 발음 구분 연습 설정" onClick={() => nav('/settings/mode/listening')} />
+      <MenuRow icon="chart" tint="#87c4d8" title="어휘력 측정" far desc="레벨 테스트 다시 하기" onClick={() => nav('/test')} />
+      <MenuRow icon="note" tint="#e1809f" title="계정 관리" far desc="학습 기록 백업과 복원, 단어 데이터 업데이트, 초기화" onClick={() => nav('/settings/data')} />
+      <MenuRow icon="clock" tint="#adaaad" title="업데이트 히스토리" far desc={`앱 버전: ${__APP_VERSION__}`} onClick={() => nav('/settings/mode/updates')} />
+      <div className="stats-sep" />
     </div>
   );
 }
 
-function MenuRow({ icon, tint, title, desc, onClick }: { icon: IconName; tint: string; title: string; desc: string; onClick: () => void }) {
+/** 실제 캡처에서 딴 그림이 있는 줄(menuArt.ts). 없는 줄은 예전 Icon 을 쓴다 */
+const MENU_ART_OF: Partial<Record<IconName, string>> = {
+  gear: 'screen',
+  bell: 'bell',
+  speaker: 'speaker',
+  star: 'star',
+  bookPerson: 'vocab',
+  gbook: 'grammar',
+  chat: 'expr',
+  talk: 'talk',
+  headphones: 'listening',
+  note: 'account',
+};
+/** 실제 앱에 없는 줄(어휘력 측정 · 업데이트 히스토리)의 그림 — 새 그림들과 같은 결(면으로 채운 두 색)로 직접 그렸다 */
+const OWN_ART: Partial<Record<IconName, ReactElement>> = {
+  chart: (
+    <svg className="menu-art" viewBox="0 0 24 24" style={{ width: 24, height: 24, left: 0, top: 0.333 }} aria-hidden>
+      <rect x="2" y="12.5" width="5.4" height="9" rx="1.7" fill="#70bcd5" />
+      <rect x="9.3" y="7.5" width="5.4" height="14" rx="1.7" fill="#70bcd5" />
+      <rect x="16.6" y="2.5" width="5.4" height="19" rx="1.7" fill="#3f8fae" />
+    </svg>
+  ),
+  clock: (
+    <svg className="menu-art" viewBox="0 0 24 24" style={{ width: 24, height: 24, left: 0, top: 0.333 }} aria-hidden>
+      <circle cx="12" cy="12" r="10.6" fill="#a2a8b1" />
+      <path d="M12 6.4v6l3.8 2.3" fill="none" stroke="#4b5159" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  ),
+};
+
+function MenuRow({ icon, tint, title, desc, far, onClick }: { icon: IconName; tint: string; title: string; desc: string; far?: boolean; onClick: () => void }) {
+  const art = MENU_ART[MENU_ART_OF[icon] ?? ''];
   return (
-    <button className="menu-row" onClick={onClick}>
+    <button className={`menu-row ${far ? 'far' : ''}`} onClick={onClick}>
       <span className={`menu-icon ${tint.startsWith('#') ? '' : tint}`} style={tint.startsWith('#') ? { color: tint } : undefined}>
-        <Icon name={icon} size={24} />
+        {art ? (
+          <svg
+            className="menu-art"
+            viewBox={art.vb}
+            style={{ width: art.w, height: art.h, left: 12 - art.w / 2 + art.dx, top: 12 - art.h / 2 + art.dy }}
+            aria-hidden
+          >
+            {art.layers.map(([fill, d]) => (
+              <path key={fill} fillRule="evenodd" d={d} fill={fill} />
+            ))}
+          </svg>
+        ) : (
+          (OWN_ART[icon] ?? <Icon name={icon} size={24} />)
+        )}
       </span>
       <span className="menu-text">
         <b>{title}</b>

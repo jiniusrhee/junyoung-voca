@@ -131,20 +131,19 @@ export default function VocabSettings({ s, onBack, onRetest, onReset }: Props) {
         <Row label="학습테마" value={label(STUDY_THEME_OPTS, s.studyTheme)} onClick={() => open('학습테마', s.studyTheme, STUDY_THEME_OPTS, (v) => set({ studyTheme: v }))} />
       </section>
 
-      <section className="vs-sec">
+      <section className="vs-sec study">
         <h3>학습 설정</h3>
         <Row label="퀴즈 방식" value={label(INPUT_OPTS, s.inputMode)} onClick={() => open('퀴즈 방식', s.inputMode, INPUT_OPTS, (v) => set({ inputMode: v }))} />
         {help && <Help>퀴즈를 시작할 때 키보드로 입력할지, 말로 답할지 정할 수 있어요. 학습 화면에서도 언제든 바꿀 수 있어요.</Help>}
         <Row label="핸즈프리 모드 옵션" value={handsFreeSummary(s)} onClick={() => setSub('handsfree')} />
         {help && <Help>음성 모드의 손 단추를 켜면 화면을 누르지 않고 말로만 학습해요. 그때의 듣기 · 읽기 방식을 여기서 정할 수 있어요.</Help>}
         <Row label="발음인식 기준" value={label(SPEECH_OPTS, s.speechLevel)} onClick={() => open('발음인식 기준', s.speechLevel, SPEECH_OPTS, (v) => set({ speechLevel: v }))} />
-        {help && <Help>말해보기에서 발음을 얼마나 엄격하게 채점할지 정해요.</Help>}
         <Row
           label="새 단어 난이도"
           value={label(DIFF_OPTS, s.newWordDifficulty)}
           onClick={() => open('새 단어 난이도', s.newWordDifficulty, DIFF_OPTS, (v) => set({ newWordDifficulty: v }))}
         />
-        {help && <Help>나의 학습 성향에 맞춰 단어 난이도를 변경할 수 있어요. 내가 가장 재밌게 학습할 수 있는 난이도를 선택해 보세요.</Help>}
+        {help && <Help>새로 나오는 단어를 내 레벨보다 쉽게 또는 어렵게 고를 수 있어요. 부담 없이 오래 이어 갈 수 있는 쪽으로 맞춰 보세요.</Help>}
         <Row label="1일 학습 목표" value={`${s.dailyGoal}개`} onClick={() => setGoalOpen(true)} />
         <div className="vs-row">
           <span>내 레벨</span>

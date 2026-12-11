@@ -1,11 +1,13 @@
 /* subhead.css: 하위 화면('<' 머리줄) 공통 (플립 실측 2026-11-12, '내가 학습한 어휘'·알림함·좋아하는 문장에서 같은 값)
-   머리줄 높이 43.33(아래 0.67 선 포함), '<' 는 9 x 16 으로 왼쪽에서 14, 제목은 15px 보통 굵기로 '<' 오른쪽 8.33. 맨 뒤에 불러와 덮어쓴다. */
+   머리줄 높이 43.33(아래 0.67 선 포함). 맨 뒤에 불러와 덮어쓴다.
+   2026-12 새단장(1.2.441, 설정 · 알림함 · 어휘 학습 설정 · 표현 코스에서 같은 값): '<' 는 8.33 x 15.33(획 1.65)으로 왼쪽에서 14.33 · 위에서 15.67,
+   제목은 14px(선언 15.448) 보통 굵기로 글자가 왼쪽에서 31. */
 .vs-head,
 .sub-head {
   box-sizing: border-box;
   height: 43.333px;
-  /* 글자 가운데가 머리줄 가운데보다 1.67 아래 */
-  padding: 4.667px 12px 0 14px;
+  /* 글자 가운데가 머리줄 가운데보다 1.33 아래 (새단장 전에는 1.67) */
+  padding: 4px 12px 0 14px;
   border-bottom: 0.667px solid var(--line);
 }
 :root[data-theme='dark'] .vs-head,
@@ -19,7 +21,7 @@
 }
 .vs-head .vs-back:not(.light),
 .sub-head h1 {
-  font-size: 15px;
+  font-size: 15.448px;
   line-height: 20px;
   font-weight: 400;
 }
@@ -35,14 +37,21 @@
   height: auto;
   padding: 0;
 }
-/* 뒤로 화살표: 24 칸 그림(획 7~15)에서 획만 9 폭으로 보이게 좌우를 당긴다 */
+/* 뒤로 화살표: 24 칸 그림(획 7~15, 4~20)을 0.855 배로 — 획의 상자가 8.33 x 15.33 이 되게 좌우를 당긴다.
+   획 굵기는 polyline 에 직접 준다(Icon 의 back 글리프가 strokeWidth 2.6 을 속성으로 갖고 있어 svg 에 준 값은 먹지 않는다) */
 .vs-head .vs-back > svg:first-child,
 .sub-head .icon-btn > svg {
   flex: none;
-  width: 21px;
-  height: 21px;
-  margin: 0 -0.25px 0 -5.1px;
-  stroke-width: 1.54;
+  width: 20.525px;
+  height: 20.525px;
+  margin: 0 1.055px 0 -4.93px;
+  /* 실제 '<' 는 조금 더 좁다(꼭짓점은 그대로 두고 가로만 줄인다) */
+  transform: scaleX(0.977);
+  transform-origin: 29.17% 50%;
+}
+.vs-head .vs-back > svg:first-child polyline,
+.sub-head .icon-btn > svg polyline {
+  stroke-width: 1.93;
 }
 :root[data-theme='dark'] .vs-head .vs-back > svg:first-child,
 :root[data-theme='dark'] .sub-head .icon-btn > svg {
@@ -100,7 +109,10 @@
 
 /* ================= 설정 화면(어휘 학습 설정 등 .vs-page) 본문 (플립 실측: 학습 화면의 톱니 → 어휘 학습 설정) =================
    구역 제목 17.67px(머리줄 아래 글자 위까지 36), 줄 간격 46·글자 15px·값 13px, 구역 사이 검은 띠 9.33,
-   도움말 상자(x 15~344.33, #1d1e21, 글자 12.33px #73797b, 줄 간격 16.67), 머리줄의 '도움말 보기' 13px + 토글 32.67 x 18.67. */
+   도움말 상자(x 15~344.33, #1d1e21, 글자 12.33px #73797b, 줄 간격 16.67), 머리줄의 '도움말 보기' 13px + 토글 32.67 x 18.67.
+   2026-12 새단장(1.2.441, u7_vs_0~3 · u7_hf1): 글자가 0.67 오른쪽(x 18.67)에서 시작, 값 글자는 1.17 오른쪽 · 꺾쇠 13,
+   도움말 상자는 x 15~345 · 모서리 5 · #1e1f21 · 0.33 아래 · 아래 여백 +11(상자 있는 줄의 간격 102.67), 구역 제목 0.5 위.
+   띠의 두께는 9.34 로 적는다 — 9.333 은 x3 이 27.999 라 기기에서 27px 로 내려 잘린다. */
 .vs-head {
   padding-right: 15.667px;
 }
@@ -133,15 +145,15 @@
   transform: none;
 }
 .vs-page .vs-sec {
-  padding: 32.667px 16.25px 26.833px 18px;
-  border-bottom-width: 9.333px;
+  padding: 32.667px 16.75px 26.833px 18.667px;
+  border-bottom-width: 9.34px;
 }
 /* 띠 뒤의 구역은 글자 위까지 42 */
 .vs-page .vs-sec + .vs-sec {
-  padding-top: 39.333px;
+  padding-top: 39px;
 }
 .vs-page .vs-sec h3 {
-  margin: 0 0 11.833px;
+  margin: -0.5px 0 12.333px;
   font-size: 17.667px;
   line-height: 22px;
   font-weight: 700;
@@ -151,33 +163,49 @@
 }
 .vs-page .vs-row {
   min-height: 46px;
-  /* 글자 폭으로 보면 15.33px (15px 이면 줄마다 2% 짧다) */
-  font-size: 15.333px;
+  /* 실제 14px (선언 15.448) — 2026-12 캡처의 글자 폭으로 다시 쟀다(15.333 이면 줄마다 0.75% 짧다) */
+  font-size: 15.448px;
 }
 :root[data-theme='dark'] .vs-page .vs-row {
   color: #d6d7d6;
 }
+/* '학습 설정' 구역만 줄 간격이 139 기기 px(46.33)다 — 다른 구역은 138(46). 상자(두 줄)가 있는 줄은 307.5 기기 px */
+.vs-page .vs-sec.study .vs-row {
+  min-height: 46.333px;
+}
 .vs-page .vs-value {
-  gap: 4px;
-  font-size: 13px;
+  gap: 3.333px;
+  /* 실제 12px (선언 13.241) */
+  font-size: 13.241px;
 }
 :root[data-theme='dark'] .vs-page .vs-value {
   color: #d6d7d6;
 }
 .vs-page .vs-value svg {
   flex: none;
-  width: 14px;
-  height: 14px;
+  position: relative;
+  top: -0.333px;
+  width: 13px;
+  height: 13px;
   color: #525861;
 }
 .vs-page .vs-sec .vs-help-box {
-  margin: -6.5px -0.583px 3.833px -3px;
-  padding: 7.667px 13px 7.333px;
-  border-radius: 6px;
+  margin: -6.167px -1.75px 13.667px -3.667px;
+  padding: 8px 13px 7.333px;
+  border-radius: 5px;
   font-size: 12.333px;
   line-height: 16.667px;
 }
 :root[data-theme='dark'] .vs-page .vs-sec .vs-help-box {
-  background: #1d1e21;
+  background: #1e1f21;
   color: #73797b;
+}
+
+/* 알림함 머리줄의 톱니(알림 설정): 실제 캡처에서 딴 회색 그림(components/menuArt.ts 의 headGear), x 328.33~344.67 · y 15~31.67 */
+.inbox-page .vs-head .icon-btn {
+  justify-content: flex-end;
+  margin-right: -0.333px;
+}
+.inbox-page .vs-head .icon-btn > svg.inbox-gear {
+  flex: none;
 }

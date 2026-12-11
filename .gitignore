@@ -17,3 +17,6 @@ android/app/release/
 
 scripts/devtools/out/
 ref/flip/
+
+# 파이썬 도구의 캐시
+__pycache__/
