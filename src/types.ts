@@ -367,8 +367,9 @@ export interface ImportedProgress {
   percentile?: number;
   /** 어휘 이해도 (0~1) */
   comprehension?: number;
-  /** 어휘력 측정 기록. pct = 상위 N%, grade = 등급(B2+ 등) */
-  vocabHistory?: { date: string; vocab: number; level?: number; pct?: number; grade?: string }[];
+  /** 어휘력 측정 기록. pct = 상위 N%, grade = 등급(B2+ 등).
+   *  plot = 측정 그래프가 이 기록을 그리는 자리 [날짜에서 며칠 옮겨, 상위 %] — 실제 앱(1.2.441)이 몇몇 기록을 날짜 · 값의 자리와 다르게 그려서, 캡처에서 잰 자리를 따로 적어 둔다 */
+  vocabHistory?: { date: string; vocab: number; level?: number; pct?: number; grade?: string; plot?: [number, number] }[];
   learnedCount?: number;
   /** 보유한 복구펜 */
   repairPens?: number;

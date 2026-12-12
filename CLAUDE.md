@@ -217,3 +217,12 @@ Vite + React + TypeScript, Dexie(IndexedDB), ts-fsrs(복습 스케줄), vite-plu
 - **실제 앱은 영어 라벨(Total · Perfect · Nice Try …)도 한글 UI 글꼴로 그린다** — 그런 칸에 `lang="en"` 을 붙이면 폰에서는 Roboto 가 된다(PC 헤드리스에서는 티가 나지 않는다). `lang="en"` 은 숫자 칸 · 영어 학습 문장에만.
   글꼴이 헷갈리면 `scripts/devtools/fontmatch.py`(캡처의 글자 조각 ↔ 글꼴 · 크기), 화면을 통째로 맞댈 때는 `carddiff.py`, 실제 캡처를 찍은 날의 자료로 찍으려면 `shot.mjs --date`.
 - SVG 를 0.x px 단위로 옮길 때: inline svg 의 **상자**는 기기 px 에 맞춰 놓이므로 `top` · `margin` 으로는 움직이지 않는다 — path 좌표에 넣고 `overflow: visible`(학습별의 ◀ ▶).
+- 학습 통계의 머리띠 · 어휘력 · 기간별(12-12 헤드리스, 수치는 SPEC 맨 끝 절): **머리띠(☰ + 탭)는 세 탭 모두 스크롤해도 위에 붙어 있다**(`.stats-top` sticky, 학습별의 칩 줄 `.sm-band` 도 같이). 띠 밑의 1px 바탕 줄 · 옅은 그림자는 `::before` · `::after` 의 단색 띠다.
+  스크롤한 캡처를 맞댈 때는 `scripts/devtools/vshot.sh <탭> <이름> <스크롤 css|bottom>`(SP = 스크래치 폴더) → `valign.py`(스크롤 자리) → `rowink.py`(글자 덩이의 상자를 줄마다 나란히) → `zpair.py`(확대 겹침).
+  실제 플립의 웹 영역은 헤드리스 848 보다 15.33 낮다 → 화면 끝까지 민 것은 `H=833` 으로 찍는다.
+- 금빛 '나의 어휘력' 카드는 `gen_gold_art.py` → `components/goldArt.ts` · `styles/vocabgold.css`(만든 파일). 통계의 작은 그림은 `gen_stats_icons.py` → `statsArt.ts`(정답률 배지 `accBadge` · 꺾쇠 `accChev` · 안내 문서 `noteDoc` 가 늘었다).
+- 측정 그래프의 점 가운데 일곱은 실제 앱이 제 날짜 자리가 아닌 곳에 그린다(까닭 모름). 그 자리는 자료다: progress.json `vocabHistory[].plot`(= facts 의 `measurePlot`). `update_progress.py` 의 facts 에 `levelStats`(← `lvbars.py`) · `masteryPoints` · `masteryRanges` 도 쓸 수 있다.
+- **실제 앱의 글자 크기는 기기 px 의 정수(N/1080)다** — 글자 폭이 1% 쯤 어긋나면 선언값 × 0.90625 × 3 이 정수가 되게 고쳐 본다(구역 제목 48px = 17.655).
+- CSS 함정(12-12): 전역 `* { box-sizing }` 는 `::before` 에 닿지 않는다 · `box-shadow` 는 기기 px 에 맞춰지지 않아 옆 줄이 한 단계 어두워진다(1px 선은 테두리 · 상자로) · 그라디언트는 디더링된다(단색 띠로) ·
+  자간을 준 Pretendard 칸은 `calt` 가 꺼져 숫자 옆의 + 가 내려앉는다(`font-feature-settings: 'calt' 1`) · 바탕을 어둡게 하면 안 되는 옅은 그림자는 검정 대신 바탕색을 옅게 덮는다.
+- `fontmatch.py` 를 여러 번 돌리면 헤드리스 Chrome 의 렌더러가 메모리 부족으로 죽는다("Out of memory") — Chrome 을 같은 옵션으로 다시 띄운다.

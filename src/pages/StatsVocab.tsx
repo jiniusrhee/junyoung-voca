@@ -5,29 +5,68 @@ import { db } from '../db';
 import { masteryOf } from '../lib/scheduler';
 import { comprehension, displayVocab, gradeOf, latestMeasure, newSinceMeasure, percentileOf, vocabDateText } from '../lib/stats';
 import { shiftDate, studyDateOf } from '../lib/time';
+import { StArt } from '../components/StatsIcons';
+import { GOLD_LAUREL, GOLD_TROPHY } from '../components/goldArt';
 import type { ImportedProgress } from '../types';
 
 /**
  * 학습 통계 > 어휘력 (말해보카 2026-11-18 개편판, 플립 실측 2026-11-28 — 수치는 docs/SPEC.md 맨 끝 "어휘력 탭" 절).
  * 위에서부터: 안내 띠 → 금빛 '나의 어휘력' → 어휘력 측정 결과(전체 · 1년 · 6개월, 점을 누르면 그 날의 값) → 이전 기록 보기
  * → 어휘 레벨별 학습 현황(막대 30) → 어휘 숙련도별 학습 현황(영역 그래프, 누르면 그 날의 수) + 바닥의 측정 안내 띠.
- * 그림(월계수 · 트로피 · 안내 띠의 그림)은 직접 그렸다.
+ * 금빛 카드의 트로피 · 월계수 · 빛살은 1.2.441 캡처에서 잰 것(components/goldArt.ts · styles/vocabgold.css ← gen_gold_art.py).
  */
 
-type Pt = { date: string; vocab: number; pct: number; grade: string };
+type Pt = { date: string; vocab: number; pct: number; grade: string; plot?: [number, number] };
 const RANGES = ['전체', '1년', '6개월'] as const;
 const dot = (d: string) => d.replace(/-/g, '.');
 const dayNo = (d: string) => Math.round(new Date(`${d}T12:00:00`).getTime() / 86400000);
 
-/** 월계수 가지 (왼쪽 것. 오른쪽은 뒤집는다) */
+/** 월계수 가지 (왼쪽 것. 오른쪽은 뒤집는다) — 윤곽은 goldArt.ts */
 function Laurel({ flip }: { flip?: boolean }) {
   return (
-    <svg className="vt-laurel" width="16.667" height="19.333" viewBox="0 0 44 51" style={flip ? { transform: 'scaleX(-1)' } : undefined} aria-hidden="true">
-      <g fill="#a5905b">
-        <ellipse cx="10.500" cy="13" rx="7.200" ry="12" transform="rotate(-24 10.500 13)" />
-        <ellipse cx="29" cy="17.500" rx="6.800" ry="11.500" transform="rotate(38 29 17.500)" />
-        <ellipse cx="14" cy="36" rx="6.500" ry="11.500" transform="rotate(-66 14 36)" />
-        <path d="M22 28c3 8 9 15 19 19l-1.500 3.500C29 46.500 22 39 19 29.500z" />
+    <svg className="vt-laurel" width={GOLD_LAUREL.w} height={GOLD_LAUREL.h} viewBox={GOLD_LAUREL.vb} style={flip ? { transform: 'scaleX(-1)' } : undefined} aria-hidden="true">
+      <path d={GOLD_LAUREL.d} fill="#a8925a" />
+    </svg>
+  );
+}
+
+/** 별이 박힌 트로피 — 부분별 윤곽 · 색은 goldArt.ts (실제 캡처에서 잰 것) */
+function GoldTrophy() {
+  const t = GOLD_TROPHY;
+  return (
+    <svg width={t.w} height={t.h} viewBox={t.vb} aria-hidden="true">
+      <defs>
+        {t.grads.map((g) => (
+          <linearGradient key={g.id} id={g.id} gradientUnits="userSpaceOnUse" x1="0" y1={g.y1} x2="0" y2={g.y2}>
+            {g.stops.map(([o, c]) => (
+              <stop key={o} offset={o} stopColor={c} />
+            ))}
+          </linearGradient>
+        ))}
+        <clipPath id="vtgBody">
+          <path d={t.body} />
+        </clipPath>
+        <clipPath id="vtgStar">
+          <path d={t.star} />
+        </clipPath>
+        <filter id="vtgBlur" x="-30%" y="-30%" width="160%" height="160%">
+          <feGaussianBlur stdDeviation="2.6" />
+        </filter>
+      </defs>
+      {t.layers.map(([fill, d], i) => (
+        <path key={i} d={d} fill={fill} />
+      ))}
+      <g clipPath="url(#vtgBody)">
+        <circle cx={t.shine.cx} cy={t.shine.cy} r={t.shine.r} fill={t.shine.fill} opacity={t.shine.opacity} />
+        {/* 별이 컵에 드리우는 옅은 그늘: 아래 · 옆으로만 번진다(가장자리에서 5% 쯤 어둡다) */}
+        <path d={t.star} fill="#000" opacity="0.115" transform="translate(0 3)" filter="url(#vtgBlur)" />
+      </g>
+      <path d={t.rim[1]} fill={t.rim[0]} />
+      <g clipPath="url(#vtgStar)">
+        {/* 면 사이로 틈이 비치지 않게 같은 색의 가는 테를 두른다 */}
+        {t.facets.map(([fill, d], i) => (
+          <path key={i} d={d} fill={fill} stroke={fill} strokeWidth="0.7" strokeLinejoin="round" />
+        ))}
       </g>
     </svg>
   );
@@ -37,7 +76,8 @@ function Laureled({ children }: { children: React.ReactNode }) {
   return (
     <b className="vt-val">
       <Laurel />
-      <span lang="en">{children}</span>
+      {/* 실제 앱은 여기를 한글 UI 글꼴로 그린다: 등급의 영문자(B2+ 의 B)는 나눔바른고딕, 숫자 · 기호는 Pretendard — lang="en" 을 붙이면 폰에서 영문자가 Roboto 가 된다 */}
+      <span>{children}</span>
       <Laurel flip />
     </b>
   );
@@ -55,17 +95,21 @@ function MeasureCard({ pts, old, comp, onClose }: { pts: Pt[]; old?: boolean; co
   }, [pts, range, last]);
   const [selDate, setSelDate] = useState(last.date);
   const sel = shown.find((p) => p.date === selDate) ?? shown[shown.length - 1];
-  // 그림 상자 274.67 x 142 — 점은 x 22.67~248 · y 16~112 사이에 놓인다(첫 점 왼쪽 아래, 끝 점 오른쪽 위)
+  // 그림 상자 274.67 x 142 — 점은 x 27.33~247.33(폭 220) · y 18.33~111.67(높이 93.33) 사이에 놓인다(첫 점 왼쪽 아래, 끝 점 오른쪽 위).
+  // 2026-12-07 캡처(1.2.441)에서 고리 28개를 하나하나 그려 맞춰 잰 값(scripts/devtools/ringfit.py)
   const X0 = 27.333;
-  const X1 = 248;
-  const Y0 = 16;
-  const Y1 = 112;
-  const d0 = dayNo(shown[0].date);
-  const d1 = dayNo(shown[shown.length - 1].date);
-  const lo = Math.min(...shown.map((p) => p.pct));
-  const hi = Math.max(...shown.map((p) => p.pct));
-  const px = (p: Pt) => (d1 === d0 ? (X0 + X1) / 2 : X0 + ((dayNo(p.date) - d0) / (d1 - d0)) * (X1 - X0));
-  const py = (p: Pt) => (hi === lo ? (Y0 + Y1) / 2 : Y0 + ((p.pct - lo) / (hi - lo)) * (Y1 - Y0));
+  const X1 = 247.333;
+  const Y0 = 18.333;
+  const Y1 = 111.667;
+  // 그려지는 자리: 보통은 기록의 날짜 · 상위 % 그대로지만, 실제 앱이 다르게 그리는 기록은 잰 자리(plot)를 쓴다
+  const dayOf = (p: Pt) => dayNo(p.date) + (p.plot?.[0] ?? 0);
+  const pctOf = (p: Pt) => p.plot?.[1] ?? p.pct;
+  const d0 = Math.min(...shown.map(dayOf));
+  const d1 = Math.max(...shown.map(dayOf));
+  const lo = Math.min(...shown.map(pctOf));
+  const hi = Math.max(...shown.map(pctOf));
+  const px = (p: Pt) => (d1 === d0 ? (X0 + X1) / 2 : X0 + ((dayOf(p) - d0) / (d1 - d0)) * (X1 - X0));
+  const py = (p: Pt) => (hi === lo ? (Y0 + Y1) / 2 : Y0 + ((pctOf(p) - lo) / (hi - lo)) * (Y1 - Y0));
   const pick = (r: number) => {
     setRange(r);
     setSelDate(last.date);
@@ -97,17 +141,17 @@ function MeasureCard({ pts, old, comp, onClose }: { pts: Pt[]; old?: boolean; co
         {dot(sel.date)}
       </div>
       <svg className="vt-chart" width="274.667" height="142" viewBox="0 0 274.667 142" aria-label="어휘력 측정 결과 그래프">
-        <rect x={px(sel) - 6.833} y={4.667} width={13.667} height={113} rx={3} className="vt-selbar" />
+        <rect x={px(sel) - 6.5} y={4.333} width={13} height={113} rx={1.667} className="vt-selbar" />
         <polyline points={shown.map((p) => `${px(p).toFixed(2)},${py(p).toFixed(2)}`).join(' ')} className="vt-line" />
         {shown.map((p) => (
-          <circle key={p.date} cx={px(p)} cy={py(p)} r={2.9} className="vt-dot" />
+          <circle key={p.date} cx={px(p)} cy={py(p)} r={3.2} className="vt-dot" />
         ))}
         {shown.length > 1 && (
-          <text x={px(first)} y={py(first) - 8} textAnchor="middle" className="vt-plabel">
+          <text x={px(first)} y={py(first) - 8.667} textAnchor="middle" className="vt-plabel">
             {first.pct}
           </text>
         )}
-        <text x={px(end)} y={py(end) - 8} textAnchor="middle" className="vt-plabel">
+        <text x={px(end)} y={py(end) - 8.667} textAnchor="middle" className="vt-plabel">
           {end.pct}
         </text>
         {/* 누르는 자리: 가장 가까운 점을 고른다 */}
@@ -125,52 +169,49 @@ function MeasureCard({ pts, old, comp, onClose }: { pts: Pt[]; old?: boolean; co
             setSelDate(best.date);
           }}
         />
-        <text x={px(first)} y={129.9} textAnchor="middle" className="vt-axis">
+        <text x={px(first)} y={130.9} textAnchor="middle" className="vt-axis">
           {dot(first.date).slice(2)}
         </text>
         {shown.length > 1 && (
-          <text x={px(end)} y={129.9} textAnchor="middle" className="vt-axis">
+          <text x={px(end)} y={130.9} textAnchor="middle" className="vt-axis">
             {dot(end.date).slice(2)}
           </text>
         )}
       </svg>
+      {/* 값은 한글 UI 글꼴 묶음으로 그린다(등급의 B 는 나눔바른고딕 Bold, 숫자 · 기호는 Pretendard SemiBold) — lang="en" 을 붙이면 폰에서 B 가 Roboto 가 된다 */}
       <ul className="vt-rows">
         <li>
           <span>내가 알고 있는 어휘</span>
           <b>
-            <small>약</small> <i lang="en">{sel.vocab.toLocaleString()}</i> <small>개</small>
+            <small>약</small> <i>{sel.vocab.toLocaleString()}</i> <small>개</small>
           </b>
         </li>
         {old ? (
           <li>
             <span>나의 어휘 이해도</span>
             <b>
-              <i lang="en">{comp == null ? '-' : (comp * 100).toFixed(2)}</i> <small>%</small>
+              <i>{comp == null ? '-' : (comp * 100).toFixed(2)}</i> <small>%</small>
             </b>
           </li>
         ) : (
           <li>
             <span>나의 어휘 등급</span>
             <b>
-              <i lang="en">{sel.grade}</i>
+              <i>{sel.grade}</i>
             </b>
           </li>
         )}
         <li>
           <span>나의 어휘력은 대한민국</span>
           <b>
-            <small>상위</small> <i lang="en">{sel.pct}</i> <small>%</small>
+            <small>상위</small> <i>{sel.pct}</i> <small>%</small>
           </b>
         </li>
       </ul>
       {!old && (
         <p className="vt-note">
-          <svg width="16.333" height="20" viewBox="0 0 49 60" aria-hidden="true">
-            <path d="M8 0h24l17 17v35a8 8 0 0 1-8 8H8a8 8 0 0 1-8-8V8a8 8 0 0 1 8-8z" fill="#42464d" />
-            <path d="M32 0l17 17H38a6 6 0 0 1-6-6z" fill="#5a5f68" />
-            <path d="M23 24a13 13 0 1 0 13 13H23z" fill="#8c929d" />
-            <path d="M27 20a13 13 0 0 1 13 13H27z" fill="#c9ccd3" />
-          </svg>
+          {/* 문서 그림(접힌 귀 + 고리 그래프)은 캡처에서 딴 윤곽: statsArt.ts 의 noteDoc */}
+          <StArt name="noteDoc" />
           어휘력은 학습이 진행될수록 점점 더 정확하게
           <br />
           측정됩니다.
@@ -249,7 +290,8 @@ function MasteryCard({ imp, now }: { imp: ImportedProgress | null; now: { master
         <path d={layer(2)} fill="#574878" />
         <path d={layer(1)} fill="#6c599a" />
         <path d={layer(0)} fill="#7e6ab0" />
-        <rect x={Math.min(W - 4.667, Math.max(0, cur.t * W - 2.333))} y={0} width={4.667} height={BASE} rx={1.667} className="vt-selbar2" />
+        {/* 고른 날 띠: 폭 5.67, 그 날의 자리에 가운데를 맞춘다(오늘이면 그림 오른쪽 끝 밖으로 반이 나간다). 색은 아래 그림에 더해진다(vt-selbar2) */}
+        <rect x={cur.t * W - 2.833} y={0.667} width={5.667} height={BASE - 0.667} rx={1.667} className="vt-selbar2" />
         <path d={`M0 ${BASE + 0.167}H${W}`} stroke="#7e6ab0" strokeWidth="0.333" />
       </svg>
       <div className="vt-xaxis">
@@ -271,7 +313,7 @@ function MasteryCard({ imp, now }: { imp: ImportedProgress | null; now: { master
           <i className="vt-q">?</i>
         </span>
         <b>
-          <i lang="en">{total.toLocaleString()}</i> <small>개</small>
+          <i>{total.toLocaleString()}</i> <small>개</small>
         </b>
       </div>
     </div>
@@ -314,7 +356,7 @@ export default function VocabTab({ level, imp }: { level: number; imp: ImportedP
   const dateText = dt ? dt.replace(/^(\d{4})-(\d{2})-(\d{2})/, (_, y, m, d) => `${y}년 ${Number(m)}월 ${Number(d)}일`) : '측정 전';
 
   const pts: Pt[] = useMemo(() => {
-    const all = [...(imp?.vocabHistory ?? []), ...(hist ?? [])].map((h) => ({ date: h.date, vocab: h.vocab, pct: h.pct ?? percentileOf(h.vocab), grade: h.grade ?? gradeOf(h.vocab) }));
+    const all: Pt[] = [...(imp?.vocabHistory ?? []), ...(hist ?? [])].map((h) => ({ date: h.date, vocab: h.vocab, pct: h.pct ?? percentileOf(h.vocab), grade: h.grade ?? gradeOf(h.vocab), plot: (h as { plot?: [number, number] }).plot }));
     const by = new Map(all.map((p) => [p.date, p]));
     return [...by.values()].sort((a, b) => a.date.localeCompare(b.date));
   }, [imp, hist]);
@@ -352,27 +394,8 @@ export default function VocabTab({ level, imp }: { level: number; imp: ImportedP
             <b>나의 어휘력</b>
             <span>{dateText}</span>
           </div>
-          <div className="vt-trophy">
-            {/* 별이 박힌 트로피 (직접 그림) */}
-            <svg width="90" height="76" viewBox="0 0 90 76" aria-hidden="true">
-              <defs>
-                <linearGradient id="vtCupG" x1="0" y1="0" x2="1" y2="0.300">
-                  <stop offset="0" stopColor="#ffe98f" />
-                  <stop offset="0.45" stopColor="#f8cf55" />
-                  <stop offset="1" stopColor="#e9ad3a" />
-                </linearGradient>
-                <linearGradient id="vtCupB" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0" stopColor="#f3c552" />
-                  <stop offset="1" stopColor="#e39f3b" />
-                </linearGradient>
-              </defs>
-              <path d="M17 12H9.500C6.500 12 5 14 5.300 17c1.200 12 7.500 20.500 17.700 24M73 12h7.500c3 0 4.500 2 4.200 5-1.200 12-7.500 20.500-17.700 24" fill="none" stroke="#e8b545" strokeWidth="6.400" strokeLinecap="round" />
-              <path d="M14 6h62v24c0 16-13 27-31 27S14 46 14 30z" fill="url(#vtCupG)" />
-              <rect x="12" y="1" width="66" height="7.500" rx="2.500" fill="#fbe08a" />
-              <path d="M38 55h14v6.500c0 2 1.500 3.500 5 5H33c3.500-1.500 5-3 5-5z" fill="url(#vtCupB)" />
-              <rect x="24" y="66.500" width="42" height="8.500" rx="2.800" fill="#e7a43d" />
-              <path d="M45 13.500l4.700 9.500 10.500 1.500-7.600 7.400 1.800 10.400L45 37.400l-9.400 4.900 1.800-10.400-7.600-7.400 10.500-1.500z" fill="#fff3b0" stroke="#fff3b0" strokeWidth="1.800" strokeLinejoin="round" />
-            </svg>
+          <div className="vt-trophy" style={{ left: GOLD_TROPHY.x, top: GOLD_TROPHY.y }}>
+            <GoldTrophy />
           </div>
           <div className="vt-gold-panel">
             <span className="vt-lab">내가 알고 있는 어휘</span>

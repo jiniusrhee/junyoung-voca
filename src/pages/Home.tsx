@@ -16,7 +16,7 @@ import { getTalkProgress } from '../lib/talk';
 import { isNativeApp, nativeNotifyRequest } from '../lib/nativeNotify';
 import { getImported, importedRange, inRange, type DayRange } from '../lib/imported';
 import { STREAK_GOALS } from './Streak';
-import { comprehension, computeStreak, dayTime, dayTotal, displayVocab, getRepairedDays, reviewAccuracy, studied, vocabDateText, percentileOf, latestMeasure, daySolved, newSinceMeasure } from '../lib/stats';
+import { comprehension, computeStreak, dayTime, dayTotal, displayVocab, getRepairedDays, pctOfRate, reviewAccuracy, studied, vocabDateText, percentileOf, latestMeasure, daySolved, newSinceMeasure } from '../lib/stats';
 import { STREAK_GAIN_KEY } from '../lib/streakPop';
 import { WEEKDAYS_KO, dayOfWeek, formatClock, shiftDate, studyDateOf } from '../lib/time';
 import type { ImportedProgress, DailyRow, StudyMode } from '../types';
@@ -229,7 +229,7 @@ export default function Home() {
               <Link to="/stats" className={`acc-line${homeMode === 'talk' || homeMode === 'listening' ? ' none' : ''}`}>
                 <HBadge />
                 <span>복습 정답률</span>
-                <span lang="en">{accToday == null ? '-%' : `${Math.round(accToday * 100)}%`}</span>
+                <span lang="en">{accToday == null ? '-%' : `${pctOfRate(accToday)}%`}</span>
                 <svg className="acc-chev" width="4" height="6.667" viewBox="0 0 4 6.667" aria-hidden="true">
                   <polyline points="0.650,0.650 3.350,3.333 0.650,6.017" fill="none" stroke="currentColor" strokeWidth="1.200" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>

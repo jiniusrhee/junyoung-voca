@@ -13,8 +13,12 @@
   "marks": {"2026-11-29": "T"},              // 달력 표시 (없으면 days 에 든 학습한 날을 모두 "T" 로)
   "stats": {"vocab": {"trophies": 473, "questions": 16492, "timeMs": 359715000}},   // 모드별 누적 — 준 것만 덮어쓴다
   "measure": {"date": "2026-12-03", "vocab": 20757, "pct": 0.017, "grade": "B2+"},   // 새 어휘력 측정 (있을 때만)
+  "measurePlot": {"2026-06-08": [-31.0, 0.1435]},   // 측정 그래프가 그 기록을 그리는 자리 [날짜에서 며칠 옮겨, 상위 %] — 기록의 날짜 · 값과 다르게 그려질 때만(ringfit.py 로 잰다)
   "mastery": {"master": 3269, "solid": 142, "weak": 158, "relearn": 1516},           // 오늘의 숙련도별 수
+  "masteryPoints": {"2025-06-02": [22, 0, 8, 0]},    // 숙련도 그래프에서 그 날을 눌러 읽은 수 [매우 숙달, 숙달, 서툰, 재학습] — 그 날의 점을 넣거나 바꾼다
+  "masteryRanges": [["2025-06-03", "2025-07-13", [22, 0, 8, 0]]],   // 그 사이(양 끝 포함)의 점들을 한 값으로 — 그림 높이로는 읽히지 않는 작은 값 · 잘못 읽힌 점을 고칠 때
   "learnedCount": 5085,
+  "levelStats": [[0.0, 0.9988], …],        // 레벨별 막대 30개 [학습한 몫, 알 가능성이 높은 몫] — lvbars.py 로 캡처에서 읽는다
   "measureLeft": 2                           // "새로운 어휘 N개 더 학습 후 측정 가능" 의 N (asOf 기준)
 }
 
@@ -80,6 +84,13 @@ if m:
     last = p['vocabHistory'][-1]
     p['vocabSize'], p['percentile'], p['grade'] = last['vocab'], last['pct'], last['grade']
 
+for d, v in sorted(facts.get('measurePlot', {}).items()):
+    h = next((h for h in p['vocabHistory'] if h['date'] == d), None)
+    assert h, ('measurePlot: no such measurement', d)
+    assert len(v) == 2 and abs(v[0]) < 60 and 0 < v[1] < 100, (d, v)
+    if h.get('plot') != list(v):
+        log.append(f"measure plot {d}: {h.get('plot')} -> {list(v)}"); h['plot'] = list(v)
+
 if 'mastery' in facts:
     if p.get('mastery') != facts['mastery']:
         log.append(f"mastery {p.get('mastery')} -> {facts['mastery']}")
@@ -95,13 +106,44 @@ if 'mastery' in facts:
             mh[k] = list(mh[k]) + [facts['mastery'][k]]
         log.append(f"masteryHistory end {mh['end']} -> {as_of}, days {mh['days']} -> {days}, points {len(mh['at'])}")
         mh['end'], mh['days'] = as_of, days
+mh = p.get('masteryHistory')
+if mh and ('masteryPoints' in facts or 'masteryRanges' in facts):
+    KEYS = ('master', 'solid', 'weak', 'relearn')
+    start = datetime.date.fromisoformat(mh['end']) - datetime.timedelta(days=mh['days'])
+    frac = lambda d: (datetime.date.fromisoformat(d) - start).days / mh['days']
+    for d0, d1, v in facts.get('masteryRanges', []):
+        a0, a1 = frac(d0), frac(d1); n = 0
+        for i, a in enumerate(mh['at']):
+            if a0 - 1e-6 <= a <= a1 + 1e-6 and [mh[k][i] for k in KEYS] != list(v):
+                for k, x in zip(KEYS, v): mh[k][i] = x
+                n += 1
+        if n: log.append(f"masteryHistory {d0}~{d1}: {n} points -> {list(v)}")
+    for d, v in sorted(facts.get('masteryPoints', {}).items()):
+        a = round(frac(d), 4); assert 0 <= a <= 1, d
+        i = next((i for i, x in enumerate(mh['at']) if abs(x - a) < 0.0003), None)
+        if i is None:
+            i = next((i for i, x in enumerate(mh['at']) if x > a), len(mh['at']))
+            mh['at'].insert(i, a)
+            for k, x in zip(KEYS, v): mh[k].insert(i, x)
+            log.append(f"masteryHistory + {d} (at {a}) {list(v)}")
+        elif [mh[k][i] for k in KEYS] != list(v):
+            log.append(f"masteryHistory {d} (at {a}): {[mh[k][i] for k in KEYS]} -> {list(v)}")
+            for k, x in zip(KEYS, v): mh[k][i] = x
+
+if 'levelStats' in facts:
+    ls = facts['levelStats']
+    assert len(ls) == 30 and all(len(v) == 2 and 0 <= v[0] <= 1 and 0 <= v[1] <= 1.01 and v[0] + v[1] <= 1.01 for v in ls), 'levelStats: 30 x [learned, known]'
+    if p.get('levelStats') != ls:
+        log.append(f"levelStats: learned bars sum {sum(v[0] for v in p.get('levelStats', [])):.3f} -> {sum(v[0] for v in ls):.3f}")
+        p['levelStats'] = ls
 if 'learnedCount' in facts and p.get('learnedCount') != facts['learnedCount']:
     log.append(f"learnedCount {p.get('learnedCount')} -> {facts['learnedCount']}"); p['learnedCount'] = facts['learnedCount']
 if 'measureLeft' in facts:
     log.append(f"measureLeft {p.get('measureLeft')} -> {facts['measureLeft']} (asOf {as_of})")
     p['measureLeft'] = facts['measureLeft']; p['measureLeftAsOf'] = as_of
-if 'note' in facts:
-    p.setdefault('notes', []).append(facts['note'])
+if 'note' in facts and facts['note'] not in p.get('notes', []):   # 같은 facts 를 다시 돌려도 글이 겹쳐 쌓이지 않게(글을 고쳤으면 그 날의 옛 글을 갈아 끼운다)
+    head = facts['note'][:24]
+    p['notes'] = [n for n in p.get('notes', []) if not (isinstance(n, str) and n[:24] == head)] + [facts['note']]
 
 # 스스로 맞대어 보기: 연속 학습 수만큼 끝에서부터 표시가 이어져 있는가
 d = datetime.date.fromisoformat(as_of); run = 0

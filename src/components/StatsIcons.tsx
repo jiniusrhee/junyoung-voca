@@ -16,7 +16,7 @@ export function StClock() {
 }
 
 /** statsArt.ts 의 그림(캡처에서 딴 색별 윤곽)을 그대로 그린다 */
-export function StArt({ name, className }: { name: 'pencil' | 'reader' | 'calendar' | 'trophy' | 'star' | 'clockDay' | 'clockAll'; className?: string }) {
+export function StArt({ name, className }: { name: 'pencil' | 'reader' | 'calendar' | 'accBadge' | 'accChev' | 'trophy' | 'star' | 'clockDay' | 'clockAll' | 'noteDoc'; className?: string }) {
   const art = STATS_ART[name];
   return (
     <svg className={className} width={art.w} height={art.h} viewBox={art.vb} aria-hidden="true">

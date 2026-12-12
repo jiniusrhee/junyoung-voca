@@ -9,7 +9,7 @@ import { getSettings, useSettings } from '../lib/settings';
 import { useCachedQuery, useKeptQuery } from '../lib/liveCache';
 import { useStatusBarColor } from '../lib/statusBar';
 import { getImported } from '../lib/imported';
-import { accParts, dayAmount, dayTime, dayTotal, goalMet, heatLevels, reviewAccuracy } from '../lib/stats';
+import { accParts, dayAmount, dayTime, dayTotal, goalMet, heatLevels, pctOf, pctOfRate, reviewAccuracy, weekdayHabit } from '../lib/stats';
 import { WEEKDAYS_KO, dayOfWeek, formatClock, shiftDate, studyDateOf } from '../lib/time';
 import type { DailyRow, ImportedProgress, StudyMode, ReviewRow } from '../types';
 import VocabTab from './StatsVocab';
@@ -59,7 +59,7 @@ export default function Stats() {
           ))}
         </nav>
       </div>
-      {tab === 'period' && <PeriodTab byDate={byDate} daily={daily} today={today} acc={acc ?? null} />}
+      {tab === 'period' && <PeriodTab byDate={byDate} today={today} acc={acc ?? null} />}
       {tab === 'study' && (
         <StudyModes daily={daily} today={today} imp={imp ?? null} goals={{ vocab: settings.dailyGoal, grammar: settings.grammarGoal, expr: settings.exprGoal, talk: settings.talkGoal, listening: settings.listeningGoal }} />
       )}
@@ -70,7 +70,7 @@ export default function Stats() {
 
 /* ---------------- 기간별 ---------------- */
 
-function PeriodTab({ byDate, daily, today, acc }: { byDate: Map<string, DailyRow>; daily: DailyRow[]; today: string; acc: number | null }) {
+function PeriodTab({ byDate, today, acc }: { byDate: Map<string, DailyRow>; today: string; acc: number | null }) {
   const t = byDate.get(today);
   const modeAcc = useLiveQuery(async () => ({
     grammar: await reviewAccuracy(7, new Date(), 'grammar'),
@@ -82,9 +82,7 @@ function PeriodTab({ byDate, daily, today, acc }: { byDate: Map<string, DailyRow
   const reviews = t?.reviews ?? 0;
   const fresh = t?.newWords ?? 0;
   const dow = dayOfWeek(today);
-  const sameDow = daily.filter((d) => dayOfWeek(d.date) === dow && dayTotal(d) > 0);
-  const avgMin = sameDow.length ? Math.round(sameDow.reduce((s, d) => s + dayTime(d), 0) / sameDow.length / 60000) : 0;
-  const avgQ = sameDow.length ? Math.round(sameDow.reduce((s, d) => s + dayTotal(d), 0) / sameDow.length) : 0;
+  const habit = weekdayHabit(byDate, today);
   const others = (['grammar', 'expr', 'talk', 'listening'] as const).filter((m) => (t?.byMode?.[m]?.total ?? 0) > 0);
 
   return (
@@ -114,7 +112,10 @@ function PeriodTab({ byDate, daily, today, acc }: { byDate: Map<string, DailyRow
         {(['vocab', ...others] as const).map((m) => {
           const md = m === 'vocab' ? { newItems: fresh, reviews, total: t?.total ?? 0 } : t!.byMode![m]!;
           const sm = Math.max(1, md.newItems + md.reviews);
-          const accText = m === 'vocab' ? acc : m === 'listening' ? null : modeAcc?.[m];
+          // 복습 정답률은 오늘의 하루 기록(복습 정답 / 복습)으로 — 옮겨온 날도 같은 값이 나온다. 그 수를 세기 전의 줄이면 복습 기록으로
+          const row = m === 'vocab' ? t : t?.byMode?.[m];
+          const logAcc = m === 'vocab' ? acc : m === 'listening' ? null : modeAcc?.[m];
+          const accPct = m === 'listening' ? null : row && (row.reviews ?? 0) > 0 && row.rvCorrect != null ? pctOf(Math.min(row.rvCorrect, row.reviews), row.reviews) : logAcc == null ? null : pctOfRate(logAcc);
           return (
             <div key={m} className={`mode-sum m-${m}`}>
               <span className="ms-icon">
@@ -130,16 +131,11 @@ function PeriodTab({ byDate, daily, today, acc }: { byDate: Map<string, DailyRow
                       </>
                     ) : (
                       <>
-                        <svg className="st-badge" width="9.33" height="9.33" viewBox="0 0 10 10" aria-hidden="true">
-                          <circle cx="5" cy="5" r="5" fill="currentColor" />
-                          <path d="M2.9 5.2l1.5 1.5 2.9-3.3" fill="none" stroke="#242629" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
-                        </svg>
-                        복습 정답률 {accText == null ? '-' : `${Math.round(accText * 100)}%`}
+                        <StArt name="accBadge" className="st-badge" />
+                        복습 정답률 {accPct == null ? '-' : `${accPct}%`}
                       </>
                     )}
-                    <svg className="st-chev" width="5.33" height="9.33" viewBox="0 0 5.33 9.33" aria-hidden="true">
-                      <path d="M.8.8l3.7 3.87L.8 8.53" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
+                    <StArt name="accChev" className="st-chev" />
                   </span>
                 </div>
                 <div className="ms-bar">
@@ -162,9 +158,9 @@ function PeriodTab({ byDate, daily, today, acc }: { byDate: Map<string, DailyRow
         <div>
           <b>보통 {WEEKDAYS_KO[dow]}요일에는?</b>
           <p>
-            {sameDow.length ? (
+            {habit ? (
               <>
-                평균 <em>{avgMin}분</em> 동안 <em>{avgQ}문제</em>를 학습해요.
+                평균 <em>{habit.min}분</em> 동안 <em>{habit.q}문제</em>를 학습해요.
               </>
             ) : (
               '아직 이 요일의 학습 기록이 없어요.'
@@ -217,13 +213,13 @@ function Heatmap({ byDate, today }: { byDate: Map<string, DailyRow>; today: stri
         <b>연간 학습</b>
         <span className="heat-pager">
           <button className={idx < pages.length - 1 ? '' : 'off'} onClick={() => idx < pages.length - 1 && setPage(pages[idx + 1])} aria-label="이전 해">
-            <svg className="st-tri" width="5.33" height="8.67" viewBox="0 0 6 9.33" aria-hidden="true">
+            <svg className="st-tri" width="5.334" height="9" viewBox="0 0 6 9.33" preserveAspectRatio="none" aria-hidden="true">
               <path d="M6 0v9.33L0 4.67z" fill="currentColor" />
             </svg>
           </button>
           <b lang={page === 'recent' ? undefined : 'en'}>{page === 'recent' ? '최근' : page}</b>
           <button className={idx > 0 ? '' : 'off'} onClick={() => idx > 0 && setPage(pages[idx - 1])} aria-label="다음 해">
-            <svg className="st-tri" width="5.33" height="8.67" viewBox="0 0 6 9.33" aria-hidden="true">
+            <svg className="st-tri" width="5.334" height="9" viewBox="0 0 6 9.33" preserveAspectRatio="none" aria-hidden="true">
               <path d="M0 0v9.33l6-4.66z" fill="currentColor" />
             </svg>
           </button>
@@ -730,7 +726,7 @@ function StudyTab({ mode, byDate, daily, today, goal, extra }: { mode: SMode; by
                   <span>
                     복습 정답률<i className="sm-q">?</i>
                   </span>
-                  <b lang="en">{curAcc && curAcc[1] ? `${Math.round((curAcc[0] / curAcc[1]) * 100)}%` : DASH}</b>
+                  <b lang="en">{curAcc && curAcc[1] ? `${pctOf(curAcc[0], curAcc[1])}%` : DASH}</b>
                 </li>
               </>
             )}

@@ -1,0 +1,24 @@
+/* 만든 파일 — scripts/devtools/gen_gold_art.py (실제 앱 1.2.441 캡처 u7_stv_0 에서 잰 값). 직접 고치지 않는다. */
+/* 금빛 '나의 어휘력' 카드의 바탕: 위는 금빛 그대로, 가운데에서 어두운 갈색으로 내려간다 */
+.screen.stats .vt-gold-in {
+  background: linear-gradient(180deg, #887343 2.17px, #887343 131.5px, #877243 143.17px, #7b683f 172.5px, #6d5d3b 195.17px, #504631 239.83px, #413a2d 268.17px, #3d372c 281.17px, #3d362c 298.17px, #3b352b 306.5px, #3b352b 363.17px, #38342b 367.83px);
+}
+/* 트로피 뒤의 빛무리(어두운 갈래의 색) — 반지름 133 에서 바탕색이 된다 */
+.screen.stats .vt-rays {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 312px;
+  height: 134px;
+  pointer-events: none;
+  background: radial-gradient(circle at 156px 80.333px, #eccd81 0px, #c5ab6a 39px, #b59b5f 53px, #b0985d 57px, #a58d56 67px, #9e8651 75px, #947e4b 87px, #917b49 93px, #8e7847 99px, #8a7545 113px, #887343 135px, #887343 153px);
+}
+/* 빛살: 45도마다 밝은 갈래 26도(여덟 갈래). 밝은 갈래의 색을 원뿔 가림으로 얹는다 */
+.screen.stats .vt-rays::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 156px 80.333px, #ecc97d 0px, #cbb06e 39px, #c4a969 47px, #b59c60 61px, #a99059 75px, #a58e57 79px, #a18a53 85px, #9b8450 93px, #927c4a 109px, #8f7948 117px, #8a7545 135px, #887343 153px);
+  -webkit-mask-image: repeating-conic-gradient(from 23.3deg at 156px 80.333px, transparent 0deg 17.25deg, #000 18.95deg 43.3deg, transparent 45deg);
+  mask-image: repeating-conic-gradient(from 23.3deg at 156px 80.333px, transparent 0deg 17.25deg, #000 18.95deg 43.3deg, transparent 45deg);
+}

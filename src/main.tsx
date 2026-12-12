@@ -7,6 +7,7 @@ import './styles/home.css';
 import './styles/all.css';
 import './styles/stats.css';
 import './styles/vocabtab.css';
+import './styles/vocabgold.css';
 import './styles/settings.css';
 import './styles/update.css';
 import './styles/lists.css';

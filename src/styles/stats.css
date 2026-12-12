@@ -12,21 +12,52 @@
   color: #d6d7d6;
 }
 
-/* ---------- 제목줄 + 탭: 전체 폭 띠 (높이 87) ---------- */
+/* ---------- 제목줄 + 탭: 전체 폭 띠 (높이 87) ----------
+   2026-12-12: 실제 앱은 세 탭 모두 스크롤해도 이 띠가 화면 위에 붙어 있고 내용이 그 밑으로 들어간다. */
 .screen.stats .stats-top {
+  position: sticky;
+  top: 0;
+  z-index: 30;
   margin: 0 -20px;
   padding: 0 20px;
   background: var(--card);
 }
+/* 띠의 맨 아래 1px 은 조금 밝은 선(#232527, 고른 탭의 밑줄이 그 위를 덮는다), 띠 바로 밑 기기 1px 은 늘 바탕색,
+   그 아래 12px 은 밑으로 지나가는 카드가 어둡다(첫 1px 은 두 단계 #222427, 나머지는 한 단계 #232528).
+   바탕(#121212)은 어두워지지 않으므로 검정이 아니라 바탕색을 옅게 덮는다(내림 · 반올림 어느 쪽으로 섞여도 같은 값) */
 :root[data-theme='dark'] .screen.stats .stats-top {
   background: #202122;
+  box-shadow: inset 0 -1px 0 #232527;
+}
+/* 그라디언트로 한 번에 그리면 Chrome 이 색을 흩뿌려(디더링) 줄마다 값이 달라지므로 단색 띠 둘로 나눈다.
+   바탕 줄(기기 1px)은 그림자가 아니라 테두리로 그린다 — 그림자는 기기 px 에 맞춰지지 않아 옆 줄에 번진다 */
+:root[data-theme='dark'] .screen.stats .stats-top::before,
+:root[data-theme='dark'] .screen.stats .stats-top::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  pointer-events: none;
+}
+:root[data-theme='dark'] .screen.stats .stats-top::before {
+  /* 상자의 끝이 기기 px 을 조금이라도 넘으면 그 줄이 한 단계 어두워진다 → 1.3333(4px 에서 아주 조금 모자라게) */
+  top: 100%;
+  box-sizing: border-box; /* 전역 * 규칙은 ::before 에 닿지 않는다 */
+  height: 1.3333px;
+  border-top: 0.3333px solid #121212;
+  background: rgba(18, 18, 18, 0.0863) padding-box;
+}
+:root[data-theme='dark'] .screen.stats .stats-top::after {
+  top: calc(100% + 1.3333px);
+  height: 11px;
+  background: rgba(18, 18, 18, 0.04);
 }
 .screen.stats .home-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 46.67px;
-  margin: 0 0 0.67px;
+  height: 46.667px;
+  margin: 0 0 0.667px;
   padding: 0;
 }
 .screen.stats .head-menu {
@@ -73,14 +104,14 @@
 
 .screen.stats .stats-tabs {
   display: flex;
-  gap: 20.5px;
+  gap: 20.1px;
   margin: 0;
   padding: 0;
   border-bottom: none;
 }
 .screen.stats .stats-tabs button {
   margin: 0;
-  padding: 7.6px 0 9.75px;
+  padding: 7.583px 0 9.75px; /* 띠 전체가 86.667(기기 260px)이 되도록 */
   font-size: 16.18px;
   line-height: 20px;
   font-weight: 400;
@@ -97,13 +128,13 @@
 }
 :root[data-theme='dark'] .screen.stats .stats-tabs button.active {
   color: #d6d7d6;
-  border-bottom-color: #d6d7d6;
+  border-bottom-color: #d6d6d6;
 }
 
 /* ---------- 섹션 제목 ---------- */
 .screen.stats .stats-h2 {
-  margin: 36.6px 0 22.23px 7px;
-  font-size: 17.8px;
+  margin: 35.933px 0 22.897px 8px;
+  font-size: 17.655px; /* 실제 48/1080 */
   line-height: 24px;
   font-weight: 700;
   color: var(--text);
@@ -193,7 +224,7 @@
   display: flex;
   align-items: flex-start;
   gap: 16px;
-  padding: 23.2px 0 20.83px;
+  padding: 22.867px 0 20.83px;
   border-bottom: 1px solid var(--line);
 }
 .screen.stats .mode-list .mode-sum:last-child {
@@ -215,6 +246,7 @@
 .screen.stats .ms-body {
   flex: 1;
   min-width: 0;
+  padding: 0 0.267px 0 0.333px; /* 막대는 화면 x 92 ~ 317.33(기기 276 ~ 952) */
 }
 .screen.stats .ms-head {
   display: flex;
@@ -223,16 +255,16 @@
   height: 18px;
 }
 .screen.stats .ms-head b {
-  font-size: 13.4px;
+  font-size: 13.241px; /* 실제 36/1080 */
   line-height: 18px;
   font-weight: 700;
 }
 .screen.stats .ms-acc {
   display: inline-flex;
   align-items: center;
-  gap: 2px;
-  margin-right: 3.33px;
-  font-size: 10.27px;
+  gap: 2.667px;
+  margin-right: 5.4px;
+  font-size: 10.299px; /* 실제 28/1080 */
   line-height: 18px;
   font-weight: 700;
   color: var(--sub);
@@ -240,22 +272,23 @@
 .screen.stats .ms-acc .st-badge {
   display: block;
 }
+/* 배지(물결 테 8.67 x 8.33) · 꺾쇠(5 x 9, 오른쪽 끝이 화면 312)는 캡처에서 딴 그림(statsArt.ts) */
 .screen.stats .ms-acc .st-chev {
   display: block;
-  margin-left: 9.67px;
+  margin-left: 6.333px;
   color: var(--muted);
 }
 :root[data-theme='dark'] .screen.stats .ms-acc {
-  color: #8592a4;
+  color: #8591a5;
 }
 :root[data-theme='dark'] .screen.stats .ms-acc .st-chev {
   color: #4d545a;
 }
 .screen.stats .ms-bar {
   display: flex;
-  height: 7px;
-  margin: 5.8px 0 0;
-  border-radius: 3.17px;
+  height: 7.5px; /* 기기 22px */
+  margin: 5.467px 0 0;
+  border-radius: 3.667px;
   overflow: hidden;
   background: var(--surface-2);
 }
@@ -271,16 +304,16 @@
 .screen.stats .ms-legend {
   display: flex;
   align-items: center;
-  margin-top: 3.83px;
-  font-size: 11.1px;
+  margin-top: 3.997px;
+  font-size: 11.034px; /* 실제 30/1080 */
   line-height: 18px;
   color: var(--text);
 }
 /* 문제 수: 실제 13.67(41/1080) 굵게 */
 .screen.stats .ms-legend b {
   position: relative;
-  top: -0.5px;
-  margin: 0 8px 0 4.667px;
+  top: 0.167px;
+  margin: 0 8px 0 4px;
   font-family: var(--font-en);
   font-size: 13.667px;
   line-height: 18px;
@@ -290,7 +323,7 @@
   color: #d3a74c;
 }
 .screen.stats .ms-legend .b {
-  margin-left: 3.333px;
+  margin-left: 4.333px;
   margin-right: 0;
   color: #60a1d6;
 }
@@ -323,12 +356,13 @@
   min-width: 0;
 }
 .screen.stats .habit b {
-  font-size: 13.35px;
+  margin-top: -1.167px;
+  font-size: 13.241px; /* 실제 36/1080 */
   line-height: 18px;
   font-weight: 700;
 }
 .screen.stats .habit p {
-  margin-top: 3.13px;
+  margin-top: 4.297px;
   font-size: 12.6px;
   line-height: 18px;
   color: var(--sub);
@@ -341,16 +375,20 @@
   color: #acaaac;
 }
 
-/* 검은 띠 */
+/* 검은 띠: 기기 28px(9.33), 위 카드에서 27.67 아래 */
 .screen.stats .stats-sep {
-  height: 9px;
-  margin: 27px -20px 0; /* 위 카드의 margin-bottom 13.33 과 겹쳐(collapse) 27 이 된다 */
+  height: 9.334px;
+  margin: 26.667px -20px 0; /* 위 카드의 margin-bottom 13.33 과 겹친다(collapse) */
   background: #000;
+}
+.screen.stats .stats-sep + .stats-h2 {
+  margin-bottom: 22.563px;
 }
 
 /* ---------- 연간 학습 ---------- */
 .screen.stats .heat {
-  padding: 19.56px 23px 19.33px;
+  margin-bottom: 13.667px;
+  padding: 19.56px 23px 19.663px;
 }
 .screen.stats .heat-head {
   display: flex;
@@ -359,19 +397,21 @@
   height: 20px;
 }
 .screen.stats .heat-head b {
-  font-size: 15.2px;
+  font-size: 14.713px; /* 실제 40/1080 — 어휘력 탭의 카드 제목과 같다 */
   line-height: 20px;
   font-weight: 700;
 }
 .screen.stats .heat-pager {
   display: inline-flex;
   align-items: center;
-  margin-right: 0.33px;
+  position: relative;
+  top: -0.333px;
+  margin-right: 0;
   color: var(--muted);
 }
 /* 플립 실측 2026-11-28: 세모 5.33 x 8.67 (왼쪽 256.33, 오른쪽 311.67), 넘길 수 있는 쪽 #50575d · 없는 쪽 #313539, 글자 34/1080 */
 .screen.stats .heat-pager b {
-  margin: 0 15.2px 0 15.6px;
+  margin: 0 15.033px 0 14.767px;
   font-size: 12.506px;
   line-height: 20px;
   font-weight: 700;
@@ -424,12 +464,14 @@
   grid-template-columns: 15.06px 260px;
   grid-template-rows: 12px 66.67px;
   row-gap: 4.49px;
-  margin: 9.1px 0 0 -2.4px;
+  margin: 8.767px 0 0 -2.4px;
 }
 .screen.stats .heat-block + .heat-block {
   margin-top: 4.85px;
 }
 .screen.stats .heat-days {
+  position: relative;
+  top: 0.333px;
   grid-column: 1;
   grid-row: 2;
   display: grid;
@@ -440,6 +482,8 @@
   color: var(--muted);
 }
 .screen.stats .heat-months {
+  position: relative;
+  top: 0.333px;
   grid-column: 2;
   grid-row: 1;
   display: grid;
@@ -538,29 +582,33 @@
 }
 
 /* ---------- 학습 시간 · 학습량 ---------- */
+/* 2026-12-12 재실측: 이 두 카드는 안쪽 여백이 22.67(기간 고르는 통 · 글자 · 그래프가 화면 x 42.67 ~ 317.33) */
 .screen.stats .timechart,
 .screen.stats .amount {
-  padding: 20.5px 23px 19.57px;
+  padding: 20.5px 22.667px 19.57px;
 }
+/* 맨 아래 카드: 카드 밑에서 하단 탭까지 53.33(2026-12-12 재실측 — 화면 끝까지 밀었을 때) */
 .screen.stats .amount {
-  padding-bottom: 18.67px;
+  margin-bottom: 24.33px;
+  padding-bottom: 18.17px;
 }
 .screen.stats .seg-full {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  height: 28.67px;
+  /* 2026-12-12 재실측(1.2.441): 통 274.67 x 29 · 모서리 6.67, 알약 높이 21.67 · 모서리 3.33, 글자는 굵게 34/1080 */
+  height: 29px;
   margin: 0;
-  padding: 3.33px;
-  border-radius: 5.33px;
+  padding: 3.667px;
+  border-radius: 6.667px;
   background: var(--surface-2);
 }
 .screen.stats .seg-full button {
-  height: 22px;
-  padding: 0;
-  border-radius: 4.67px;
-  font-size: 12.3px;
-  line-height: 22px;
-  font-weight: 400;
+  height: 21.667px;
+  padding: 0 0 1.333px; /* 글자는 알약 가운데보다 0.67 위 */
+  border-radius: 3.333px;
+  font-size: 12.506px;
+  line-height: 20px;
+  font-weight: 700;
   color: var(--muted);
 }
 .screen.stats .seg-full button.active {
@@ -571,28 +619,28 @@
   background: #16181a;
 }
 :root[data-theme='dark'] .screen.stats .seg-full button {
-  color: #4a494e;
+  color: #47494a;
 }
 :root[data-theme='dark'] .screen.stats .seg-full button.active {
   background: #242629;
-  color: #a1a2a4;
+  color: #a0a2a3;
 }
 /* 글자 크기 (플립 실측 2026-11-28, 폭으로 확인): 제목 40/1080, 설명 32/1080 */
 .screen.stats .tc-title {
   display: block;
-  margin-top: 12.9px;
+  margin-top: 13.233px;
   font-size: 14.713px;
   line-height: 20px;
   font-weight: 700;
 }
 .screen.stats .timechart .tc-title {
-  margin-top: 13.23px;
+  margin-top: 12.563px;
 }
 .screen.stats .timechart .tc-range {
   margin-top: 6.77px;
 }
 .screen.stats .tc-desc {
-  margin: 5.27px 0 0;
+  margin: 4.77px 0 0;
   font-size: 11.77px;
   line-height: 18px;
   color: var(--text);
@@ -604,11 +652,14 @@
 :root[data-theme='dark'] .screen.stats .tc-desc {
   color: #d6d6d6;
 }
+.screen.stats .amount .tc-desc {
+  margin-top: 4.27px;
+}
 .screen.stats .tc-svg {
   display: block;
   width: 100%;
   height: 99px;
-  margin-top: 11.17px;
+  margin-top: 12.003px;
   border: none;
   border-radius: 0;
 }
@@ -646,8 +697,8 @@
 .screen.stats .am-legend {
   display: flex;
   flex-wrap: wrap;
-  gap: 0 13.67px;
-  margin: 7.5px 0 0;
+  gap: 0 13.45px;
+  margin: 8.333px 0 0;
   padding: 0;
   list-style: none;
   font-size: 11.9px;
@@ -657,15 +708,15 @@
 .screen.stats .am-legend li {
   display: inline-flex;
   align-items: center;
-  gap: 5.67px;
+  gap: 5.333px;
   white-space: nowrap;
 }
-/* 점: 지름 5.33 (플립 실측 2026-11-28) */
+/* 점: 지름 6 (2026-12-12 재실측, 1.2.441 — 예전에는 5.33) */
 .screen.stats .am-legend i {
   position: relative;
-  top: -0.33px;
-  width: 5.333px;
-  height: 5.333px;
+  top: 0.167px;
+  width: 6px;
+  height: 6px;
   border-radius: 50%;
 }
 :root[data-theme='dark'] .screen.stats .am-legend {
@@ -675,8 +726,8 @@
   display: flex;
   align-items: flex-end;
   gap: 10.67px;
-  height: 104px;
-  margin-top: 9px;
+  height: 103px; /* 가장 긴 막대 103 (2026-12-12 재실측: 기기 1854.5 ~ 2163.5) */
+  margin-top: 9.5px;
 }
 .screen.stats .am-bars.many {
   gap: 0;
@@ -723,7 +774,7 @@
 .screen.stats .am-x {
   display: flex;
   gap: 10.67px;
-  margin-top: 3.67px;
+  margin-top: 4.67px;
   font-size: 10.7px;
   line-height: 14px;
   color: var(--muted);
@@ -734,6 +785,8 @@
   text-align: center;
 }
 .screen.stats .am-x .today {
+  position: relative;
+  top: -0.667px;
   color: var(--text);
 }
 .screen.stats .am-range {
@@ -756,17 +809,33 @@
 
 /* ================= 학습별 탭 (플립 실측 2026-11-11) =================
    머리띠(#202122)가 칩 줄까지 이어진다(화면 y 117.67~160.67). 제목 17.33px, 카드 319.33 폭(90.67 높이) 둘 + 그림 카드(298.67). */
+/* 2026-12-12 재실측: 이 띠는 머리띠에 바로 붙어(사이에 바탕 줄 · 그림자 없음) 같이 화면 위에 머문다.
+   높이 43.33(기기 352 ~ 481), 맨 아래 1px 은 머리띠와 같은 밝은 선(#232527), 칩은 띠 위에서 8.33 */
 .screen.stats .sm-band {
+  position: sticky;
+  top: 86.667px;
+  z-index: 30;
   display: flex;
-  gap: 4px;
-  height: 43px;
+  gap: 5.333px;
+  height: 43.333px;
   margin: 0 -20px;
-  padding: 8px 20px 0;
+  padding: 8.333px 20px 0;
   background: #202122;
+  box-shadow: inset 0 -1px 0 #232527;
+}
+.screen.stats .sm-band::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 0.3333px;
+  background: #121212;
+  pointer-events: none;
 }
 .screen.stats .sm-band button {
   height: 26.667px;
-  padding: 0 11.333px;
+  padding: 0 10.667px; /* 고른 칩 '어휘' 의 상자는 기기 60.3 ~ 188.7 */
   border-radius: 6px;
   font-size: 13.333px;
   line-height: 26.667px;
@@ -780,8 +849,8 @@
   color: #e6e6e6;
 }
 .screen.stats .sm-title {
-  margin: 36.667px 0 22.667px 8px;
-  font-size: 17.333px;
+  margin: 36.333px 0 22.667px 8px;
+  font-size: 17.655px; /* 실제 48/1080 */
   line-height: 24px;
   font-weight: 700;
   color: #d6d6d6;

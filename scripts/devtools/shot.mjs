@@ -50,7 +50,10 @@ await send('Page.addScriptToEvaluateOnNewDocument', { source: `
 // --date: Date 를 날 수만큼 민다(시각은 그대로). 이 스크립트는 이번 연결 동안만 살아 있으므로, 밀린 화면이 남지 않게 옵션이 없을 때도 새로 고친다
 if (fakeDate) {
   await send('Page.addScriptToEvaluateOnNewDocument', { source: `(() => { const D = Date; const t = new D(); const off = new D(${JSON.stringify(fakeDate)} + 'T00:00:00').getTime() - new D(t.getFullYear(), t.getMonth(), t.getDate()).getTime();
-    class F extends D { constructor(...a) { if (a.length) super(...a); else super(D.now() + off); } static now() { return D.now() + off; } }
+    // 하위 클래스로 만들면 안 된다: IndexedDB 에서 읽은 날짜는 원래 Date 라서 Dexie 가 '기본 타입이 아닌 것'으로 보고
+    // 빈 껍데기로 복사한다(→ "Date.prototype.toString called on incompatible receiver"). 원래 Date 를 그대로 돌려주고 constructor 만 바꾼다.
+    function F(...a) { if (!new.target) return new D(D.now() + off).toString(); return a.length ? new D(...a) : new D(D.now() + off); }
+    F.prototype = D.prototype; F.now = () => D.now() + off; F.parse = D.parse; F.UTC = D.UTC; D.prototype.constructor = F;
     window.Date = F; window.__fakeDate = ${JSON.stringify(fakeDate)}; })()` });
 }
 const hadFake = await ev('window.__fakeDate || ""');

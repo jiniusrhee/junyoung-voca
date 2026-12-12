@@ -14,7 +14,7 @@ W,H=im.size
 js="""(async()=>{
 const fs={Pret:'PretendardStd-Regular.woff2',PretSB:'PretendardStd-SemiBold.woff2',Lato:'Lato-Regular.woff2',NBG:'NanumBarunGothic-Regular.woff2',NBGB:'NanumBarunGothic-Bold.woff2'};
 for(const [k,f] of Object.entries(fs)){const ff=new FontFace('T'+k,'url(/junyoung-voca/fonts/'+f+')');await ff.load();document.fonts.add(ff);}
-if('ROBOTO_B64'.length>10){const s=atob('ROBOTO_B64');const b=new Uint8Array(s.length);for(let i=0;i<s.length;i++)b[i]=s.charCodeAt(i);for(const [nm,wg] of [['Rob','400'],['RobM','500']]){const ff=new FontFace('T'+nm,b.buffer.slice(0),{weight:wg});await ff.load();document.fonts.add(ff);fs[nm]=wg;}}
+if('ROBOTO_B64'.length>10){const s=atob('ROBOTO_B64');const b=new Uint8Array(s.length);for(let i=0;i<s.length;i++)b[i]=s.charCodeAt(i);for(const [nm,wg] of [['Rob','400'],['RobM','500'],['RobSB','600'],['RobB','700']]){const ff=new FontFace('T'+nm,b.buffer.slice(0),{weight:wg});await ff.load();document.fonts.add(ff);fs[nm]=wg;}}
 const img=new Image();img.src='data:image/png;base64,%s';await img.decode();
 const W=%d,H=%d;const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d',{willReadFrequently:true});
 g.drawImage(img,0,0);const R=g.getImageData(0,0,W,H).data;const real=new Float32Array(W*H);let bg=R[0],mx=0;for(let i=0;i<W*H;i++){real[i]=R[i*4];if(Math.abs(R[i*4]-bg)>Math.abs(mx-bg))mx=R[i*4];}

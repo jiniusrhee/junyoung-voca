@@ -12,7 +12,7 @@
 .screen.stats .vt {
   margin: 0 -20px;
   /* 2026-12 새단장: 위의 안내 띠가 없어져 금빛 카드가 탭 줄에서 27.33 아래에서 시작한다 */
-  padding: 27.333px 0 80.333px;
+  padding: 27.333px 0 78.667px;
 }
 
 /* ---------- 안내 띠 ---------- */
@@ -63,10 +63,11 @@
 }
 
 /* ---------- 금빛 '나의 어휘력' ---------- */
+/* 2026-12-12 재실측(u7_stv_0): 카드 377 · 금빛 면 369, 검은 판은 옆 12 · 위 104 · 아래 11.83.
+   바탕 그러데이션 · 빛무리 · 빛살은 vocabgold.css(만든 파일), 트로피 · 월계수는 components/goldArt.ts */
 .screen.stats .vt-gold {
   width: 320px;
-  /* 2026-12-07 재실측: 카드 377.33, 안의 검은 판은 위 104.33 · 아래 12 */
-  height: 377.333px;
+  height: 377px;
   margin: 0 0 0 20px;
   padding: 4px;
   box-sizing: border-box;
@@ -76,53 +77,43 @@
 .screen.stats .vt-gold-in {
   position: relative;
   width: 312px;
-  height: 369.333px;
+  height: 369px;
   border-radius: 11.5px;
   overflow: hidden;
-  background: linear-gradient(180deg, #8c7646 0%, #887343 22%, #7a683e 34%, #5b4f35 52%, #473f2f 78%, #3b352b 100%);
-}
-/* 위쪽으로 퍼지는 빛살 */
-.screen.stats .vt-rays {
-  position: absolute;
-  left: 50%;
-  top: 77px;
-  width: 420px;
-  height: 420px;
-  margin: -210px 0 0 -210px;
-  border-radius: 50%;
-  background:
-    radial-gradient(closest-side, rgba(255, 240, 190, 0.6) 0%, rgba(255, 236, 180, 0.3) 16%, rgba(255, 236, 180, 0.1) 34%, rgba(255, 236, 180, 0) 52%),
-    repeating-conic-gradient(from -9deg, rgba(255, 232, 170, 0.07) 0deg, rgba(255, 232, 170, 0.07) 15deg, rgba(255, 232, 170, 0) 19deg, rgba(255, 232, 170, 0) 36deg);
-  -webkit-mask-image: radial-gradient(closest-side, #000 0%, rgba(0, 0, 0, 0.75) 30%, rgba(0, 0, 0, 0.2) 62%, transparent 86%);
-  mask-image: radial-gradient(closest-side, #000 0%, rgba(0, 0, 0, 0.75) 30%, rgba(0, 0, 0, 0.2) 62%, transparent 86%);
-  pointer-events: none;
 }
 .screen.stats .vt-gold-head {
   position: absolute;
-  left: 19.667px;
-  right: 19.667px;
+  left: 18.667px;
+  right: 19px;
   top: 14.667px;
   display: flex;
   justify-content: space-between;
   align-items: baseline;
 }
 .screen.stats .vt-gold-head b {
+  position: relative;
+  top: 0.333px;
   font-size: 14.713px;
   font-weight: 700;
   line-height: 20px;
   color: #f9deab;
 }
+/* 측정한 날: 옅은 금빛 알약(96.67 x 14.5) 안에 */
 .screen.stats .vt-gold-head span {
-  font-size: 10.667px;
-  line-height: 20px;
+  position: relative;
+  top: -1.167px;
+  box-sizing: border-box;
+  height: 14.5px;
+  padding: 0 5.167px 0 5.667px;
+  border-radius: 7.25px;
+  background: rgba(148, 119, 43, 0.18);
+  font-size: 10.299px;
+  line-height: 14.5px;
   color: #e8cd98;
+  white-space: nowrap;
 }
 .screen.stats .vt-trophy {
   position: absolute;
-  left: 50%;
-  top: 47.333px;
-  width: 90px;
-  margin-left: -45px;
   z-index: 2;
 }
 .screen.stats .vt-trophy svg {
@@ -130,10 +121,10 @@
 }
 .screen.stats .vt-gold-panel {
   position: absolute;
-  left: 13.333px;
-  right: 13.333px;
-  top: 104.333px;
-  bottom: 12px;
+  left: 12px;
+  right: 12px;
+  top: 104px;
+  bottom: 11.833px;
   border-radius: 13px;
   background: #252627;
   text-align: center;
@@ -152,27 +143,43 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 7.333px;
   height: 20px;
   margin: 0 0 18px;
-  font-size: 22.667px;
-  font-weight: 600;
+  /* 68 기기 px: 숫자 · 기호는 Pretendard SemiBold, 한글 · 영문자는 나눔바른고딕 Bold (선언 x 0.90625 = 68/3) */
+  font-family: var(--font-ui);
+  font-size: 25.011px;
+  font-weight: 700;
   line-height: 20px;
   color: #d6d6d6;
 }
+/* 실제 앱은 글자 폭을 기기 px 로 내림해 놓는다 → 글자마다 1/3 기기 px 쯤 좁다 */
+.screen.stats .vt-gold-panel .vt-val > span {
+  position: relative;
+  top: -0.333px;
+  white-space: pre;
+  letter-spacing: -0.11px;
+  /* 자간을 주면 Chrome 이 문맥 대체(calt)를 끈다 → 'B2+' 의 + 가 4 기기 px 내려앉는다(Pretendard 는 숫자 옆의 + 를 올려 그린다). 다시 켠다 */
+  font-feature-settings: 'calt' 1;
+}
 .screen.stats .vt-gold-panel .vt-val em {
   font-style: normal;
-  font-family: var(--font-ui);
-  font-size: 21.887px;
-  font-weight: 700;
 }
 .screen.stats .vt-gold-panel .vt-val .vt-pc {
-  margin-left: 3px;
+  margin-left: 2.45px;
   font-style: normal;
+}
+/* 월계수와 글자 사이: 왼쪽 6 · 오른쪽 6.67 */
+.screen.stats .vt-gold-panel .vt-val .vt-laurel:first-child {
+  margin-right: 6px;
+}
+.screen.stats .vt-gold-panel .vt-val .vt-laurel:last-child {
+  margin-left: 6.667px;
 }
 .screen.stats .vt-laurel {
   flex: none;
   display: block;
+  position: relative;
+  top: 0.333px;
 }
 
 /* ---------- 카드 공통 ---------- */
@@ -206,11 +213,11 @@
   display: flex;
   align-items: center;
   gap: 0;
-  margin-right: -6px;
+  margin-right: -7px;
 }
 .screen.stats .vt-pager b {
-  min-width: 34px;
-  font-size: 11.77px;
+  min-width: 36px;
+  font-size: 12.506px;
   font-weight: 700;
   line-height: 20px;
   text-align: center;
@@ -223,31 +230,32 @@
   border: 0;
   background: none;
 }
+/* 세모는 5.33 x 9 · #50575d — 더 갈 데가 없는 쪽도 같은 색이다 (2026-12-07 캡처: ◀ x 256.33~261.67 · 전체 가운데 286.33 · ▶ 311.67~317) */
 .screen.stats .vt-pager button i {
   display: block;
+  position: relative;
+  left: 0.667px;
   width: 0;
   height: 0;
   margin: 0 auto;
   border-style: solid;
-  border-width: 3.667px 5.334px 3.667px 0;
-  border-color: transparent #6c7075 transparent transparent;
+  border-width: 4.5px 5.334px 4.5px 0;
+  border-color: transparent #50575d transparent transparent;
 }
 .screen.stats .vt-pager button i.r {
-  border-width: 3.667px 0 3.667px 5.334px;
-  border-color: transparent transparent transparent #6c7075;
-}
-.screen.stats .vt-pager button.off i {
-  opacity: 0.55;
+  left: 0;
+  border-width: 4.5px 0 4.5px 5.334px;
+  border-color: transparent transparent transparent #50575d;
 }
 .screen.stats .vt-pill {
   height: 28.333px;
   margin-top: 14.333px;
   border-radius: 6px;
   background: #1a1c1e;
-  font-size: 11.667px;
+  font-size: 11.333px;
   font-weight: 600;
   /* 날짜 글자는 칸의 한가운데(숫자 윗변이 칸 위에서 9.67) — 줄 높이를 조금 늘려 내린다 (2026-12-07 재실측) */
-  line-height: 29px;
+  line-height: 29.667px;
   text-align: center;
   color: #d6d6d6;
 }
@@ -259,22 +267,23 @@
   overflow: visible;
 }
 .screen.stats .vt-selbar {
-  fill: #33343c;
+  fill: #32303d;
 }
+/* 선은 고리와 같은 보라를 71% 로 깐 색(바탕 위에서 #5c4dba), 굵기 1.667. 고리는 바깥 지름 8.4 · 구멍 4.4 (2026-12-07 캡처) */
 .screen.stats .vt-line {
   fill: none;
-  stroke: #6f5fe6;
-  stroke-width: 1.333;
+  stroke: #5c4dba;
+  stroke-width: 1.667;
   stroke-linejoin: round;
 }
 .screen.stats .vt-dot {
-  fill: #242629;
-  stroke: #7d6df2;
-  stroke-width: 1.667;
+  fill: #252627;
+  stroke: #735cf4;
+  stroke-width: 2;
 }
 .screen.stats .vt-plabel {
   font-family: var(--font-en);
-  font-size: 9.667px;
+  font-size: 9px;
   fill: #d6d6d6;
 }
 .screen.stats .vt-axis {
@@ -284,7 +293,7 @@
 }
 .screen.stats .vt-rows {
   margin: 1.333px 0 0;
-  padding: 10.333px 0 0.667px;
+  padding: 9.667px 0 1.833px;
   border-top: 1.334px solid #2a2c2f;
   list-style: none;
 }
@@ -292,7 +301,8 @@
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  height: 30px;
+  height: 29.833px;
+  padding-right: 0.333px;
 }
 .screen.stats .vt-rows span {
   font-size: 14.713px;
@@ -300,24 +310,32 @@
   color: #a0a2a3;
 }
 .screen.stats .vt-rows b {
+  position: relative;
+  top: 0.5px;
   font-weight: 400;
   color: #a0a2a3;
   white-space: nowrap;
+  word-spacing: -0.833px;
 }
+/* 값: 숫자 · 기호는 Pretendard SemiBold 46px, 등급의 영문자는 나눔바른고딕 Bold (2026-12-07 캡처의 글자 조각으로 확인) */
 .screen.stats .vt-rows b i {
+  font-family: var(--font-ui);
   font-style: normal;
-  font-size: 15.667px;
-  font-weight: 600;
+  font-size: 16.92px;
+  font-weight: 700;
   color: #d6d6d6;
 }
+/* '약' · '개' · '상위' · '%' 는 34px(나눔바른고딕 Regular). 숫자와 밑줄을 맞추지 않고 가운데를 맞춰 놓여서 조금 위에 있다 */
 .screen.stats .vt-rows b small {
-  font-size: 11.77px;
+  position: relative;
+  top: -1.333px;
+  font-size: 12.506px;
 }
 .screen.stats .vt-note {
   position: relative;
   height: 67.333px;
   margin: 11px -22.667px 0;
-  padding: 17px 20px 0 49.333px;
+  padding: 16px 20px 0 49.333px;
   box-sizing: border-box;
   background: #1d1e20;
   font-size: 13.241px;
@@ -326,7 +344,7 @@
 }
 .screen.stats .vt-note svg {
   position: absolute;
-  left: 20.667px;
+  left: 22px;
   top: 16px;
 }
 
@@ -367,18 +385,18 @@
   background: #36383b;
 }
 /* 막대 30개: 폭 6.67~7, 간격 9.24, 높이 101.33. 아래에서부터 학습한 몫(#8d82f5) · 알 가능성이 높은 몫(#59548e) · 나머지(#36383b) */
+/* 막대 30개: 폭 7.17, 칸 전체 폭(274.67)에 고르게, 높이 101.58(304.75px — 실제 앱은 윗변이 0.25px 어긋나 있다) (2026-12-07 캡처) */
 .screen.stats .vt-bars {
   display: flex;
   justify-content: space-between;
-  width: 274.333px;
-  height: 101.333px;
-  margin-top: 9px;
-  margin-left: 0.333px;
+  width: 274.667px;
+  height: 101.583px;
+  margin-top: 8.083px;
 }
 .screen.stats .vt-bars span {
   position: relative;
   flex: none;
-  width: 6.667px;
+  width: 7.167px;
   height: 100%;
   border-radius: 1.667px;
   background: #36383b;
@@ -400,7 +418,7 @@
 .screen.stats .vt-xaxis {
   display: flex;
   justify-content: space-between;
-  margin-top: 7px;
+  margin-top: 5.667px;
   font-size: 10.3px;
   line-height: 14px;
   color: #53585d;
@@ -411,13 +429,18 @@
   margin-top: 13.333px;
   padding-bottom: 17.667px;
 }
+.screen.stats .vt-mastery .vt-pill {
+  margin-top: 14px;
+}
 .screen.stats .vt-area {
   display: block;
   margin: 14px 0 0 3px;
   overflow: visible;
 }
+/* 실제 앱의 띠는 밑그림에 색을 '더한다'(카드 위에서도 보라 면 위에서도 +12 · +11 · +20) */
 .screen.stats .vt-selbar2 {
-  fill: rgba(140, 140, 255, 0.09);
+  fill: #0c0b14;
+  mix-blend-mode: plus-lighter;
 }
 .screen.stats .vt-mastery .vt-xaxis {
   margin-top: 1px;
@@ -435,11 +458,13 @@
   color: #919292;
 }
 .screen.stats .vt-legend2 li span {
-  margin-left: 6.333px;
+  margin-left: 5.333px;
 }
 .screen.stats .vt-legend2 li b {
+  position: relative;
+  top: 0.333px;
   margin-left: auto;
-  font-size: 13.667px;
+  font-size: 13.333px;
   font-weight: 400;
   color: #d6d6d6;
 }
@@ -459,23 +484,32 @@
   display: flex;
   justify-content: space-between;
   align-items: baseline;
+  box-sizing: content-box;
+  height: 25.167px;
   margin-top: 9px;
-  padding-top: 11px;
+  padding-top: 9.333px;
   border-top: 1.334px solid #2a2c2f;
   font-size: 14.713px;
   color: #a0a2a3;
 }
 .screen.stats .vt-total b {
+  position: relative;
+  top: 0.667px;
   font-weight: 400;
+  word-spacing: -0.833px;
 }
+/* 측정 결과의 값 줄과 같은 꼴: 숫자 46px(Pretendard SemiBold) · '개' 34px 는 숫자의 가운데에 맞춰 조금 위 */
 .screen.stats .vt-total b i {
+  font-family: var(--font-ui);
   font-style: normal;
-  font-size: 15.667px;
-  font-weight: 600;
+  font-size: 16.92px;
+  font-weight: 700;
   color: #d6d6d6;
 }
 .screen.stats .vt-total b small {
-  font-size: 11.77px;
+  position: relative;
+  top: -1.333px;
+  font-size: 12.506px;
 }
 .screen.stats .vt-q {
   display: inline-block;

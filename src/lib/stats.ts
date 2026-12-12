@@ -66,10 +66,43 @@ export function accParts(d: Pick<DailyRow, 'correct' | 'total' | 'reviews' | 'rv
   return d.rvCorrect != null ? [Math.min(d.rvCorrect, d.reviews), d.reviews] : [d.correct, d.total];
 }
 
+/** 백분율은 내림한다 (실제 앱 2026-11-27 · 12-07: 복습 11/13 → 84%, 8/13 → 61%) */
+export function pctOf(n: number, d: number): number {
+  return d > 0 ? Math.floor((n * 100) / d) : 0;
+}
+
+/** 비율(0 ~ 1)로만 아는 값을 같은 규칙으로 적는다 (0.57 * 100 = 56.99… 같은 오차를 막는다) */
+export function pctOfRate(rate: number): number {
+  return Math.floor(rate * 100 + 1e-9);
+}
+
 /** 그날 모든 모드의 학습 시간 */
 export function dayTime(d: DailyRow | undefined): number {
   if (!d) return 0;
   return d.timeMs + Object.values(d.byMode ?? {}).reduce((s, m) => s + (m?.timeMs ?? 0), 0);
+}
+
+/** '보통 X요일에는?' 이 돌아보는 주의 수 (오늘은 빼고 지난 13주 = 91일) */
+export const HABIT_WEEKS = 13;
+
+/**
+ * '보통 X요일에는?' 의 평균: 오늘을 뺀 지난 13주의 같은 요일 가운데 학습한 날만 센다.
+ * 실제 앱의 세 날(토 11-07 22문제 · 금 11-27 21문제 · 월 12-07 20문제)에 모두 맞는 규칙이다 —
+ * 오늘을 넣거나 어휘 문제만 세면 문제 수가 어긋난다.
+ */
+export function weekdayHabit(byDate: Map<string, DailyRow>, today: string): { min: number; q: number; days: number } | null {
+  let ms = 0;
+  let q = 0;
+  let days = 0;
+  for (let i = 1; i <= HABIT_WEEKS; i++) {
+    const r = byDate.get(shiftDate(today, -7 * i));
+    if (!r || dayTotal(r) <= 0) continue;
+    ms += dayTime(r);
+    q += dayTotal(r);
+    days += 1;
+  }
+  if (!days) return null;
+  return { min: Math.round(ms / days / 60000), q: Math.round(q / days), days };
 }
 
 export function studied(d: DailyRow | undefined): boolean {

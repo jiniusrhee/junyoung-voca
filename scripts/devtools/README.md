@@ -54,6 +54,13 @@ Git Bash 에서 `/sdcard/...` 나 `"/all"` 같은 인자는 경로로 바뀌므�
 - `cardcmp.py <실제 긴 캡처> <우리 긴 캡처> [--oy N] [--x 970] [--bg 1a]`: 카드의 위아래 끝 · 높이 · 간격과 카드 안 글자 줄을 나란히(모서리에서 떨어진 x 에서 잰다).
 - `vmetrics.py`: public/fonts 글꼴의 세로 치수(hhea · typo · win)와 PC · 폰에서 글자 자리가 달라지는 양.
 - 폰 없이 맞댈 때 Chrome 은 `--headless=new --remote-debugging-port=9333 --force-device-scale-factor=3 --disable-lcd-text --window-size=360,848` 로 띄운다(`shot.mjs` 가 배율이 다르면 알려 준다).
+- `vshot.sh <기간별|학습별|어휘력> <이름> <스크롤 css|bottom> [측정 그래프에서 누를 x]` — 학습 통계의 한 탭을 실제 캡처와 같은 자리로 밀어 찍는다(`SP` = 스크래치 폴더, `DATE` · `H`). 화면 끝까지 민 것은 `H=833`.
+- `valign.py <실제> <우리 긴 캡처> [y0 y1]` — 실제 캡처의 띠가 우리 긴 캡처의 어디인지(세로 어긋남 = 스크롤 자리). `rowink.py <실제> <우리> x0 y0 x1 y1 [문턱] [틈]` — 글자 줄마다 낱덩이의 상자를 양쪽 나란히 · 차이까지.
+  `zpair.py <실제> <우리> x0 y0 x1 y1 [배율] [dy]` — 같은 자리를 키워 실제 · 우리 · 차이를 한 그림으로(phone/z_<우리>.png).
+- `lvbars.py <캡처> <y0> <y1> [--json 파일]` — 어휘력 탭의 레벨별 막대 서른 개를 덮임 비율로 읽어 `[[학습한 몫, 알 가능성이 높은 몫] x 30]` 을 낸다(facts 의 `levelStats`).
+- `ringfit.py <스크래치 폴더>` — 측정 결과 그래프의 고리 중심을 '그려 보고 맞추기'로 찾는다(겹친 고리까지). 결과는 out/ringfit.json.
+- `gen_gold_art.py` → `src/components/goldArt.ts` · `src/styles/vocabgold.css`(금빛 '나의 어휘력' 카드의 트로피 · 월계수 · 빛살 · 바탕). `gen_stats_icons.py` 에 정답률 배지 · 꺾쇠 · 안내 문서 그림이 늘었다.
+- `update_progress.py` 의 facts 에 쓸 수 있는 것이 늘었다: `measurePlot`(측정점이 실제로 그려지는 자리) · `levelStats` · `masteryPoints` · `masteryRanges`. 같은 메모는 다시 돌려도 한 번만 붙는다.
 
 ## 기록 옮기기 (2026-11-28)
 
