@@ -40,7 +40,7 @@ Git Bash 에서 `/sdcard/...` 나 `"/all"` 같은 인자는 경로로 바뀌므�
 - `wmask.py <이름> x,y,w,h white|dark|col:rrggbb:tol`(줄마다 그 색의 가로 구간) · `outline.py`(바탕과 다른 픽셀의 줄별 구간) · `grid.py`(작은 그림을 글자 격자로) · `tabedge.py`(홈 모드 탭 기둥의 경계선).
 - `fonts.mjs "<선택자>"…`: 그 요소의 글자가 실제로 어떤 글꼴 파일로 그려지는지(CSS.getPlatformFontsForNode). `fontinject.mjs 이름=파일|굵기[|size-adjust|ascent|descent]…`: 시험용 글꼴을 WebView 에 넣는다(새로고침하면 사라짐).
   `ttfinfo.py <ttf>…`(이름 표 · 라이선스 · 세로 치수) · `fontfit.py "<글자>" <ttf> <px>`(PIL 로 그려 낱자 상자).
-- `trace_multi.py <이름> x,y,w,h <바탕색> <색1> <색2>…`: 여러 색으로 된 작은 그림을 색별 path 로(통계의 연필, 전체 학습의 오답노트 아이콘). `gen_all_icons.py` 는 전체 학습 목록 아이콘을 따서 `src/components/allRowArt.ts` 를 만든다.
+- `trace_multi.py <이름> x,y,w,h <바탕색> <색1> <색2>…`: 여러 색으로 된 작은 그림을 색별 path 로(통계의 연필, 전체 학습의 오답노트 아이콘). `gen_all_icons.py` 는 전체 학습 목록 아이콘 · 리본 위 트로피를 1.2.441 캡처(u7_al_0 · u7_al_5)에서 `trace_layers` 로 따서 `src/components/allRowArt.ts` 를 만든다(그림의 자리 ox · oy 포함).
 - `trace_layers.py`(다른 스크립트에서 `from trace_layers import trace_layers`): trace_multi 의 고친 판 — 면의 안쪽을 먼저 찾아 가장자리가 어두운 색으로 잘못 갈리지 않게 하고, 아래 층이 위 층 밑까지 덮어 그린다. 새로 딸 때는 이것을 쓴다.
   `gen_menu_icons.py` → `src/components/menuArt.ts`(설정 줄 그림 · P 배지 · 알림함 톱니), `gen_stats_icons.py` → `src/components/statsArt.ts`(통계의 연필 · 읽는 사람 · 달력).
 - `gen_home_bell.py` — 홈 학습 알림 알약의 종을 캡처에서 따서 `src/components/homeBellArt.ts` 를 만든다(2026-12-12).

@@ -220,6 +220,9 @@ Vite + React + TypeScript, Dexie(IndexedDB), ts-fsrs(복습 스케줄), vite-plu
 - 학습 통계의 머리띠 · 어휘력 · 기간별(12-12 헤드리스, 수치는 SPEC 맨 끝 절): **머리띠(☰ + 탭)는 세 탭 모두 스크롤해도 위에 붙어 있다**(`.stats-top` sticky, 학습별의 칩 줄 `.sm-band` 도 같이). 띠 밑의 1px 바탕 줄 · 옅은 그림자는 `::before` · `::after` 의 단색 띠다.
   스크롤한 캡처를 맞댈 때는 `scripts/devtools/vshot.sh <탭> <이름> <스크롤 css|bottom>`(SP = 스크래치 폴더) → `valign.py`(스크롤 자리) → `rowink.py`(글자 덩이의 상자를 줄마다 나란히) → `zpair.py`(확대 겹침).
   실제 플립의 웹 영역은 헤드리스 848 보다 15.33 낮다 → 화면 끝까지 민 것은 `H=833` 으로 찍는다.
+- 전체 학습(12-12 헤드리스, 수치는 SPEC 맨 끝 절): 목록의 그림 · 리본 위 트로피는 `gen_all_icons.py` → `components/allRowArt.ts`(새 캡처 `u7_al_0` · `u7_al_5` 에서 다시 딴다 — 그림은 칸 크기 svg 안에 `ox · oy` 로 놓는다).
+  줄 끝 꺾쇠는 `AllLearning.tsx` 의 `RowChev`(공용 `Icon` 의 chevron 이 아니다), 칩은 고른 것도 글자 크기가 같다, 부제의 '개' 는 흰색(`.mc-unit`).
+  **styles.css 의 `.mode-card-text span` 은 부제 안의 모든 span 에 걸린다**(글자 크기 · 투명도 0.85 · inline-flex) — 새 span 을 넣으면 그 셋을 스스로 정할 것.
 - 금빛 '나의 어휘력' 카드는 `gen_gold_art.py` → `components/goldArt.ts` · `styles/vocabgold.css`(만든 파일). 통계의 작은 그림은 `gen_stats_icons.py` → `statsArt.ts`(정답률 배지 `accBadge` · 꺾쇠 `accChev` · 안내 문서 `noteDoc` 가 늘었다).
 - 측정 그래프의 점 가운데 일곱은 실제 앱이 제 날짜 자리가 아닌 곳에 그린다(까닭 모름). 그 자리는 자료다: progress.json `vocabHistory[].plot`(= facts 의 `measurePlot`). `update_progress.py` 의 facts 에 `levelStats`(← `lvbars.py`) · `masteryPoints` · `masteryRanges` 도 쓸 수 있다.
 - **실제 앱의 글자 크기는 기기 px 의 정수(N/1080)다** — 글자 폭이 1% 쯤 어긋나면 선언값 × 0.90625 × 3 이 정수가 되게 고쳐 본다(구역 제목 48px = 17.655).

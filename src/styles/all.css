@@ -1,6 +1,6 @@
 /* all.css: 말해보카 실측 기준 바깥 메뉴 스타일. styles.css 뒤에 불러와 덮어쓴다.
    기준: 갤럭시 Z 플립(1080px = 360 CSS px, 다크 모드) 전체 학습 화면 캡처를 픽셀 단위로 잰 값.
-   헤더 40px(+1px 선), 섹션 제목 17px, 칩 25px 알약, 모드 카드 78px(반지름 14), 목록 줄 46.67px(아이콘 타일 33px, 반지름 8),
+   헤더 40px(+1px 선), 섹션 제목 17px, 칩 25px 알약, 모드 카드 78px(반지름 14), 목록 줄 46.67px(아이콘 타일 33.33px, 반지름 9),
    검은 띠 9px, 하단 탭 52px(아이콘 24, 글자 10px). */
 
 :root {
@@ -10,7 +10,8 @@
 
 /* ================= 전체 학습 페이지 ================= */
 .screen.all-learning {
-  padding: 0 18.667px 61px;
+  /* 맨 아래: 마지막 아이콘 칸 밑 → 탭 막대 211 기기 px (2026-12-12, u7_al_5) */
+  padding: 0 18.667px 62.333px;
 }
 :root[data-theme='dark'] .screen.all-learning {
   background: #121212;
@@ -73,43 +74,38 @@
 }
 /* 제목 글자 밑 → 다음 요소까지 22px: 제목 상자(22px) 밑으로 18.5px */
 .all-learning .al-title + .al-chips {
-  margin-top: 18px;
+  margin-top: 17.667px;
 }
 .all-learning .al-title + .al-list {
-  margin-top: 12px;
+  margin-top: 12.333px;
 }
 /* '기타' 의 목록은 제목에 2 더 가깝다 (2026-12-07 낱장 캡처: 제목 → 첫 줄 글자 133px, '사전' 은 141px) */
 .all-learning .al-title.al-etc + .al-list {
-  margin-top: 10px;
+  margin-top: 9.667px;
 }
 /* 검은 띠 뒤 제목은 글자 위까지 48px, 목록 뒤 제목은 36px */
 .all-learning .al-sep + .al-title {
-  margin-top: 44px;
+  margin-top: 44.333px;
 }
 .all-learning .al-list + .al-title {
-  margin-top: 32px;
+  margin-top: 31.667px;
 }
 
-/* ---- 학습 모드 칩: 25px 알약, 글자 13.5px ---- */
+/* ---- 학습 모드 칩 (2026-12-12 재실측, u7_al_0): 높이 25.33 · 안쪽 여백 13.44 · 사이 2.56, 글자는 고른 칩도 같은 크기(기기 40px).
+   고른 알약 152 기기 px, 글자 왼쪽 끝 256 · 416 · 576 · 819(리스닝만 우리가 1 왼쪽 — 실제는 칸 폭을 기기 px 로 올림하는 듯) ---- */
 .all-learning .al-chips {
-  gap: 1px;
+  gap: 2.56px;
   margin-bottom: 0;
 }
 .all-learning .al-chip,
 .all-learning .al-chip.active {
   box-sizing: border-box;
-  height: 25px;
-  padding: 0 14.5px;
+  height: 25.333px;
+  padding: 0 13.44px;
   border-radius: 13px;
-  font-size: 13.5px;
-  line-height: 25px;
+  font-size: 14.713px;
+  line-height: 25.333px;
   font-weight: 600;
-}
-@media (max-width: 370px) {
-  .all-learning .al-chip {
-    padding: 0 14.5px;
-    font-size: 14.667px;
-  }
 }
 :root[data-theme='dark'] .all-learning .al-chip {
   color: #a4a2a4;
@@ -120,31 +116,36 @@
 }
 
 /* ---- 모드 카드: 78px, 반지름 14, 왼쪽 24px 글, 오른쪽 66px 재생 칸 ---- */
+/* 2026-12-12 재실측: 카드 위 끝 579.33 · 높이 234.67 기기 px */
 .all-learning .mode-card {
   box-sizing: border-box;
-  height: 78px;
-  margin: 18.667px 0 0;
-  padding: 6px 0 0 24px;
+  height: 78.222px;
+  margin: 18.778px 0 0;
+  padding: 5.333px 0 0 23.667px;
   border-radius: 14px;
   overflow: visible;
 }
+/* 실제 캡처의 가로 색 변화를 그대로 옮긴 것: 왼쪽 6% 는 고른 색, 45% 부터 끝까지 고른 색, 그 사이는 처음 · 끝이 느린 비탈 */
 .all-learning .mode-card.voca {
-  background: linear-gradient(90deg, #7466f8 0%, #a475ff 40%, #a475ff 100%);
+  background: linear-gradient(90deg, #7a66f9 0%, #7a66f9 5.5%, #7b66f9 7.44%, #7f68fa 12.4%, #856afa 17.36%, #8b6cfb 22.31%, #926efc 27.27%, #9971fd 32.23%, #9e73fe 37.19%, #a374ff 42.15%, #a575ff 44.63%, #a575ff 100%);
 }
 .all-learning .mode-card-text {
   gap: 5px;
   min-width: 0;
 }
+/* 제목: 기기 48px. 실제는 글자 폭을 기기 px 로 맞춰 놓아 0.4px 씩 좁다 */
 .all-learning .mode-card-text b {
-  font-size: 17.6px;
+  font-size: 17.655px;
   line-height: 22px;
   font-weight: 700;
+  letter-spacing: -0.14px;
 }
 .all-learning .mode-card-text > span {
   font-size: 12.4px;
   line-height: 16px;
   font-weight: 400;
-  color: #cfc5ff;
+  padding-left: 0.333px;
+  color: #ccc3fd;
   opacity: 1;
   gap: 4px;
   white-space: nowrap;
@@ -152,32 +153,42 @@
 /* 목표 숫자: 글자와 같은 크기(실제 10.67, 32/1080)의 굵은 흰색 */
 .all-learning .mode-card-text .mc-num {
   position: relative;
-  top: -0.5px;
+  top: 0.167px;
+  left: -0.333px;
   font-family: var(--font-en);
   font-size: 10.667px;
   line-height: 1;
   font-weight: 700;
   color: #fff;
 }
+/* 목표 숫자 뒤의 '개' 는 흰색 (2026-12-12, u7_al_0) */
+.all-learning .mode-card-text .mc-unit {
+  display: inline;
+  font-size: inherit;
+  color: #fff;
+  opacity: 1;
+}
+/* 연필: 실측 30 x 28 기기 px, '개' 에서 25 기기 px 오른쪽 */
 .all-learning .mode-card-text .mc-pen {
   display: inline-flex;
-  margin-left: 4px;
-  color: #ceb6ff;
+  margin-left: 3px;
+  color: #cab4fe;
+  opacity: 1;
 }
 .all-learning .mode-card-text .mc-pen svg {
   display: block;
-  width: 10.556px;
-  height: 10px;
+  width: 10.2px;
+  height: 9.5px;
 }
 .all-learning .mode-card .sep {
   margin: 0 4px;
 }
-/* 재생 칸: 왼쪽 경계에 점 5개(지름 3.33px, 간격 12.67px), 가운데 ▶ */
+/* 재생 칸: 왼쪽 경계에 점 5개(지름 3.1px, 간격 12.67px, 흰색 20% — 어휘 카드에서 #b790ff), 가운데 ▶ */
 .all-learning .mode-card-play {
   position: relative;
   align-self: stretch;
   width: 66px;
-  margin: -6px 0 0 auto;
+  margin: -5.333px 0 0 auto;
   padding: 0;
   border: 0;
   display: flex;
@@ -187,16 +198,17 @@
 .all-learning .mode-card-play::before {
   content: '';
   position: absolute;
-  left: 0;
-  top: 7.67px;
-  width: 3.34px;
-  height: 63.3px;
-  background: radial-gradient(circle, #bd92ff 1.45px, transparent 1.75px) 0 0 / 3.34px 12.67px repeat-y;
+  /* 점의 가운데: 재생 칸 왼쪽 끝에서 2, 카드 위에서 13.89 (실측 832 · 621 기기 px). 칸을 점보다 넓게(기기 px 로 짝수 폭) 잡아야 가장자리가 잘리지 않고 가운데가 픽셀 경계에 온다 */
+  left: -0.333px;
+  top: 7.556px;
+  width: 4.667px;
+  height: 63.333px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.2) 1.36px, transparent 1.66px) 0 0 / 4.667px 12.667px repeat-y;
 }
-/* 트로피 리본: 카드 위로 3px 올라가고 오른쪽에서 73px */
+/* 트로피 리본: 카드 위로 2.67px 올라가고 오른쪽에서 73px */
 .all-learning .mode-card-ribbon {
   position: absolute;
-  top: -3px;
+  top: -2.667px;
   right: 73px;
   width: 32px;
   height: 42px;
@@ -208,7 +220,7 @@
 
 /* ---- 목록 줄: 46.67px, 아이콘 타일 33px(반지름 8), 글자 14.5px ---- */
 .all-learning .al-list {
-  margin-top: 17.333px;
+  margin-top: 17px;
 }
 .all-learning .al-row {
   box-sizing: border-box;
@@ -219,21 +231,22 @@
 :root[data-theme='dark'] .all-learning .al-row {
   color: #d6d7d6;
 }
-/* 아이콘 칸: 실측(2026-11-27) 32 x 32, 그림은 한가운데. 글자 줄보다 0.83 위 */
+/* 아이콘 칸: 실측(2026-12-12, 1.2.441) 33.33 x 33.33 · 반지름 9 · #242629, 줄의 왼쪽 끝보다 0.67 왼쪽. 글자 줄보다 0.83 위.
+   그림은 칸 크기의 svg 안에 제자리로 그린다(allRowArt.ts 의 ox · oy) */
 .all-learning .al-icon {
   position: relative;
   top: -0.833px;
-  width: 32px;
-  height: 32px;
-  margin-right: 1px;
-  border-radius: 8px;
+  width: 33.333px;
+  height: 33.333px;
+  margin: 0 0.333px 0 -0.667px;
+  border-radius: 9px;
   flex: none;
 }
 .all-learning .al-icon svg {
   display: block;
 }
 :root[data-theme='dark'] .all-learning .al-icon {
-  background: #252527;
+  background: #242629;
 }
 .all-learning .al-label {
   position: relative;
@@ -246,18 +259,22 @@
 .all-learning .al-count {
   font-size: 12px;
 }
-.all-learning .al-row .muted-ic {
+/* 줄 끝의 꺾쇠: 6.67 x 11.33, 줄 오른쪽 끝에서 4 안쪽 · 줄 가운데보다 0.83 위 (실측 u7_al_0: x 986 ~ 1005.5, 가운데 y = 칸 가운데) */
+.all-learning .al-chev {
+  position: relative;
+  top: -0.833px;
   flex: none;
-  stroke-width: 1.5;
+  margin-right: 4px;
+  color: var(--muted);
 }
-:root[data-theme='dark'] .all-learning .al-row .muted-ic {
-  color: #545a64;
+:root[data-theme='dark'] .all-learning .al-chev {
+  color: #50575d;
 }
 
-/* ---- 섹션 사이 검은 띠 9px ---- */
+/* ---- 섹션 사이 검은 띠 9.33px(28 기기 px), 마지막 아이콘 칸 밑에서 82 기기 px ---- */
 .all-learning .al-sep {
-  height: 9px;
-  margin: 20px -18px 0;
+  height: 9.334px;
+  margin: 19.333px -18.667px 0;
 }
 
 /* ================= 하단 탭 (모든 화면 공통) ================= */
@@ -291,7 +308,7 @@
 
 /* ▶ 글리프는 24칸 중 7~19.5 에 그려져 있어 칸 가운데보다 오른쪽에 있다 → 왼쪽으로 3.5px 당겨 실제 위치(카드 오른쪽 끝에서 32px)에 맞춘다 */
 .all-learning .mode-card-play svg {
-  margin-left: 2.167px;
+  margin-left: 1.667px;
 }
 
 /* 보라색이 아닌 카드(문법·표현·회화·리스닝)의 부제목은 흰색 반투명으로 (연보라는 어휘 카드 실측 색) */
