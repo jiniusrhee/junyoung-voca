@@ -206,3 +206,8 @@ Vite + React + TypeScript, Dexie(IndexedDB), ts-fsrs(복습 스케줄), vite-plu
 - 연속 학습 숫자의 글꼴은 League Spartan(OFL, `public/fonts/LeagueSpartan-VF.woff2`, `--font-disp`) — 실제 글꼴을 알아내지 못해 캡처의 숫자와 가장 가까운 공개 글꼴을 골랐다(`numfit.py`).
 - 학습 기록을 며칠치 덧붙일 때: `scripts/devtools/update_progress.py`(실제 화면에서 읽은 facts.json 을 progress.json 에 얹는다).
 - 무선 디버깅: 페어링이 되어도 폰이 연결용 포트를 알리지 않을 때가 있다(12-11). `adb mdns services` 에 플립이 없으면 무선 디버깅 화면의 "IP 주소 및 포트"(페어링 창의 포트와 다르다)를 사용자에게 받아 `adb connect` 한다.
+- 홈(12-12 헤드리스로 다시 잼, 수치는 SPEC 맨 끝 두 절): 시작 단추는 **글자**가 가운데 기준이고 그림은 그 왼쪽에 매달린다, 어휘가 아닌 탭에서는 본체 오른쪽 위가 둥글다(`.main-body::after`),
+  꺼진 알림 알약의 손잡이는 4.017초마다 두 번 밀렸다 돌아온다(`npNudge`), 종은 `components/homeBellArt.ts`(← `gen_home_bell.py`).
+  **실제 앱의 홈 카드에는 옅은 그림자가 있다**(바탕 #121212 가 1 ~ 4 단계 어두워짐 — 큰 카드는 `.main-body::before`, 나머지는 카드의 `box-shadow`). 다른 화면에는 없다. 잴 때는 `scripts/devtools/bgmap.py` · `shfit.py`.
+- 헤드리스의 한계(기기에서 다시 볼 것): `lang="en"` 칸의 영문자는 Roboto 가 없어 UI 글꼴로 그려진다, 글자의 세로 크기는 힌팅 때문에 1px 씩 다르다(글자 크기는 **폭**으로 잰다),
+  반투명 그림자는 섞은 값을 내림해서 1 단계 어둡게 나온다(모양은 바탕 흰색 · 그림자 검정으로 바꿔 찍어 확인). `shot.mjs` 의 `--eval` 은 캡처 직전에 돌므로 화면을 바꾸는 조작은 스스로 기다리게(`await new Promise(r=>setTimeout(r,800))`) 쓴다.

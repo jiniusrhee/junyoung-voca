@@ -65,6 +65,8 @@
   gap: 0;
   border-radius: 14px;
   background: #242629;
+  /* 카드 아래로 4 쯤만 비치는 옅은 띠(바탕 #121212 → #111111, 양 끝은 카드보다 9 ~ 18 안쪽에서 둥글게 끝난다) — 2026-12-12 u7_home 에 맞춤 */
+  box-shadow: 0 7px 14.667px -8.667px rgba(0, 0, 0, 0.139);
 }
 .home .sk2-top {
   position: absolute;
@@ -271,6 +273,22 @@
    단추 면은 카드 위에서 277.3 ~ 333.23(높이 55.93), 턱 4, 그 아래 여백 14.3 */
 .home .main-card {
   margin-bottom: 22.667px;
+  isolation: isolate;
+}
+/* 본체 뒤의 넓고 옅은 그림자 (2026-12-12, u7_home 의 바탕 단계를 번진 사각형 모형에 맞춤 — 틀린 픽셀 0.4%):
+   바탕 #121212 가 본체 둘레에서 #0f0f0f 까지 어두워진다. 그림자 사각형은 본체보다 좌우로 18.83 · 18.33, 아래로 18.9 크고
+   위는 21 내려와 있다(모서리 16, 번짐 σ 6.33, 검정 1/6). 상자는 본체 뒤에 숨기고 퍼짐(spread 26)으로 그 크기를 만든다. */
+.home .main-body::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: 7.167px;
+  right: 7.667px;
+  top: 46.933px;
+  bottom: 7.1px;
+  border-radius: 4.56px;
+  box-shadow: 0 0 12.667px 26px rgba(0, 0, 0, 0.1667);
+  pointer-events: none;
 }
 .home .main-body {
   border-radius: 19px 0 19px 19px;
@@ -647,12 +665,13 @@
 .screen.home {
   padding-bottom: 3.333px;
 }
+/* 카드 아래로 떨어지는 그림자 (2026-12-12, u7_h_2 의 바탕 단계에 맞춤 — 틀린 픽셀 2%): 아래로 6.17, 번짐 σ 6.08, 0.83 안으로, 검정 27% */
 .home .info-card {
   margin-bottom: 10.667px;
   padding: 16px 19px 17.667px;
   border-radius: 13.5px;
   background: #242629;
-  box-shadow: none;
+  box-shadow: 0 6.167px 12.167px -0.833px rgba(0, 0, 0, 0.272);
 }
 :root[data-theme='dark'] .home .info-card {
   background: #242629;
@@ -660,6 +679,10 @@
 .home .info-card-head {
   height: 20px;
   margin-bottom: 9.667px;
+}
+/* 범례 줄은 0.33 위(바로 아래의 .mode-legend 가 그만큼 더 내려 막대 자리는 그대로) — 다른 카드의 머리줄은 그대로 둔다 */
+.home .study-card .info-card-head {
+  margin-bottom: 9.333px;
 }
 .home .info-card h3 {
   margin-left: -0.333px;
@@ -674,10 +697,11 @@
   margin-right: 5.667px;
   color: #50575d;
 }
+/* 2026-12-12 다시 잼(u7_home): 글자는 실제 32/3 px(선언 11.77), 점의 간격이 두 글자 낱말에서 정확히 44 → 낱말 사이 13.647, 줄 전체가 0.33 위 */
 .home .mode-legend {
-  margin: 0.333px 0 20px -0.333px;
-  gap: 2px 14px;
-  font-size: 11.667px;
+  margin: 0 0 19.667px -0.333px;
+  gap: 2px 13.647px;
+  font-size: 11.77px;
   line-height: 16px;
   color: #919292;
 }
@@ -703,10 +727,10 @@
 .home .mode-legend .m-listen::before {
   background: #ea7e7b;
 }
-/* 막대: 너비 33.3, 간격 10.3, 가장 긴 막대 103.3, 요일 글자 10.3px, 점선은 막대 아래 34 */
+/* 막대: 너비 33.3, 간격 10.3, 가장 긴 막대 103.33(2026-12-12: 102.67 로 그려지고 있던 것을 바로잡음), 요일 글자 10.3px, 점선은 막대 아래 34 */
 .home .week-bars {
   position: relative;
-  height: 121px;
+  height: 121.333px;
   gap: 10.333px;
   padding-bottom: 0;
   margin-bottom: 0;
@@ -715,9 +739,9 @@
 .home .week-bars::after {
   content: '';
   position: absolute;
-  left: 0;
+  left: -0.333px;
   right: 0;
-  bottom: -16.667px;
+  bottom: -17px;
   height: 1px;
   background: repeating-linear-gradient(90deg, #313236 0 1.667px, transparent 1.667px 4px);
 }
@@ -736,7 +760,7 @@
   background: #36383b;
 }
 .home .wb-x {
-  margin-top: 4.333px;
+  margin-top: 4px;
   font-size: 10.333px;
   line-height: 14px;
   color: #53585d;
@@ -744,10 +768,11 @@
 .home .wb-x.today {
   color: #d6d6d6;
 }
+/* 2026-12-12 다시 잼(u7_h_2): 이름표는 실제 12px(선언 13.241), 숫자는 11.857px, 가름줄은 4 기기 px(1.334), 줄 전체가 0.67 위 */
 .home .time-row {
-  margin-top: 33.333px;
-  margin-bottom: -0.667px;
-  font-size: 13.4px;
+  margin-top: 33px;
+  margin-bottom: 0.2px;
+  font-size: 13.241px;
   line-height: 18px;
   color: #70777c;
 }
@@ -757,7 +782,9 @@
   font-weight: 700;
 }
 .home .time-row b {
-  font-size: 12.333px;
+  position: relative;
+  top: 0.667px;
+  font-size: 11.857px;
   color: #d6d6d6;
   font-weight: 600;
 }
@@ -769,16 +796,17 @@
   color: #70777c;
 }
 .home .time-row i {
-  width: 1.333px;
+  width: 1.334px;
   height: 11.333px;
-  margin: 0 20px 0 19.667px;
+  margin: 0 20.333px 0 20px;
   background: #313236;
 }
 
 /* ---------- 어휘력 카드 (333.3 x 117.3): 그림 칸 32.67, 제목 16.67px, 날짜 12px, 버튼 296 x 33.3 ---------- */
 /* 2026-11-27: 카드 높이 70(단추가 없을 때), 제목 윗변은 카드 위에서 20.5 */
+/* 2026-12-12 다시 잼(u7_h_2, 단추가 없는 상태): 그림 칸이 0.33 오른쪽 · 아래, 제목은 실제 44/3 px(선언 16.184), 날짜는 32/3 px(선언 11.77), 꺾쇠는 카드 가운데 */
 .home .power-card {
-  padding: 18.333px 18.667px 19.667px;
+  padding: 18.333px 18.667px 19.667px 19px;
 }
 .home .study-card {
   margin-bottom: 11px;
@@ -792,7 +820,7 @@
   flex: none;
   width: 33px;
   height: 33px;
-  margin: 0.333px 13.667px 0 0;
+  margin: 0.667px 13.333px 0 0;
   border-radius: 9px;
   background: #323436;
 }
@@ -804,7 +832,7 @@
 }
 .home .power-text p {
   padding-top: 0.333px;
-  font-size: 16px;
+  font-size: 16.184px;
   line-height: 18px;
   font-weight: 700;
   color: #d6d6d6;
@@ -813,8 +841,8 @@
 /* 백분위: 실제 16(48/1080) 굵게, % 도 같은 크기로 바로 붙는다 */
 .home .power-text em {
   position: relative;
-  top: 0.667px;
-  margin-left: 2.333px;
+  top: 1px;
+  margin-left: 2px;
   font-size: 16.333px;
   letter-spacing: -0.15px;
   font-weight: 600;
@@ -827,8 +855,8 @@
 }
 .home .power-text small {
   display: block;
-  margin-top: 2.667px;
-  font-size: 11.667px;
+  margin-top: 3px;
+  font-size: 11.77px;
   line-height: 14px;
   color: #727a80;
   white-space: nowrap;
@@ -840,7 +868,7 @@
 .home .power-head .h-chev {
   align-self: center;
   position: relative;
-  top: 1.333px;
+  top: 0.667px;
   margin-right: 6px;
 }
 .home .power-btn {
@@ -862,13 +890,21 @@
 .home .icon-grid a,
 .home .icon-grid button {
   gap: 8.167px;
-  font-size: 13.4px;
+  font-size: 13.241px;
   line-height: 18px;
   color: #d6d6d6;
 }
+/* 2026-12-12 다시 잼: 글자는 실제 12px(선언 13.241), 예전보다 0.67 오른쪽. 사전 칸은 통째로 0.33 더 오른쪽, 그 그림은 0.33 위 */
 .home .icon-grid .grid-item > span:last-child {
   position: relative;
-  left: -1.333px;
+  left: -0.667px;
+}
+.home .icon-grid .grid-item:nth-child(3) {
+  position: relative;
+  left: 0.333px;
+}
+.home .icon-grid .grid-item:nth-child(3) .grid-ic svg {
+  margin-bottom: 0.333px;
 }
 .home .grid-ic {
   display: flex;
