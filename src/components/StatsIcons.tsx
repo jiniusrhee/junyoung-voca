@@ -1,6 +1,6 @@
 /**
  * 학습 통계 '오늘의 학습 정보' 타일의 그림 — 말해보카 플립 실측(2026-11-27, 2026-12-07 에 1.2.441 로 다시).
- * 시계는 치수로 그렸고, 연필 · 읽는 사람 · 달력은 캡처에서 색별 윤곽을 딴 것(components/statsArt.ts ← scripts/devtools/gen_stats_icons.py).
+ * 시계는 치수로 그렸고, 연필 · 읽는 사람 · 달력과 '학습별' 탭의 트로피 · 별 · 시계 둘은 캡처에서 색별 윤곽을 딴 것(components/statsArt.ts ← scripts/devtools/gen_stats_icons.py).
  */
 import { STATS_ART } from './statsArt';
 
@@ -16,7 +16,7 @@ export function StClock() {
 }
 
 /** statsArt.ts 의 그림(캡처에서 딴 색별 윤곽)을 그대로 그린다 */
-export function StArt({ name, className }: { name: 'pencil' | 'reader' | 'calendar'; className?: string }) {
+export function StArt({ name, className }: { name: 'pencil' | 'reader' | 'calendar' | 'trophy' | 'star' | 'clockDay' | 'clockAll'; className?: string }) {
   const art = STATS_ART[name];
   return (
     <svg className={className} width={art.w} height={art.h} viewBox={art.vb} aria-hidden="true">

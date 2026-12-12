@@ -46,6 +46,11 @@ Git Bash 에서 `/sdcard/...` 나 `"/all"` 같은 인자는 경로로 바뀌므�
 - `gen_home_bell.py` — 홈 학습 알림 알약의 종을 캡처에서 따서 `src/components/homeBellArt.ts` 를 만든다(2026-12-12).
 - `bgmap.py <캡처> y0 y1 sy x0 x1 sx` — 바탕(무채색 10 ~ 19)의 단계를 한 글자씩 찍는다(8 = #121212). 옅은 그림자의 윤곽을 찾을 때(2026-12-12 홈).
 - `shfit.py` — 그 단계를 번진 둥근 사각형 모형(자리 · 번짐 · 진하기)에 맞추는 함수 모음(`window` · `dark` · `descend`). 홈 카드의 그림자를 이것으로 쟀다.
+- `shot.mjs … --date YYYY-MM-DD` — 앱이 그 날을 오늘로 알게 하고 찍는다(실제 캡처를 찍은 날과 같은 자료로 맞댈 때). 옵션 없이 다시 찍으면 원래 날짜로 돌아온다.
+- `inkbox.py`(import 용) — 영역 안 글자 · 그림의 상자를 소수점 기기 px 로(`box`), 캡처 읽기(`load`). 아래 도구들이 쓴다.
+- `carddiff.py <실제> <우리> [x0 y0 x1 y1]` — 같은 영역에서 다른 픽셀 수와, 많이 다른 칸(16px)을 큰 것부터. 차이 그림은 phone/diff_<우리>.png.
+- `subedge.py <캡처>…` — 학습 통계 막대 조각의 가장자리를 덮임 비율로 소수점까지(막대 폭 · 간격 · 조각 높이 규칙을 이것으로 찾았다 — 2026-12-12).
+- `fontmatch.py <캡처> x0 y0 x1 y1 <글자>` — 그 글자 조각이 어느 글꼴 · 크기 · 자간인지, 헤드리스 Chrome 의 canvas 로 그려 보며 찾는다(맞으면 rms 가 대비의 3 ~ 4%).
 - `cardcmp.py <실제 긴 캡처> <우리 긴 캡처> [--oy N] [--x 970] [--bg 1a]`: 카드의 위아래 끝 · 높이 · 간격과 카드 안 글자 줄을 나란히(모서리에서 떨어진 x 에서 잰다).
 - `vmetrics.py`: public/fonts 글꼴의 세로 치수(hhea · typo · win)와 PC · 폰에서 글자 자리가 달라지는 양.
 - 폰 없이 맞댈 때 Chrome 은 `--headless=new --remote-debugging-port=9333 --force-device-scale-factor=3 --disable-lcd-text --window-size=360,848` 로 띄운다(`shot.mjs` 가 배율이 다르면 알려 준다).

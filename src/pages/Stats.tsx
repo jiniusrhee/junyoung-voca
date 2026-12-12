@@ -473,27 +473,31 @@ function StudyModes({ daily, today, goals, imp }: { daily: DailyRow[]; today: st
 
 type ResultKey = 'perfect' | 'second' | 'good' | 'nice';
 
+/** 학습별 '학습 정보' 그림의 기간(실제 앱: 7 · 15 · 31 · 61 · 91일) */
+const SM_SPANS = [7, 15, 31, 61, 91] as const;
+
 function StudyTab({ mode, byDate, daily, today, goal, extra }: { mode: SMode; byDate: Map<string, DailyRow>; daily: DailyRow[]; today: string; goal: number; extra?: { trophies?: number; questions?: number; timeMs?: number } }) {
   const label = SMODE_LABEL[mode];
   const unit = mode === 'vocab' ? '단어' : mode === 'expr' ? '표현' : '문장';
-  const [offset, setOffset] = useState(0);
+  // 실제 앱(2026-12 실측): ◀ ▶ 는 주를 넘기는 것이 아니라 보는 기간을 바꾼다(7 · 15 · 31 · 61 · 91일, 늘 오늘에서 끝난다).
+  // 아래 표는 고른 날(처음에는 오늘)의 값이고, 막대를 누르면 그날을 고른다 — 고르기 전에는 모든 막대가 제 색이다.
+  const [spanIdx, setSpanIdx] = useState(0);
+  const [sel, setSel] = useState<string | null>(null);
+  const span = SM_SPANS[spanIdx];
   const trophies = Math.max(0, daily.filter((d) => d.total > 0 && goalMet(d, goal)).length + (extra?.trophies ?? 0));
   const totalQ = Math.max(0, daily.reduce((s, d) => s + d.total, 0) + (extra?.questions ?? 0));
   const totalTime = Math.max(0, daily.reduce((s, d) => s + d.timeMs, 0) + (extra?.timeMs ?? 0));
-  const end = shiftDate(today, -offset * 7);
-  const days = Array.from({ length: 7 }, (_, i) => shiftDate(end, i - 6));
+  const days = Array.from({ length: span }, (_, i) => shiftDate(today, i - (span - 1)));
   const rows = days.map((d) => byDate.get(d));
   const max = Math.max(5, ...rows.map((r) => r?.total ?? 0));
-  const tot = (k: 'newWords' | 'reviews' | 'knownNew') => rows.reduce((s, r) => s + (r?.[k] ?? 0), 0);
-  const newLearned = Math.max(0, tot('newWords') - tot('knownNew'));
-  const reviewRows = rows.filter((r): r is DailyRow => !!r && r.total > 0);
-  const accDen = reviewRows.reduce((s, r) => s + accParts(r)[1], 0);
-  const accAll = accDen ? Math.round((reviewRows.reduce((s, r) => s + accParts(r)[0], 0) / accDen) * 100) : null;
+  const cur = sel ?? today;
+  const curRow = byDate.get(cur);
+  const curAcc = curRow && curRow.total > 0 ? accParts(curRow) : null;
   /** 실전 회화·리스닝: 결과(Perfect/Excellent·Great/Good/Nice Try)별 막대 (말해보카) */
   const resultMode = mode === 'talk' || mode === 'listening';
   const resStat = useLiveQuery(async () => {
     if (!resultMode) return null;
-    const logs = await db.reviews.where('studyDate').between(days[0], days[6], true, true).filter((r) => r.studyMode === mode).toArray();
+    const logs = await db.reviews.where('studyDate').between(days[0], days[days.length - 1], true, true).filter((r) => r.studyMode === mode).toArray();
     const cls = (r: ReviewRow): ResultKey => (r.showedAnswer ? 'nice' : r.firstTry ? 'perfect' : mode === 'listening' ? (r.hints === 1 ? 'second' : 'good') : r.wrongAttempts === 0 ? 'second' : 'good');
     const byDay = new Map<string, Record<ResultKey, number>>();
     for (const r of logs) {
@@ -505,25 +509,34 @@ function StudyTab({ mode, byDate, daily, today, goal, extra }: { mode: SMode; by
   }, [mode, days[0]]);
   const listenBest = useLiveQuery(async () => (mode === 'listening' ? ((await db.kv.get('listeningBest'))?.value as number | undefined) : undefined), [mode]);
   const KEYS: ResultKey[] = ['perfect', 'second', 'good', 'nice'];
-  const resTot = (k: ResultKey) => days.reduce((n, d) => n + (resStat?.get(d)?.[k] ?? 0), 0);
+  const resOf = (k: ResultKey) => resStat?.get(cur)?.[k] ?? 0;
   const secondLabel = mode === 'listening' ? 'Great' : 'Excellent';
-  const totalWeek = resultMode ? KEYS.reduce((n, k) => n + resTot(k), 0) : tot('newWords') + tot('reviews');
+  const curTotal = resultMode ? KEYS.reduce((n, k) => n + resOf(k), 0) : (curRow?.newWords ?? 0) + (curRow?.reviews ?? 0);
   const resMax = Math.max(5, ...days.map((d) => KEYS.reduce((n, k) => n + (resStat?.get(d)?.[k] ?? 0), 0)));
+  /** 표의 값: 0 은 '-' (실제 앱 — 새로 배운 단어가 없는 날은 그 줄만 '-') */
+  const DASH = <span className="sm-dash">-</span>;
+  const dash = (n: number) => (n > 0 ? n : DASH);
 
-  // ---- 막대 그림 (플립 실측 2026-11-11): 막대 폭 30.67, 간격 40.67, 가장 긴 막대 103.33, 조각 사이 틈 1.67, 조각 모서리 4.67 ----
+  // ---- 막대 그림 (실제 앱 1.2.441 의 7일 · 15일 화면을 소수점까지 잰 값, 2026-12-12 — docs/SPEC.md 맨 끝 절) ----
+  //   첫 막대의 왼쪽 ~ 마지막 막대의 오른쪽은 늘 274.45. 막대 폭 = 211.3 / 일수 + 0.26 (7일 30.45 · 15일 14.35).
+  //   조각의 모서리 반지름은 폭에 따라 3.9 · 1.59, 조각의 높이 = 최소 높이(반지름의 2배) + 남은 높이를 문제 수대로 나눈 몫, 조각 사이 틈 1.567.
+  //   학습이 없는 날은 최소 높이짜리 회색 알약. 31 · 61 · 91일은 실제 화면을 보지 못해 같은 식으로 미룬 값이다.
   const CW = 319.333;
-  const BAR_W = 30.667;
-  const PITCH = 40.667;
-  const X0 = 22.333;
-  const BASE = 119;
-  const MAXH = 103.333;
-  const GAP = 1.667;
+  const X0 = 22.45;
+  const SPAN_W = 274.45;
+  const BAR_W = 211.3 / span + 0.26;
+  const PITCH = (SPAN_W - BAR_W) / (span - 1);
+  const BASE = 119.233;
+  const MAXH = 103.133;
+  const GAP = 1.567;
+  const RX = Math.max(0.3, 0.1433 * BAR_W - 0.463);
+  const MINH = 2 * RX;
   const cols = rows.map((r, i) => {
     let parts: { n: number; c: string }[];
     if (resultMode) {
       const m = resStat?.get(days[i]);
       parts = [
-        { n: m?.nice ?? 0, c: 'var(--st-review)' },
+        { n: m?.nice ?? 0, c: mode === 'talk' ? 'var(--st-review-talk)' : 'var(--st-review)' },
         { n: m?.good ?? 0, c: 'var(--st-known)' },
         { n: m?.second ?? 0, c: 'var(--st-pink)' },
         { n: m?.perfect ?? 0, c: 'var(--st-new)' },
@@ -546,10 +559,10 @@ function StudyTab({ mode, byDate, daily, today, goal, extra }: { mode: SMode; by
     const live = parts.filter((p) => p.n > 0);
     const sum = live.reduce((s, p) => s + p.n, 0);
     const full = (sum / (resultMode ? resMax : max)) * MAXH;
-    const usable = Math.max(0, full - GAP * (live.length - 1));
+    const unit = sum > 0 ? Math.max(0, (full - GAP * (live.length - 1) - MINH * live.length) / sum) : 0;
     let y = BASE;
     const segs = live.map((p) => {
-      const h = Math.max(2, (p.n / sum) * usable);
+      const h = MINH + p.n * unit;
       y -= h;
       const seg = { y, h, c: p.c };
       y -= GAP;
@@ -557,8 +570,12 @@ function StudyTab({ mode, byDate, daily, today, goal, extra }: { mode: SMode; by
     });
     return { x: X0 + i * PITCH, segs };
   });
-  // 복습 정답률 꺾은선: 100% 가 맨 위(-1.67), 1% 마다 1.9 아래
-  const accPts = rows.map((r, i) => (r && accParts(r)[1] ? { x: X0 + i * PITCH + BAR_W / 2, y: -1.667 + (1 - accParts(r)[0] / accParts(r)[1]) * 190 } : null)).filter((p): p is { x: number; y: number } => !!p);
+  // 복습 정답률 꺾은선: 막대와 같은 눈금 — 100% 가 가장 긴 막대의 위 끝, 0% 가 바닥 (오늘 57% → 바닥에서 58.9 위)
+  const accPts = rows.map((r, i) => (r && accParts(r)[1] ? { x: X0 + i * PITCH + BAR_W / 2, y: BASE - (accParts(r)[0] / accParts(r)[1]) * MAXH } : null)).filter((p): p is { x: number; y: number } => !!p);
+  const pickSpan = (k: number) => {
+    setSpanIdx(k);
+    setSel(null);
+  };
 
   return (
     <>
@@ -566,10 +583,7 @@ function StudyTab({ mode, byDate, daily, today, goal, extra }: { mode: SMode; by
       <div className="sm-card sm-kv">
         <div className="sm-row">
           <span className="sm-ic">
-            <svg width="20" height="16" viewBox="0 0 19.333 16" aria-hidden="true">
-              <path d="M3.300 0.200h12.733c0.300 0 0.500 0.230 0.480 0.530-0.300 4.900-2.300 8.300-5.250 9.330v1.800c0 1.000 0.900 1.740 2.200 2.500 0.500 0.300 0.330 1.440-0.300 1.440H6.170c-0.630 0-0.800-1.140-0.300-1.440 1.300-0.760 2.200-1.500 2.200-2.500v-1.800C5.120 9.030 3.120 5.630 2.820 0.730 2.800 0.430 3.000 0.200 3.300 0.200z" fill="#e6b05f" />
-              <path d="M3.400 1.650H1.900c-0.700 0-1.100 0.500-1.050 1.200 0.250 2.900 1.950 4.850 4.550 5.650M15.933 1.650h1.500c0.700 0 1.100 0.500 1.050 1.200-0.250 2.900-1.950 4.850-4.550 5.650" fill="none" stroke="#e6b05f" strokeWidth="1.300" strokeLinecap="round" />
-            </svg>
+            <StArt name="trophy" />
           </span>
           <span className="sm-label">{label} 트로피</span>
           <i className="sm-q">?</i>
@@ -577,9 +591,7 @@ function StudyTab({ mode, byDate, daily, today, goal, extra }: { mode: SMode; by
         </div>
         <div className="sm-row">
           <span className="sm-ic">
-            <svg width="17.333" height="16.667" viewBox="0 0 17 16.333" aria-hidden="true">
-              <path d="M8.500 1.600l1.950 4.100 4.450 0.600-3.250 3.100 0.800 4.450-3.950-2.150-3.950 2.150 0.800-4.450-3.250-3.100 4.450-0.600z" fill="#7fb4e2" stroke="#7fb4e2" strokeWidth="2.300" strokeLinejoin="round" />
-            </svg>
+            <StArt name="star" />
           </span>
           <span className="sm-label">총 학습 문제</span>
           <b lang="en">{totalQ.toLocaleString()}</b>
@@ -588,21 +600,14 @@ function StudyTab({ mode, byDate, daily, today, goal, extra }: { mode: SMode; by
       <div className="sm-card sm-kv">
         <div className="sm-row">
           <span className="sm-ic">
-            <svg width="15.333" height="15.333" viewBox="0 0 15.333 15.333" aria-hidden="true">
-              <circle cx="7.667" cy="7.667" r="7.667" fill="#d987a7" />
-              <path d="M7.667 3.700v4.300H4.500" fill="none" stroke="#242629" strokeWidth="1.500" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
+            <StArt name="clockDay" />
           </span>
           <span className="sm-label">오늘 학습 시간</span>
           <b lang="en">{formatClock(byDate.get(today)?.timeMs ?? 0)}</b>
         </div>
         <div className="sm-row">
-          <span className="sm-ic">
-            <svg width="19.667" height="15.333" viewBox="0 0 19.667 15.333" aria-hidden="true">
-              <circle cx="12.000" cy="7.667" r="7.667" fill="#4f7fb0" />
-              <circle cx="7.667" cy="7.667" r="7.667" fill="#7fb4e2" />
-              <path d="M7.667 3.700v4.300h3.200" fill="none" stroke="#242629" strokeWidth="1.500" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
+          <span className="sm-ic wide">
+            <StArt name="clockAll" />
           </span>
           <span className="sm-label">총 학습 시간</span>
           <b lang="en">{formatClock(totalTime)}</b>
@@ -612,72 +617,92 @@ function StudyTab({ mode, byDate, daily, today, goal, extra }: { mode: SMode; by
         <div className="sm-week-head">
           <b>학습 정보</b>
           <span className="sm-nav">
-            <button onClick={() => setOffset((o) => o + 1)} aria-label="이전 주">
-              <svg width="5.333" height="8.667" viewBox="0 0 5.333 8.667" aria-hidden="true">
-                <path d="M5.333 0v8.667L0 4.333z" fill="currentColor" />
+            <button onClick={() => pickSpan(spanIdx - 1)} disabled={spanIdx === 0} aria-label="기간 줄이기">
+              <svg width="5.557" height="8.943" viewBox="0 0 5.557 8.943" aria-hidden="true">
+                <path d="M5.147 0.68L0.59 4.652l4.557 3.971z" fill="currentColor" stroke="currentColor" strokeWidth="1" strokeLinejoin="round" />
               </svg>
             </button>
-            <span>7일</span>
-            <button onClick={() => setOffset((o) => Math.max(0, o - 1))} disabled={offset === 0} aria-label="다음 주">
-              <svg width="5.333" height="8.667" viewBox="0 0 5.333 8.667" aria-hidden="true">
-                <path d="M0 0v8.667l5.333-4.334z" fill="currentColor" />
+            <span>{span}일</span>
+            <button onClick={() => pickSpan(spanIdx + 1)} disabled={spanIdx === SM_SPANS.length - 1} aria-label="기간 늘리기">
+              <svg width="5.557" height="8.943" viewBox="0 0 5.557 8.943" aria-hidden="true">
+                <path d="M0.52 0.68l4.557 3.972L0.52 8.623z" fill="currentColor" stroke="currentColor" strokeWidth="1" strokeLinejoin="round" />
               </svg>
             </button>
           </span>
         </div>
-        <svg className="sm-chart" width={CW} height="142" viewBox={`0 -8 ${CW} 142`} aria-hidden="true">
+        <svg className={`sm-chart${span > 7 ? ' long' : ''}`} width={CW} height="142" viewBox={`0 -8 ${CW} 142`}>
           {cols.map((c, i) => (
-            <g key={i}>
+            <g key={days[i]} className={sel && sel !== days[i] ? 'dim' : undefined}>
+              {c.segs.length === 0 && <rect x={c.x} y={BASE - MINH} width={BAR_W} height={MINH} rx={RX} className="sm-stub" />}
               {c.segs.map((s, j) => (
-                <rect key={j} x={c.x} y={s.y} width={BAR_W} height={s.h} rx={Math.min(4.667, s.h / 2)} fill={s.c} />
+                <rect key={j} x={c.x} y={s.y} width={BAR_W} height={s.h} rx={Math.min(RX, s.h / 2)} fill={s.c} />
               ))}
-              <text x={c.x + BAR_W / 2} y={BASE + 15} className="sm-x" textAnchor="middle">
-                {days[i] === today ? '오늘' : WEEKDAYS_KO[dayOfWeek(days[i])]}
-              </text>
             </g>
           ))}
+          {span === 7 ? (
+            cols.map((c, i) => (
+              <text key={days[i]} x={c.x + BAR_W / 2} y="133.233" className={`sm-x${sel && sel !== days[i] ? ' off' : ''}`} textAnchor="middle">
+                {days[i] === today ? '오늘' : WEEKDAYS_KO[dayOfWeek(days[i])]}
+              </text>
+            ))
+          ) : (
+            <>
+              <text x="22.333" y="132.833" className="sm-x far">
+                {days[0].replace(/-/g, '.')}
+              </text>
+              <text x="296.733" y="132.833" className="sm-x far" textAnchor="end">
+                오늘
+              </text>
+            </>
+          )}
           {!resultMode && accPts.length > 0 && (
             <>
               <polyline className="sm-line" points={accPts.map((p) => `${p.x},${p.y}`).join(' ')} />
               {accPts.map((p, i) => (
-                <circle key={i} cx={p.x} cy={p.y} r="2.800" className="sm-dot" />
+                <circle key={i} cx={p.x} cy={p.y} r="3" className="sm-dot" />
               ))}
             </>
           )}
+          {/* 누르는 자리: 날마다 세로로 긴 칸 (막대가 없는 날도 고를 수 있다) */}
+          {cols.map((c, i) => (
+            <rect key={days[i]} x={c.x - (PITCH - BAR_W) / 2} y="-8" width={PITCH} height="142" className="sm-hit" onClick={() => setSel(days[i])} />
+          ))}
         </svg>
         <div className="sm-sum">
           <div className="sm-total">
-            <span lang="en">Total</span>
-            <b lang="en">{totalWeek}</b>
+            <span>Total</span>
+            <b lang="en">{curTotal}</b>
           </div>
           <ul>
             {resultMode ? (
               <>
                 <li>
                   <i className="sw new" />
-                  <span lang="en">Perfect</span>
-                  <b lang="en">{resTot('perfect') || '-'}</b>
+                  <span className="sm-en">Perfect</span>
+                  <b lang="en">{dash(resOf('perfect'))}</b>
                 </li>
                 <li>
                   <i className="sw pink" />
-                  <span lang="en">{secondLabel}</span>
-                  <b lang="en">{resTot('second') || '-'}</b>
+                  <span className="sm-en">{secondLabel}</span>
+                  <b lang="en">{dash(resOf('second'))}</b>
                 </li>
                 <li>
                   <i className="sw known" />
-                  <span lang="en">Good</span>
-                  <b lang="en">{resTot('good') || '-'}</b>
+                  <span className="sm-en">Good</span>
+                  <b lang="en">{dash(resOf('good'))}</b>
                 </li>
                 <li>
-                  <i className="sw review" />
-                  <span lang="en">Nice Try</span>
-                  <b lang="en">{resTot('nice') || '-'}</b>
+                  <i className={`sw review${mode === 'talk' ? ' talk' : ''}`} />
+                  <span className="sm-en">
+                    Nice T<span className="sm-kern">ry</span>
+                  </span>
+                  <b lang="en">{dash(resOf('nice'))}</b>
                 </li>
                 {mode === 'listening' && (
                   <li>
                     <i className="sw ring" />
                     <span>최고 레벨</span>
-                    <b lang="en">{listenBest ?? '-'}</b>
+                    <b lang="en">{curTotal > 0 ? (listenBest ?? DASH) : DASH}</b>
                   </li>
                 )}
               </>
@@ -686,26 +711,26 @@ function StudyTab({ mode, byDate, daily, today, goal, extra }: { mode: SMode; by
                 <li>
                   <i className="sw new" />
                   <span>새로 배운 {unit}</span>
-                  <b lang="en">{mode === 'vocab' ? newLearned : tot('newWords')}</b>
+                  <b lang="en">{dash(mode === 'vocab' ? Math.max(0, (curRow?.newWords ?? 0) - (curRow?.knownNew ?? 0)) : (curRow?.newWords ?? 0))}</b>
                 </li>
                 {mode === 'vocab' && (
                   <li>
                     <i className="sw known" />
                     <span>이미 아는 단어</span>
-                    <b lang="en">{tot('knownNew')}</b>
+                    <b lang="en">{dash(curRow?.knownNew ?? 0)}</b>
                   </li>
                 )}
                 <li>
                   <i className="sw review" />
                   <span>복습 {unit}</span>
-                  <b lang="en">{tot('reviews')}</b>
+                  <b lang="en">{dash(curRow?.reviews ?? 0)}</b>
                 </li>
                 <li>
                   <i className="sw ring" />
                   <span>
                     복습 정답률<i className="sm-q">?</i>
                   </span>
-                  <b lang="en">{accAll == null ? '-' : `${accAll}%`}</b>
+                  <b lang="en">{curAcc && curAcc[1] ? `${Math.round((curAcc[0] / curAcc[1]) * 100)}%` : DASH}</b>
                 </li>
               </>
             )}

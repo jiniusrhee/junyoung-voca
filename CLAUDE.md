@@ -211,3 +211,9 @@ Vite + React + TypeScript, Dexie(IndexedDB), ts-fsrs(복습 스케줄), vite-plu
   **실제 앱의 홈 카드에는 옅은 그림자가 있다**(바탕 #121212 가 1 ~ 4 단계 어두워짐 — 큰 카드는 `.main-body::before`, 나머지는 카드의 `box-shadow`). 다른 화면에는 없다. 잴 때는 `scripts/devtools/bgmap.py` · `shfit.py`.
 - 헤드리스의 한계(기기에서 다시 볼 것): `lang="en"` 칸의 영문자는 Roboto 가 없어 UI 글꼴로 그려진다, 글자의 세로 크기는 힌팅 때문에 1px 씩 다르다(글자 크기는 **폭**으로 잰다),
   반투명 그림자는 섞은 값을 내림해서 1 단계 어둡게 나온다(모양은 바탕 흰색 · 그림자 검정으로 바꿔 찍어 확인). `shot.mjs` 의 `--eval` 은 캡처 직전에 돌므로 화면을 바꾸는 조작은 스스로 기다리게(`await new Promise(r=>setTimeout(r,800))`) 쓴다.
+- 학습 통계 > 학습별(12-12 헤드리스, 수치는 SPEC 맨 끝 절): '학습 정보' 의 ◀ ▶ 는 주가 아니라 **기간**(7 · 15 · 31 · 61 · 91일)을 바꾸고, 막대를 누르면 아래 표가 그날 값이 된다(`Stats.tsx` 의 `StudyTab`).
+  막대 조각의 높이는 `최소 높이(모서리 반지름 x 2) + 남은 높이의 비례 몫` 이다 — 단순 비례로 되돌리지 말 것. 31 · 61 · 91일의 막대 폭은 7 · 15일에서 미룬 값(기기에서 확인할 것).
+  표의 줄 수(3 ~ 5)에 따라 카드 높이가 달라지고, 요약 카드의 그림 넷은 `statsArt.ts`(← `gen_stats_icons.py`)에 있다.
+- **실제 앱은 영어 라벨(Total · Perfect · Nice Try …)도 한글 UI 글꼴로 그린다** — 그런 칸에 `lang="en"` 을 붙이면 폰에서는 Roboto 가 된다(PC 헤드리스에서는 티가 나지 않는다). `lang="en"` 은 숫자 칸 · 영어 학습 문장에만.
+  글꼴이 헷갈리면 `scripts/devtools/fontmatch.py`(캡처의 글자 조각 ↔ 글꼴 · 크기), 화면을 통째로 맞댈 때는 `carddiff.py`, 실제 캡처를 찍은 날의 자료로 찍으려면 `shot.mjs --date`.
+- SVG 를 0.x px 단위로 옮길 때: inline svg 의 **상자**는 기기 px 에 맞춰 놓이므로 `top` · `margin` 으로는 움직이지 않는다 — path 좌표에 넣고 `overflow: visible`(학습별의 ◀ ▶).

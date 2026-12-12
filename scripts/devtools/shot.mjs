@@ -1,5 +1,6 @@
 // 헤드리스 Chrome(원격 디버깅 9333)에서 개발 서버(5180)의 앱을 플립 크기(360x820, dpr 3, 다크)로 열어 캡처한다.
-// 사용법: node shot.mjs <hash> <out.png> [--wait ms] [--eval "<js>"] [--click "<버튼 글자>"]... [--w 360 --h 820 --dpr 3] [--light]
+// 사용법: node shot.mjs <hash> <out.png> [--wait ms] [--eval "<js>"] [--click "<버튼 글자>"]... [--w 360 --h 820 --dpr 3] [--light] [--date YYYY-MM-DD]
+//   --date: 앱이 그 날을 오늘로 알게 한다(Date 를 날 수만큼 밀고 새로 고침) — 실제 캡처를 찍은 날과 같은 화면을 만들 때. 옵션 없이 다시 찍으면 원래 날짜로 돌아온다.
 //   예) node shot.mjs "/all" all.png --wait 1500
 //       node shot.mjs "/quiz" quiz.png --click "힌트 보기" --wait 600
 // 동작: speechSynthesis·SpeechRecognition 을 무음 스텁으로 바꾸고(이 PC는 헤드리스에서도 소리가 남), 설정이 없으면 레벨 30 으로 온보딩을 건너뛴다.
@@ -16,6 +17,7 @@ const evals = []; args.forEach((a, i) => { if (a === '--eval') evals.push(args[i
 const W = Number(opt('--w', 360)), H = Number(opt('--h', 820)), DPR = Number(opt('--dpr', 3));
 const wait = Number(opt('--wait', 1200));
 const dark = !args.includes('--light');
+const fakeDate = opt('--date', '');
 const port = process.env.CDP_PORT || '9333';
 const base = process.env.APP_URL || 'http://localhost:5180/junyoung-voca/';
 
@@ -45,6 +47,14 @@ await send('Page.addScriptToEvaluateOnNewDocument', { source: `
     window.SpeechSynthesisUtterance = function (t) { this.text = t; };
     delete window.SpeechRecognition; delete window.webkitSpeechRecognition;
     window.__shot = true; } catch (e) {}` });
+// --date: Date 를 날 수만큼 민다(시각은 그대로). 이 스크립트는 이번 연결 동안만 살아 있으므로, 밀린 화면이 남지 않게 옵션이 없을 때도 새로 고친다
+if (fakeDate) {
+  await send('Page.addScriptToEvaluateOnNewDocument', { source: `(() => { const D = Date; const t = new D(); const off = new D(${JSON.stringify(fakeDate)} + 'T00:00:00').getTime() - new D(t.getFullYear(), t.getMonth(), t.getDate()).getTime();
+    class F extends D { constructor(...a) { if (a.length) super(...a); else super(D.now() + off); } static now() { return D.now() + off; } }
+    window.Date = F; window.__fakeDate = ${JSON.stringify(fakeDate)}; })()` });
+}
+const hadFake = await ev('window.__fakeDate || ""');
+if (fakeDate || hadFake) { await send('Page.reload'); await sleep(2500); }
 
 // 온보딩 건너뛰기: kv 'settings' 가 없으면 레벨 30 + 다이노 테마로 저장
 const cur = await ev('location.href');

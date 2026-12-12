@@ -813,26 +813,35 @@
 }
 .screen.stats .sm-ic svg {
   display: block;
+  flex: none;
+}
+/* 총 학습 시간의 겹친 시계: 앞 시계가 칸의 왼쪽에서 2 들어가 있고, 뒤의 둘은 칸 밖으로 나간다 */
+.screen.stats .sm-ic.wide {
+  justify-content: flex-start;
+  padding-left: 2px;
 }
 .screen.stats .sm-label {
   font-size: 14.667px;
   color: #a0a2a3;
 }
+/* '?' 배지(2026-12-12 새단장판): 지름 11.67 · #50575d 바탕에 흰 물음표(높이 6) */
 .screen.stats .sm-q {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex: none;
-  width: 12px;
-  height: 12px;
-  margin-left: 5px;
+  box-sizing: border-box;
+  width: 11.667px;
+  height: 11.667px;
+  margin-left: 4.433px;
+  padding-top: 0.667px;
   border-radius: 50%;
-  background: #5b6267;
+  background: #50575d;
   font-style: normal;
-  font-size: 8.5px;
+  font-size: 9px;
   font-weight: 700;
   line-height: 1;
-  color: #242629;
+  color: #faf9fe;
   --ls: 0;
   font-family: var(--font-en);
 }
@@ -844,24 +853,30 @@
 }
 /* 그림 카드 */
 .screen.stats .sm-week {
-  height: 298.667px;
+  /* 높이는 표의 줄 수를 따른다(실제: 3줄 277.33 · 4줄 298.67 · 5줄 320) — 표 아래 14 */
+  height: auto;
+  padding-bottom: 14px;
   border-radius: 18px;
 }
+/* 2026-12-12 새단장판(u7_sm0 · sm1 · sm3 · md1)에서 다시 잼: 제목은 실제 40/3 px(선언 14.713), 세모는 x 256.1 ~ 261.9 · 311.5 ~ 317.2,
+   기간 글자('7일' · '15일' …)는 그 가운데. 더 줄이거나 늘릴 수 없는 쪽의 세모는 #313539 */
 .screen.stats .sm-week-head {
   display: flex;
   align-items: center;
   height: 59px;
-  padding: 0 13.667px 0 22.333px;
+  padding: 0 14.233px 0 22.333px;
 }
 .screen.stats .sm-week-head > b {
-  font-size: 15.333px;
+  font-size: 14.713px;
   font-weight: 700;
 }
 .screen.stats .sm-nav {
+  position: relative;
+  top: -0.333px;
   display: flex;
   align-items: center;
   margin-left: auto;
-  font-size: 12.667px;
+  font-size: 12.4px;
   font-weight: 700;
   color: #d6d6d6;
 }
@@ -873,81 +888,128 @@
   height: 30px;
   color: #50575d;
 }
+/* 세모는 모서리가 둥근 삼각형(5.56 x 8.94, 반지름 0.5). 상자는 기기 px 에 맞춰 놓이므로 남는 0.x px 은 path 좌표에 넣었다 */
+.screen.stats .sm-nav button svg {
+  overflow: visible;
+}
 .screen.stats .sm-nav button:disabled {
-  opacity: 0.55;
+  opacity: 1;
+  color: #313539;
 }
 .screen.stats .sm-nav span {
-  width: 34px;
+  width: 33.59px;
   text-align: center;
+  white-space: nowrap;
 }
 .screen.stats .sm-chart {
   display: block;
   margin-top: -31px;
   overflow: visible;
 }
+/* 요일 글자: 실제 28px(선언 10.333) — 날을 고르면 나머지는 #898b8d. 기간이 길면 왼쪽 끝에 첫 날짜 · 오른쪽 끝에 '오늘'(실제 32px, #53585d) */
 .screen.stats .sm-x {
-  font-size: 11.667px;
+  font-size: 10.333px;
   fill: #d6d6d6;
 }
+.screen.stats .sm-x.off {
+  fill: #898b8d;
+}
+.screen.stats .sm-x.far {
+  font-size: 11.77px;
+  fill: #53585d;
+}
+/* 고르지 않은 날의 막대는 반투명(바탕과 반씩 섞인 색), 학습이 없는 날은 바닥의 납작한 토막(높이 3.33, #36383b) */
+.screen.stats .sm-chart g.dim {
+  opacity: 0.5;
+}
+.screen.stats .sm-stub {
+  fill: #36383b;
+}
+.screen.stats .sm-hit {
+  fill: transparent;
+  pointer-events: all;
+  -webkit-tap-highlight-color: transparent;
+}
+/* 복습 정답률 선: #ac8de8 의 72%(막대 위에서 비친다), 굵기 2. 점은 지름 8(흰 속 4) */
 .screen.stats .sm-line {
   fill: none;
-  stroke: #8468c4;
-  stroke-width: 1.667;
+  stroke: #ac8de8;
+  stroke-opacity: 0.72;
+  stroke-width: 2;
   stroke-linejoin: round;
+  pointer-events: none;
 }
 .screen.stats .sm-dot {
   fill: #fff;
-  stroke: #a98bea;
+  stroke: #ac8de8;
   stroke-width: 2;
+  pointer-events: none;
 }
+/* 표(2026-12-12 새단장판 u7_sm0 에서 다시 잼): 'Total' 은 줄 글자와 같은 한글 UI 글꼴 실제 32/3 px(선언 11.77) · #919292 — 실제 앱은 낱자 폭을 기기 px 로
+   내림해 놓아 영문 다섯 자가 2px 쯤 좁다(자간 -0.183). 그 아래 수는 20px. 줄 글자는 실제 32/3 px(선언 11.77) · #919292, 값은 40/3 px. 점은 지름 5.8, 고리는 바깥 지름 8.47 · 굵기 2.03 · #ac8de8, '?' 는 지름 10 · #50575d 바탕에 흰 글자 */
 .screen.stats .sm-sum {
   display: flex;
   margin-top: 29px;
 }
 .screen.stats .sm-total {
+  /* 표의 세로 가운데에서 1.63 위(줄 수가 달라도 같다) */
+  align-self: center;
+  position: relative;
+  left: 1px;
+  top: -1.633px;
   width: 144px;
-  padding-top: 19px;
   text-align: center;
 }
 .screen.stats .sm-total span {
   display: block;
-  font-size: 12.333px;
+  font-size: 11.77px;
   line-height: 16px;
-  color: #8b8d8f;
+  letter-spacing: -0.183px;
+  color: #919292;
 }
 .screen.stats .sm-total b {
   display: block;
-  margin-top: 3.667px;
-  font-size: 20.667px;
+  margin-top: 4.467px;
+  font-size: 20px;
   line-height: 24px;
   font-weight: 600;
 }
 .screen.stats .sm-sum ul {
+  position: relative;
+  left: -0.317px;
+  top: 0.35px;
   flex: 1;
   margin: 0;
-  padding: 0 23px 0 0;
+  padding: 0 22.317px 0 0;
   list-style: none;
 }
 .screen.stats .sm-sum li {
   display: flex;
   align-items: center;
   height: 21.333px;
-  font-size: 11.667px;
-  color: #a0a2a3;
+  font-size: 11.77px;
+  color: #919292;
   white-space: nowrap;
 }
 .screen.stats .sm-sum li .sw {
   flex: none;
-  width: 6px;
-  height: 6px;
-  margin-right: 5.333px;
+  width: 5.8px;
+  height: 5.8px;
+  margin: 0 5.333px 0 0;
   border-radius: 50%;
 }
+/* 점은 지름 5.8(기기 17.4px): 상자는 기기 px 에 맞춰 그려지므로 가장자리는 마스크로 깎는다 */
+.screen.stats .sm-sum li .sw:not(.ring) {
+  width: 6px;
+  height: 6px;
+  -webkit-mask: radial-gradient(circle closest-side, #000 calc(100% - 0.267px), transparent calc(100% + 0.067px));
+  mask: radial-gradient(circle closest-side, #000 calc(100% - 0.267px), transparent calc(100% + 0.067px));
+}
 .screen.stats .sm-sum li .sw.ring {
-  width: 8px;
-  height: 8px;
-  margin: 0 4.333px 0 -1px;
-  border: 2px solid #a98bea;
+  width: 8.467px;
+  height: 8.467px;
+  margin: 0 4.1px 0 -1.233px;
+  border: 2.034px solid #ac8de8;
   background: none;
 }
 .screen.stats .sm-sum li span {
@@ -955,16 +1017,40 @@
   align-items: center;
 }
 .screen.stats .sm-sum li b {
+  position: relative;
+  top: 0.633px;
   margin-left: auto;
-  font-size: 12.667px;
+  font-size: 13.333px;
   font-weight: 600;
   color: #d6d6d6;
 }
+/* 실전 회화의 Nice Try 는 옅은 보라(#ac8de8), 리스닝은 복습 색 그대로 */
+.screen.stats .sm-sum li .sw.review.talk {
+  background: var(--st-review-talk);
+}
+/* 영어 라벨(Perfect · Excellent · Good · Nice Try)도 한글 UI 글꼴이다. 실제 앱은 낱자 폭을 기기 px 로 내림해 놓아 낱자마다 0.2px 쯤 좁다 */
+.screen.stats .sm-sum li .sm-en {
+  display: inline;
+  letter-spacing: -0.067px;
+}
+/* 'Try' 의 T 와 r 은 실제 앱에서 2 기기 px 당겨져 있다(글꼴의 짝 맞춤 — 공개 글꼴 파일에는 없다) */
+.screen.stats .sm-sum li .sm-en .sm-kern {
+  display: inline;
+  margin-left: -0.667px;
+  letter-spacing: -0.067px;
+}
+/* 값이 없을 때의 '-': 실제는 폭 13 · 굵기 4.2 기기 px(글자 그대로보다 8.5% 넓다), 0.33 위 */
+.screen.stats .sm-sum li .sm-dash {
+  display: inline-block;
+  transform: translate(0.1px, -0.333px) scaleX(1.085);
+  transform-origin: 100% 50%;
+}
 .screen.stats .sm-sum .sm-q {
-  width: 9.333px;
-  height: 9.333px;
-  margin-left: 4.333px;
-  font-size: 6.667px;
+  width: 9.733px;
+  height: 9.733px;
+  margin-left: 4.317px;
+  padding-top: 0.7px;
+  font-size: 7.2px;
 }
 
 /* ================= 어휘력 탭: 금색 카드와 아래 고정 버튼 (플립 실측 2026-11-12) =================

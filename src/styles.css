@@ -2887,6 +2887,7 @@ em.hl {
   --st-known: #7cc0f0;
   --st-pink: #f28cb1;
   --st-review: #a088f0;
+  --st-review-talk: #a088f0;
 }
 :root[data-theme='dark'] {
   --bg: #121212;
@@ -2904,8 +2905,10 @@ em.hl {
   --tab-listen: #4a3d31;
   --power-btn-bg: #4a3330;
   --st-new: #debf83;
-  --st-known: #85bcee;
-  --st-review: #9e77da;
+  --st-known: #85bdef;
+  --st-pink: #ce8d9c;
+  --st-review: #a079de;
+  --st-review-talk: #ac8de8;
   --purple-soft: #2f2a4a;
 }
 
