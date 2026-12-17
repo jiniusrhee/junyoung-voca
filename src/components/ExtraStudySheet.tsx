@@ -16,14 +16,20 @@ interface Props {
   onStart: (target: number) => void;
 }
 
-/* 고리 (플립 실측 2026-11-11): 지름 210.33, 선 7.33, 6시 방향에서 시계 방향으로 320도 (오른쪽 아래 40도는 비어 있고 그 자리에 '21/30' 이 놓인다) */
-const R = 101.5;
-const C = 105.167;
+/* 고리: 6시 방향에서 시계 방향으로 320도 (오른쪽 아래 40도는 비어 있고 그 자리에 '21/30' 이 놓인다).
+   2026-12-18 실제 캡처에 호를 맞춰 다시 쟀다(scripts/devtools/arcfit.py): 띠 가운데의 반지름 101.35 · 굵기 7.6(어휘 창 · 문법 창이 같다),
+   가운데는 두 창 모두 화면 가운데(x 540/1080). svg 칸은 기기 px 에 맞춰 놓이므로 0.x 어긋남은 호의 가운데 좌표에 넣는다
+   (띠가 칸 밖으로 0.15 나가므로 칸은 overflow: visible). */
+const R = 101.35;
 const SWEEP = 320;
 export const RING_LEN = (2 * Math.PI * R * SWEEP) / 360;
-const END = { x: C + R * Math.cos((50 * Math.PI) / 180), y: C + R * Math.sin((50 * Math.PI) / 180) };
-export const RING_ARC = `M ${C} ${C + R} A ${R} ${R} 0 1 1 ${END.x.toFixed(3)} ${END.y.toFixed(3)}`;
-const ARC = RING_ARC;
+/** 가운데가 (cx, cy) 인 고리의 호 — 좌표는 칸(viewBox 210.333) 기준 */
+export function ringArc(cx: number, cy: number) {
+  const a = (50 * Math.PI) / 180;
+  return `M ${cx} ${(cy + R).toFixed(3)} A ${R} ${R} 0 1 1 ${(cx + R * Math.cos(a)).toFixed(3)} ${(cy + R * Math.sin(a)).toFixed(3)}`;
+}
+/* 어휘 창: 칸은 창 왼쪽에서 60 · 위에서 152.67 */
+const ARC = ringArc(105, 105.177);
 
 /** 돌아가는 화살표 두 개 ('변경' 알약): 13 x 11 */
 function Swap() {
@@ -35,11 +41,15 @@ function Swap() {
   );
 }
 
-/** 추가 개수 조절 세모: 19 x 11, 모서리가 둥글다 (아래쪽은 뒤집어 쓴다) */
+/**
+ * 추가 개수 조절 세모 (아래쪽은 위아래로 뒤집어 쓴다).
+ * 2026-12-18 실제 캡처의 윤곽에 맞춘 모양(scripts/devtools/trifit.py): 옆변이 45도인 세모 18.69 x 10.97, 꼭짓점 둥글기 2.217 · 밑 모서리 1.8.
+ * 가운데가 칸(19 x 11)의 가운데보다 0.19 왼쪽이다 — svg 칸은 기기 px 에 맞춰 놓이므로 어긋남은 좌표에 넣었다.
+ */
 function StepTri() {
   return (
     <svg width="19" height="11" viewBox="0 0 19 11" aria-hidden="true">
-      <path d="M9.500 2.400L17.200 9.300H1.800z" fill="currentColor" stroke="currentColor" strokeWidth="2.600" strokeLinejoin="round" />
+      <path d="M7.745 0.644A2.217 2.217 0 0 1 10.881 0.644L18.130 7.894A1.800 1.800 0 0 1 16.857 10.967H1.769A1.800 1.800 0 0 1 0.496 7.894z" fill="currentColor" />
     </svg>
   );
 }

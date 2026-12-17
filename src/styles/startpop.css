@@ -660,6 +660,7 @@
   height: 18.25px;
 }
 .start-pop .sp-seat .btn-ic.spin svg {
+  transform-origin: 8.47px 8.324px;
   animation: btnIcSpin 4.017s linear infinite;
 }
 /* 글꼴을 바꾼 뒤의 자리 다듬기 (2026-11-28, 오늘 찍은 캡처와 글자 상자를 맞대어): '변경' 글자 +1, 코스 이름 · 숫자 +0.67 아래 */
@@ -695,10 +696,106 @@
 .start-pop .sp-course {
   top: 90.333px;
 }
-/* 진행 숫자는 오른쪽 끝(창 왼쪽에서 220.33)을 맞춘다 — '1/20' · '0/10' · '20/30' 모두 화면 x 235.33 에서 끝난다 (2026-11-28) */
+/* 진행 숫자는 **왼쪽 끝**을 맞춘다(2026-12-18 다시 잼): 어휘 창의 '1/20'(11-28 녹화) · '20/30'(11-27 · 12-07) 모두 큰 숫자가 화면 x 586.5/1080 에서 시작한다.
+   2026-11-28 에 '오른쪽 끝 맞춤'으로 적었던 것은 한 자리 수('1/20' · '0/10')만 보고 내린 잘못된 결론이었다 — 두 자리 수에서는 '/30' 이 25 왼쪽에 놓였다.
+   글꼴은 큰 숫자 Pretendard SemiBold 92/1080, '/30' 은 같은 글꼴 48/1080 (fontmatch.py, rms 4 ~ 7%). 문법 창('0/10')은 13/1080 왼쪽에서 시작한다. */
 .start-pop .sp-count {
-  left: auto;
-  right: 109.667px;
+  left: 180.4px;
+  right: auto;
+}
+.start-pop .sp-count b {
+  font-size: 30.667px;
+}
+.start-pop .sp-count span {
+  position: relative;
+  top: -0.333px;
+  margin-left: 1.167px;
+  font-size: 16px;
+}
+.start-pop.mode .sp-count {
+  left: 176.167px;
+}
+/* 줄의 글자(2026-12-18, u7_xpop 을 fontmatch.py 로): 이름 = 나눔바른고딕 Bold 36/1080, 숫자 = Pretendard SemiBold 44/1080, 값 칸의 숫자 = 같은 글꼴 59/1080.
+   낱자의 무게중심을 맞대어(cen.py) 이름은 1/1080 아래, 숫자는 1/1080 위, '개' 는 1/1080 왼쪽, 값 칸의 숫자는 2/1080 위로 옮겼다. */
+.start-pop .sp-rows li {
+  font-size: 13.241px;
+}
+.start-pop .sp-rows span {
+  position: relative;
+  top: 0.333px;
+}
+.start-pop .sp-rows b {
+  position: relative;
+  top: -0.333px;
+  font-size: 14.667px;
+}
+.start-pop .sp-rows i {
+  position: relative;
+  left: -0.333px;
+}
+.start-pop .sp-step b {
+  top: -0.667px;
+  font-size: 19.667px;
+}
+.start-pop .sp-step i {
+  top: 0;
+}
+/* 2026-12-18 u7_xpop 과 가장자리 픽셀을 맞대어 고친 것:
+   · ▲▼ 는 값 칸과 같이 1.33 아래다(11-28 에 값 칸만 413 으로 옮기고 세모는 그대로 두었다). 모양은 ExtraStudySheet 의 StepTri(18.69 x 10.97).
+     아래 세모는 돌리지 않고 위아래로 뒤집는다(그림의 가운데가 칸의 가운데가 아니라서 돌리면 0.37 어긋난다).
+   · 값 칸은 x 101 ~ 311/1080(폭 70), '추가 학습' 면은 x 363 ~ 989/1080, 고리 안의 '변경' 알약은 200 x 87/1080 이고 세 줄일 때 창 위에서 298,
+     위의 '변경' 알약은 786.3 ~ 986.7/1080(폭 66.81 → 67). */
+.start-pop .sp-step-btn svg {
+  overflow: visible;
+}
+.start-pop .sp-step-btn.up {
+  top: 396.667px;
+}
+.start-pop .sp-step-btn.dn {
+  top: 448px;
+}
+.start-pop .sp-step-btn.dn svg {
+  transform: scaleY(-1);
+}
+.start-pop .sp-step {
+  left: 18.667px;
+  width: 70px;
+}
+.start-pop .sp-step i {
+  left: 56.167px;
+}
+.start-pop .sp-seat.extra {
+  left: 106px;
+}
+.start-pop .sp-pill-course {
+  left: 247px;
+  width: 67px;
+  padding-left: 13px;
+}
+.start-pop .sp-pill-goal {
+  width: 66.667px;
+  padding-left: 12.667px;
+  gap: 4.667px;
+}
+.start-pop .sp-rows.r3 + .sp-pill-goal {
+  top: 298px;
+}
+/* '추가 학습' 의 별: 홈의 별과 같은 크기(17 x 16.33)다 — 19 x 18.25 로 키워 둔 것은 실제(49 x 48/1080, 캡처 넷 모두 같음)보다 14% 컸다. 별과 글자 사이는 10. */
+.start-pop .sp-seat.extra .btn-ic svg {
+  left: 0.333px;
+  top: -0.75px;
+  width: 17px;
+  height: 16.333px;
+}
+.start-pop .sp-seat.extra > .sp-start.sp-start {
+  gap: 9.333px;
+}
+/* 고리(2026-12-18 arcfit.py): 굵기는 어휘 창도 7.6 이다(7.33 으로 적어 둔 것은 0.27 얇았다). 가운데 · 반지름은 ExtraStudySheet 의 ringArc */
+.start-pop .sp-ring {
+  overflow: visible;
+}
+.start-pop .sp-ring path {
+  stroke-width: 7.6;
 }
 /* 문법 창의 줄: 글자가 어휘 창보다 크다(39/1080 쯤, '새로운 문장' 폭 58.67 · 높이 12.33), 줄 y 415.67 · 440 */
 .start-pop.mode .sp-rows {
@@ -715,8 +812,130 @@
   height: 537.667px;
 }
 .start-pop.mode .sp-count {
-  top: 266px;
+  top: 265.333px;
 }
 .start-pop.listen .sp-seat {
   top: 461.667px;
+}
+/* 문법 창의 줄(2026-12-18 u7_gpop 을 fontmatch.py 로): 이름 37.5/1080 · 숫자 Pretendard SemiBold 46.5/1080 · '개' 33.5/1080 — 어휘 창의 36 · 44 · 32 보다 조금씩 크다.
+   줄 간격은 73/1080(24.33), 첫 줄은 1/1080 위. 이름 · 숫자 · '개' 의 자리는 낱자의 무게중심(cen.py)과 글자 원점(fontmatch.py)으로 맞췄다. */
+.start-pop.mode .sp-rows {
+  top: 164.333px;
+}
+.start-pop.mode .sp-rows li {
+  height: 24.333px;
+  font-size: 13.793px;
+}
+.start-pop.mode .sp-rows span {
+  left: 0.25px;
+  top: 0;
+}
+.start-pop.mode .sp-rows b {
+  left: -0.333px;
+  font-size: 15.5px;
+}
+.start-pop.mode .sp-rows i {
+  left: 0;
+  font-size: 12.322px;
+}
+/* 시작 단추(2026-12-18 가장자리 픽셀을 다시 봄): 면은 화면 x 90 ~ 990/1080(폭 300 — 어휘 · 문법 · 리스닝 창 모두), 모서리 반지름 40/1080(13.33),
+   글자는 54/1080('오늘의 학습' 폭 252/1080). 목표 뒤의 '추가 학습' 면은 x 363 ~ 989/1080. */
+.start-pop .sp-seat {
+  left: 15px;
+  width: 300px;
+}
+.start-pop.listen .sp-seat {
+  left: 17.667px;
+}
+.start-pop .sp-seat.extra {
+  left: 106px;
+  width: 208.667px;
+}
+.start-pop .sp-seat::before,
+.start-pop .sp-seat > .sp-start.sp-start {
+  border-radius: 13.333px;
+}
+.start-pop .sp-seat > .sp-start.sp-start {
+  gap: 8.333px;
+  padding-left: 0;
+  font-size: 19.862px;
+  /* 실제 앱은 낱자를 기기 px 로 내림해 놓아서 여섯 자에 1/1080 쯤 좁다 */
+  letter-spacing: -0.067px;
+}
+.start-pop .sp-seat.extra > .sp-start.sp-start {
+  gap: 9.333px;
+  padding-left: 1px;
+}
+.start-pop .sp-seat .btn-ic:not(.spin) svg {
+  top: 0.167px;
+  /* svg 의 상자는 기기 px 에 맞춰 놓여서 top 의 소수는 반올림된다 — 남은 0.6px(기기) 는 translate 로 올린다 */
+  translate: 0 -0.2px;
+}
+/* '학습 코스' 칩 · 코스 이름(2026-12-18 u7_xpop): 칩은 151 x 53/1080(50.33 x 17.67)이고 글자는 **굵은** 나눔바른고딕 30/1080 쯤(가늘게 적어 두었다),
+   코스 이름은 52/1080. */
+.start-pop .sp-chip {
+  top: 68.667px;
+  height: 17.667px;
+  padding: 0 6.5px 0 6.167px;
+  font-weight: 700;
+  letter-spacing: -0.1px;
+}
+.start-pop .sp-course {
+  font-size: 19.126px;
+}
+/* 리스닝 창(2026-12-18 u7_lpop 과 줄마다 맞댐): 줄 글자는 40/1080(14.71) · 3/1080 위 · 3/1080 오른쪽, 값은 2/1080 위, 점선은 1/1080 위(#313236),
+   볼륨 칸 · 단추는 1/1080 위, 칸 안의 글 · '볼륨 확인용 음성 재생' 은 44/1080(16.18). */
+.start-pop.listen .spl-row {
+  top: 72.333px;
+  font-size: 14.713px;
+}
+.start-pop.listen .spl-row + .spl-row {
+  top: 112.333px;
+}
+.start-pop.listen .spl-row > span {
+  left: 30.38px;
+}
+.start-pop.listen .spl-row > b {
+  top: 0.333px;
+}
+.start-pop.listen .spl-chev {
+  top: -3.833px;
+}
+.start-pop.listen .spl-dash {
+  top: 158.333px;
+  background: repeating-linear-gradient(90deg, #313236 0 2px, transparent 2px 3.333px);
+}
+.start-pop.listen .spl-box {
+  top: 171.333px;
+}
+.start-pop.listen .spl-box p {
+  top: 119.167px;
+  font-size: 16.184px;
+  line-height: 26.667px;
+}
+.start-pop.listen .spl-vol {
+  left: 60.5px;
+  top: 212.333px;
+  gap: 6.833px;
+  font-size: 16.184px;
+}
+.start-pop.listen .spl-vol em {
+  width: 26.667px;
+  height: 26.667px;
+}
+.start-pop.listen .spl-vol em svg {
+  width: 14.333px;
+  height: 11.333px;
+}
+.start-pop.listen .sp-seat {
+  top: 461.333px;
+  /* 리스닝 창의 단추 면은 홈의 단추처럼 167.6/1080 높이다(y 1919.2 ~ 2086.8, 턱 끝 2098.8) — 문법 · 어휘 창은 167.0 (2026-12-18 face.py) */
+  height: 60px;
+}
+.start-pop.listen .sp-seat > .sp-start.sp-start {
+  height: 56px;
+  padding-top: 0.5px;
+}
+.start-pop.listen .sp-seat .btn-ic:not(.spin) svg {
+  translate: 0 -0.323px;
 }

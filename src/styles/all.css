@@ -155,6 +155,8 @@
   position: relative;
   top: 0.167px;
   left: -0.333px;
+  /* 기준 글꼴 'MB UI'(12-12 에 헤드리스로 맞춘 자리 — Roboto 기준이면 숫자가 1 ~ 2px 내려간다) */
+  --font-en: var(--font-num);
   font-family: var(--font-en);
   font-size: 10.667px;
   line-height: 1;

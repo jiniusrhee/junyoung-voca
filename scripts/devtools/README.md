@@ -50,7 +50,7 @@ Git Bash 에서 `/sdcard/...` 나 `"/all"` 같은 인자는 경로로 바뀌므�
 - `inkbox.py`(import 용) — 영역 안 글자 · 그림의 상자를 소수점 기기 px 로(`box`), 캡처 읽기(`load`). 아래 도구들이 쓴다.
 - `carddiff.py <실제> <우리> [x0 y0 x1 y1]` — 같은 영역에서 다른 픽셀 수와, 많이 다른 칸(16px)을 큰 것부터. 차이 그림은 phone/diff_<우리>.png.
 - `subedge.py <캡처>…` — 학습 통계 막대 조각의 가장자리를 덮임 비율로 소수점까지(막대 폭 · 간격 · 조각 높이 규칙을 이것으로 찾았다 — 2026-12-12).
-- `fontmatch.py <캡처> x0 y0 x1 y1 <글자>` — 그 글자 조각이 어느 글꼴 · 크기 · 자간인지, 헤드리스 Chrome 의 canvas 로 그려 보며 찾는다(맞으면 rms 가 대비의 3 ~ 4%).
+- `fontmatch.py <캡처> x0 y0 x1 y1 <글자>` — 그 글자 조각이 어느 글꼴 · 크기 · 자간인지, 헤드리스 Chrome 의 canvas 로 그려 보며 찾는다(맞으면 rms 가 대비의 3 ~ 4%. 작은 한글은 실제 앱의 힌팅 때문에 맞는 글꼴이어도 8 ~ 11% 가 나온다 — 숫자 · 영문자로 잴 것).
 - `cardcmp.py <실제 긴 캡처> <우리 긴 캡처> [--oy N] [--x 970] [--bg 1a]`: 카드의 위아래 끝 · 높이 · 간격과 카드 안 글자 줄을 나란히(모서리에서 떨어진 x 에서 잰다).
 - `vmetrics.py`: public/fonts 글꼴의 세로 치수(hhea · typo · win)와 PC · 폰에서 글자 자리가 달라지는 양.
 - 폰 없이 맞댈 때 Chrome 은 `--headless=new --remote-debugging-port=9333 --force-device-scale-factor=3 --disable-lcd-text --window-size=360,848` 로 띄운다(`shot.mjs` 가 배율이 다르면 알려 준다).
@@ -61,6 +61,13 @@ Git Bash 에서 `/sdcard/...` 나 `"/all"` 같은 인자는 경로로 바뀌므�
 - `ringfit.py <스크래치 폴더>` — 측정 결과 그래프의 고리 중심을 '그려 보고 맞추기'로 찾는다(겹친 고리까지). 결과는 out/ringfit.json.
 - `gen_gold_art.py` → `src/components/goldArt.ts` · `src/styles/vocabgold.css`(금빛 '나의 어휘력' 카드의 트로피 · 월계수 · 빛살 · 바탕). `gen_stats_icons.py` 에 정답률 배지 · 꺾쇠 · 안내 문서 그림이 늘었다.
 - `update_progress.py` 의 facts 에 쓸 수 있는 것이 늘었다: `measurePlot`(측정점이 실제로 그려지는 자리) · `levelStats` · `masteryPoints` · `masteryRanges`. 같은 메모는 다시 돌려도 한 번만 붙는다.
+- `inkruns.py <실제> <우리> x0 y0 x1 y1 [문턱] [틈]` — 글자 · 그림 **한 줄**을 가로로 덩이지어 덩이마다의 상자 · 가장 많은 색 · 잉크 넓이를 양쪽 나란히(rowink 가 카드 모서리 · 그림자 때문에 줄을 잘못 묶을 때). 색 · 굵기(잉크 넓이)가 다른 것도 여기서 드러난다 — 2026-12-17 연속 학습 화면.
+- `fontmatch.py` 에 `FAMS=Rob,RobM,…`(후보 글꼴 줄이기)과 Roboto Light(`RobL`)가 늘었다. `vshot.sh` 의 `AFTER`(스크롤한 뒤 기다릴 ms), `ROUTE=streak … vshot.sh - <이름> 0` 처럼 통계가 아닌 화면도 찍는다.
+- `gen_flag.py` → `src/components/flagArt.ts`('내 목표' 깃발 — 홈의 연속 학습 카드와 연속 학습 화면이 같이 쓴다).
+- 한 색 도형에 모형을 맞추는 도구(2026-12-18, 모두 `SP` = 스크래치 폴더 · 이름은 `$SP/phone` 기준 · 좌표는 기기 px): `arcfit.py <캡처> x0 y0 x1 y1 [바탕] [띠] [채움]`(끝이 둥근 호 — 시작 창의 고리: 가운데 · 반지름 · 굵기 · 시작각 · 벌린 각. 굵기는 0.3 쯤 얇게 나온다),
+  `trifit.py`(모서리가 둥근 직각 이등변 세모 — 시작 창의 ▲, 영역은 파일 안에 적혀 있다), `starfit.py <캡처> x0 y0 x1 y1`(둥근 정오각 별 — 가운데 · 반지름 · 안쪽 비 · 둥글기 · 세로 늘임 · 기울기. `P0` 으로 처음 값, `FREE=1111110` 으로 묶을 변수, `SS` · `IT` 로 잘게 나누는 수 · 되풀이 수. 한 번에 1분쯤).
+  맞춘 뒤 rms 가 0.03 을 넘으면 모형이 틀린 것이다(별이 2° 기울어 있던 것을 남은 차의 무늬 — 윤곽을 따라 번갈아 남고 모자란 — 로 알았다).
+- `vshot.sh` 의 `PRE`(찍기 전에 돌릴 JS 문장 — 시험용 `<style>` 을 넣어 두 모습을 견주거나, 창을 열거나, 움직임을 멈출 때). `shot.mjs --date` 는 04:00 뒤의 시각으로 찍는다.
 
 ## 기록 옮기기 (2026-11-28)
 

@@ -23,7 +23,12 @@ const MEDALS: { key: Tier; days: number; label: string }[] = [
 /** 메달 막대(폭 293.33, 화면 x 33.67 ~ 327)에서 메달 가운데가 놓이는 자리: 93.33 · 186.67 · 280 (플립 실측 2026-12-07) */
 const MEDAL_X = [93.333, 186.667, 280];
 const MEDAL_BAR = 293.333;
-const TIER_COL: Record<Tier, [string, string, string]> = { bronze: ['#b07a58', '#c99273', '#e2b091'], silver: ['#b9c7cd', '#d9e6ec', '#f3f9fc'], gold: ['#f3b229', '#ffd23f', '#fff0a8'] };
+/** 메달의 색: 바깥 테 · 밝은 테 · 어두운 판 · 별 (2026-12-17 실제 캡처의 면 색) */
+const TIER_COL: Record<Tier, [string, string, string, string]> = {
+  bronze: ['#a67251', '#b88360', '#996746', '#d39f7e'],
+  silver: ['#b9c7ce', '#cadbe3', '#b9c7ce', '#e1f0f8'],
+  gold: ['#f3b52b', '#ffdb4b', '#f5b72d', '#ffe458'],
+};
 
 /**
  * 막대의 채움 길이. 두 날을 쟀다(2026-12): 7일 → 48.0, 8일 → 59.33 — 하루에 11.33 씩 늘고 10일에 메달의 왼쪽 가장자리(82)에 닿는다.
@@ -38,30 +43,43 @@ export function medalFillPx(done: number, goldDays: number): number {
   return edge(1) + ((done - 20) / Math.max(1, goldDays - 20)) * (edge(2) - edge(1));
 }
 
-/** 메달: 보라 리본 + 둥근 판 + 별 (직접 그림). 27 x 32 — 판의 지름 27, 리본은 판 위로 5 */
+/**
+ * 메달: 보라 리본 + 둥근 판 + 별 (직접 그림). 27 x 32 — 판의 지름 27, 리본은 판 위로 5.
+ * 2026-12-17 실제 캡처에 맞춰 다시 그림: 판은 바깥 테(반지름 13.5) · 밝은 테(11.67) · 어두운 판(9.25) 세 겹이고 그 위에 통통한 별
+ * (꼭짓점 반지름 5.5 · 안쪽 2.83, 둥근 테 2.33 — 판 가운데보다 0.42 아래), 리본은 두 가닥이 안쪽으로 기울어(1 내려갈 때 0.56) 저마다 두 색이다.
+ */
 function Medal({ tier, size = 27 }: { tier: Tier; size?: number }) {
-  const [rim, face, star] = TIER_COL[tier];
+  const [edge, rim, face, star] = TIER_COL[tier];
   return (
     <svg width={size} height={(size * 32) / 27} viewBox="0 0 27 32" aria-hidden="true">
-      <path d="M5.200 0h5.300l3 5.800L10.900 9.800z" fill="#7a3fc0" />
-      <path d="M21.800 0h-5.300l-3 5.800 2.600 4z" fill="#8d55d6" />
-      <circle cx="13.500" cy="18.500" r="13.500" fill={rim} />
-      <circle cx="13.500" cy="18.500" r="10.200" fill={face} />
-      <path d="M13.500 12.500l1.800 3.700 4.100.6-3 2.900.7 4.100-3.600-1.900-3.600 1.900.7-4.100-3-2.900 4.100-.6z" fill={star} stroke={star} strokeWidth="1.400" strokeLinejoin="round" />
+      <path d="M4.320 0H7.660L12.160 8H8.820z" fill="#8756b1" />
+      <path d="M7.660 0H10.990L15.490 8H12.160z" fill="#7437a7" />
+      <path d="M19.340 0H16.010L11.510 8H14.840z" fill="#7437a7" />
+      <path d="M22.680 0H19.340L14.840 8H18.180z" fill="#8756b1" />
+      <circle cx="13.500" cy="18.500" r="13.500" fill={edge} />
+      <circle cx="13.500" cy="18.500" r="11.667" fill={rim} />
+      <circle cx="13.500" cy="18.500" r="9.250" fill={face} />
+      <path d="M13.500 13.417L15.165 16.625 18.731 17.217 16.194 19.792 16.733 23.367 13.500 21.750 10.267 23.367 10.806 19.792 8.269 17.217 11.835 16.625z" fill={star} stroke={star} strokeWidth="2.333" strokeLinejoin="round" />
     </svg>
   );
 }
 
-/** 달력의 선물 상자(목표를 이루는 날) — 직접 그림: 24.67 x 25.33, 주황 상자 + 밝은 리본 */
+/**
+ * 달력의 선물 상자(목표를 이루는 날) — 직접 그림: 24.67 x 25.33.
+ * 2026-12-17 실제 캡처의 치수 · 색으로 다시 그림: 뚜껑(70 x 22 기기 px) 위에 귀 모양 리본 두 쪽과 매듭, 뚜껑 밑 7px 은 그늘(#db8239),
+ * 몸통의 아래 모서리는 반지름 8px, 세로 띠(폭 16px)는 뚜껑 · 그늘 · 몸통에서 색이 조금씩 다르다.
+ */
 function Gift() {
   return (
     <svg className="sk-gift" width="24.667" height="25.333" viewBox="0 0 24.667 25.333" aria-hidden="true">
-      <path d="M8.300 4.600C6.200 4.100 5.300 2.700 5.900 1.500 6.600.200 8.600.300 9.900 1.500c.9.800 1.700 2 2.400 3.100zM16.400 4.600c2.100-.5 3-1.900 2.400-3.100-.7-1.300-2.700-1.200-4 0-.9.800-1.700 2-2.400 3.100z" fill="#f8c880" />
-      <rect x="0" y="4.600" width="24.667" height="7.400" rx="1.900" fill="#e89040" />
-      <path d="M1.500 12h21.667v10.400a2.900 2.900 0 0 1-2.900 2.900H4.400a2.900 2.900 0 0 1-2.900-2.900z" fill="#e89040" />
-      <rect x="1.500" y="12" width="21.667" height="1.700" fill="#d88038" />
-      <rect x="9.300" y="4.600" width="6.067" height="20.733" fill="#f8c880" />
-      <rect x="9.300" y="12" width="6.067" height="1.700" fill="#f0b266" />
+      <path d="M4.200 5.200C4.500 3.300 5.200 1.400 5.900.700 6.500 0 7.700 0 8.300.700 9.200 1.800 10 3.500 10.300 5.200zM20.133 5.200c-.300-1.900-1-3.800-1.700-4.500-.600-.700-1.800-.700-2.400 0-.900 1.100-1.700 2.800-2 4.500z" fill="#fdc981" />
+      <path d="M10.333 5.200C10.333 3.200 11.100 2 12.333 2s2 1.200 2 3.200z" fill="#f5bb6b" />
+      <rect x="0.167" y="5" width="24.333" height="7.333" rx="1.400" fill="#e99047" />
+      <path d="M1.167 12.333h22.333v10a2.833 2.833 0 0 1-2.833 2.833H4a2.833 2.833 0 0 1-2.833-2.833z" fill="#e99047" />
+      <rect x="1.167" y="12.333" width="22.333" height="2.333" fill="#db8239" />
+      <rect x="9.667" y="5" width="5.333" height="7.333" fill="#fdc981" />
+      <rect x="9.667" y="12.333" width="5.333" height="2.333" fill="#ebaf5e" />
+      <path d="M9.667 14.667h5.333v10.500q-2.667.333-5.333 0z" fill="#f8be6f" />
     </svg>
   );
 }
@@ -71,9 +89,9 @@ function RepairPen() {
   return (
     <svg className="sk-pen" width="27.333" height="28.333" viewBox="0 0 27.333 28.333" aria-hidden="true">
       <rect x="0.300" y="25" width="22.700" height="2.300" rx="1.150" fill="#7c5f8c" />
-      <path d="M23.800 19.200l1 2.300 2.300 1-2.300 1-1 2.300-1-2.300-2.300-1 2.300-1z" fill="#7c5f8c" />
+      <path d="M24.667 17.667l.700 1.633 1.633.700-1.633.700-.700 1.633-.700-1.633-1.633-.700 1.633-.700z" fill="#7c5f8c" />
       <g transform="rotate(42 13 14)">
-        <rect x="8.200" y="-2.600" width="10.600" height="6.400" rx="2.600" fill="#55606a" />
+        <rect x="8.200" y="-1.400" width="10.600" height="5.200" rx="2.600" fill="#55606a" />
         <rect x="6.800" y="2.400" width="13.400" height="17.400" rx="1.400" fill="#dcc3ec" />
         <rect x="6.800" y="2.400" width="13.400" height="2.900" fill="#c58fe4" />
         <rect x="6.800" y="16.900" width="13.400" height="2.900" fill="#c58fe4" />
@@ -85,9 +103,10 @@ function RepairPen() {
   );
 }
 
+/** 달 넘기기 세모: 25 x 41.6 기기 px, 모서리 반지름 3 (2026-12-17 실제 캡처의 덮임값에 맞춤) */
 const Tri = ({ dir }: { dir: 'l' | 'r' }) => (
-  <svg width="8" height="13.667" viewBox="0 0 8 13.667" aria-hidden="true">
-    <path d={dir === 'l' ? 'M7.200 1v11.667L.900 6.833z' : 'M.800 1v11.667l6.300-5.834z'} fill="currentColor" stroke="currentColor" strokeWidth="1.200" strokeLinejoin="round" />
+  <svg width="8.333" height="14" viewBox="0 0 8.333 14" aria-hidden="true">
+    <path d={dir === 'l' ? 'M7.333 1.033V12.833L1 6.933z' : 'M1 1.033V12.833L7.333 6.933z'} fill="currentColor" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
   </svg>
 );
 
@@ -138,7 +157,8 @@ export default function Streak() {
         <button className="sk-arrow prev" onClick={() => setMonth((mm) => shiftMonth(mm, -1))} aria-label="이전 달">
           <Tri dir="l" />
         </button>
-        <div className="streak-ym" lang="en">
+        {/* lang="en" 을 붙이지 않는다 — :lang(en) 규칙이 안쪽 글자마다 Pretendard 숫자 글꼴을 다시 건다. 여기는 Roboto 숫자(streak.css) */}
+        <div className="streak-ym">
           <span>{y}</span>
           <b>{m}</b>
         </div>
@@ -146,8 +166,9 @@ export default function Streak() {
           <Tri dir="r" />
         </button>
         <button className="streak-close" onClick={() => nav(-1)} aria-label="닫기">
-          <svg width="8.333" height="8.333" viewBox="0 0 8.333 8.333" aria-hidden="true">
-            <path d="M.700.700l6.933 6.933M7.633.700L.700 7.633" stroke="currentColor" strokeWidth="1.400" strokeLinecap="round" fill="none" />
+          {/* 가운데 (340, 20), 팔 길이 3.53, 굵기 1.67 — 2026-12-17 실제 캡처의 덮임값에 맞춤 */}
+          <svg width="9.333" height="9.333" viewBox="0 0 9.333 9.333" aria-hidden="true">
+            <path d="M1.133 1.133L8.200 8.200M8.200 1.133L1.133 8.200" stroke="currentColor" strokeWidth="1.667" strokeLinecap="round" fill="none" />
           </svg>
         </button>
       </header>
@@ -195,7 +216,7 @@ export default function Streak() {
               const prev = on && i > 0 && cells[r * 7 + i - 1] != null && did(cells[r * 7 + i - 1]!);
               const next = on && i < 6 && cells[r * 7 + i + 1] != null && cells[r * 7 + i + 1]! <= today && did(cells[r * 7 + i + 1]!);
               const cls = ['cal-cell', on ? 'on' : '', on && !prev ? 'start' : '', on && !next ? 'end' : '', d === today ? 'today' : '', d > today ? 'future' : ''].filter(Boolean).join(' ');
-              // 2026-12 새단장: 학습한 날은 체크가 든 보라 불꽃(요일 칸마다 모양 · 색이 다르다), 아닌 날은 어두운 불꽃 위에 날짜. 목표를 이루는 날에는 선물 상자
+              // 2026-12 새단장: 학습한 날은 체크가 든 보라 불꽃(요일 칸마다 모양 · 색이 다르다), 아닌 날은 그 칸 모양의 어두운 불꽃 위에 날짜. 목표를 이루는 날에는 선물 상자
               return (
                 <span key={d} className={cls}>
                   {on ? (
@@ -206,7 +227,7 @@ export default function Streak() {
                     <Gift />
                   ) : (
                     <span className="stamp off">
-                      <WeekFlame pos={3} lit={false} />
+                      <WeekFlame pos={i} lit={false} />
                       <span className="cal-num">{Number(d.slice(8))}</span>
                     </span>
                   )}

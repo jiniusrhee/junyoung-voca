@@ -254,8 +254,11 @@
   background: #1a1c1e;
   font-size: 11.333px;
   font-weight: 600;
-  /* 날짜 글자는 칸의 한가운데(숫자 윗변이 칸 위에서 9.67) — 줄 높이를 조금 늘려 내린다 (2026-12-07 재실측) */
-  line-height: 29.667px;
+  /* 날짜 글자는 칸의 한가운데(숫자 윗변이 칸 위에서 9.67) — 줄 높이를 조금 늘려 내린다 (2026-12-07 재실측).
+     12-17: 숫자 · 마침표 모두 Pretendard SemiBold 34/1080(fontmatch rms 7%), 기준 글꼴 'MB UI'(--font-num) — 실제 784 ~ 809 */
+  --font-en: var(--font-num);
+  font-family: var(--font-en);
+  line-height: 30.333px;
   text-align: center;
   color: #d6d6d6;
 }
@@ -281,14 +284,19 @@
   stroke: #735cf4;
   stroke-width: 2;
 }
+/* 그래프의 글자: Pretendard Regular 28/1080 — 마침표까지 한 글꼴이고 낱자 짝맞춤(커닝)이 걸려 있다
+   (2026-12-17 fontmatch: '23.11.27' rms 2.9% · '26.12.03' 3.6%. 예전의 27 + 다른 글꼴의 마침표로는 폭이 1 ~ 2px 달랐다).
+   svg 글자는 밑줄 자리로 놓이므로 기준 글꼴과는 상관없다 */
 .screen.stats .vt-plabel {
+  --font-en: var(--font-num);
   font-family: var(--font-en);
-  font-size: 9px;
+  font-size: 9.333px;
   fill: #d6d6d6;
 }
 .screen.stats .vt-axis {
+  --font-en: var(--font-num);
   font-family: var(--font-en);
-  font-size: 9px;
+  font-size: 9.333px;
   fill: #727a80;
 }
 .screen.stats .vt-rows {
@@ -460,7 +468,9 @@
 .screen.stats .vt-legend2 li span {
   margin-left: 5.333px;
 }
+/* 개수: 쉼표까지 Pretendard, 기준 글꼴 'MB UI'(12-12 에 헤드리스로 맞춘 자리 — Roboto 기준이면 2px 아래) */
 .screen.stats .vt-legend2 li b {
+  --font-en: var(--font-num);
   position: relative;
   top: 0.333px;
   margin-left: auto;

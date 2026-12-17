@@ -409,8 +409,9 @@ out = {
     'mastery': {'master': 3242, 'solid': 145, 'weak': 151, 'relearn': 1500},
     'repairPens': 5,
     'goal': GOAL,
-    # 목표 막대(475일 · 목표 500)가 64% 차 있다 → 목표를 정한 때가 430일쯤
-    'streakGoalFrom': 430,
+    # 목표 막대의 시작(= 목표를 정한 날의 연속 학습일). 2026-12-07 새단장판에서 다시 쟀다: 485일 · 목표 500 에서 채움이 397/496 기기 px = 정확히 80%
+    # → (485 - 425) / (500 - 425). 11-28 옛 화면에서는 64% 로 읽어 430 으로 두었었다(그때는 막대 끝이 둥글어 덜 정확했다).
+    'streakGoalFrom': 425,
     'stats': {m: {'trophies': t, 'questions': q, 'timeMs': (h * 3600 + mi * 60 + s) * 1000} for m, (t, q, (h, mi, s)) in STATS.items()},
     'days': days,
     'dayDetail': detail,

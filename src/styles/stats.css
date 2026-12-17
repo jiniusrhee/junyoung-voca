@@ -200,11 +200,11 @@
   line-height: 16px;
   color: var(--sub);
 }
-/* 값: 실제 13.67(41/1080) 굵게 */
+/* 값: Pretendard SemiBold 40/1080 (2026-12-17 fontmatch — '12:10' · '20' 모두 40 에서 rms 6 ~ 8%, 41 에서는 28%. 예전에는 41 로 적었다) */
 .screen.stats .s-tile b {
   margin-top: 1.4px;
   font-family: var(--font-en);
-  font-size: 13.667px;
+  font-size: 13.333px;
   line-height: 18px;
   font-weight: 700;
   color: var(--text);
@@ -309,13 +309,14 @@
   line-height: 18px;
   color: var(--text);
 }
-/* 문제 수: 실제 13.67(41/1080) 굵게 */
+/* 문제 수: Pretendard SemiBold 40/1080 (2026-12-17 fontmatch rms 3.8%). 기준 글꼴은 'MB UI'(12-12 에 헤드리스로 맞춘 자리 — Roboto 기준이면 2px 아래) */
 .screen.stats .ms-legend b {
+  --font-en: var(--font-num);
   position: relative;
-  top: 0.167px;
-  margin: 0 8px 0 4px;
+  top: 0.5px;
+  margin: 0 8.333px 0 4px;
   font-family: var(--font-en);
-  font-size: 13.667px;
+  font-size: 13.333px;
   line-height: 18px;
   font-weight: 700;
 }
@@ -912,11 +913,19 @@
   line-height: 1;
   color: #faf9fe;
   --ls: 0;
+  /* 물음표는 UI 글꼴(Pretendard 부호)이다 — 12-12 에 Roboto 가 없는 헤드리스로 맞춘 모양 그대로(Roboto 의 ? 는 더 크다) */
+  --font-en: var(--font-num);
   font-family: var(--font-en);
 }
+/* 값: Pretendard SemiBold 44/1080 (2026-12-17 fontmatch — '473' rms 6%, '99:55:15' 8%. 예전에는 46 으로 적었다). 기준 글꼴은 Roboto(폰에서 맞춘 자리) */
 .screen.stats .sm-row b {
+  /* 쉼표도 Pretendard(실제 '16,492' 의 쉼표는 8 x 12 기기 px — Roboto 의 것은 9 x 13 으로 굵고 길다) */
+  --font-en: var(--font-numr);
+  position: relative;
+  left: 0.167px;
+  top: -0.333px;
   margin-left: auto;
-  font-size: 15.333px;
+  font-size: 14.667px;
   font-weight: 600;
   color: #d6d6d6;
 }
@@ -1036,7 +1045,9 @@
   letter-spacing: -0.183px;
   color: #919292;
 }
+/* 합계 · 표의 값: 기준 글꼴 'MB UI'(12-12 에 헤드리스로 맞춘 자리 — Roboto 기준이면 2 ~ 3px 아래) */
 .screen.stats .sm-total b {
+  --font-en: var(--font-num);
   display: block;
   margin-top: 4.467px;
   font-size: 20px;
@@ -1086,6 +1097,7 @@
   align-items: center;
 }
 .screen.stats .sm-sum li b {
+  --font-en: var(--font-num);
   position: relative;
   top: 0.633px;
   margin-left: auto;

@@ -229,3 +229,20 @@ Vite + React + TypeScript, Dexie(IndexedDB), ts-fsrs(복습 스케줄), vite-plu
 - CSS 함정(12-12): 전역 `* { box-sizing }` 는 `::before` 에 닿지 않는다 · `box-shadow` 는 기기 px 에 맞춰지지 않아 옆 줄이 한 단계 어두워진다(1px 선은 테두리 · 상자로) · 그라디언트는 디더링된다(단색 띠로) ·
   자간을 준 Pretendard 칸은 `calt` 가 꺼져 숫자 옆의 + 가 내려앉는다(`font-feature-settings: 'calt' 1`) · 바탕을 어둡게 하면 안 되는 옅은 그림자는 검정 대신 바탕색을 옅게 덮는다.
 - `fontmatch.py` 를 여러 번 돌리면 헤드리스 Chrome 의 렌더러가 메모리 부족으로 죽는다("Out of memory") — Chrome 을 같은 옵션으로 다시 띄운다.
+
+## 2026-12-17 ~ 18 글꼴 기준 · 연속 학습 화면 · 시작 창 · 홈 단추 (수치는 docs/SPEC.md 맨 끝 두 절, 모두 헤드리스)
+
+- **이제 헤드리스 Chrome 과 폰의 글자 자리가 같다**: 공개 Roboto(Regular · Medium · Bold)를 `public/fonts` 에 넣고 'MB Roboto' 의 세로 치수를 hhea 값으로 못박았다. 그 전에는 Roboto 가 없는 PC 에서
+  `--font-en` 칸의 **기준 글꼴**(목록에서 띄어쓰기가 든 첫 글꼴 — 줄 안에서 글자의 높이를 정한다)이 'MB UI' 로 넘어가 숫자 · 영문자가 0.045em 위에 그려졌다.
+  12-11 ~ 17 에 옛 헤드리스로 맞춘 숫자 칸에는 `--font-en: var(--font-num)` 이 걸려 있다('MB NumP' + 기준 'MB UI' — 그때의 자리 그대로). 폰 기준 자리에서 부호만 Pretendard 로 바꿀 때는 `--font-numr`.
+  styles.css 의 `:lang(en)` 규칙이 자손마다 `var(--font-en)` 을 다시 입히므로 **글꼴이 아니라 변수를 바꿔야** 자손까지 따라온다.
+- 실제 앱의 숫자 라벨은 쉼표 · 마침표 · 빗금까지 한 글꼴(Pretendard)이다 → 'MB NumP'. 연속 학습 화면의 해 · 달만 Roboto(`--font-rob`).
+- 실제 앱의 작은 한글은 힌팅 때문에 Chrome 보다 1 ~ 3px 높고 짙다 — 한글의 자리는 상자의 아래 끝 · 글자 원점(`fontmatch.py` 의 x · 기준선)으로 맞추고, 무게중심은 숫자 · 영문 · 그림에만 믿는다.
+- 시작 창(`ExtraStudySheet` · `ModeStart` · `styles/startpop.css` 맨 끝): 진행 숫자는 **왼쪽 끝 맞춤**, 고리는 `ringArc(cx, cy)` 로 창마다 그린다(가운데가 화면 x 540),
+  ▲▼ 는 `StepTri`(아래 것은 scaleY(−1)), 단추 면 300 x 55.667(리스닝 창만 56) · 모서리 13.333 · 글자 54/1080, '학습 코스' 칩은 굵은 글자.
+- 홈 시작 단추: 글자 54/1080(선언 19.862), 별은 `HStar`(실제에 맞춘 수치 — **2.05° 기울어 있다**, 가운데 `HSTAR_C` 가 도는 축), 책은 테 0.4 로 부풀린 윤곽.
+  다섯 모드에서 단추의 자리가 같아야 한다 — 표현 · 회화의 `.main-text` 아래 여백이 15 인 까닭(둘째 줄이 block 이라 여백이 겹친다).
+- svg 의 상자는 기기 px 에 맞춰 놓인다: 0.5px(기기) 를 옮길 때는 `translate` 속성(transform 움직임과 따로 먹는다)이나 path 좌표로. `top: 0.167px` 은 반올림된다.
+- `shot.mjs --date` 는 04:00 뒤의 시각으로 찍는다(자정 ~ 04:00 에 찍으면 앱의 '오늘'이 전날이 되던 것을 고침). 세로 가운데에 놓이는 창도 `H=833` 으로 찍는다.
+- 한 색 도형을 수치로 맞추는 도구: `arcfit.py`(끝이 둥근 호 — 시작 창의 고리) · `trifit.py`(둥근 세모) · `starfit.py`(둥근 별 — 기울기까지). `fontmatch.py` 의 글자 인자가 '/' 로 시작하면 `MSYS2_ARG_CONV_EXCL="*"` 를 앞에 붙인다.
+- 아직 못 본 것: 어휘 시작 창의 네 줄 상태 · 새단장 뒤의 학습 전 어휘 창(실제 캡처 없음), 이번에 고친 것 전부의 기기 확인.

@@ -1,3 +1,4 @@
+import { FLAG_ART } from './flagArt';
 import { HOME_BELL } from './homeBellArt';
 import { TAB_ART, type TabArt } from './homeTabArt';
 import { WEEK_CHECK, WEEK_FILLS, WEEK_FLAMES, WEEK_FLAME_H, WEEK_FLAME_W } from './weekFlameArt';
@@ -145,16 +146,17 @@ export function HFlameWarn() {
 }
 
 /**
- * '내 목표' 앞의 기울어진 깃발 — 실측(2026-11-27, 기기 픽셀 단위로 따라 그림).
- * 굵은 깃대(굵기 1.67, 끝이 둥글다) + 마름모꼴 깃발 + 오른쪽으로 비껴 겹친 뒷면.
- * 2026-12 새단장: 빨강이던 깃발이 회색이 됐다(앞면 #a8b0b8 · 뒷면 #9098a4 · 깃대 #bcc0c4), 크기 13.33 x 12.67 (x 223.67 ~ 237 · y 100.67 ~ 113.33).
+ * '내 목표' 앞의 기울어진 깃발: 굵은 깃대 + 깃대에 붙은 앞면 + 오른쪽 아래로 비껴 접힌 뒷면.
+ * 2026-12 새단장: 빨강이던 깃발이 회색이 됐다. 홈에서는 13.33 x 12.84 (x 223.67 ~ 237 · y 100.67 ~ 113.33), 연속 학습 화면에서는 18 x 17.33.
+ * 2026-12-17: 회색 세 톤의 작은 기능 아이콘이라 실제 캡처에서 윤곽을 땄다(flagArt.ts ← gen_flag.py). 그 전에는 직접 그린 마름모 둘이었는데
+ * 앞면이 깃대에서 떨어져 보였고 색도 2 ~ 3 단계씩 달랐다(앞면 #abb2ba · 뒷면 #909ba7 · 깃대 #bdc2c7).
  */
 export function HFlag() {
   return (
-    <svg className="h-flag" width="13.333" height="12.706" viewBox="2.600 2.240 36.160 34.460" aria-hidden="true">
-      <path d="M27.750 7.190L34.560 14 26.250 22.310 19.440 15.500z" fill="#9098a4" stroke="#9098a4" strokeWidth="8.400" strokeLinejoin="round" />
-      <path d="M21 6.440L27.810 13.250 19.750 21.310 12.940 14.500z" fill="#a8b0b8" stroke="#a8b0b8" strokeWidth="8.400" strokeLinejoin="round" />
-      <path d="M5.300 16.300L22.900 34" fill="none" stroke="#bcc0c4" strokeWidth="5.400" strokeLinecap="round" />
+    <svg className="h-flag" width="13.333" height="12.840" viewBox={`0 0 ${FLAG_ART.w} ${FLAG_ART.h}`} aria-hidden="true">
+      {FLAG_ART.layers.map(([c, d]) => (
+        <path key={c} d={d} fill={c} />
+      ))}
     </svg>
   );
 }
@@ -167,7 +169,7 @@ export function WeekFlame({ pos, lit = true, color }: { pos: number; lit?: boole
   const i = Math.max(0, Math.min(WEEK_FLAMES.length - 1, pos));
   return (
     <svg className={`wk-flame${lit ? ' lit' : ''}`} width={WEEK_FLAME_W} height={WEEK_FLAME_H} viewBox={`0 0 ${WEEK_FLAME_W} ${WEEK_FLAME_H}`} aria-hidden="true">
-      <path d={WEEK_FLAMES[i]} fill={lit ? (color ?? WEEK_FILLS[i]) : '#34373c'} />
+      <path d={WEEK_FLAMES[i]} fill={lit ? (color ?? WEEK_FILLS[i]) : '#35383c'} />
       {lit && <path d={WEEK_CHECK} fill="#fff" />}
     </svg>
   );
@@ -225,13 +227,23 @@ export function HPencil() {
   );
 }
 
-/** 시작 버튼의 둥근 별: 17 x 16.33 */
+/**
+ * 시작 단추의 둥근 별(칸 17 x 16.33). 정오각 별의 윤곽을 둥글게 부풀린 모양이고, 수치는 실제 캡처 두 장(홈 · 시작 창)에 맞춘 것이다
+ * (scripts/devtools/starfit.py, 2026-12-18): 가운데 (8.47, 8.324) · 바깥 꼭짓점 반지름 7.283 · 안쪽 비 0.5184 · 둥글기 1.423(= 굵기 2.847) ·
+ * **시계 방향으로 2.05° 기울어 있다**(두 캡처 모두 같은 값 — 가만히 있을 때의 모습이다). 폭 16.69 · 높이 16.17.
+ * 그 전의 별은 기울지 않았고 폭이 0.4 넓었으며 위 끝 0.6 이 칸 밖으로 나가 잘려 있었다(overflow: visible 로 둔다).
+ */
+export const HSTAR_C = { x: 8.47, y: 8.324 };
 export function HStar() {
   return (
-    <svg width="17" height="16.333" viewBox="0 0 17 16.333" aria-hidden="true">
-      <g transform="translate(8.500 8.550) scale(1.135) translate(-8.500 -8.550)">
-        <path d="M8.500 1.600l1.950 4.100 4.450 0.600-3.250 3.100 0.800 4.450-3.950-2.150-3.950 2.150 0.800-4.450-3.250-3.100 4.450-0.600z" fill="currentColor" stroke="currentColor" strokeWidth="2.300" strokeLinejoin="round" />
-      </g>
+    <svg width="17" height="16.333" viewBox="0 0 17 16.333" overflow="visible" aria-hidden="true">
+      <path
+        d="M8.731 1.046L10.797 5.351L15.473 6.323L12.017 9.618L12.537 14.365L8.335 12.097L3.981 14.059L4.840 9.362L1.628 5.827L6.361 5.192z"
+        fill="currentColor"
+        stroke="currentColor"
+        strokeWidth="2.847"
+        strokeLinejoin="round"
+      />
     </svg>
   );
 }
@@ -247,9 +259,12 @@ const BOOK_R =
 export function HBookOpen() {
   return (
     <svg className="hbk" width="19.333" height="15.333" viewBox="0 0 58 46" aria-hidden="true">
-      <path d={BOOK_L} fill="currentColor" />
-      <path d={BOOK_R} fill="currentColor" />
-      <path className="hbk-flip" d={BOOK_R} fill="currentColor" />
+      {/* 윤곽을 0.2(기기 px) 부풀린다: 캡처에서 딴 윤곽이 번진 가장자리의 안쪽으로 잡혀, 책장마다 폭이 0.4 좁고 가운데 틈이 0.4 넓었다(2026-12-18) */}
+      <g stroke="currentColor" strokeWidth="0.4" strokeLinejoin="round">
+        <path d={BOOK_L} fill="currentColor" />
+        <path d={BOOK_R} fill="currentColor" />
+        <path className="hbk-flip" d={BOOK_R} fill="currentColor" />
+      </g>
     </svg>
   );
 }

@@ -22,8 +22,8 @@
 #root .streak-page .sk-arrow {
   position: absolute;
   top: 63.333px;
-  width: 8px;
-  height: 13.667px;
+  width: 8.333px;
+  height: 14px;
   padding: 0;
   border: 0;
   background: none;
@@ -43,8 +43,10 @@
 #root .streak-page .sk-arrow.next {
   left: 329.667px;
 }
+/* 못 누르는 ▶ 도 흐려지지 않는 회색(styles.css 의 button:disabled 가 투명도를 건다) */
 #root .streak-page .sk-arrow:disabled {
   color: #616161;
+  opacity: 1;
 }
 #root .streak-page .streak-ym {
   position: absolute;
@@ -80,11 +82,11 @@
 }
 #root .streak-page .streak-close {
   position: absolute;
-  left: 335.667px;
-  top: 15.667px;
+  left: 335.333px;
+  top: 15.333px;
   right: auto;
-  width: 8.333px;
-  height: 8.333px;
+  width: 9.333px;
+  height: 9.333px;
   padding: 0;
   border: 0;
   background: none;
@@ -468,8 +470,8 @@
 }
 #root .streak-page .medal-head .qmark,
 #root .streak-page .pen-card .qmark {
-  width: 15.667px;
-  height: 15.667px;
+  width: 16px;
+  height: 16px;
   font-size: 11px;
 }
 #root .streak-page .qmark {
@@ -479,7 +481,7 @@
   width: 11.667px;
   height: 11.667px;
   border-radius: 50%;
-  background: #6f7174;
+  background: #70777c;
   font-size: 9px;
   line-height: 1;
   font-style: normal;
@@ -500,65 +502,104 @@
 }
 #root .streak-page .streak-head {
   height: 141.333px;
+  /* 2026-12-17: 머리의 바탕은 화면 바탕과 같은 색이다(#1a1b1e 가 아니다) */
+  background: #191a1d;
 }
+/* 해 · 달은 Roboto 숫자(해 = Regular, 달 = Medium 48px)이고 화면 가운데(x 180)에 놓인다 — 2026-12-17 fontmatch.
+   예전에는 Pretendard 로 보고 자간 4.67 을 벌려 맞췄었다(글꼴이 달라서 생긴 차이였다). */
 #root .streak-page .streak-ym {
   left: 130px;
+  font-family: var(--font-rob);
 }
 #root .streak-page .streak-ym span {
-  top: 34.333px;
-  font-size: 13.93px;
+  top: 34px;
+  font-size: 14.667px;
+  /* styles.css 의 옛 규칙이 0.8 로 흐리게 한다 — 실제 글자는 #a4a4ac 그대로 */
+  opacity: 1;
 }
-/* 달 숫자: 글자는 예전 크기 그대로인데 두 숫자 사이가 벌어지고(자간 4.67) 가늘어졌다 */
 #root .streak-page .streak-ym b {
-  left: 2px;
+  left: 0;
   right: 0;
-  top: 51.333px;
-  padding-left: 4.667px;
-  font-size: 48.1px;
-  font-weight: 400;
-  letter-spacing: 4.667px;
+  top: 50.667px;
+  padding-left: 0;
+  font-size: 48px;
+  font-weight: 500;
+  letter-spacing: 0;
 }
+/* 카드의 테(2026-12-17 실제 캡처의 픽셀): 바깥에서 안으로 기기 px 한 줄씩 #252629 · #2a2b2f · #292b2e · #28292d · #25272a 로 옅어지고,
+   맨 바깥 줄은 카드 상자보다 좌우로 1 기기 px 밖(x 36 · 1043)에 있다. 바깥 모서리의 반지름은 36.5 기기 px.
+   상자 그림자는 기기 px 에 딱 맞지 않지만 1/64 px 차이라 색이 달라지지 않는다. 안쪽 요소의 자리를 건드리지 않으려고 테만 ::after 로 좌우 0.33 넓게 그린다. */
 #root .streak-page .s-card {
   margin-top: 10px;
-  box-shadow: inset 0 0 0 1px #2a2b2f;
+  border-radius: 11.5px;
+  box-shadow: none;
+}
+#root .streak-page .s-card::after {
+  content: '';
+  position: absolute;
+  inset: 0 -0.333px;
+  border-radius: 11.833px;
+  box-shadow:
+    inset 0 0 0 0.333px #252629,
+    inset 0 0 0 0.667px #2a2b2f,
+    inset 0 0 0 1px #292b2e,
+    inset 0 0 0 1.333px #28292d,
+    inset 0 0 0 1.667px #25272a;
+  pointer-events: none;
 }
 #root .streak-page .streak-sum {
   height: 102px;
   margin-top: 0;
 }
+/* '연속 학습일': 실제 32/1080(선언 11.77px), '?' 동그라미는 지름 32/1080 · #70777c */
 #root .streak-page .streak-sum .ss-left > span {
-  left: 33px;
-  top: 25.667px;
-  font-size: 13px;
+  left: 32.667px;
+  top: 24.667px;
+  gap: 3px;
+  font-size: 11.77px;
+}
+#root .streak-page .streak-sum .ss-left > span .qmark {
+  width: 10.667px;
+  height: 10.667px;
+  background: #70777c;
+  font-size: 8.3px;
 }
 /* '485일': 숫자는 League Spartan 굵기 750 · 31px(자간 2), '일' 은 보통 굵기 */
+/* '485일'(2026-12-17 다시 잼): '일' 은 굵은 글꼴 72/1080(fontmatch — 보통 굵기보다 획이 24% 굵다), 숫자 사이는 1 */
 #root .streak-page .streak-sum .ss-left > b {
-  left: 26.667px;
-  top: 42.167px;
+  left: 27.5px;
+  top: 42.667px;
   display: flex;
   align-items: baseline;
   gap: 0;
   font-family: var(--font-ui);
-  font-size: 26.6px;
+  font-size: 26.483px;
   line-height: 34px;
-  font-weight: 400;
+  font-weight: 700;
   color: #d6d6d6;
 }
 #root .streak-page .streak-sum .ss-left > b .sk-num {
-  /* 두 글꼴의 밑줄이 달라 숫자만 3.67 내린다 ('일' 은 y 221.67 ~ 243.33, 숫자는 222.67 ~ 243.33) */
+  /* 두 글꼴의 밑줄이 달라 숫자만 내린다 */
   position: relative;
-  top: 3.667px;
-  margin-right: -0.5px;
+  top: 2.833px;
+  margin-right: 0.833px;
   font-family: var(--font-disp);
   font-size: 31px;
   font-weight: 750;
-  letter-spacing: 1.5px;
+  letter-spacing: 1px;
   color: #e283ff;
 }
+/* 가운데 선: 4 x 100 기기 px — 속 2 x 98 은 #313236, 둘레 한 줄은 옅다(좌우 #2d2e32 · 위아래 #2a2c2f) */
 #root .streak-page .streak-sum::before {
   top: 34.333px;
+  box-sizing: content-box;
+  width: 0.667px;
+  height: 32.667px;
+  border: 0.334px solid;
+  border-color: #2a2c2f #2d2e32;
 }
 #root .streak-page .streak-sum .ss-right > span:first-child {
+  right: 16px;
   top: 26.667px;
   /* 실제 16px, 보통 굵기 */
   font-size: 17.655px;
@@ -566,20 +607,37 @@
 }
 #root .streak-page .streak-sum .ss-right > span:first-child svg {
   width: 18px;
-  height: 17.153px;
-  margin-right: 3.333px;
+  height: 17.333px;
+  margin-right: 2.333px;
 }
 #root .streak-page .streak-sum .ss-right > span:first-child b {
   font-size: 17.655px;
   font-weight: 400;
 }
+/* 목표 숫자: Pretendard SemiBold 54/1080 (fontmatch rms 3%) */
+#root .streak-page .streak-sum .ss-right > span:first-child b i {
+  position: relative;
+  top: 1px;
+  margin-right: 1.833px;
+  font-size: 18px;
+  /* 숫자 칸의 줄 상자가 줄을 키우지 않게(기준 글꼴이 Roboto 면 0.9 높아져 줄 전체가 밀린다) */
+  line-height: 1;
+}
+/* 목표 막대: 496 x 66 기기 px, 모서리 반지름 22 */
 #root .streak-page .streak-sum .ss-bar {
-  top: 59.667px;
+  top: 59.333px;
+  width: 165.333px;
+  height: 22px;
+  border-radius: 7.333px;
 }
 #root .streak-page .streak-sum .ss-bar i {
   background: #593c69;
 }
+/* 막대 안의 글: 실제는 보상('100 루비')을 적는다 — 숫자는 Pretendard SemiBold 44/1080. 우리는 같은 글씨로 '485/500' */
 #root .streak-page .streak-sum .ss-bar em {
+  inset: -0.333px 0 0.333px;
+  font-size: 14.667px;
+  font-weight: 700;
   color: #e283ff;
 }
 
@@ -588,45 +646,64 @@
 #root .streak-page .streak-cal.past {
   padding: 0 0 45.5px;
 }
+/* 2026-12-17 다시 잼(기기 px): 칸의 간격은 정확히 138(46) — 첫 칸의 가운데 x 125.25, 일곱째 953.25.
+   요일 글자는 실제 36/1080(선언 13.241px). 실제 앱의 글자는 힌팅 때문에 위로 2 ~ 3 px 더 크게 그려져서(895 ~ 928) 밑줄에 맞춘다.
+   요일 띠 밑의 선은 카드 테 위로 그려져 좌우 끝(x 37 · 1042)까지 간다. */
 #root .streak-page .cal-head {
+  position: relative;
+  z-index: 1;
+  grid-template-columns: repeat(7, 46px);
   height: 37.333px;
-  line-height: 42px;
+  padding-left: 6.417px;
+  font-size: 13.241px;
+  line-height: 40.667px;
+}
+#root .streak-page .cal-head span {
+  padding: 0;
+}
+#root .streak-page .cal-row {
+  grid-template-columns: repeat(7, 46px);
+  padding-left: 6.417px;
 }
 #root .streak-page .cal-row:first-of-type,
 #root .streak-page .cal-head + .cal-row {
   margin-top: -2.167px;
 }
-/* 띠: 불꽃(위 4.83 ~ 38.5)보다 1.67 아래에서 시작해 높이 35, 이어진 날의 양 끝은 불꽃에서 4 밖 */
+/* 띠: 높이 35, 이어진 날의 양 끝은 불꽃(폭 29, 칸 가운데)의 왼쪽 4.23 · 오른쪽 4.57 밖 (실제 345.3 ~ 1010.7) */
 #root .streak-page .cal-cell.on::before {
   top: 6.5px;
   height: 35px;
   background: #3b2e52;
 }
 #root .streak-page .cal-cell.on.start::before {
-  left: 4.528px;
+  left: 4.45px;
   border-radius: 17.5px 0 0 17.5px;
 }
 #root .streak-page .cal-cell.on.end::before {
-  right: 4.194px;
+  right: 3.933px;
   border-radius: 0 17.5px 17.5px 0;
 }
 #root .streak-page .cal-cell.on.start.end::before {
   border-radius: 17.5px;
 }
+/* 불꽃은 칸 가운데보다 0.33 위(띠 · 오늘 테두리는 그대로) */
 #root .streak-page .cal-cell .stamp {
+  top: -0.333px;
   width: 29px;
   height: 33.667px;
   border-radius: 0;
 }
+/* 날짜: 흰색 Pretendard Regular 34/1080 (2026-12-17 fontmatch — #d6d6d6 가 아니다) */
 #root .streak-page .cal-cell .stamp.off .cal-num {
   position: absolute;
-  left: 0;
-  right: 0;
-  top: 11.667px;
+  left: 0.167px;
+  right: -0.167px;
+  /* 12-17: 영어 · 숫자 칸의 기준 글꼴이 Roboto 일 때(폰 · 지금의 헤드리스)의 자리 — Roboto 가 없던 헤드리스에서는 12.667 이었다 */
+  top: 12px;
   text-align: center;
-  font-size: 11.2px;
+  font-size: 11.333px;
   line-height: 16px;
-  color: #d6d6d6;
+  color: #fff;
 }
 /* 오늘: 학습했든 아니든 40 x 40 테두리(띠와 같은 높이 가운데) */
 #root .streak-page .cal-cell.today::after,
@@ -637,16 +714,18 @@
   top: 4px;
   width: 40px;
   height: 40px;
-  margin: 0 0 0 -20px;
+  /* 칸 가운데보다 0.33 오른쪽(실제 204 ~ 323), 모서리 반지름 20/1080 */
+  margin: 0 0 0 -19.667px;
   border: 1px solid #9d72cf;
-  border-radius: 5.333px;
+  border-radius: 6.667px;
   box-sizing: border-box;
 }
 #root .streak-page .cal-cell.today:not(.on) .cal-num {
-  color: #d6d6d6;
+  color: #fff;
 }
 #root .streak-page .cal-cell .sk-gift {
   position: relative;
+  left: 0.333px;
   top: 1.833px;
   display: block;
 }
@@ -655,26 +734,34 @@
 #root .streak-page .medal-card {
   height: 96.667px;
 }
+/* 2026-12-17 다시 잼: 제목은 실제 40/1080(선언 14.713px), 오른쪽 글은 34/1080(12.506px), '?' 동그라미는 지름 48/1080 · #70777c,
+   막대는 높이 48/1080(16) — 왼쪽 끝 x 100.4 */
 #root .streak-page .medal-head {
+  left: 21px;
+  right: 21px;
   top: 15.333px;
 }
 #root .streak-page .medal-head b,
 #root .streak-page .pen-card > b {
-  font-size: 14.87px;
+  gap: 5.667px;
+  font-size: 14.713px;
+}
+#root .streak-page .medal-head span {
+  font-size: 12.506px;
 }
 #root .streak-page .medal-bar {
-  left: 21.333px;
-  top: 58.667px;
-  width: 293.333px;
-  height: 15.333px;
-  border-radius: 7.667px;
+  left: 21.167px;
+  top: 58.333px;
+  width: 293.5px;
+  height: 16px;
+  border-radius: 8px;
 }
 #root .streak-page .medal-bar > i {
-  border-radius: 7.667px;
+  border-radius: 8px;
   background: #7c5393;
 }
 #root .streak-page .medal-bar .medal {
-  top: -10.667px;
+  top: -10.333px;
   width: 27px;
   height: 32px;
   margin: 0 0 0 -13.5px;
@@ -686,14 +773,19 @@
   height: 120px;
 }
 #root .streak-page .pen-card > b {
-  top: 24.333px;
+  left: 21px;
+  top: 25.167px;
 }
+/* 개수: Pretendard SemiBold 80/1080 (2026-12-17 fontmatch rms 2.5% — 보통 굵기가 아니다) */
 #root .streak-page .pen-card .pen-count {
-  right: 28.333px;
-  top: 21px;
-  gap: 10.667px;
+  right: 28px;
+  /* 숫자의 자리(기준 글꼴 Roboto). 펜 그림은 줄 높이로 놓이므로 따로 1 내려 제자리에 둔다 */
+  top: 19.667px;
+  gap: 10.333px;
+  font-size: 26.667px;
+  font-weight: 700;
 }
 #root .streak-page .pen-card .pen-count .sk-pen {
   position: relative;
-  top: 0;
+  top: 1px;
 }

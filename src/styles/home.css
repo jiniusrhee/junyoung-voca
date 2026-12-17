@@ -386,6 +386,8 @@
   color: #9670d8;
   vertical-align: baseline;
   --ls: 0;
+  /* 실제 앱의 'beta' 는 Roboto 가 아니라 UI 글꼴(기울임)이다 — 12-12 에 Roboto 가 없는 헤드리스로 맞춘 모양 · 자리 그대로(--font-num: 영문자도 'MB UI') */
+  --font-en: var(--font-num);
   font-family: var(--font-en);
 }
 .home .sub-line {
@@ -407,7 +409,9 @@
 }
 .home.hm-expr .main-text,
 .home.hm-talk .main-text {
-  padding-bottom: 14.667px;
+  /* 14.667 이면 단추가 다른 모드보다 0.333(기기 1px) 위에 놓인다: 이 두 모드의 둘째 줄은 block 이라 제목의 아래 여백 0.333 이 겹쳐 사라지기 때문
+     (2026-12-18: 실제 앱의 단추 면은 다섯 모드 모두 y 1439.2 ~ 1606.8/1080) */
+  padding-bottom: 15px;
 }
 .home .goal-line-btn {
   gap: 0;
@@ -416,8 +420,10 @@
   line-height: 20px;
   color: #77787a;
 }
-/* 목표 숫자: 실제 16.67(50/1080) 굵게, 자간 없음 */
+/* 목표 숫자: 실제 16.67(50/1080) 굵게, 자간 없음.
+   기준 글꼴은 'MB UI'(--font-num) — 12-12 에 Roboto 가 없는 헤드리스로 맞춘 자리라서, Roboto 기준(폰)에서는 2px 아래로 내려간다 */
 .home .goal-line-btn b {
+  --font-en: var(--font-num);
   margin: 0 4px 0 7.333px;
   font-size: 16.667px;
   font-weight: 600;
@@ -441,6 +447,8 @@
   stroke: #a690fd;
 }
 .home .gauge-label {
+  /* 기준 글꼴 'MB UI'(12-12 에 헤드리스로 맞춘 자리 — Roboto 기준이면 숫자가 3px, % 가 2px 내려간다) */
+  --font-en: var(--font-num);
   align-items: center;
   left: -2.7px;
   top: 2.167px;
@@ -467,11 +475,14 @@
   height: 56px;
   margin-top: 0;
   /* 글자의 중심은 단추 가운데에서 13.42 오른쪽에 있다(글자 수와 무관 — 2026-12-12 다섯 상태에서 확인: 514.5 ~ 515px).
-     그림은 폭 0 인 칸에서 왼쪽으로 내밀어, 글자 왼쪽 8.67(책) · 9(별) 앞에서 끝난다 */
-  padding: 0.667px 0 0 28.167px;
+     그림은 폭 0 인 칸에서 왼쪽으로 내밀어, 글자 왼쪽 8.33(책) · 9(별) 앞에서 끝난다.
+     2026-12-18: 글자는 나눔바른고딕 Bold 54/1080(선언 19.862 — 그 전의 19.667 은 53.5/1080 이라 낱말 사이가 1/1080 좁았다),
+     기준선은 화면 y 1540.9/1080, 면의 오른쪽 끝이 1/1080 늘어난 만큼(받침의 margin-right) 왼쪽 여백을 0.333 줄였다 */
+  padding: 0 0 0 27.833px;
   border-radius: 14px;
   gap: 0;
-  font-size: 19.667px;
+  font-size: 19.862px;
+  letter-spacing: -0.027px;
   line-height: 24px;
   font-weight: 700;
   background: #8846ff;
@@ -481,6 +492,8 @@
 .home .today-seat {
   position: relative;
   height: 60px;
+  /* 면은 화면 x 85 ~ 865/1080(폭 260): 오른쪽이 1/1080 모자랐다 (2026-12-18, 다섯 모드 모두) */
+  margin-right: -0.333px;
   --lip: #581bba;
 }
 .home .today-seat::before {
@@ -662,8 +675,9 @@
 }
 
 /* ---------- 학습 정보 카드 (플립 실측 2026-11-11: 333.3 x 271.3, 카드 사이 10.67) ---------- */
+/* 2026-12-17 화면 끝까지 민 상태(u7_h_2, H=833)로 다시 잼: 마지막 카드 밑 → 하단 탭 40 기기 px, 카드 사이 32, 바로가기 카드 275 */
 .screen.home {
-  padding-bottom: 3.333px;
+  padding-bottom: 2.667px;
 }
 /* 카드 아래로 떨어지는 그림자 (2026-12-12, u7_h_2 의 바탕 단계에 맞춤 — 틀린 픽셀 2%): 아래로 6.17, 번짐 σ 6.08, 0.83 안으로, 검정 27% */
 .home .info-card {
@@ -699,7 +713,7 @@
 }
 /* 2026-12-12 다시 잼(u7_home): 글자는 실제 32/3 px(선언 11.77), 점의 간격이 두 글자 낱말에서 정확히 44 → 낱말 사이 13.647, 줄 전체가 0.33 위 */
 .home .mode-legend {
-  margin: 0 0 19.667px -0.333px;
+  margin: 0 0 20px -0.333px;
   gap: 2px 13.647px;
   font-size: 11.77px;
   line-height: 16px;
@@ -770,7 +784,7 @@
 }
 /* 2026-12-12 다시 잼(u7_h_2): 이름표는 실제 12px(선언 13.241), 숫자는 11.857px, 가름줄은 4 기기 px(1.334), 줄 전체가 0.67 위 */
 .home .time-row {
-  margin-top: 33px;
+  margin-top: 32.667px;
   margin-bottom: 0.2px;
   font-size: 13.241px;
   line-height: 18px;
@@ -783,10 +797,15 @@
 }
 .home .time-row b {
   position: relative;
-  top: 0.667px;
+  top: 1px;
   font-size: 11.857px;
   color: #d6d6d6;
   font-weight: 600;
+}
+/* 값(숫자)의 기준 글꼴은 'MB UI' — 12-12 에 Roboto 가 없는 헤드리스로 맞춘 자리다(Roboto 기준이면 2px 아래).
+   학습 전의 '-' 는 11-29 에 폰에서 맞춘 것이라 그대로 둔다 */
+.home .time-row b:not(.nil) {
+  --font-en: var(--font-num);
 }
 /* 오늘 학습이 없을 때의 '-' 는 이름표와 같은 회색 (폭 4, x 154.67 / 323.33) */
 .home .time-row b.nil {
@@ -809,7 +828,7 @@
   padding: 18.333px 18.667px 19.667px 19px;
 }
 .home .study-card {
-  margin-bottom: 11px;
+  margin-bottom: 10.667px;
 }
 .home .power-head {
   align-items: flex-start;
@@ -838,8 +857,9 @@
   color: #d6d6d6;
   white-space: nowrap;
 }
-/* 백분위: 실제 16(48/1080) 굵게, % 도 같은 크기로 바로 붙는다 */
+/* 백분위: 실제 16(48/1080) 굵게, % 도 같은 크기로 바로 붙는다. 기준 글꼴은 'MB UI'(12-12 헤드리스로 맞춘 자리 — Roboto 기준이면 줄 전체가 2px 내려간다) */
 .home .power-text em {
+  --font-en: var(--font-num);
   position: relative;
   top: 1px;
   margin-left: 2px;
@@ -885,7 +905,7 @@
 
 /* ---------- 바로가기 카드 (333.3 x 91.3): 네 칸 80.3 씩, 그림 아래끝 +47, 글자 13.5px ---------- */
 .home .icon-grid {
-  padding: 17.333px 6px 17.833px;
+  padding: 17.333px 6px 18.167px;
 }
 .home .icon-grid a,
 .home .icon-grid button {
@@ -1003,11 +1023,12 @@
   display: flex;
   justify-content: flex-end;
   width: 0;
-  margin-top: -3px;
+  /* 별의 가운데는 화면 y 1521.4/1080 (2026-12-18: 별을 다시 그리고 단추의 위 여백을 없앤 뒤 다시 맞춤) */
+  margin-top: -1.333px;
 }
-/* 책(학습 전)은 별보다 0.67 아래 (그림 윗변 y 488) */
+/* 책(학습 전): 그림은 화면 y 1500 ~ 1545/1080 */
 .home .today-btn .btn-ic:not(.spin) {
-  margin-top: -1px;
+  margin-top: -0.333px;
 }
 /* 누르는 동안 단추의 움직임이 멈췄다가 떼면 처음부터 다시 돈다 — 그림의 움직임도 같이 멈춰야 박자가 어긋나지 않는다 */
 .home .today-btn:active .btn-ic,
@@ -1020,7 +1041,8 @@
 }
 /* 커졌다 줄며 도는 것은 별(목표를 채운 뒤)뿐이다. 책(학습 전)은 크기가 그대로이고 책장이 넘어간다 */
 .home .today-btn .btn-ic.spin {
-  transform-origin: -17.5px 50%;
+  /* 별의 가운데(칸 안 8.47, 8.324 — HomeIcons 의 HSTAR_C)를 축으로 */
+  transform-origin: -17.53px 8.324px;
   animation: btnIcScale 4.017s linear infinite;
 }
 /* 책 그림 (60fps 녹화 2026-11-29, 홈 · 시작 창 공통): 4.017초 주기에서 빛줄기가 지나갈 때 오른쪽 책장이 왼쪽으로 두 번 넘어간다.
@@ -1098,12 +1120,15 @@
 .home .today-btn .btn-ic svg {
   display: block;
   flex: none;
-  margin-right: 8.667px;
+  margin-right: 8.333px;
 }
 .home .today-btn .btn-ic.spin svg {
   margin-right: 9px;
 }
 .home .today-btn .btn-ic.spin svg {
+  transform-origin: 8.47px 8.324px;
+  /* svg 의 상자는 기기 px 에 맞춰 놓이므로 0.5px(기기) 는 translate 로 올린다 */
+  translate: 0 -0.167px;
   animation: btnIcSpin 4.017s linear infinite;
 }
 @keyframes btnIcScale {

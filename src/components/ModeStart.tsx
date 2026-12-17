@@ -7,7 +7,7 @@ import { speak } from '../lib/speech';
 import { daySolved } from '../lib/stats';
 import { studyDateOf } from '../lib/time';
 import type { StudyMode } from '../types';
-import ExtraStudySheet, { RING_ARC, RING_LEN } from './ExtraStudySheet';
+import ExtraStudySheet, { RING_LEN, ringArc } from './ExtraStudySheet';
 import { HBookOpen, HStar } from './HomeIcons';
 import Mascot from './Mascot';
 
@@ -18,6 +18,9 @@ export const MODE_INFO: Record<string, { label: string; color: string; route?: s
   talk: { label: '실전 회화', color: 'talk' },
   listening: { label: '리스닝', color: 'listen', route: '/listening' },
 };
+
+/* 문법 창의 고리: 어휘 창의 호를 1.0523 배로 그린다(칸 221.33, 창 왼쪽에서 54.67 · 위에서 73.67). 가운데는 화면 x 540 · y 1289.3/1080 (2026-12-18 arcfit.py) */
+const MODE_ARC = ringArc(104.85, 104.937);
 
 /** 각 학습 모드의 ▶ 를 눌렀을 때 뜨는 시작 팝업 */
 export default function ModeStart({ mode, onClose }: { mode: StudyMode; onClose: () => void }) {
@@ -66,8 +69,8 @@ export default function ModeStart({ mode, onClose }: { mode: StudyMode; onClose:
             </button>
           </div>
           <svg className="sp-ring" width="221.333" height="221.333" viewBox="0 0 210.333 210.333" aria-hidden="true">
-            <path d={RING_ARC} className="sp-ring-track" />
-            {fill > 0 && <path d={RING_ARC} className="sp-ring-fill" style={{ strokeDasharray: `${fill * RING_LEN} ${RING_LEN}` }} />}
+            <path d={MODE_ARC} className="sp-ring-track" />
+            {fill > 0 && <path d={MODE_ARC} className="sp-ring-fill" style={{ strokeDasharray: `${fill * RING_LEN} ${RING_LEN}` }} />}
           </svg>
           <ul className="sp-rows">
             <li>
@@ -154,10 +157,11 @@ export default function ModeStart({ mode, onClose }: { mode: StudyMode; onClose:
             <button className="spl-vol" onClick={() => speak('Hello! Can you hear me clearly?', s.listeningSpeed === 'slow')}>
               <span>볼륨 확인용 음성 재생</span>
               <em>
-                <svg viewBox="0 0 17.667 14.667" aria-hidden="true">
-                  <path d="M1 4.600h2.900l4-3.500c0.550-0.450 1.400-0.050 1.400 0.650v11.200c0 0.700-0.850 1.100-1.400 0.650l-4-3.500H1a1 1 0 0 1-1-1V5.600a1 1 0 0 1 1-1z" fill="#fff" />
-                  <path d="M11.700 4.200a4.300 4.300 0 0 1 0 6.300" fill="none" stroke="#fff" strokeWidth="1.500" strokeLinecap="round" />
-                  <path d="M14.100 1.700a7.800 7.800 0 0 1 0 11.300" fill="none" stroke="#fff" strokeWidth="1.500" strokeLinecap="round" />
+                {/* 스피커(2026-12-18 실측 43 x 34/1080): 나팔 + 같은 가운데를 가진 물결 둘 — 좌표는 기기 px */}
+                <svg viewBox="0 0 43 34" aria-hidden="true">
+                  <path d="M1.300 9.400H7L22.200 0.300A1.600 1.600 0 0 1 24.900 1.600V32.400A1.600 1.600 0 0 1 22.200 33.700L7.400 24.600H1.300A1.200 1.200 0 0 1 0.100 23.400V10.600A1.200 1.200 0 0 1 1.300 9.400z" fill="#fff" />
+                  <path d="M29.600 9.900A7.870 7.870 0 0 1 29.600 23.900" fill="none" stroke="#fff" strokeWidth="3.500" strokeLinecap="round" />
+                  <path d="M32.400 2.700A15.800 15.800 0 0 1 32.400 31.300" fill="none" stroke="#fff" strokeWidth="3.100" strokeLinecap="round" />
                 </svg>
               </em>
             </button>
