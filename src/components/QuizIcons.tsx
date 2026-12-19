@@ -61,19 +61,27 @@ export function QTrophy() {
   );
 }
 
-/** 채움 끝의 작은 공룡(17.33 × 24): 왼쪽을 보고 앉은 목 긴 공룡, 밝은 테두리 */
+/**
+ * 채움 끝의 작은 공룡(칸 17.33 × 24): 왼쪽을 보고 앉은 목 긴 공룡, 밝은 테두리 — 직접 그린 그림.
+ * 2026-12-18 실제 캡처(u7_q0)와 맞대어: 그 앱의 것은 꼬리 쪽이 내려가게 **기울어 앉아 있다** → 윤곽은 그대로 두고(우리 그림) 놓는 자세만 맞췄다:
+ * 덩이가 가장 많이 겹치는 회전 20.25° · 기울임 0.231 · 크기 1.116 x 0.872(scratch 의 headfit.py — 겹침 0.78 → 0.93), 상자는 화면 x 666 ~ 717 · y 136 ~ 207/1080.
+ * 색은 테 #e3e3e3 · 몸 #a9c097 · 배 #e8d3af · 점 #7fa16b, 테 굵기 5(기기 px), 눈은 지름 1.5 의 옅은 점.
+ */
 export function QHead() {
   return (
-    <svg className="qi qi-head" viewBox="0 0 52 72" width="17.333" height="24" aria-hidden="true">
-      <g stroke="#e9ebe6" strokeWidth="9" strokeLinejoin="round" strokeLinecap="round" fill="#e9ebe6">
-        <path d="M17 6c7-3 15 1 16 9 1 6-2 10-4 15 8 3 14 11 15 21 5 2 6 8 3 11-3 4-9 4-14 4H17c-6 0-10-4-9-10 1-7 4-12 5-19 1-6-1-9-3-13C7 17 9 9 17 6z" />
+    <svg className="qi qi-head" viewBox="0 0 52 72" width="17.333" height="24" overflow="visible" aria-hidden="true">
+      <g transform="translate(25.4 34.38) rotate(20.25) skewX(13.007) scale(1.116 0.872) translate(-25.5 -35.5)">
+        {/* 테: 놓는 변환에 굵기가 일그러지지 않게 non-scaling-stroke (굵기는 css px — 10/3) */}
+        <g stroke="#e3e3e3" strokeWidth="3.333" strokeLinejoin="round" strokeLinecap="round" fill="#e3e3e3">
+          <path vectorEffect="non-scaling-stroke" d="M17 6c7-3 15 1 16 9 1 6-2 10-4 15 8 3 14 11 15 21 5 2 6 8 3 11-3 4-9 4-14 4H17c-6 0-10-4-9-10 1-7 4-12 5-19 1-6-1-9-3-13C7 17 9 9 17 6z" />
+        </g>
+        <path d="M17 6c7-3 15 1 16 9 1 6-2 10-4 15 8 3 14 11 15 21 5 2 6 8 3 11-3 4-9 4-14 4H17c-6 0-10-4-9-10 1-7 4-12 5-19 1-6-1-9-3-13C7 17 9 9 17 6z" fill="#a9c097" />
+        <path d="M10 24c4 1 8 0 11-3-1 6-4 10-8 12 0-3-1-6-3-9z" fill="#e8d3af" />
+        <path d="M20 66h13c5 0 11 0 14-4-4-1-9-1-13 0-5 1-10 2-14 4z" fill="#e8d3af" />
+        <ellipse cx="30" cy="42" rx="5" ry="4" fill="#7fa16b" />
+        <ellipse cx="38" cy="52" rx="2.600" ry="2.200" fill="#7fa16b" />
+        <circle cx="19" cy="13" r="1" fill="#5c7052" />
       </g>
-      <path d="M17 6c7-3 15 1 16 9 1 6-2 10-4 15 8 3 14 11 15 21 5 2 6 8 3 11-3 4-9 4-14 4H17c-6 0-10-4-9-10 1-7 4-12 5-19 1-6-1-9-3-13C7 17 9 9 17 6z" fill="#a9c591" />
-      <path d="M10 24c4 1 8 0 11-3-1 6-4 10-8 12 0-3-1-6-3-9z" fill="#ecd9a8" />
-      <path d="M20 66h13c5 0 11 0 14-4-4-1-9-1-13 0-5 1-10 2-14 4z" fill="#ecd9a8" />
-      <ellipse cx="30" cy="42" rx="5" ry="4" fill="#7fa86c" />
-      <ellipse cx="38" cy="52" rx="2.600" ry="2.200" fill="#7fa86c" />
-      <circle cx="20" cy="13" r="1.700" fill="#3c4a36" />
     </svg>
   );
 }

@@ -30,7 +30,7 @@ export default function DinoScene({ className = '' }: { className?: string; vari
         </clipPath>
       </defs>
       <g clipPath="url(#dsShore)">
-      <rect x="-800" y="-400" width="1960" height="565" fill="#bbe4df" />
+      <rect x="-800" y="-400" width="1960" height="565" fill="#bce4e0" />
       {/* 옅은 안개 띠 */}
       <path d="M-800-6H1160V58q-180 14-360 6t-320 8-220-4-200 10-260-2-340 8-260-6z" fill="#e3f3e4" />
       <ellipse cx="18" cy="26" rx="60" ry="24" fill="#e9f6e9" />

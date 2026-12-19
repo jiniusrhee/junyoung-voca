@@ -106,7 +106,7 @@ export default function ExprQuiz() {
   const siblings = useLiveQuery(async () => (q ? (await db.eitems.where('pkey').equals(q.item.pkey).toArray()).filter((x) => x.id !== q.item.id) : []), [q?.item.id]);
   const bookmarked = useLiveQuery(async () => (q ? !!(await db.bookmarks.get(cardId('expr', q.item.id))) : false), [q?.item.id]);
 
-  useStatusBarColor(settings?.studyTheme === 'sky' ? '#96cbf5' : '#bbe4df', false);
+  useStatusBarColor(settings?.studyTheme === 'sky' ? '#96cbf5' : '#bce4e0', false);
   useNavBarColor(phase === 'question' || phase === 'answered' ? ((phase === 'answered' && panelReady) || (phase === 'question' && voice) ? '#252627' : '#2b2c2b') : null);
 
   const later = (fn: () => void, ms: number) => {

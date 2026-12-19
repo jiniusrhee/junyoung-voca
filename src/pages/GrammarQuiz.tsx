@@ -139,7 +139,7 @@ export default function GrammarQuiz() {
   const goal = listIds ? listIds.length : Math.max(settings?.grammarGoal ?? 10, extraTarget);
   const bookmarked = useLiveQuery(async () => (q ? !!(await db.bookmarks.get(cardId('grammar', q.s.id))) : false), [q?.s.id]);
 
-  useStatusBarColor(settings?.studyTheme === 'sky' ? '#96cbf5' : '#bbe4df', false);
+  useStatusBarColor(settings?.studyTheme === 'sky' ? '#96cbf5' : '#bce4e0', false);
   useNavBarColor(phase === 'question' || phase === 'answered' ? (phase === 'answered' && panelReady ? '#252627' : '#202122') : null);
 
   const later = (fn: () => void, ms: number) => {
