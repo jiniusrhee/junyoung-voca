@@ -90,6 +90,11 @@
 .all-learning .al-list + .al-title {
   margin-top: 31.667px;
 }
+/* 폰 기준선(2026-12-23): '사전' · '기타' 는 폰에서 2px 위에 놓인다(u7_al_1 dy −2.25 · −2.23, 아래 끝 −2 — '학습 모드' 는 +0.08 로 제자리) → 2px 내림 */
+.all-learning .al-sep + .al-title,
+.all-learning .al-list + .al-title {
+  top: 0.167px;
+}
 
 /* ---- 학습 모드 칩 (2026-12-12 재실측, u7_al_0): 높이 25.33 · 안쪽 여백 13.44 · 사이 2.56, 글자는 고른 칩도 같은 크기(기기 40px).
    고른 알약 152 기기 px, 글자 왼쪽 끝 256 · 416 · 576 · 819(리스닝만 우리가 1 왼쪽 — 실제는 칸 폭을 기기 px 로 올림하는 듯) ---- */
@@ -139,6 +144,9 @@
   line-height: 22px;
   font-weight: 700;
   letter-spacing: -0.14px;
+  /* 폰 기준선(2026-12-23): 17.655px 은 안드로이드에서 글줄이 1px 위에 놓인다 → 1px 내림 (u7_al_0 '어휘 학습' dy −0.83 · 아래 끝 −1) */
+  position: relative;
+  top: 0.334px;
 }
 .all-learning .mode-card-text > span {
   font-size: 12.4px;
@@ -153,7 +161,8 @@
 /* 목표 숫자: 글자와 같은 크기(실제 10.67, 32/1080)의 굵은 흰색 */
 .all-learning .mode-card-text .mc-num {
   position: relative;
-  top: 0.167px;
+  /* 폰 기준선(2026-12-23): 폰에서 1px 위에 놓인다(u7_al_0 '20' dy −1.04) → top 0.167 → 0.501 */
+  top: 0.501px;
   left: -0.333px;
   /* 기준 글꼴 'MB UI'(12-12 에 헤드리스로 맞춘 자리 — Roboto 기준이면 숫자가 1 ~ 2px 내려간다) */
   --font-en: var(--font-num);
@@ -252,8 +261,9 @@
 }
 .all-learning .al-label {
   position: relative;
-  /* 글자 윗변이 아이콘 칸 위에서 0.67 아래 (2026-12-07 재실측으로 1 올림) */
-  top: -1.333px;
+  /* 글자 윗변이 아이콘 칸 위에서 0.67 아래 (2026-12-07 재실측으로 1 올림).
+     폰 기준선(2026-12-23): 폰에서 2px 위에 놓인다(u7_al_0 · al_1 여덟 줄 dy −1.87 ~ −2.04, 아래 끝 −2) → top −1.333 → −0.665 */
+  top: -0.665px;
   font-size: 15.48px;
   line-height: 1.3;
   font-weight: 600;

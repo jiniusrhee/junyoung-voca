@@ -101,14 +101,15 @@
 /* 측정한 날: 옅은 금빛 알약(96.67 x 14.5) 안에 */
 .screen.stats .vt-gold-head span {
   position: relative;
-  top: -1.167px;
+  /* 폰 기준선(2026-12-23): 글자가 1px 위에 있었다(u7_st2 dy −1.02 · 아래 끝 −1) → 줄 높이 +0.668(밑줄 맞춤이라 상자가 0.334 올라간다) + top +0.334 = 상자는 제자리, 글자만 1px 내림 */
+  top: -0.833px;
   box-sizing: border-box;
   height: 14.5px;
   padding: 0 5.167px 0 5.667px;
   border-radius: 7.25px;
   background: rgba(148, 119, 43, 0.18);
   font-size: 10.299px;
-  line-height: 14.5px;
+  line-height: 15.168px;
   color: #e8cd98;
   white-space: nowrap;
 }
@@ -135,6 +136,9 @@
   font-size: 13.977px;
   line-height: 22px;
   color: #a0a2a3;
+  /* 폰 기준선(2026-12-23): 13.977px 은 안드로이드에서 글줄이 1px 위에 놓인다 → 1px 내림 (u7_st2 세 줄 dy −0.99 ~ −1.10, 아래 끝 −1) */
+  position: relative;
+  top: 0.334px;
 }
 .screen.stats .vt-gold-panel .vt-lab:first-child {
   margin-top: 45.333px;
@@ -215,6 +219,12 @@
   gap: 0;
   margin-right: -7px;
 }
+/* 폰 기준선(2026-12-23): 측정 카드의 제목 · '전체' 가 1px 위에 있었다(u7_st2 '어휘력 측정 결과' dy −0.91 · 아래 끝 −1, '전체' −1.08 · −1 — 다른 카드의 제목은 0) → 1px 내림 */
+.screen.stats .vt-measure .vt-head .vt-title,
+.screen.stats .vt-pager b {
+  position: relative;
+  top: 0.334px;
+}
 .screen.stats .vt-pager b {
   min-width: 36px;
   font-size: 12.506px;
@@ -258,7 +268,8 @@
      12-17: 숫자 · 마침표 모두 Pretendard SemiBold 34/1080(fontmatch rms 7%), 기준 글꼴 'MB UI'(--font-num) — 실제 784 ~ 809 */
   --font-en: var(--font-num);
   font-family: var(--font-en);
-  line-height: 30.333px;
+  /* 폰 기준선(2026-12-23): 날짜가 1px 아래에 있었다(u7_st2 '2026.12.03' dy +0.94 · 아래 끝 +1, 숙련도 카드 +0.98) → 줄 높이 30.333 → 29.665(글자만 1px 올라간다) */
+  line-height: 29.665px;
   text-align: center;
   color: #d6d6d6;
 }
@@ -298,6 +309,8 @@
   font-family: var(--font-en);
   font-size: 9.333px;
   fill: #727a80;
+  /* 2026-12-23: 축의 날짜가 1px 아래에 있었다(u7_st2 dy +0.9 · 잉크 위 끝 실제 2229 | 우리 2230, u7_stv_1 · 2 +1.0) → 1px 올림 */
+  transform: translateY(-0.333px);
 }
 .screen.stats .vt-rows {
   margin: 1.333px 0 0;
@@ -339,11 +352,16 @@
   top: -1.333px;
   font-size: 12.506px;
 }
+/* 폰 기준선(2026-12-23): 셋째 줄의 값('상위 0.017%')만 1px 위에 있었다(u7_stv_1 ~ 4: '%' dy −1.06 x 4 · '0.017' −0.95 · '상위' −1.00 — 첫 줄 · 둘째 줄의 값은 0) → 1px 내림 */
+.screen.stats .vt-rows li:nth-child(3) b {
+  top: 0.834px;
+}
 .screen.stats .vt-note {
   position: relative;
   height: 67.333px;
   margin: 11px -22.667px 0;
-  padding: 16px 20px 0 49.333px;
+  /* 폰 기준선(2026-12-23): 13.241px 은 안드로이드에서 글줄이 1px 위에 놓인다 → 위 여백 16 → 16.334 (u7_stv_1 ~ 4 두 줄 dy −1.01 ~ −1.07. 그림은 절대 자리라 그대로) */
+  padding: 16.334px 20px 0 49.333px;
   box-sizing: border-box;
   background: #1d1e20;
   font-size: 13.241px;
@@ -467,6 +485,9 @@
 }
 .screen.stats .vt-legend2 li span {
   margin-left: 5.333px;
+  /* 폰 기준선(2026-12-23): 11.77px 은 안드로이드에서 글줄이 1px 위에 놓인다 → 1px 내림 (u7_stv_5 · 6 네 줄 dy −0.88 ~ −0.99, 아래 끝 −2) */
+  position: relative;
+  top: 0.334px;
 }
 /* 개수: 쉼표까지 Pretendard, 기준 글꼴 'MB UI'(12-12 에 헤드리스로 맞춘 자리 — Roboto 기준이면 2px 아래) */
 .screen.stats .vt-legend2 li b {

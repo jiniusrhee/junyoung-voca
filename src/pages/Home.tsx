@@ -246,13 +246,18 @@ export default function Home() {
                 <Link to="/expr/courses" className="sub-line">
                   <span>학습 코스</span>
                   <i />
-                  <KoText text={courseName ?? ''} />
+                  {/* 이름도 span 에 — 글줄을 1px 내리는 규칙(.sub-line > span, home.css)이 같이 걸리게 */}
+                  <span>
+                    <KoText text={courseName ?? ''} />
+                  </span>
                 </Link>
               ) : homeMode === 'talk' ? (
                 <Link to="/talk" className="sub-line">
                   <span>스토리</span>
                   <i />
-                  <KoText text={storyName ?? ''} />
+                  <span>
+                    <KoText text={storyName ?? ''} />
+                  </span>
                 </Link>
               ) : (
                 <button className="goal-line-btn" onClick={() => setGoalOpen(true)}>

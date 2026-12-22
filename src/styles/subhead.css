@@ -29,6 +29,16 @@
 :root[data-theme='dark'] .sub-head h1 {
   color: #d6d6d6;
 }
+/* 폰 기준선(2026-12-23): 15.448px 은 안드로이드에서 글줄이 1px 위에 놓인다 → 제목을 1px 내림 (설정 u7_menu dy −0.99 · 알림함 u7_bell −0.94 · 어휘 학습 설정 u7_vs_0 −0.98).
+   '<' 는 제자리였으므로 도로 올린다. (.sub-head h1 은 실제 캡처로 재지 못해 그대로 두었다) */
+.vs-head .vs-back:not(.light) {
+  position: relative;
+  top: 0.334px;
+}
+.vs-head .vs-back:not(.light) > svg:first-child {
+  position: relative;
+  top: -0.334px;
+}
 .vs-head .vs-back {
   gap: 0;
 }
@@ -120,6 +130,12 @@
   gap: 7px;
   font-size: 13px;
   color: #a3a2a4;
+  /* 폰 기준선(2026-12-23): '도움말 보기' 가 폰에서 2px 위에 놓인다(u7_vs_0 dy −1.86 · 잉크 실제 145 ~ 178 | 우리 144 ~ 176) → 2px 내림. 스위치는 제자리였으므로 도로 올린다 */
+  position: relative;
+  top: 0.667px;
+}
+.vs-head .vs-help .toggle {
+  top: -0.667px;
 }
 .vs-page .toggle {
   width: 32.667px;
@@ -161,6 +177,15 @@
 :root[data-theme='dark'] .vs-page .vs-sec h3 {
   color: #d6d7d6;
 }
+/* 폰 기준선(2026-12-23): 17.667px 은 안드로이드에서 글줄이 1px 위에 놓인다 → 1px 내림 (u7_vs_0 '학습 설정' dy −1.00 · 아래 끝 −2).
+   머리줄 바로 아래 구역의 제목은 2px 위였다('화면 설정' dy −1.99 · 잉크 실제 330 ~ 375 | 우리 328 ~ 372) */
+.vs-page .vs-sec h3 {
+  position: relative;
+  top: 0.334px;
+}
+.vs-page .vs-head + .vs-sec h3 {
+  top: 0.667px;
+}
 .vs-page .vs-row {
   min-height: 46px;
   /* 실제 14px (선언 15.448) — 2026-12 캡처의 글자 폭으로 다시 쟀다(15.333 이면 줄마다 0.75% 짧다) */
@@ -181,10 +206,17 @@
 :root[data-theme='dark'] .vs-page .vs-value {
   color: #d6d7d6;
 }
+/* 폰 기준선(2026-12-23): 줄 이름(15.448px) · 값(13.241px)은 안드로이드에서 글줄이 1px 위에 놓인다 → 1px 내림 (u7_vs_0 이름 dy −0.76 ~ −1.02 · 값 −0.99 ~ −1.08).
+   값 옆의 꺾쇠는 제자리였으므로(실제 615 ~ 640 | 우리 614 ~ 640) top −0.333 → −0.667 로 도로 올린다 */
+.vs-page .vs-row > span:first-child,
+.vs-page .vs-row > .vs-value {
+  position: relative;
+  top: 0.334px;
+}
 .vs-page .vs-value svg {
   flex: none;
   position: relative;
-  top: -0.333px;
+  top: -0.667px;
   width: 13px;
   height: 13px;
   color: #525861;

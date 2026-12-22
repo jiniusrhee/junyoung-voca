@@ -111,7 +111,9 @@
 }
 .screen.stats .stats-tabs button {
   margin: 0;
-  padding: 7.583px 0 9.75px; /* 띠 전체가 86.667(기기 260px)이 되도록 */
+  /* 띠 전체가 86.667(기기 260px)이 되도록.
+     폰 기준선(2026-12-23): 16.18px 은 안드로이드에서 글줄이 1px 위에 놓인다 → 위 여백 +0.334 · 아래 여백 −0.334 (실제 u7_st0 글자 아래 끝 | 우리 −1 → 0) */
+  padding: 7.917px 0 9.416px;
   font-size: 16.18px;
   line-height: 20px;
   font-weight: 400;
@@ -138,6 +140,13 @@
   line-height: 24px;
   font-weight: 700;
   color: var(--text);
+  /* 폰 기준선(2026-12-23): 17.655px 은 안드로이드에서 글줄이 1px 위에 놓인다 → 1px 내림 (실제 u7_st0 '기간별 학습 정보' 잉크 1598 ~ 1643 | 우리 1597 ~ 1641) */
+  position: relative;
+  top: 0.334px;
+}
+/* 첫 제목('오늘의 학습 정보')은 2px 위에 있었다 (실제 u7_st0 잉크 475 ~ 520 | 우리 473 ~ 517) */
+.screen.stats .stats-top + .stats-h2 {
+  top: 0.667px;
 }
 :root[data-theme='dark'] .screen.stats .stats-h2 {
   color: #d6d7d6;
@@ -258,6 +267,9 @@
   font-size: 13.241px; /* 실제 36/1080 */
   line-height: 18px;
   font-weight: 700;
+  /* 폰 기준선(2026-12-23): 13.241px 은 안드로이드에서 글줄이 1px 위에 놓인다 → 1px 내림 (u7_st0 '어휘' dy −0.92 · 아래 끝 −1) */
+  position: relative;
+  top: 0.334px;
 }
 .screen.stats .ms-acc {
   display: inline-flex;
@@ -361,6 +373,9 @@
   font-size: 13.241px; /* 실제 36/1080 */
   line-height: 18px;
   font-weight: 700;
+  /* 폰 기준선(2026-12-23): 폰에서 2px 위에 놓인다 → 2px 내림 (실제 u7_st0 잉크 1221 ~ 1254 | 우리 1220 ~ 1252) */
+  position: relative;
+  top: 0.667px;
 }
 .screen.stats .habit p {
   margin-top: 4.297px;
@@ -441,6 +456,12 @@
   letter-spacing: -0.08px;
   line-height: 16px;
   color: var(--sub);
+}
+/* 폰 기준선(2026-12-23): 11.77px 은 안드로이드에서 글줄이 1px 위에 놓인다 → Less · More 를 1px 내림 (u7_st0 dy −1.15 · −1.22) */
+.screen.stats .heat-legend .less,
+.screen.stats .heat-legend .more {
+  position: relative;
+  top: 0.334px;
 }
 .screen.stats .heat-legend .less {
   width: 26.5px;
@@ -605,7 +626,9 @@
 }
 .screen.stats .seg-full button {
   height: 21.667px;
-  padding: 0 0 1.333px; /* 글자는 알약 가운데보다 0.67 위 */
+  /* 글자는 알약 가운데보다 0.67 위.
+     폰 기준선(2026-12-23): 글자가 알약에 견주어 1px 남짓 위에 있었다(u7_stp_1 · 3 · 4 dy −0.8 ~ −1.15, 알약의 위 끝은 우리가 0.4 ~ 0.9 아래) → 위 여백 +0.334 · 아래 여백 −0.334 */
+  padding: 0.334px 0 0.999px;
   border-radius: 3.333px;
   font-size: 12.506px;
   line-height: 20px;
@@ -655,6 +678,9 @@
 }
 .screen.stats .amount .tc-desc {
   margin-top: 4.27px;
+  /* 폰 기준선(2026-12-23): 11.77px 은 안드로이드에서 글줄이 1px 위에 놓인다 → 1px 내림 (u7_stp_3 · 4 에서 dy −0.9 ~ −1.05. 학습 시간 카드의 설명은 네 캡처 평균 −0.15 라 그대로) */
+  position: relative;
+  top: 0.334px;
 }
 .screen.stats .tc-svg {
   display: block;
@@ -836,7 +862,9 @@
 }
 .screen.stats .sm-band button {
   height: 26.667px;
-  padding: 0 10.667px; /* 고른 칩 '어휘' 의 상자는 기기 60.3 ~ 188.7 */
+  /* 고른 칩 '어휘' 의 상자는 기기 60.3 ~ 188.7.
+     폰 기준선(2026-12-23): 글자가 1px 위에 있었다 → 위 여백 0.334(상자는 그대로, 글자만 1px 내려간다) (u7_st1 dy −0.91 ~ −1.19) */
+  padding: 0.334px 10.667px 0;
   border-radius: 6px;
   font-size: 13.333px;
   line-height: 26.667px;
@@ -855,6 +883,9 @@
   line-height: 24px;
   font-weight: 700;
   color: #d6d6d6;
+  /* 폰 기준선(2026-12-23): 17.655px 은 안드로이드에서 글줄이 1px 위에 놓인다 → 1px 내림 (u7_st1 '어휘 학습' dy −0.82 · 아래 끝 −1) */
+  position: relative;
+  top: 0.334px;
 }
 .screen.stats .sm-card {
   margin: 0 0.333px 13.333px;
@@ -904,7 +935,8 @@
   width: 11.667px;
   height: 11.667px;
   margin-left: 4.433px;
-  padding-top: 0.667px;
+  /* 폰 기준선(2026-12-23): 물음표가 1px 위에 있었다(실제 u7_st1 흰 글자 805 ~ 822 | 우리 804 ~ 821) → 위 여백 +0.668(가운데 맞춤이라 그 절반이 내려간다) */
+  padding-top: 1.335px;
   border-radius: 50%;
   background: #50575d;
   font-style: normal;
@@ -975,6 +1007,9 @@
   color: #313539;
 }
 .screen.stats .sm-nav span {
+  /* 폰 기준선(2026-12-23): 기간 글자가 1px 위에 있었다 → 1px 내림 (실제 u7_st1 '7일' 잉크 1427 ~ 1458 | 우리 1427 ~ 1456, 무게중심 −1.14) */
+  position: relative;
+  top: 0.334px;
   width: 33.59px;
   text-align: center;
   white-space: nowrap;
@@ -1044,6 +1079,9 @@
   line-height: 16px;
   letter-spacing: -0.183px;
   color: #919292;
+  /* 폰 기준선(2026-12-23): 폰에서 2px 위에 놓인다 → 2px 내림 (실제 u7_st1 'Total' 잉크 2018 ~ 2044 | 우리 2016 ~ 2041) */
+  position: relative;
+  top: 0.667px;
 }
 /* 합계 · 표의 값: 기준 글꼴 'MB UI'(12-12 에 헤드리스로 맞춘 자리 — Roboto 기준이면 2 ~ 3px 아래) */
 .screen.stats .sm-total b {
@@ -1053,6 +1091,9 @@
   font-size: 20px;
   line-height: 24px;
   font-weight: 600;
+  /* 폰 기준선(2026-12-23): 이 크기는 안드로이드에서 글줄이 1px 위에 놓인다 → 1px 내림 (u7_md1 '0' dy −1.00 · u7_sm0 '21' −0.96, 아래 끝 −1) */
+  position: relative;
+  top: 0.334px;
 }
 .screen.stats .sm-sum ul {
   position: relative;
@@ -1096,6 +1137,16 @@
   display: flex;
   align-items: center;
 }
+/* 폰 기준선(2026-12-23): 줄 글자(11.77px)가 폰에서 2px 위에 놓인다 → 2px 내림 (실제 u7_st1 '새로 배운 단어' 잉크 1969 ~ 1999 | 우리 1968 ~ 1996).
+   '?' 동그라미는 제자리였으므로 도로 올린다 */
+.screen.stats .sm-sum li > span {
+  position: relative;
+  top: 0.667px;
+}
+.screen.stats .sm-sum li > span > .sm-q {
+  position: relative;
+  top: -0.667px;
+}
 .screen.stats .sm-sum li b {
   --font-en: var(--font-num);
   position: relative;
@@ -1120,17 +1171,19 @@
   margin-left: -0.667px;
   letter-spacing: -0.067px;
 }
-/* 값이 없을 때의 '-': 실제는 폭 13 · 굵기 4.2 기기 px(글자 그대로보다 8.5% 넓다), 0.33 위 */
+/* 값이 없을 때의 '-': 실제는 폭 13 · 굵기 4.2 기기 px(글자 그대로보다 8.5% 넓다).
+   폰 기준선(2026-12-23): 폰에서는 1px 위에 놓인다(u7_md1 dy −1.07 · 아래 끝 −1) → 0.33 올리던 것을 없앰 */
 .screen.stats .sm-sum li .sm-dash {
   display: inline-block;
-  transform: translate(0.1px, -0.333px) scaleX(1.085);
+  transform: translate(0.1px, 0.001px) scaleX(1.085);
   transform-origin: 100% 50%;
 }
 .screen.stats .sm-sum .sm-q {
   width: 9.733px;
   height: 9.733px;
   margin-left: 4.317px;
-  padding-top: 0.7px;
+  /* 폰 기준선(2026-12-23): 물음표가 1px 위에 있었다(실제 u7_st1 흰 글자 2170 ~ 2184 | 우리 2169 ~ 2182) → 위 여백 +0.668 */
+  padding-top: 1.368px;
   font-size: 7.2px;
 }
 
@@ -1292,4 +1345,24 @@
 .screen.stats .vh-card .nb-date button:last-child::before {
   border-right: 0;
   border-left: 5.334px solid #50575d;
+}
+
+/* ── 폰에서 찍어 실제(u7_st0)와 맞댄 뒤 고친 것 (2026-12-23, 플립의 디버그 앱) ── */
+/* 타일의 이름표('총 학습 시간' · '총 학습 문제'): 실제는 **굵은 글자**다(보통 굵기로는 잉크가 29% 적고 맞음 0.39 → 굵게 하면 0.14, 낱자 x 214 ~ 381 | 213 ~ 381).
+   세로는 1px 아래였다(잉크 y 실제 658 ~ 689 | 우리 659 ~ 690) → 1px 올림 */
+.screen.stats .s-tile span {
+  font-weight: 700;
+  position: relative;
+  top: -0.334px;
+}
+/* '연간 학습': 폰에서 1px 아래 · 1px 오른쪽(dx +0.99 · dy +0.95, 맞음 0.02 — 잉크 x 129 ~ 279 | 131 ~ 280, y 1793 ~ 1829 | 1794 ~ 1829) */
+.screen.stats .heat-head > b {
+  position: relative;
+  top: -0.334px;
+  left: -0.334px;
+}
+/* 요일 글자(월 ~ 일): 폰에서 열넷 모두 1px 위 · 1px 왼쪽(dx −1.1 ~ −1.3 · dy −1.0, 잉크 y 1995 ~ 2094 | 1994 ~ 2093) */
+.screen.stats .heat-days {
+  top: 0.667px;
+  left: 0.334px;
 }

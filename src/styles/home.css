@@ -124,7 +124,8 @@
 }
 .home .sk2-goal > b {
   position: relative;
-  top: 0.5px;
+  /* 2026-12-23: '500일' 이 1px 아래에 있었다(u7_home 등 다섯 캡처 모두 '500' dy +0.92 · 아래 끝 +1) → top 0.5 → 0.334 (0.166 은 2px 올라간다) */
+  top: 0.334px;
 }
 .home .sk2-goal svg {
   position: relative;
@@ -369,6 +370,9 @@
   line-height: 24px;
   font-weight: 700;
   color: #d6d6d6;
+  /* 폰 기준선(2026-12-23): 21.333px 은 안드로이드에서 글줄이 1px 위에 놓인다 → 1px 내림 (다섯 모드 모두 dy −0.98 ~ −1.08. 안의 'beta' 도 −1.08 이라 같이 내려간다) */
+  position: relative;
+  top: 0.334px;
 }
 /* 실전 회화·리스닝에는 '복습 정답률' 줄이 없다(자리는 그대로) */
 .home .acc-line.none {
@@ -400,6 +404,11 @@
   color: #77787a;
   white-space: nowrap;
 }
+/* 폰 기준선(2026-12-23): 13.241px 은 안드로이드에서 글줄이 1px 위에 놓인다 → 글자만 1px 내림 (u7_he '학습 코스' dy −1.08 · u7_ht '스토리' −1.13. 세로 줄은 그대로) */
+.home .sub-line > span {
+  position: relative;
+  top: 0.334px;
+}
 .home .sub-line > i {
   flex: none;
   width: 1px;
@@ -429,6 +438,9 @@
   font-weight: 600;
   letter-spacing: 0;
   color: #d6d6d6;
+  /* 폰 기준선(2026-12-23): 이 크기는 안드로이드에서 글줄이 1px 위에 놓인다 → 1px 내림 (u7_home '20' dy −0.96 · u7_hg · u7_hl '10' −0.98) */
+  position: relative;
+  top: 0.334px;
 }
 .home .goal-line-btn .h-pencil {
   flex: none;
@@ -478,7 +490,9 @@
      그림은 폭 0 인 칸에서 왼쪽으로 내밀어, 글자 왼쪽 8.33(책) · 9(별) 앞에서 끝난다.
      2026-12-18: 글자는 나눔바른고딕 Bold 54/1080(선언 19.862 — 그 전의 19.667 은 53.5/1080 이라 낱말 사이가 1/1080 좁았다),
      기준선은 화면 y 1540.9/1080, 면의 오른쪽 끝이 1/1080 늘어난 만큼(받침의 margin-right) 왼쪽 여백을 0.333 줄였다 */
-  padding: 0 0 0 27.833px;
+  /* 폰 기준선(2026-12-23): 19.862px 은 안드로이드에서 글줄이 1px 위에 놓인다(다섯 모드 모두 dy −0.89 ~ −1.06) → 위 여백 0.668(가운데 맞춤이라 0.334 내려간다).
+     그림(.btn-ic)은 제자리였으므로 margin-top 을 0.668 줄여 되돌린다 */
+  padding: 0.668px 0 0 27.833px;
   border-radius: 14px;
   gap: 0;
   font-size: 19.862px;
@@ -719,6 +733,12 @@
   line-height: 16px;
   color: #919292;
 }
+/* 폰 기준선(2026-12-23): 11.77px 은 안드로이드에서 글줄이 1px 위에 놓인다 → 줄을 1px 내림(u7_h_2 다섯 낱말 dy −0.82 ~ −1.18).
+   점은 글줄의 밑줄에 얹혀 있어 같이 1px 위에 있었다(실제 1177 ~ 1194 | 우리 1176 ~ 1193) → 줄과 함께 내려간다 */
+.home .mode-legend li {
+  position: relative;
+  top: 0.334px;
+}
 .home .mode-legend li::before {
   width: 6px;
   height: 6px;
@@ -794,6 +814,9 @@
 .home .time-row > span {
   margin-left: -0.333px;
   font-weight: 700;
+  /* 폰 기준선(2026-12-23): 폰에서 2px 위에 놓인다(u7_h_2 '시간' dy −2.20 · '문제' −1.98, 아래 끝 −2) → 2px 내림 */
+  position: relative;
+  top: 0.667px;
 }
 .home .time-row b {
   position: relative;
@@ -856,12 +879,15 @@
   font-weight: 700;
   color: #d6d6d6;
   white-space: nowrap;
+  /* 폰 기준선(2026-12-23): 폰에서 2px 위에 놓인다(u7_h_2 '어휘력 상위' dy −2.09 · 아래 끝 −3) → 2px 내림. 백분위는 1px 만 위였으므로(−1.25 · % −1.41) em 의 top 을 1 → 0.666 */
+  position: relative;
+  top: 0.667px;
 }
 /* 백분위: 실제 16(48/1080) 굵게, % 도 같은 크기로 바로 붙는다. 기준 글꼴은 'MB UI'(12-12 헤드리스로 맞춘 자리 — Roboto 기준이면 줄 전체가 2px 내려간다) */
 .home .power-text em {
   --font-en: var(--font-num);
   position: relative;
-  top: 1px;
+  top: 0.666px;
   margin-left: 2px;
   font-size: 16.333px;
   letter-spacing: -0.15px;
@@ -880,6 +906,9 @@
   line-height: 14px;
   color: #727a80;
   white-space: nowrap;
+  /* 폰 기준선(2026-12-23): 11.77px 은 안드로이드에서 글줄이 1px 위에 놓인다 → 1px 내림 (u7_h_2 '2026-12-03 측정' dy −0.98 · 아래 끝 −2) */
+  position: relative;
+  top: 0.334px;
 }
 .home .power-text small span {
   font-size: inherit;
@@ -918,6 +947,8 @@
 .home .icon-grid .grid-item > span:last-child {
   position: relative;
   left: -0.667px;
+  /* 폰 기준선(2026-12-23): 13.241px 은 안드로이드에서 글줄이 1px 위에 놓인다 → 1px 내림 (u7_h_2 '사전' dy −1.00 · '내 단어장' −1.11) */
+  top: 0.334px;
 }
 .home .icon-grid .grid-item:nth-child(3) {
   position: relative;
@@ -1023,12 +1054,13 @@
   display: flex;
   justify-content: flex-end;
   width: 0;
-  /* 별의 가운데는 화면 y 1521.4/1080 (2026-12-18: 별을 다시 그리고 단추의 위 여백을 없앤 뒤 다시 맞춤) */
-  margin-top: -1.333px;
+  /* 별의 가운데는 화면 y 1521.4/1080 (2026-12-18: 별을 다시 그리고 단추의 위 여백을 없앤 뒤 다시 맞춤).
+     2026-12-23: 단추에 위 여백 0.668 을 준 만큼(글자 1px 내림) −1.333 → −2.001 */
+  margin-top: -2.001px;
 }
-/* 책(학습 전): 그림은 화면 y 1500 ~ 1545/1080 */
+/* 책(학습 전): 그림은 화면 y 1500 ~ 1545/1080 (2026-12-23: −0.333 → −1.001, 위와 같은 까닭) */
 .home .today-btn .btn-ic:not(.spin) {
-  margin-top: -0.333px;
+  margin-top: -1.001px;
 }
 /* 누르는 동안 단추의 움직임이 멈췄다가 떼면 처음부터 다시 돈다 — 그림의 움직임도 같이 멈춰야 박자가 어긋나지 않는다 */
 .home .today-btn:active .btn-ic,
@@ -1368,7 +1400,9 @@
 .home .np-text {
   flex: 1;
   position: relative;
-  top: 0.333px;
+  /* 2026-12-23 폰에서 다시 잼: 10.667px 은 안드로이드에서 글줄이 1px 위에 놓인다(u7_home · hg · he 모두 dy −1.11 · 위아래 끝 −1) → 0.333 → 0.5
+     (0.667 은 2px 내려간다: dy +0.89) */
+  top: 0.5px;
   text-align: right;
   font-family: var(--font-ui);
   font-size: 10.667px;

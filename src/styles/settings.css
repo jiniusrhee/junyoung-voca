@@ -134,6 +134,9 @@
   gap: 5.167px;
 }
 .vs-page.settings-menu .menu-text b {
+  /* 폰 기준선(2026-12-23): 16.184px 은 안드로이드에서 글줄이 1px 위에 놓인다 → 1px 내림 (u7_menu 일곱 줄: 줄 그림에 견주어 −0.87 ~ −1.12, 설명 줄은 0) */
+  position: relative;
+  top: 0.334px;
   font-size: 16.184px;
   font-weight: 400;
   line-height: 19px;

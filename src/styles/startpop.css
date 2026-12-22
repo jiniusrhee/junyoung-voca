@@ -939,3 +939,51 @@
 .start-pop.listen .sp-seat .btn-ic:not(.spin) svg {
   translate: 0 -0.323px;
 }
+
+/* ================= 폰 기준선 (2026-12-23, u7_xpop · u7_gpop · u7_lpop) =================
+   안드로이드 Chrome 은 이 크기들의 글줄을 1px 위에 놓는다(상자는 그대로) → 글자만 1px(0.334) 내린다.
+   어휘 창의 줄 이름(13.241px) dy −0.92 ~ −0.99 · '개'(11.667px) −0.90, 큰 숫자 줄('20/30' · '0/10') −1.00 ~ −1.29,
+   ▲▼ 칸의 숫자(19.667px) −1.02, 단추 글자(19.862px) 세 창 모두 −1.09, 리스닝 창의 안내글 · 볼륨 단추 글자(16.184px) −0.90 ~ −0.97 */
+.start-pop .sp-rows.r3 span {
+  top: 0.667px;
+}
+.start-pop .sp-rows.r3 i {
+  top: 0.334px;
+}
+.start-pop .sp-count b {
+  position: relative;
+  top: 0.334px;
+}
+.start-pop .sp-count span {
+  top: 0.001px;
+}
+.start-pop .sp-step b {
+  top: -0.333px;
+}
+/* 단추: 위 여백 0.668(가운데 맞춤이라 0.334 내려간다), 그림은 제자리였으므로 도로 올린다 */
+.start-pop .sp-seat > .sp-start.sp-start {
+  padding-top: 0.668px;
+}
+.start-pop.listen .sp-seat > .sp-start.sp-start {
+  padding-top: 1.168px;
+}
+.start-pop .sp-seat .btn-ic {
+  position: relative;
+  top: -0.334px;
+}
+.start-pop.listen .spl-box p {
+  top: 119.501px;
+}
+.start-pop.listen .spl-vol > span {
+  position: relative;
+  top: 0.334px;
+}
+/* 2026-12-23 폰에서 찍어 맞댐(u7_xpop): 목표 알약의 '변경' 이 1px 아래였다(잉크 y 실제 1539 ~ 1573 | 폰 1540 ~ 1574, 알약 · 꺾쇠는 같은 자리)
+   → 글자만 1px 올린다(가운데 맞춤이라 아래 여백 0.667 = 0.333 올라감, 꺾쇠는 그만큼 되내림). 세 줄 상태에서 잰 것이라 그 상태에만 */
+.start-pop .sp-rows.r3 + .sp-pill-goal {
+  padding-bottom: 0.667px;
+}
+.start-pop .sp-rows.r3 + .sp-pill-goal svg {
+  position: relative;
+  top: 0.333px;
+}
