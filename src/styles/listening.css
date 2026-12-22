@@ -2,12 +2,6 @@
    어휘 퀴즈와 같은 틀(.quiz-screen.vocab-quiz)을 쓰고, 리스닝만의 것을 여기서 덮어쓴다. 새 클래스는 lq- 로 시작한다.
    치수는 모두 화면 폭 360 기준 CSS px (카드 x 13.33~346.67 · y 215.33~486.67, 아래 블록 위 끝 y 614.67). */
 
-/* 머리줄(공용 QuizTop)의 0/N 상태: 작은 공룡이 동그라미 오른쪽 아래로 비치는 양 — 실제(u7_lq · 문법 u7_gq 도 같다)는 동그라미 밖으로 9픽셀(x 213 ~ 218 · y 201 ~ 207 /1080)뿐,
-   공용 규칙(left 0)으로는 132픽셀(x 213 ~ 227 · y 190 ~ 207). −3 이면 7픽셀(x 214 ~ 218 · y 201 ~ 206), −2.667 이면 15픽셀 */
-#root .listen-quiz .quiz-progress.zero .progress-head {
-  left: -3px;
-}
-
 /* ---------- 카드 ---------- */
 /* 2026-12-22 u7_lq 로 다시 잼(새단장 뒤에도 이 화면은 옛 머리 그대로 — 탭이 카드에 바로 붙는다):
    카드 모서리 85.5/1080(28.5 — 원 맞춤 84.9 ~ 85.6), 탭 밑의 왼쪽 위만 40.65/1080(13.55 — 탭색이 x 45.5 에서 y 666.4, x 60.5 에서 651.5 까지 비친다) */
@@ -619,80 +613,7 @@
   gap: 6.667px;
   margin-top: 5px;
 }
-/* 2026-12-22 u7_lq: 키캡의 테는 면 밖으로 1.8/1080(위 1.75 · 옆 1.95 · 턱 위 1.71), 턱 아래 테의 끝은 면 아래 9.75/1080(y 2367.75).
-   바깥 모서리 반지름 8/1080(2026-12-23 다시 잼 — 면의 반지름 1.733 · 2.067 · 2.4 · 2.733 을 찍어 테 둘레의 픽셀 차로 고름: 귀 하나의 차 합 1582 · 579 · 985 · 2658).
-   객관식의 키캡(l_mc_question)도 같은 모양이다 — 턱 아래 테가 y 1856 ~ 1857(공용 규칙으로는 1855 ~ 1856).
-   숫자 1 · 0 은 26/1080(선언 9.563, Pretendard SemiBold) · 기준선 y 2340.6 — 공용 규칙(27/1080)보다 작고 1/1080 위 */
-#root .listen-quiz .voice-zone .vz-key,
-#root .listen-quiz .lq-mc .vz-key {
-  border-radius: 2.067px;
-  box-shadow: inset 0 0 0 0.333px #1f2122, 0 0 0 0.6px #121212, 0 2.5px 0 0 #202122, 0 2.65px 0 0.6px #121212;
-}
-#root .listen-quiz .voice-zone .vz-btn .vz-key {
-  font-size: 9.563px;
-  line-height: 16.6px;
-  /* 폰 기준선 (2026-12-23): 9.563px 은 폰에서 글줄이 1/1080 올라간다 — 실제 u7_lq 보다 1.00px 위(1 · 0 둘 다) → 글자만 1px 내림(상자는 높이가 정해져 있어 그대로) */
-  padding-top: 0.334px;
-}
-/* 'Enter' 도 26/1080 · 자간 0 (2026-12-23 u7_lq — 어휘 u7_hf_off 의 키캡과 픽셀까지 같다): 실제 대문자 높이 20.3(27/1080 이면 21.0), 세로획의 자리
-   E 509.0 · n 524.7 · t 540.7 · r 563.4 ~ 571.9 | 27/1080 · 자간 −0.15 로는 n +0.5 · t +0.6 · e 의 오른 끝 +1.1 · r 의 끝 +1.1, 26/1080 · 자간 0 이면 모두 ±0.3 안.
-   lineaudit dx +0.53 dy +0.64 → dx +0.19 dy +0.23 (9.563px 은 폰에서 글줄이 1/1080 올라가는 크기 — 올라간 자리가 실제와 맞는다) */
-#root .listen-quiz .voice-zone .vz-key.enter {
-  font-size: 9.563px;
-  letter-spacing: 0;
-}
-/* 고리: 불투명한 2/1080(실제 잉크 2.07, 가장 짙은 픽셀이 #252627 그대로) — 공용 규칙은 α 0.75 */
-#root .listen-quiz .vz-mic .vz-ring {
-  border-color: #252627;
-}
-/* 마이크 판: 가운데 (540.01, 2221.12) · 가장자리의 반값 자리 166.3 ~ 166.4/1080. 실제의 가장자리는 또렷하지 않다(어휘 u7_hf_off 도 소수 셋째 자리까지 같다):
-   원반색의 몫이 r 165.0 에서 0.977 · 165.5 0.876 · 166.0 0.688 · 166.5 0.443 · 167.0 0.217 · 167.5 0.081(오른쪽 −15 ~ 25° 평균), 10 ~ 90% 폭 2.0(또렷한 원은 1.1).
-   공용 상자(반지름 166)의 가장자리 1.5/1080 을 바깥으로 옅어지는 그라디언트로 그리고(면은 #252627 그대로), 밖은 같은 색의 번진 그림자로 잇는다
-   — 가운데 166.52 · σ 0.52/1080 의 번진 모양(가장자리 고리 r 163.5 ~ 169.5 의 픽셀 차 평균으로 골랐다: 또렷한 원 4.61 → 2.28).
-   판 아래로 진 옅은 그림자(실제에만 있었다): 아래로 14/1080 · 번짐 σ 5.5/1080, 물 #5eaca6 위에서 (−6.6, −9.7, −3.6) · #338894 위에서 (−4.4, −8.7, −3.3) → 파란 기가 도는 색 */
-#root .listen-quiz .vz-mic .mic-big,
-#root .listen-quiz .vz-mic.listening .mic-big {
-  background: radial-gradient(
-    circle 55.333px at 50% calc(50% + 0.04px),
-    rgb(var(--lq-disc)) 54.917px,
-    rgba(var(--lq-disc), 0.998) 55px,
-    rgba(var(--lq-disc), 0.993) 55.083px,
-    rgba(var(--lq-disc), 0.975) 55.167px,
-    rgba(var(--lq-disc), 0.931) 55.25px,
-    rgba(var(--lq-disc), 0.841) 55.333px
-  );
-  box-shadow: 0 0.04px 0.347px 0.173px rgb(var(--lq-disc)), 0 4.667px 3.667px rgba(0, 32, 128, 0.066);
-}
-#root .listen-quiz .vz-mic .mic-big {
-  --lq-disc: 37, 38, 39;
-}
-#root .listen-quiz .vz-mic.listening .mic-big {
-  --lq-disc: 110, 101, 224;
-}
-/* 마이크 그림: 실제가 변마다 0.12/1080 넓다(몸통 폭 46.00 | 45.76 · 받침 굵기 14.26 | 14.03 · 넓이 4119.8 | 4064.5, 색은 같다) → 같은 색 테 0.24(그림의 단위 = 1/1080) */
-#root .listen-quiz .vz-mic .vz-mic-ic {
-  overflow: visible;
-}
-#root .listen-quiz .vz-mic .vz-mic-ic path {
-  stroke: currentColor;
-  stroke-width: 0.24px;
-}
-/* 물 색(면 가운데의 값): 밝은 물 #6eb7b3 · 물속 언덕 #5eaca6 · 먼 능선 #42a1a1 · 바닥 #338894 — 공용 SeaScene 의 값(11-13 에 잰 것)은 1 ~ 3 단계 어둡다 */
-#root .listen-quiz > .sea-layer {
-  background: #6eb7b3;
-}
-#root .listen-quiz .sea-scene [fill='#6cb6b2'] {
-  fill: #6eb7b3;
-}
-#root .listen-quiz .sea-scene [fill='#5caaa5'] {
-  fill: #5eaca6;
-}
-#root .listen-quiz .sea-scene [fill='#3fa0a0'] {
-  fill: #42a1a1;
-}
-#root .listen-quiz .sea-scene [fill='#328593'] {
-  fill: #338894;
-}
+/* 키캡의 모양 · 글자 크기, 고리, 마이크 판 · 그림, 물 색은 2026-12-23 에 공용 규칙(quiz.css 의 "음성 모드" 절 · SeaScene)으로 옮겼다 — 어휘의 음성 모드(u7_hf_off)도 같은 픽셀이다 */
 /* 키캡 1 · 0 은 단추 가운데에서 안쪽(화면 가운데 쪽)으로 7 (면 x 55~71.67 / 288.33~305) */
 #root .listen-quiz .voice-zone .vz-btn.left .vz-key {
   margin-left: -1px;
@@ -720,10 +641,7 @@
 #root .listen-quiz .lq-vreplay .lq-dots i.o {
   --lq-dot: #c9833d;
 }
-#root .listen-quiz .lq-vreplay .qi-reveal {
-  height: 20.2px;
-  margin: 0.9px 0;
-}
+/* '정답 보기' 의 체크는 공용 규칙(quiz.css `.vz-btn .qi-reveal` — 2026-12 새단장의 굽은 체크)을 그대로 쓴다. 이 화면의 그 상태는 새 캡처가 없어 어휘 음성 모드(u7_hf_off)의 자리를 따랐다 */
 
 /* ---------- 객관식: 물속 풍경 위의 낱말 단추 넷 + 보라 알약 ----------
    단추 166.67 x 83.67 (x 10~176.67 / 183.33~350, y 600.33~684 / 690.33~774): 면 #242629 + 아래 턱 3.67 #1f2023, 글자 22px #d6d6d6
@@ -837,12 +755,7 @@
   left: 0.333px;
   top: -1.333px;
 }
-/* 객관식의 키캡 글자(U · I · J · K · 1)도 26/1080 (2026-12-23, 실제 l_mc_question — 음성 모드의 키캡과 같은 크기): 27/1080 으로는 글자의 위 끝이 1px 높고
-   dy −0.31 · −0.72 · −0.55 · −0.65 · −0.39 → 26/1080 이면 −0.06 · −0.10 · +0.14 · −0.13 · 0.00. 9.563px 은 폰에서 글줄이 1/1080 올라가므로 글자만 1px 내린다(상자는 그대로) */
-#root .listen-quiz .lq-mc .vz-key {
-  font-size: 9.563px;
-  padding-top: 0.334px;
-}
+/* 객관식의 키캡 글자(U · I · J · K · 1)도 26/1080 · 글자만 1px 아래(2026-12-23, 실제 l_mc_question) — 공용 `.vz-key` 규칙 그대로 */
 #root .listen-quiz .lq-pill-ic {
   position: relative;
   display: block;

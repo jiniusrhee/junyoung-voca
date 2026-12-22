@@ -191,12 +191,13 @@
   height: 24px;
   transition: left 0.27s ease-out 0.12s;
 }
-/* 아직 하나도 못 풀었을 때(0/N): 채움이 없고 작은 공룡은 동그라미 뒤에 숨어 있다 (플립 실측 2026-11-14: 동그라미 오른쪽 아래로 0.7 만 비친다) */
+/* 아직 하나도 못 풀었을 때(0/N): 채움이 없고 작은 공룡은 동그라미 뒤에 숨어 있다 (플립 실측 2026-11-14: 동그라미 오른쪽 아래로 0.7 만 비친다).
+   2026-12-22 다시 잼(리스닝 u7_lq · 문법 u7_gq 가 같다): 동그라미 밖으로 비치는 것은 9픽셀(x 213 ~ 218 · y 201 ~ 207 /1080)뿐 — left 0 이면 132픽셀, −3 이면 7픽셀, −2.667 이면 15픽셀 */
 #root .vocab-quiz .quiz-progress.zero .progress-fill {
   width: 0;
 }
 #root .vocab-quiz .quiz-progress.zero .progress-head {
-  left: 0;
+  left: -3px;
 }
 #root .vocab-quiz .trophy-badge {
   position: absolute;
@@ -989,15 +990,18 @@
 }
 #root .vocab-quiz .toolbar .tool-btn svg {
 }
-/* 아이콘 칸: 높이 21.33 (힌트 '?' 지름 21.33 · 마이크 16×21.33 · 정답 체크 25.8×20.2), 색 #70777c */
+/* 아이콘 칸: 높이 21.33 (힌트 '?' 지름 21.33 · 마이크 16×21.33 · 정답 체크 21×23 — 칸보다 크다), 색 #70777c */
 #root .vocab-quiz .toolbar .tool-btn .qi {
   color: #70777c;
   height: 21.333px;
   width: auto;
 }
+/* 굽은 체크 (2026-12 새단장, u7_kb1): 그림 상자 63 x 69 가 기기 (122, 1860)부터 — 칸(21.33)보다 1.67 크므로 위아래로 넘친다 */
 #root .vocab-quiz .toolbar .tool-btn .qi-reveal {
-  height: 20.2px;
-  margin: 0.533px 0 0.6px;
+  position: relative;
+  left: -0.334px;
+  height: 23px;
+  margin: -2.333px 0 0.667px;
 }
 #root .vocab-quiz .toolbar .tool-btn > span:last-child {
   margin-top: 2px;
@@ -1046,21 +1050,22 @@
 #root .vocab-quiz .toolbar .kbd-hint.tr {
   position: absolute;
   transform: none;
-  /* 음성 모드의 키캡(.vz-key)과 같은 모양 — 2026-11-29 다시 잼: 면 x 11~27.67 / 269.33~286 · y 612~628.67 */
+  /* 음성 모드의 키캡(.vz-key)과 같은 모양 — 2026-11-29 다시 잼: 면 x 11~27.67 / 269.33~286 · y 612~628.67.
+     2026-12-23: 테 · 모서리 · 글자 크기(26/1080)도 `.vz-key` 의 새 값 그대로(u7_q0 · u7_kb1 — 27/1080 일 때 글자가 0.6 ~ 0.7px 낮았다) */
   top: -2.833px;
   width: 16.667px;
   min-width: 0;
   height: 16.667px;
-  padding: 0;
-  border-radius: 1.333px;
+  padding: 0.334px 0 0;
+  border-radius: 2.067px;
   background: #27292b;
   color: #7e8489;
   font-family: var(--font-ui);
-  font-size: 9.931px;
+  font-size: 9.563px;
   font-weight: 700;
-  line-height: 17px;
+  line-height: 16.6px;
   text-align: center;
-  box-shadow: inset 0 0 0 0.333px #1f2122, 0 0 0 0.5px #121212, 0 2.5px 0 0 #202122, 0 2.5px 0 0.5px #121212;
+  box-shadow: inset 0 0 0 0.333px #1f2122, 0 0 0 0.6px #121212, 0 2.5px 0 0 #202122, 0 2.65px 0 0.6px #121212;
   --ls: 0;
 }
 #root .vocab-quiz .toolbar .kbd-hint.tl {
@@ -2790,7 +2795,8 @@
   height: var(--bottom-h);
   padding-top: 6px;
   box-sizing: border-box;
-  background: #6cb6b2;
+  /* 밝은 물의 색(면 가운데의 값, 2026-12-22 u7_lq · u7_hf_off) — SeaScene 의 맨 뒤 면과 같아야 한다 */
+  background: #6eb7b3;
   z-index: 0;
   overflow: hidden;
   pointer-events: none;
@@ -2866,7 +2872,8 @@
   width: 133.333px;
   height: 133.333px;
   margin: -66.667px 0 0 -66.667px;
-  border: 0.667px solid rgba(37, 38, 39, 0.75);
+  /* 불투명한 2/1080 (2026-12-22 u7_lq · u7_hf_off: 실제 잉크 2.07, 가장 짙은 픽셀이 #252627 그대로 — 전에는 α 0.75 로 두었다) */
+  border: 0.667px solid #252627;
 }
 /* 듣는 동안 퍼지는 원 (60fps 녹화 2026-11-29 — 마이크 둘레의 어두워짐을 반지름별로 쟀다):
    원 가장자리(반지름 55.33)에서 0.667초마다 하나씩 나와 초속 41.5 로 고르게 커진다. 1.14초(반지름 102.5)까지 α 0.17 그대로,
@@ -2929,16 +2936,35 @@
   padding: 0;
   border: 0;
   border-radius: 50%;
-  background: #252627;
-  box-shadow: none;
+  /* 판의 가장자리 (2026-12-22 ~ 23, 리스닝 u7_lq · 어휘 u7_hf_off 가 소수 셋째 자리까지 같다): 가운데 (540.01, 2221.12) · 반값 자리 166.3 ~ 166.4/1080, 또렷하지 않다
+     — 원반색의 몫이 r 165.0 에서 0.977 · 165.5 0.876 · 166.0 0.688 · 166.5 0.443 · 167.0 0.217 · 167.5 0.081, 10 ~ 90% 폭 2.0(또렷한 원은 1.1).
+     상자(반지름 166)의 가장자리 1.5/1080 을 바깥으로 옅어지는 그라디언트로 그리고 밖은 같은 색의 번진 그림자로 잇는다(가운데 166.52 · σ 0.52/1080).
+     판 아래의 옅은 그림자: 아래로 14/1080 · 번짐 σ 5.5/1080, 물 #5eaca6 위에서 (−6.6, −9.7, −3.6) → 파란 기가 도는 색 */
+  --vz-disc: 37, 38, 39;
+  background: radial-gradient(
+    circle 55.333px at 50% calc(50% + 0.04px),
+    rgb(var(--vz-disc)) 54.917px,
+    rgba(var(--vz-disc), 0.998) 55px,
+    rgba(var(--vz-disc), 0.993) 55.083px,
+    rgba(var(--vz-disc), 0.975) 55.167px,
+    rgba(var(--vz-disc), 0.931) 55.25px,
+    rgba(var(--vz-disc), 0.841) 55.333px
+  );
+  box-shadow: 0 0.04px 0.347px 0.173px rgb(var(--vz-disc)), 0 4.667px 3.667px rgba(0, 32, 128, 0.066);
   color: #6e66e0;
   animation: none;
 }
+/* 마이크 그림: 실제가 변마다 0.12/1080 넓다(몸통 폭 46.00 | 45.76 · 받침 굵기 14.26 | 14.03, 색은 같다) → 같은 색 테 0.24(그림의 단위 = 1/1080) */
 #root .vocab-quiz .vz-mic .vz-mic-ic {
   display: block;
+  overflow: visible;
+}
+#root .vocab-quiz .vz-mic .vz-mic-ic path {
+  stroke: currentColor;
+  stroke-width: 0.24px;
 }
 #root .vocab-quiz .vz-mic.listening .mic-big {
-  background: #6e65e0;
+  --vz-disc: 110, 101, 224;
   color: #fff;
 }
 #root .vocab-quiz .vz-mic .stop-square {
@@ -2998,20 +3024,23 @@
     opacity: 1;
   }
 }
-/* 키캡 (플립 실측 2026-11-28, 기기 px 로 다시 쟀다): 면 #27292b + 안쪽 0.33 의 어두운 모서리(#1f2122) + 둘레 0.5(#121212), 아래에 2.5 의 턱(#202122).
-   1 · 0 · H 는 면 16.67 x 16.67, Enter 는 38 x 16.67, 모서리 반지름 1.33. 글자는 UI 글꼴의 굵은 9px(선언 9.931 — 숫자 = Pretendard SemiBold, 영문 = 나눔바른고딕 Bold) */
+/* 키캡 (플립 실측 2026-11-28, 기기 px 로 다시 쟀다): 면 #27292b + 안쪽 0.33 의 어두운 모서리(#1f2122) + 둘레(#121212), 아래에 2.5 의 턱(#202122).
+   1 · 0 · H 는 면 16.67 x 16.67, Enter 는 38 x 16.67. 글자는 UI 글꼴의 굵은 글자(숫자 = Pretendard SemiBold, 영문 = 나눔바른고딕 Bold).
+   2026-12-22 ~ 23 다시 잼(리스닝 u7_lq · l_mc_question, 어휘 u7_hf_off 의 키캡이 픽셀까지 같다): 테는 면 밖으로 1.8/1080(위 1.75 · 옆 1.95 · 턱 위 1.71),
+   턱 아래 테의 끝은 면 아래 9.75/1080, 바깥 모서리 반지름 8/1080(면 2.067), 글자는 26/1080(선언 9.563 — 27/1080 이면 대문자 높이 21.0, 실제 20.3).
+   9.563px 은 폰에서 글줄이 1/1080 올라가는 크기라 글자만 1px 내린다(padding-top 0.334 — 상자는 높이가 정해져 있어 그대로. Enter 는 올라간 자리가 실제와 맞는다) */
 #root .vocab-quiz .vz-key {
   position: absolute;
   display: block;
   box-sizing: border-box;
   width: 16.667px;
   height: 16.667px;
-  padding: 0;
-  border-radius: 1.333px;
+  padding: 0.334px 0 0;
+  border-radius: 2.067px;
   background: #27292b;
-  box-shadow: inset 0 0 0 0.333px #1f2122, 0 0 0 0.5px #121212, 0 2.5px 0 0 #202122, 0 2.5px 0 0.5px #121212;
+  box-shadow: inset 0 0 0 0.333px #1f2122, 0 0 0 0.6px #121212, 0 2.5px 0 0 #202122, 0 2.65px 0 0.6px #121212;
   font-family: var(--font-ui);
-  font-size: 9.931px;
+  font-size: 9.563px;
   line-height: 17px;
   font-weight: 700;
   text-align: center;
@@ -3023,8 +3052,10 @@
   top: -4.333px;
   width: 38px;
   margin-left: -19px;
+  padding-top: 0;
   line-height: 17.333px;
-  letter-spacing: -0.15px;
+  /* 자간 0 (2026-12-23): 세로획의 자리 E 509.0 · n 524.7 · t 540.7 · r 563.4 ~ 571.9 — 26/1080 · 자간 0 이면 모두 ±0.3 안 */
+  letter-spacing: 0;
 }
 #root .vocab-quiz .vz-btn {
   position: absolute;
@@ -3072,6 +3103,8 @@
   left: 50%;
   top: -6px;
   margin-left: -7.667px;
+  /* 숫자 1 · 0 의 기준선 y 2340.6(u7_lq) */
+  line-height: 16.6px;
 }
 #root .vocab-quiz .vz-btn.right .vz-key {
   margin-left: -9px;
@@ -3079,8 +3112,20 @@
 #root .vocab-quiz .vz-btn:active svg {
   transform: scale(1.04);
 }
+/* 정답까지 본 뒤에도 단추는 흐려지지 않는다 (실제 u7_hf_off · u7_hf_f — 그림 #6f767b · 글자 · 키캡이 그대로) */
 #root .vocab-quiz .vz-btn:disabled {
-  opacity: 0.45;
+  opacity: 1;
+}
+/* 굽은 체크 (u7_hf_off): 그림 상자 63 x 69 가 기기 (136, 2384)부터 — 다른 그림의 칸(22)보다 1 크다 */
+#root .vocab-quiz .vz-btn .qi-reveal {
+  position: relative;
+  left: -0.25px;
+  height: 23px;
+  margin: -2px 0 1px;
+}
+/* H 키캡의 글자는 내리지 않는다(u7_hf_off: 내리면 1.3px 낮다 — 영문자는 Enter 처럼 올라간 자리가 실제와 맞는다) */
+#root .vocab-quiz .hands-btn .vz-key {
+  padding-top: 0;
 }
 /* 들은 말·오류 말풍선은 마이크 고리 위 */
 #root .vocab-quiz .voice-zone .voice-bubble-row {
@@ -3658,6 +3703,9 @@
 #root .vocab-quiz .qc2 .blank .typed:empty + .caret,
 #root .vocab-quiz .qc2 .blank .blank-text > .caret:first-child {
   margin-left: 0;
+  /* 캐럿은 뒤에 비치는 글자(힌트 · 정답)를 밀지 않는다 (2026-12-23 u7_kb1: 정답이 비칠 때 글자의 자리가 캐럿이 없는 음성 모드 u7_hf_off 와 같다
+     — 'h' 의 세로획이 x 235. 캐럿의 폭만큼 자리를 차지하게 두면 6px 오른쪽으로 밀린다) */
+  margin-right: -2px;
 }
 /* '확인' 의 체크 (2026-12-23 u7_q0 · u7_eq): 실제 무게중심 y 2502.03/1080 · 잉크 2488 ~ 2513 | 우리 2501.1 · 2487 ~ 2512(폰에서도 같음) → 1px 내림
    (가운데 맞춤이라 위 여백을 0.667 늘려야 0.333 내려간다) */

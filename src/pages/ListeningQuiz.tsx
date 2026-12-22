@@ -181,7 +181,7 @@ export default function ListeningQuiz() {
 
   useStatusBarColor(settings?.studyTheme === 'sky' ? '#96cbf5' : '#bce4e0', false);
   // 내비게이션 바: 자판이면 자판 바탕, 패널·음성 막대면 #252627, 객관식은 물속 맨 아래 색
-  useNavBarColor(phase === 'question' || phase === 'answered' ? (phase === 'answered' && panelReady ? '#252627' : zone === 'kb' ? '#2b2c2b' : zone === 'voice' ? '#252627' : '#328593') : null);
+  useNavBarColor(phase === 'question' || phase === 'answered' ? (phase === 'answered' && panelReady ? '#252627' : zone === 'kb' ? '#2b2c2b' : zone === 'voice' ? '#252627' : '#338894') : null);
 
   const later = (fn: () => void, ms: number) => {
     timers.current.push(window.setTimeout(fn, ms));
