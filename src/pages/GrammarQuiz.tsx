@@ -558,7 +558,6 @@ export default function GrammarQuiz() {
   return (
     <div className={`quiz-screen vocab-quiz grammar-quiz theme-${settings.studyTheme}${answered ? ' answered' : ''}${note && showPanel ? ' gnote-open' : ''}`}>
       <QuizScene theme={settings.studyTheme} />
-      {settings.studyTheme !== 'sky' && <GqFar />}
       <QuizTop count={count} total={goal} onLeave={() => nav('/')} onSettings={() => nav('/settings/mode/grammar')} />
       {toast && <div className="toast">{toast}</div>}
 
@@ -773,38 +772,6 @@ function GCard({ view, lineRef, onUntap }: { view: CardView; lineRef?: React.Ref
     </div>
   );
 }
-
-/**
- * 카드 뒤의 먼 산 (2026-12-19, u7_gq): 실제 앱의 풍경은 카드 양옆 틈(x 0~40 · 1040~1080 /1080)으로 y 906 부터 옅은 산이 비친다.
- * 직접 그린 그림이다 — 그 두 틈에서 잰 색과 경계의 높이 · 기울기만 맞췄고, 카드에 가리는 가운데는 지어 그렸다(카드가 넘어갈 때만 보인다).
- * 좌표는 기기 px(화면 y 890~1484 — 그 아래는 풍경 그림의 옅은 바탕이 덮는다). 풍경(scene-layer)은 제 상자 위로 하늘색을 칠하므로 그 뒤에 두면 가려진다 →
- * 풍경 다음에 놓고 풍경의 위 끝(1484)에서 끊는다. 뿌리의 자식 규칙(position · z-index 1)에서 빠지도록 quiz-bg-deco 를 같이 단다.
- *   색은 넷뿐이다(고른 면의 평균): 하늘 #bce4e0 · 안개 띠 #d7f1ed · 밝은 산 #effbec · 산의 몸과 아래 띠 #def2e7.
- *   오른쪽: 안개 띠 위 끝 912.5(x 1045) ~ 906.5(x 1076), 밝은 산 982 ~ 977 부터, 아래 띠 1403.6(x 1045) · 1408.3(x 1060) · 1415.5(x 1076) 부터
- *   왼쪽: 번지는 테(966 ~ 972, x 20) 아래 밝은 머리 973 ~ 1009, 그 아래 몸, 비스듬한 밝은 면(x 5 · 20 · 36 에서 1498 · 1447 · 1390), 아래 띠 1511 부터
- */
-function GqFar() {
-  const hill = 'M-20 995.6L36 965C150 902 250 870 330 870C520 870 700 1050 900 1330L1080 1500V1610H-20Z';
-  const ridge = 'M-20 995.6L36 965C150 902 250 870 330 870C520 870 700 1050 900 1330L1080 1500';
-  return (
-    <div className="quiz-bg-deco gq-far" aria-hidden="true">
-      <svg viewBox="0 890 1080 594" preserveAspectRatio="none">
-        <clipPath id="gq-far-hill">
-          <path d={hill} />
-        </clipPath>
-        <path d="M1080 905.7L1045 912.5C900 941 720 985 520 1010V1610H1080Z" fill="#d7f1ed" />
-        <path d="M1080 977.2L1076 977.4L1060 978.2L1045 982C900 1005 760 1030 600 1050V1610H1080Z" fill="#effbec" />
-        <path d={ridge} fill="none" stroke="#cdeee8" strokeWidth="14" />
-        <path d={ridge} fill="none" stroke="#def3ee" strokeWidth="7" />
-        <path d={hill} fill="#effbec" />
-        <path d="M-20 1009.5H44C180 1009.5 300 985 420 1000C600 1022 760 1150 900 1330L1080 1500V1610H-20Z" fill="#def2e7" clipPath="url(#gq-far-hill)" />
-        <path d="M-4 1528.6L5 1498L20 1447L36 1390L133 1047Q140 1030 150 1046L420 1511H-4Z" fill="#effbec" />
-        <path d="M1080 1417.3L1076 1415.5L1060 1408.3L1045 1403.6C900 1350 780 1300 680 1300C520 1300 420 1420 300 1511H-20V1610H1080Z" fill="#def2e7" />
-      </svg>
-    </div>
-  );
-}
-
 /** '정답 보기' 단추의 체크 (2026-12 새단장): 직접 그린 굽은 체크. 좌표는 기기 px — 상자 58 x 64 (실제 58.00 x 63.87, 넓이 1419 | 1439) */
 function GqReveal() {
   return (

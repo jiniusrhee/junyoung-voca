@@ -112,3 +112,4 @@ Git Bash 에서 `/sdcard/...` 나 `"/all"` 같은 인자는 경로로 바뀌므�
 | `kbcmp.py <실제> <우리>` | 자판 글자의 낱자 상자를 양쪽 캡처에서 뽑아 기기 px 차이를 보여 준다 |
 - `gen_exprmap_icons.py`: 표현 코스 지도(/expr)의 기능 아이콘(트로피 · 별 · 공책 · 책)을 캡처 u7_eb1 에서 따서 TS 상수로 찍는다 → `src/components/ExprMapArt.tsx` 의 `XM_TRACED` 에 붙여 넣는다(동전 · FINISH · 길가 그림은 직접 그린 것이라 따지 않는다).
 - `match-screens-relay.workflow.js`: 화면을 실제 캡처에 맞추는 일을 에이전트에게 나눠 맡기는 워크플로 스크립트(Workflow 도구의 `scriptPath`, `args {keys: [...], rounds: 3}`). 화면마다 지난 기록 정리 → 메모를 남기며 이어 달리는 맞춤 에이전트 → 검증 에이전트. 화면 목록(ITEMS) · 포트 · 맡는 파일은 스크립트 안에 있다 — 새 화면을 맡길 때는 거기에 더한다.
+- `gen_dino_scene.py`: 학습 화면 풍경 전체(먼 배경 · 산 · 언덕 · 풀 · 공룡)를 만든다 → `src/components/dinoSceneArt.ts`. `--fit` 은 실제 캡처(`ref/flip/u1207/u7_q0.png` + 카드가 없는 프레임 `scene_full_c01_f1119.png`)에서 먼 배경의 경계와 땅(언덕 선 · 풀 띠 선 · 풀 포기)을 다시 재서 `dino_scene_back.json` 에 적고, `--check out.png` 는 미리 보기를 그려 색 띠가 어긋난 곳과 공룡이 겹치는 비율을 알려 준다. 산의 면 · 용암 · 공룡은 이 파일에 적힌 직접 그린 그림이다(2026-12-22 ~ 23).
