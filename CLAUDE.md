@@ -312,7 +312,7 @@ Vite + React + TypeScript, Dexie(IndexedDB), ts-fsrs(복습 스케줄), vite-plu
 - **캐럿은 글자를 밀지 않는다**(실제는 글자 위에 덧그리는 커서): 맨 앞 캐럿 뒤에 힌트 · 정답이 비칠 때 `margin-right: -2px` 로 폭을 지운다. 캐럿이 있는 상태와 없는 상태(음성 모드)의 글자 자리가 같아야 한다.
 - 음성 모드를 소리 · 녹음 없이 찍기: `scripts/devtools/quiz-voice-shot.sh`(가짜 음성 엔진 `localStorage.fakeSpeech`, 듣기가 시간 초과로 끝난 뒤의 쉬는 마이크). 폰에서 쓴 뒤에는 그 값을 지운다.
   저장소의 도구 이름과 겹치지 않게 할 것 — `inkbox.py` 는 다른 도구가 import 하는 모듈이다(12-23 에 같은 이름으로 덮어썼다가 되돌렸다. 새 도구는 `ls scripts/devtools` 로 이름부터 확인).
-- 물속 풍경(`SeaScene`)은 아직 11월의 직접 그린 그림 그대로다 — 색은 맞지만 언덕 선 · 바위 · 물풀 · 생물의 모양과 자리가 실제와 다르다. 땅 풍경(`gen_dino_scene.py`)처럼 실제 캡처에서 다시 재서 만들 차례.
+- 물속 풍경(`SeaScene`)도 만든 파일이다(12-23, SPEC 맨 끝 "물속 풍경" 절): `gen_sea_scene.py` → `seaSceneArt.ts`(+ `sea_scene_fit.json`). 실제 그림은 움직이지 않는 한 장이라 UI 에 가린 곳을 다른 화면 · 녹화 프레임에서 메워 한 장으로 모은 뒤(`--compose` → `ref/flip/u1207/sea_full.png`) 잰다. 동물 셋(암모나이트 · 바다 파충류 · 물고기)과 못 본 곳의 둔덕 끝은 직접 그린 그림 — 윤곽 · 줄을 따라 그리지 않는다.
 - 정답 뒤 패널 · 입력 중 말풍선(12-23, SPEC 맨 끝 "정답 뒤 패널" 절): 값은 quiz.css 맨 끝의 한 묶음(`#root .quiz-screen.vocab-quiz …`)에 있다 — 말풍선(`.bubble`: 꼬리는 clip-path, 한 낱말의 밑줄은 `::before` 상자) · '^' · 도구줄 · 큰 단추.
   문법 · 리스닝 · 표현도 같은 규칙을 쓴다(그쪽의 정답 뒤 화면은 아직 실제와 맞대지 않았다). 카드 머리의 하트는 `QHeart`(QuizIcons).
   **답한 상태를 찍을 때는 `quiz-answer-shot.sh`**(기록을 떠 두었다가 되돌린다 — 헤드리스 · 폰 모두). 실제 앱의 답하는 순간은 `ref/flip/u1207/rec/ans1.mp4`(프레임은 `r7_*`)에 있다.
