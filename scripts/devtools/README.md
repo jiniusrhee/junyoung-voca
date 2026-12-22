@@ -123,3 +123,8 @@ Git Bash 에서 `/sdcard/...` 나 `"/all"` 같은 인자는 경로로 바뀌므�
   - `barprof.py <out.npy> <캡처…>`: 음성 모드 아래 막대의 윗변을 칸마다 소수 px 로(섞인 픽셀의 몫까지, 여러 캡처의 가운데값) → `voiceBarArt.ts` 의 `VOICE_BAR_D`.
   - `bezfit.py <촘촘한 윤곽> "<모서리 x,y …>"`: `trace.py`(eps 0.05)로 딴 촘촘한 윤곽을 모서리에서 끊어 구간마다 3차 곡선 하나로 맞춘다(계단 없는 짧은 path — `QReveal` 의 굽은 체크).
   - `inkstat.py <x0,y0,x1,y1> <캡처…>`(SP): 그 영역의 잉크 상자 · 넓이 · 무게중심 · 색을 캡처마다 한 줄로. `pdiff.py <a> <b> [y0 y1] [문턱]`: 두 캡처의 다른 픽셀을 덩어리별 상자로(고치기 전후가 같은지 볼 때도).
+- 정답 뒤 · 치는 중 상태(2026-12-23, docs/SPEC.md 맨 끝 "정답 뒤 패널" 절):
+  - `quiz-answer-shot.sh [이름]`(`HINT=1` · `TYPE=heari` · `TEXTJS="파일…"` · `AUDIT=1 REAL=…` · `ADB_SHOT=1`): 어휘 퀴즈를 답한 뒤(정답 패널) 또는 글자를 치는 중 상태로 찍는다.
+    **답하면 학습 기록이 정말로 바뀐다** — `dbsnap.js`(cards · reviews · daily 를 `window.__snap` 에 떠 둠) → 찍기 → `dbrestore.js`(되돌림)를 스스로 돌리고 끝에 `restore -> …` 를 찍는다(폰에서도 같다).
+  - `glyphx.py <x0,y0,x1,y1> <캡처…>`(SP): 글줄을 낱자 덩이로 나눠 덩이마다 왼쪽 · 오른쪽 끝(소수 px) · 잉크 양을 나란히. 글줄이 '밀린 것'인지 '굵기 · 낱말 사이가 다른 것'인지 가를 때.
+  - `rfit.py <캡처> <tl|tr|bl|br> <x0> <y0> <조각 크기> <안쪽 r,g,b> [rmin rmax]`(SP): 작은 상자의 모서리 반지름을 덮임 비율로 맞춘다(`cfit.py` 는 54 ~ 76px 의 큰 모서리용).

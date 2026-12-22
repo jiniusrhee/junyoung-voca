@@ -75,12 +75,13 @@ export interface PanelTool {
 /**
  * 도구 아이콘 가운데 실제 앱에서 윤곽을 딴 것(panelToolArt.ts, 플립 2026-11-28): 아이콘 칸(28 x 27.67)의 왼쪽 위에서 dx · dy 만큼 떨어진 자리에 제 크기로 그린다.
  * (다른 예문 x 27.33~55.33 · 오답 노트 97.67~123.67 · 말해보기 169.67~190 · 단어 정보 235.33~263.33, y 664~692 — 단어 정보만 666.33~690)
+ * 2026-12-23: 도구 칸이 x 20 + 208k/1080 에 놓이면서(아이콘 칸 82 · 290 · 498 · 706) dx 를 다시 맞췄다 — 실제 잉크 82~165 · 293~370 · 509~569 · 706~789.
  */
 const TOOL_ART: Partial<Record<IconName, { key: string; dx: number; dy: number }>> = {
-  quote: { key: 'quote', dx: 0.233, dy: 0 },
-  notew: { key: 'note', dx: 1.37, dy: 0 },
-  micFill: { key: 'mic', dx: 4.18, dy: 0 },
-  book: { key: 'book', dx: 0.63, dy: 2.333 },
+  quote: { key: 'quote', dx: 0, dy: 0 },
+  notew: { key: 'note', dx: 1.037, dy: 0 },
+  micFill: { key: 'mic', dx: 3.513, dy: 0 },
+  book: { key: 'book', dx: -0.037, dy: 2.333 },
 };
 function ToolIcon({ icon }: { icon: IconName }) {
   const t = TOOL_ART[icon];
@@ -110,12 +111,13 @@ function Tool({ icon, label, onClick, badge, active }: { icon: IconName; label: 
 }
 
 /* 큰 버튼 아이콘 — 46×46 상자 안에 실제 앱에서 딴 윤곽(panelToolArt.ts, 플립 2026-11-28)을 제자리에 그린다.
-   상자의 왼쪽 위는 화면 (40.78 · 156.99 · 273.22, 753.32). 거북 x 40.67~87 · y 762~790.67, 스피커 x 161~198.67 · y 760~791.67, ▶ x 284.67~310 · y 761.67~791 */
+   상자의 왼쪽 위는 화면 (40.78 · 156.99 · 273.22, 753.32). 거북 x 40.67~87 · y 762~790.67, 스피커 x 161~198.67 · y 760~791.67, ▶ x 284.67~310 · y 761.67~791.
+   2026-12-23: 단추가 x 32.5 · 380.5 · 728.5/1080(폭 319)에 놓이면서 상자가 41 · 157 · 273 이 됐다 → 거북 −0.22 · ▶ +0.21 */
 const third = 1 / 3;
 export function BigTurtle() {
   return (
     <svg viewBox="0 0 46 46" aria-hidden="true">
-      <path d={PANEL_ART.turtle.d} transform={`translate(-0.11 8.68) scale(${third})`} fill="currentColor" fillRule="evenodd" />
+      <path d={PANEL_ART.turtle.d} transform={`translate(-0.33 8.68) scale(${third})`} fill="currentColor" fillRule="evenodd" />
     </svg>
   );
 }
@@ -138,7 +140,7 @@ export function BigSpeaker() {
 export function BigPlay() {
   return (
     <svg viewBox="0 0 46 46" aria-hidden="true">
-      <path d={PANEL_ART.play.d} transform={`translate(11.45 8.35) scale(${third})`} fill="currentColor" fillRule="evenodd" />
+      <path d={PANEL_ART.play.d} transform={`translate(11.66 8.35) scale(${third})`} fill="currentColor" fillRule="evenodd" />
     </svg>
   );
 }
@@ -208,7 +210,8 @@ export default function AfterPanel(p: AfterPanelProps) {
             {p.moreOpen ? (
               <path d="M4.500 4.500l9 9M13.500 4.500l-9 9" fill="none" stroke="currentColor" strokeWidth="1.600" strokeLinecap="round" />
             ) : (
-              <polyline points="3.5,11.5 9,6 14.5,11.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+              /* 실제 1.2.441(u7_a_panel): 꼭지 (1017.0, 1884.7) · 끝 (±13.8, 1898.5) · 굵기 3.32/1080, 끝은 잘려 있고 꼭지는 뾰족하다 (상자 46 x 46 기기 px) */
+              <polyline points="3.6,11.152 9,5.752 14.4,11.152" fill="none" stroke="currentColor" strokeWidth="1.299" strokeLinecap="butt" strokeLinejoin="miter" />
             )}
           </svg>
         </button>

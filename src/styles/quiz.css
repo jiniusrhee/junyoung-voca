@@ -29,7 +29,7 @@
   --q-toolbar: #202122;
   --q-tool: #73797b;
   --q-sep: #313337;
-  --q-bubble: #6c66de;
+  --q-bubble: #6e66e0;
   --q-kb: #2b2b2b;
   --q-key: #6a6a6a;
   --q-key-special: #464646;
@@ -3606,11 +3606,12 @@
   font-weight: 700;
 }
 #root .vocab-quiz .qc2 .qcard-badges {
-  /* 2026-12-19 소수 px: 'N일 전' 상자 x 825.3 ~ 987.7, 위 y 581.3 */
+  /* 2026-12-19 소수 px: 'N일 전' 상자 x 825.3 ~ 987.7, 위 y 581.3.
+     2026-12-23 정답 뒤(u7_a_panel): 하트 탭 x 612.53 ~ 731.95 · 'N 뒤 복습' x 740.53 ~ 987.70 → 사이 8.58/1080 */
   right: 17.44px;
   top: -2.333px;
   height: 30.333px;
-  gap: 3.333px;
+  gap: 2.86px;
   z-index: 0;
 }
 #root .vocab-quiz .qc2 .badge-new,
@@ -3631,7 +3632,8 @@
   padding: 0 8px 7px 14.333px;
 }
 #root .vocab-quiz .qc2 .badge-due {
-  min-width: 82px;
+  /* 폭 247.17/1080 */
+  min-width: 82.39px;
   padding: 0 8px 7px;
   background: #288090;
 }
@@ -3648,17 +3650,23 @@
   padding-top: 0.333px;
 }
 #root .vocab-quiz .qc2 .heart-btn {
-  width: 39.667px;
+  position: relative;
+  /* 폭 119.42/1080 */
+  width: 39.807px;
   height: 30.333px;
   margin-top: 0;
-  padding: 0.333px 0 8.667px;
+  padding: 0;
   border-radius: 9px 9px 0 0;
   background: #3b3d42;
-  color: #626568;
+  color: #636669;
 }
+/* 하트 39.5 x 33.875/1080: 탭의 왼쪽에서 40.0 · 위에서 17.77 (상자 40 x 34 는 39.47 · 17.71 에 놓이고 나머지는 path 가 옮긴다 — QuizIcons 의 QHeart) */
 #root .vocab-quiz .qc2 .heart-btn svg {
-  width: 13.667px;
-  height: 13.667px;
+  position: absolute;
+  left: 13.157px;
+  top: 5.903px;
+  width: 13.333px;
+  height: 11.333px;
 }
 #root .vocab-quiz .qc2 .heart-btn.on {
   color: var(--q-heart-on);
@@ -3699,7 +3707,12 @@
   margin-bottom: 0.083px;
 }
 /* 빈 칸의 캐럿 (2026-12-23 u7_q0): 실제는 칸 왼쪽 끝 + 15.83/1080 (x 232 ~ 237) — 글자 여백(16)에서 바로 시작한다.
-   −0.667 로 당긴 값(11월, 글자를 친 상태에서 잰 것)으로는 2px 왼쪽(230 ~ 235)이었다. 글자를 친 뒤의 자리는 그대로 둔다(새 캡처에서 아직 재지 않음) */
+   −0.667 로 당긴 값(11월, 글자를 친 상태에서 잰 것)으로는 2px 왼쪽(230 ~ 235)이었다 */
+#root .vocab-quiz .qc2 .blank .caret {
+  /* 글자를 친 뒤(2026-12-23 실제 녹화 ans1): 캐럿은 글자 폭이 끝나는 자리에서 시작한다 — 'hea' x 336 ~ 342 · 'heari' 374 ~ 380.
+     −0.667 로 당긴 값(11월)으로는 2 ~ 3px 왼쪽이었다 */
+  margin-left: 0;
+}
 #root .vocab-quiz .qc2 .blank .typed:empty + .caret,
 #root .vocab-quiz .qc2 .blank .blank-text > .caret:first-child {
   margin-left: 0;
@@ -3711,4 +3724,149 @@
    (가운데 맞춤이라 위 여백을 0.667 늘려야 0.333 내려간다) */
 #root .vocab-quiz .kb-row.bottom .kb-key.gray.wide .qi-ok {
   margin-top: -0.1px;
+}
+
+/* 출처 줄 (2026-12-23 u7_q0 · 녹화 ans1 의 멈춘 구간): 실제 잉크 한글 y 1417 ~ 1445 · 영문 1418 ~ 1441, x 666 ~ 962 | 우리(폰 · 헤드리스 같음) 1419 ~ 1446 · 1419 ~ 1441, x 664 ~ 963
+   → 1px 올리고 글자 사이를 0.045 좁힌다(실제는 글자 폭을 기기 px 로 내림해 스물두 자에 3px 좁다).
+   실제 앱은 이 줄을 4.5초마다 다른 출처로 바꿔 보여 준다(위아래로 미끄러지며) — 우리 자료는 문장마다 출처가 하나라 그대로 둔다 */
+#root .vocab-quiz .qc2 .qcard-bottom .source {
+  bottom: 2.967px;
+  letter-spacing: -0.045px;
+}
+
+/* 정답 뒤의 빈칸(.filled)은 글자가 칸에 바로 들어 있어 줄 높이가 30.333 이었다 — 입력 중의 글자(.blank-text, 줄 높이 1.5em = 32)보다 2/1080 위에 그려졌다.
+   실제는 답한 뒤에도 글자가 움직이지 않는다(u7_a_panel · 녹화 ans1: 잉크 y 1097 ~ 1145 그대로) */
+#root .vocab-quiz .qc2 .blank.filled {
+  line-height: 32px;
+}
+
+/* ── 정답 뒤 패널 · 말풍선 (2026-12-23, 실제 1.2.441 u7_a_panel · 녹화 ans1 을 소수 px 로 다시 잼 — docs/SPEC.md 맨 끝 "정답 뒤 패널" 절) ──
+   말풍선(입력 중 · 정답 뒤 공통): 높이 109.55 · 모서리 24.75 · 색 #6e66e0(--q-bubble). 폭 = 글자 폭 + 61.3 이고 글자는 왼쪽에서 29.8 뒤에 시작한다
+   ('hearing' 상자 x 403.34 ~ 676.98, 'h' 의 원점 433.1). 정답 뒤에는 y 1814.11 ~ 1923.66, 입력 중에는 도구줄 위 끝에서 11.5 아래(y 1855.5 ~ 1964.8).
+   꼬리: 밑변 37.9 · 옆변의 기울기 0.815 · 끝은 반지름 11.3 으로 둥글고 말풍선 아래 16.66 까지. 가운데가 말풍선보다 0.3 왼쪽 */
+#root .quiz-screen.vocab-quiz .bubble {
+  box-sizing: border-box;
+  height: 36.52px;
+  padding: 0 10.527px 0.52px 9.92px;
+  border-radius: 8.25px;
+}
+#root .quiz-screen.vocab-quiz .toolbar .bubble {
+  margin-top: 3.667px;
+}
+#root .quiz-screen.vocab-quiz .bubble::after {
+  left: calc(50% - 6.413px);
+  top: calc(100% - 1px);
+  bottom: auto;
+  width: 12.633px;
+  height: 6.553px;
+  border-radius: 0;
+  transform: none;
+  clip-path: path('M0 0H12.633V1L9.237 5.167A3.767 3.767 0 0 1 3.397 5.167L0 1Z');
+}
+/* 정답 보기를 쓴 뒤에 친 말풍선은 꼬리가 1.3/1080 만 나온다(11월 실측 — 새 판에서는 다시 재지 못했다: 실제 앱에서 정답 보기를 누르지 않는다) */
+#root .quiz-screen.vocab-quiz .bubble.flat::after {
+  top: calc(100% - 6.12px);
+  bottom: auto;
+}
+/* 밑줄: 말풍선 위에서 84 ~ 88/1080(두께 4) · 흰색 70.5% · 글자를 피해 끊기지 않는다(g 의 꼬리 위로 지나간다).
+   한 낱말 말풍선(.link)의 밑줄은 글자 폭이 아니라 말풍선의 안쪽 10 씩(x 433 ~ 646)이라 상자로 그린다 */
+#root .quiz-screen.vocab-quiz .bubble.link {
+  text-decoration: none;
+}
+#root .quiz-screen.vocab-quiz .bubble.link::before {
+  content: '';
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  top: 28px;
+  height: 1.333px;
+  background: rgba(255, 255, 255, 0.705);
+  pointer-events: none;
+}
+#root .quiz-screen.vocab-quiz .bubble .u {
+  text-decoration-thickness: 1.333px;
+  text-underline-offset: 1.5px;
+  text-decoration-color: rgba(255, 255, 255, 0.705);
+  text-decoration-skip-ink: none;
+}
+/* '^' 단추: x 979.26 ~ 1054.74 · y 1858.51 ~ 1927.74, 모서리 16.25, 면은 패널 색. 꺾쇠는 굵기 3.32 · 끝이 잘린 직선(뾰족한 꼭지) · #70777c */
+#root .quiz-screen.vocab-quiz .after .more-btn {
+  width: 25.16px;
+  height: 23.077px;
+  right: 8.42px;
+  bottom: 4.087px;
+  border-radius: 5.417px;
+  background: #252627;
+  color: #70777c;
+}
+#root .quiz-screen.vocab-quiz .after .more-btn svg {
+  width: 15.333px;
+  height: 15.333px;
+}
+/* 도구줄: x 20 ~ 1060 을 다섯으로(한 칸 208). 칸 사이의 금은 2 x 72/1080(y 2023 ~ 2094), 아래 금은 y 2162 ~ 2163 · x 45 ~ 1034, 둘 다 #18191a */
+#root .quiz-screen.vocab-quiz .after-tools {
+  margin: 0 6.667px;
+}
+#root .quiz-screen.vocab-quiz .after-tools::after {
+  left: 8.333px;
+  right: 8.333px;
+  top: 69px;
+  bottom: auto;
+  height: 0.667px;
+  background: #18191a;
+}
+#root .quiz-screen.vocab-quiz .after-tool + .after-tool::before {
+  left: -0.333px;
+  top: 22.667px;
+  width: 0.667px;
+  height: 24px;
+  background: #18191a;
+}
+#root .quiz-screen.vocab-quiz .after-tool,
+:root[data-theme='dark'] #root .quiz-screen.vocab-quiz .after-tool,
+#root .quiz-screen.vocab-quiz .after-tool .after-tool-icon,
+:root[data-theme='dark'] #root .quiz-screen.vocab-quiz .after-tool .after-tool-icon {
+  color: #70777c;
+}
+#root .quiz-screen.vocab-quiz .after-tool.active,
+#root .quiz-screen.vocab-quiz .after-tool.active .after-tool-icon,
+:root[data-theme='dark'] #root .quiz-screen.vocab-quiz .after-tool.active,
+:root[data-theme='dark'] #root .quiz-screen.vocab-quiz .after-tool.active .after-tool-icon {
+  color: #a98bff;
+}
+/* 큰 단추: 319 x 319.1/1080 셋(x 32.5 · 380.5 · 728.5, y 2201.5 ~ 2520.62), 모서리 80.1, 면 #2d2e2f */
+#root .quiz-screen.vocab-quiz .after-big {
+  gap: 9.667px;
+  padding: 11.834px 10.833px 0;
+}
+#root .quiz-screen.vocab-quiz .big-btn,
+:root[data-theme='dark'] #root .quiz-screen.vocab-quiz .big-btn {
+  height: 106.367px;
+  border-radius: 26.7px;
+  background: #2d2e2f;
+  color: #a16ae2;
+}
+#root .quiz-screen.vocab-quiz .big-btn svg {
+  margin-top: 19.5px;
+}
+/* 글자의 낱말 사이: 예전 자간 보정(--ls)이 전역 규칙을 거쳐 word-spacing 을 좁히고 있었다('다시 듣기' −0.7 · '다음 문제' −1.4/1080) → 0 */
+#root .quiz-screen.vocab-quiz .big-btn > span,
+#root .quiz-screen.vocab-quiz .big-btn:nth-child(2) > span,
+#root .quiz-screen.vocab-quiz .big-btn:nth-child(3) > span {
+  --ls: 0;
+  word-spacing: 0;
+}
+#root .quiz-screen.vocab-quiz .big-btn:nth-child(2),
+:root[data-theme='dark'] #root .quiz-screen.vocab-quiz .big-btn:nth-child(2) {
+  color: #9167e0;
+}
+#root .quiz-screen.vocab-quiz .big-btn.next,
+:root[data-theme='dark'] #root .quiz-screen.vocab-quiz .big-btn.next {
+  background: #2d2e2f;
+  color: #6a66e3;
+}
+#root .quiz-screen.vocab-quiz .big-btn.next.fin,
+:root[data-theme='dark'] #root .quiz-screen.vocab-quiz .big-btn.next.fin {
+  background: var(--q-finish);
+  color: #fff;
 }

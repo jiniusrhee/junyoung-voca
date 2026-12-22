@@ -3,6 +3,7 @@ import { answerWords, layoutSentence, splitBold, splitInput, type SentenceSeg } 
 import type { StoredWord, Tone, WordSentence } from '../types';
 import Icon from './Icon';
 import KoText from './KoText';
+import { QHeart } from './QuizIcons';
 
 /** 카드 오른쪽 위 배지: New / N일 전 / 재도전(틀렸던 단어) / N 뒤 복습(정답 뒤) — 말해보카 */
 export type CardBadge = { kind: 'new' } | { kind: 'ago'; text: string } | { kind: 'retry' } | { kind: 'due'; text: string };
@@ -127,7 +128,7 @@ export default function QuizCard(p: Props) {
         <div className="qcard-badges">
           {p.heart && (
             <button className={`heart-btn ${p.favorite ? 'on' : ''}`} onClick={p.onToggleFavorite} aria-label="좋아하는 문장">
-              <Icon name="heartFill" size={16} />
+              <QHeart />
             </button>
           )}
           {badge.kind === 'new' && (
