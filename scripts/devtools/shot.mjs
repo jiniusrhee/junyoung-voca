@@ -3,8 +3,13 @@
 //   --date: 앱이 그 날을 오늘로 알게 한다(Date 를 날 수만큼 밀고 새로 고침) — 실제 캡처를 찍은 날과 같은 화면을 만들 때. 옵션 없이 다시 찍으면 원래 날짜로 돌아온다.
 //   예) node shot.mjs "/all" all.png --wait 1500
 //       node shot.mjs "/quiz" quiz.png --click "힌트 보기" --wait 600
+//   --no-android-metrics: 헤드리스의 글줄을 폰 자리로 옮기는 보정(androidMetrics.js — 기본으로 켜져 있다)을 끈다. SHOT_DEBUG=1 이면 보정한 글꼴 · 크기를 찍는다.
+//   --adb: 헤드리스 Chrome 대신 **폰의 디버그 앱**(개발 서버를 불러오는 com.junyoung.voca.debug, live-apk.sh)을 찍는다. 화면 크기 · 배율 · 소리 스텁을 건드리지 않고
+//          WebView 의 DevTools(기본 9225, 바꾸려면 PHONE_CDP_PORT — `adb forward tcp:9225 localabstract:webview_devtools_remote_<pid>`)로 조작한 뒤 `adb exec-out screencap` 으로
+//          화면 전체(1080 x 2636, 상태 막대 포함 — 실제 캡처와 같은 꼴)를 저장한다. 기기는 ANDROID_SERIAL. 폰의 미디어 볼륨이 0 인지 먼저 볼 것.
 // 동작: speechSynthesis·SpeechRecognition 을 무음 스텁으로 바꾸고(이 PC는 헤드리스에서도 소리가 남), 설정이 없으면 레벨 30 으로 온보딩을 건너뛴다.
-import { writeFileSync } from 'node:fs';
+import { writeFileSync, readFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
 
 const args = process.argv.slice(2);
 // Git Bash 가 '/all' 같은 인자를 'C:/Program Files/Git/all' 로 바꿔 버리므로 되돌린다. 'all' 처럼 슬래시 없이 줘도 된다
@@ -18,11 +23,12 @@ const W = Number(opt('--w', 360)), H = Number(opt('--h', 820)), DPR = Number(opt
 const wait = Number(opt('--wait', 1200));
 const dark = !args.includes('--light');
 const fakeDate = opt('--date', '');
-const port = process.env.CDP_PORT || '9333';
+const onPhone = args.includes('--adb');
+const port = onPhone ? (process.env.PHONE_CDP_PORT || '9225') : (process.env.CDP_PORT || '9333');
 const base = process.env.APP_URL || 'http://localhost:5180/junyoung-voca/';
 
 const list = await (await fetch(`http://localhost:${port}/json`)).json();
-let t = list.find((x) => x.type === 'page');
+let t = list.find((x) => x.type === 'page' && (!onPhone || /localhost:5180|junyoung/.test(x.url)));
 if (!t) { t = await (await fetch(`http://localhost:${port}/json/new?about:blank`, { method: 'PUT' })).json(); }
 const ws = new WebSocket(t.webSocketDebuggerUrl);
 await new Promise((r, j) => { ws.onopen = r; ws.onerror = j; });
@@ -37,6 +43,7 @@ await send('Runtime.enable');
 // 배율: Chrome 을 `--force-device-scale-factor=3` 으로 띄웠으면(= 폰과 같은 조건) 그 배율을 그대로 쓴다.
 // 에뮬레이션 배율(deviceScaleFactor: 3)은 상자를 CSS px 단위로 맞춰 그려서(기기 px 로는 3 의 배수 자리에만 놓인다) 폰과 ±1.5px 씩 어긋난다 (2026-12-12 확인).
 const nativeDpr = Number(await ev('devicePixelRatio'));
+if (!onPhone) {
 if (nativeDpr !== DPR) console.log(`주의: Chrome 의 배율이 ${nativeDpr} 이다 — 에뮬레이션 배율 ${DPR} 로 찍는다(상자 자리가 CSS px 로 반올림된다). --force-device-scale-factor=${DPR} 로 띄울 것`);
 await send('Emulation.setDeviceMetricsOverride', { width: W, height: H, deviceScaleFactor: nativeDpr === DPR ? 0 : DPR, mobile: true });
 await send('Emulation.setTouchEmulationEnabled', { enabled: true });
@@ -47,6 +54,7 @@ await send('Page.addScriptToEvaluateOnNewDocument', { source: `
     window.SpeechSynthesisUtterance = function (t) { this.text = t; };
     delete window.SpeechRecognition; delete window.webkitSpeechRecognition;
     window.__shot = true; } catch (e) {}` });
+}
 // --date: Date 를 날 수만큼 민다(시각은 그대로). 이 스크립트는 이번 연결 동안만 살아 있으므로, 밀린 화면이 남지 않게 옵션이 없을 때도 새로 고친다
 //   앱의 하루는 04:00 에 바뀐다(lib/time.ts) — 새벽 0 ~ 4시에 찍으면 그 날짜의 '전날'이 오늘이 되므로, 그때는 시각을 04:00 뒤로 더 민다(2026-12-18 에 걸렸다).
 if (fakeDate) {
@@ -84,13 +92,25 @@ for (let k = 0; k < 4; k++) {
   if (changed || before.startsWith('#' + hash + '|')) break;
 }
 await sleep(wait);
+// --eval 안에서도 `await __androidMetrics()` 를 부를 수 있게 먼저 실어 둔다(기준선을 재는 스니펫은 이것을 부른 뒤에 잴 것)
+if (!onPhone) await ev(readFileSync(new URL('./androidMetrics.js', import.meta.url), 'utf8') + ';1');
 for (const c of clicks) {
   const r = await ev(`(()=>{const b=[...document.querySelectorAll('button,a,[role=button]')].find(x=>x.textContent.trim().includes(${JSON.stringify(c)})||(x.getAttribute('aria-label')||'')===${JSON.stringify(c)});if(!b)return 'no:'+${JSON.stringify(c)};b.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}));b.dispatchEvent(new PointerEvent('pointerup',{bubbles:true}));b.click();return 'ok'})()`);
   if (r !== 'ok') console.log('click', c, '->', r);
   await sleep(Number(opt('--after', 700)));
 }
 for (const e of evals) console.log('eval ->', await ev(e));
-const shot = await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: false });
-writeFileSync(out, Buffer.from(shot.result.data, 'base64'));
+// 폰과 같은 기준선: 안드로이드 Chrome 은 글꼴 크기에 따라 글줄을 1px 위에 놓는다(androidMetrics.js 머리말). 헤드리스에서는 그것을 흉내 낸 뒤에 찍는다.
+if (!onPhone && !args.includes('--no-android-metrics')) {
+  const am = await ev('window.__androidMetrics()');
+  if (process.env.SHOT_DEBUG || /어긋남|EXC/.test(String(am))) console.log(am);
+}
+if (onPhone) {
+  const adb = (process.env.LOCALAPPDATA || '') + '/Android/platform-tools/adb.exe';
+  writeFileSync(out, execFileSync(adb, ['exec-out', 'screencap', '-p'], { maxBuffer: 64 * 1024 * 1024 }));
+} else {
+  const shot = await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: false });
+  writeFileSync(out, Buffer.from(shot.result.data, 'base64'));
+}
 console.log(out, await ev('innerWidth+"x"+innerHeight+" | "+document.body.innerText.replace(/\\n+/g,"|").slice(0,120)'));
 ws.close();
