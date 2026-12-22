@@ -3628,3 +3628,39 @@
 #root .vocab-quiz .qc2 .qcard-top {
   border-radius: 21.467px 21.467px 0 0;
 }
+
+/* ── 폰 기준선 (2026-12-23, docs/SPEC.md 맨 끝 "기기 ↔ 헤드리스" 절) ──
+   안드로이드 Chrome 은 글꼴 · 크기에 따라 글줄을 1 기기 px 위에 놓는다. 12-19 에 헤드리스(Windows)로 맞춘 줄 가운데
+   그런 크기의 줄을 1px 내리고, 폰 기준으로 다시 재서 1px 어긋나 있던 줄을 바로잡는다. 상자는 건드리지 않는다(글자만 옮긴다). */
+/* 머리줄의 '20/30' (10px Roboto 계열 — 폰에서 올라간다): 실제 u7_q0 · u7_gq 보다 1.02px 위 → 1px 내림 */
+#root .vocab-quiz .progress-label {
+  top: 3.267px;
+}
+/* 설명 줄 '※ …' (11.77px — 올라간다): 실제보다 1.02px 위(아래 끝 −2) → 1px 내림. 칸의 높이가 달라지지 않게 여백 짝으로 */
+#root .vocab-quiz .qcard-top .note {
+  margin-top: 0.334px;
+  margin-bottom: -0.334px;
+}
+/* 도구줄의 '힌트 보기' · '음성 모드' (11.77px — 올라간다): 실제보다 1.0px 위 → 1px 내림 */
+#root .vocab-quiz .toolbar .tool-btn > span:last-child {
+  top: 0.334px;
+}
+/* 어휘 카드의 영어 문장 (21.333px — 올라가지 않는다): 세 줄 모두 실제보다 0.9px 아래(폰에서 찍은 것도 0.6)였다.
+   문장 칸이 가운데 맞춤이라 한 줄 · 세 줄일 때 반 px 자리(위 끝 1076.5/1080)에 걸려 글자와 빈칸의 위 끝이 1px 아래로 반올림됐던 것
+   → 1/4 px(기기)만 올려 반올림이 위로 가게 한다(실제 빈칸 y 1076 ~ 1167). 두 줄일 때(정수 자리)는 달라지지 않는다.
+   1px 을 다 올리면 글자는 맞지만 빈칸의 아래 끝이 1166 이 된다 */
+#root .vocab-quiz .qc2 .qcard-bottom .en {
+  margin-top: -0.083px;
+  margin-bottom: 0.083px;
+}
+/* 빈 칸의 캐럿 (2026-12-23 u7_q0): 실제는 칸 왼쪽 끝 + 15.83/1080 (x 232 ~ 237) — 글자 여백(16)에서 바로 시작한다.
+   −0.667 로 당긴 값(11월, 글자를 친 상태에서 잰 것)으로는 2px 왼쪽(230 ~ 235)이었다. 글자를 친 뒤의 자리는 그대로 둔다(새 캡처에서 아직 재지 않음) */
+#root .vocab-quiz .qc2 .blank .typed:empty + .caret,
+#root .vocab-quiz .qc2 .blank .blank-text > .caret:first-child {
+  margin-left: 0;
+}
+/* '확인' 의 체크 (2026-12-23 u7_q0 · u7_eq): 실제 무게중심 y 2502.03/1080 · 잉크 2488 ~ 2513 | 우리 2501.1 · 2487 ~ 2512(폰에서도 같음) → 1px 내림
+   (가운데 맞춤이라 위 여백을 0.667 늘려야 0.333 내려간다) */
+#root .vocab-quiz .kb-row.bottom .kb-key.gray.wide .qi-ok {
+  margin-top: -0.1px;
+}

@@ -1,8 +1,10 @@
 /* ================= 표현 학습 (말해보카 플립 실측 2026-11-14, 수치는 docs/SPEC.md 맨 끝 "표현 학습" 절) =================
    어휘 퀴즈와 같은 틀(.quiz-screen.vocab-quiz)을 쓰고, 표현만의 것을 여기서 덮어쓴다. 새 클래스는 eq- 로 시작한다.
-   카드는 어휘 카드보다 크다: 띠 y 156.67~179.67 + 카드 y 179.67~522 (위 칸 128.67 · 아래 칸 213.67). 풍경 그림의 자리는 어휘와 같다. */
+   카드는 어휘 카드보다 크다: 띠 y 156.67~179.67 + 카드 y 179.67~522 (위 칸 128.67 · 아래 칸 213.67). 풍경 그림의 자리는 어휘와 같다.
+   2026-12-22 u7_eq(1.2.441)를 소수 px 로 다시 잼: 띠의 위 끝 469.21 · 띠/카드 539.00 · 위/아래 칸 925.00 · 카드의 아래 끝 1566.92 (/1080)
+   → 띠 469 ~ 539(23.333) · 위 칸 386(128.667) · 아래 칸 925 ~ 1567(214). 머리는 새단장 뒤에도 옛 모양 그대로다(카드 폭의 띠 + 꼬리 달린 배지 — 어휘의 qc2 가 아니다). */
 #root .expr-quiz {
-  --scene-h: 92.667px;
+  --scene-h: 92.333px;
 }
 /* quiz.css 의 다크 규칙(`:root[data-theme='dark'] #root .vocab-quiz .scene-layer`)보다 우선하도록 같은 꼴을 넣는다.
    빠져 있어서 다크에서는 그림이 79% 로 줄고 12 아래에 있었다(2026-11-29 발견) */
@@ -20,17 +22,19 @@
 
 /* ---------- 띠: 카드 폭 전체, 말풍선 그림 + 패턴의 뜻 ---------- */
 #root .expr-quiz .eq-head {
-  height: 23px;
-  min-height: 23px;
+  height: 23.333px;
+  min-height: 23.333px;
 }
 #root .expr-quiz .eq-band {
   position: absolute;
   inset: 0;
   display: flex;
   align-items: center;
-  gap: 3.667px;
+  /* 글자의 원점 x 124.0/1080 (fontmatch 로 첫 낱말을 잼 — 2026-12-22. 3.667 일 때 1 오른쪽이었다) */
+  gap: 3.333px;
   padding: 1.333px 90px 0 11.667px;
-  border-radius: 13.333px 13.333px 0 0;
+  /* 띠의 윗모서리 반지름 40.5/1080 (cfit: 40.5 · 40.25 — 2026-12-22) */
+  border-radius: 13.5px 13.5px 0 0;
   background: var(--q-tab);
   color: #deead8;
   /* 띠 글자는 굵은 33/1080(선언 12.138) — 2026-11-29 다시 잼(글자 높이 10.33, 첫 글자 x 41.67) */
@@ -50,29 +54,63 @@
   text-overflow: ellipsis;
 }
 
-/* 배지('N일 전' · 'New' · 'N 뒤 복습')는 어휘 카드보다 3.67 아래 (y 160~) */
+/* 배지('N일 전' · 'New' · 'N 뒤 복습')는 어휘 카드보다 3.67 아래 (y 160~ — 띠의 위 끝이 0.333 올라간 만큼 4 로) */
 #root .expr-quiz .eq-head .qcard-badges {
-  transform: translateY(3.667px);
+  transform: translateY(4px);
 }
-/* 'N 뒤 복습' 배지는 y 165~190 */
+/* 'N일 전' 배지(2026-12-22 u7_eq '449일 전'): 알약 x 831.0 ~ 1018.0 · y 480.0 ~ 545.2, 글자는 왼쪽에서 31 · 오른쪽에서 33, 숫자의 밑선 521.6 (/1080).
+   quiz.css 의 값(양옆 10)으로는 알약이 2 좁았다. 세로는 quiz.css 그대로다 — 12-22 에 아래 여백 0.667 을 넣어 글자를 1 올렸던 것은
+   폰의 기준선 보정이 없던 헤드리스에서 잰 탓이었다(이 크기는 폰에서 기준선이 1 올라간다 — 2026-12-23 lineaudit: 넣은 채로는 dy −0.91, 빼면 +0.1) */
+#root .expr-quiz .eq-head .qcard-badges .badge-ago {
+  padding: 0 10.5px 0 10.167px;
+}
+/* 꼬리: 알약 왼쪽 끝에서 40, 빗변은 (20.1, 0) → (4.2, 17.8), 끝은 둥글고 y 561.9 까지 (/1080 — 줄마다의 오른쪽 끝 888.4 · 884.9 · 881.3 · 877.7 로 잼) */
+#root .expr-quiz .eq-head .qcard-badges .badge-new::after,
+#root .expr-quiz .eq-head .qcard-badges .badge-ago::after {
+  width: 6.687px;
+  height: 6.147px;
+  clip-path: polygon(0 0, 100% 0, 20.9% 96.5%, 12.5% 100%, 5% 97.9%, 0 92.2%);
+}
+/* 'N 뒤 복습' 배지는 y 165~190 (2026-11 실제 캡처를 소수 px 로 다시 잼: 위 끝 495.16 · 아래 끝 570.84/1080 — 5.667 일 때 494.0 ~ 570.0 으로 1 위였다) */
 #root .expr-quiz .eq-head .qcard-badges .badge-due {
   position: relative;
-  top: 5.667px;
+  top: 6px;
 }
 
 /* ---------- 카드 ---------- */
 /* 카드의 윗모서리도 둥글다(반지름 13.33) — 그 뒤로 띠의 색이 비친다 (2026-11-29: 카드 윗변 y 179.67, x 16 에서 경계가 y 184.83) */
+/* 아랫모서리 반지름은 60.5/1080 (cfit, 왼쪽 · 오른쪽 모두 rms 0.009 — 11월 캡처도 같다. 그 전에는 어휘 카드의 28 을 쓰고 있었다) */
 #root .expr-quiz .eq-card {
-  border-radius: 13.333px 13.333px 28px 28px;
+  border-radius: 13.5px 13.5px 20.167px 20.167px;
 }
 #root .expr-quiz .eq-wrap:has(> .eq-card:not([hidden]))::before {
   content: '';
   position: absolute;
   left: 0;
   right: 0;
-  top: 23px;
+  top: 23.333px;
   height: 14px;
   background: var(--q-tab);
+}
+/* 카드 둘레의 옅은 그림자 (2026-12-23 u7_eq 에서 그림자 없는 우리 화면을 뺀 값 — 1000 분의 몇이 어두워지는가. 어휘 카드의 것(quiz.css `.qcard-wrap.qc2::before`)보다 1.4 배쯤 짙다):
+     옆: 카드 변에서 2.5 / 6.5 / 10.5 / 14.5 / 18.5 / 22.5 / 26.5 / 30.5px(기기) 떨어진 곳이 30.3 / 25.4 / 20.0 / 17.2 / 13.3 / 10.0 / 5.1 / 4.5.
+         세로로는 y 604 ~ 1520 에서 절반이 된다(한 단계는 y 552 ~ 1560 까지 남는다).
+     아래: 카드 아래 변에서 3 / 7 / 11 / 15 / 19 / 23 / 27 / 31px 가 31.2 / 25.2 / 19.1 / 15.8 / 10.6 / 9.3 / 5.6 / 2.6, 가로로는 x 85 ~ 984 에서 절반(카드 양옆에서 48 안쪽).
+   상자 하나(카드 폭, y 604 ~ 1520)에 그림자 둘: 제자리의 것(옆)과, 48 줄여 95 내린 것(아래). 흐림 반지름 43/1080.
+   값은 후보를 찍어 픽셀로 골랐다(실제와의 평균 차 1.74 · 한 단계(4.7) 넘게 다른 곳 5.5% — 흐림 46 은 2.01, 줄임 45 는 1.98, 모서리를 둥글리면 2.05).
+   ::before 는 위의 띠 색 조각이 쓰고 있어 ::after 에 둔다. 카드 · 예문 카드(z-index 1) 밑에 깔리고 카드와 같이 움직인다. */
+#root .expr-quiz .eq-wrap::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 45px;
+  bottom: 15.667px;
+  z-index: 0;
+  pointer-events: none;
+  box-shadow:
+    0 0 14.333px rgba(0, 0, 0, 0.062),
+    0 31.667px 14.333px -16px rgba(0, 0, 0, 0.062);
 }
 #root .expr-quiz .eq-card .qcard-top.eq-top {
   position: relative;
@@ -81,75 +119,117 @@
   height: 128.667px;
   min-height: 128.667px;
   padding: 0;
-  border-radius: 13.333px 13.333px 0 0;
+  border-radius: 13.5px 13.5px 0 0;
 }
-/* 상대: 캐릭터(왼쪽 13.33, 세로 가운데 68.33) + 말풍선 x 99~331.67 · 위에서 11.67 (232.67 x 105.33, #2f3134 + 테두리 #34383c) */
+/* 상대(2026-12-22 u7_eq): 그 앱의 캐릭터는 x 96 ~ 236 · y 659 ~ 800 (/1080). 우리 것은 직접 그린 부엉이라 높이(141) · 가운데(x 166) · 발끝(y 800)만 맞춘다
+   — 부엉이의 그림은 120 칸 가운데 x 18 ~ 102 · y 10 ~ 106 이라 폭은 123 이 된다. svg 상자 176 x 176 은 (78, 644). */
 #root .expr-quiz .eq-avatar {
   position: absolute;
-  left: 14.667px;
-  top: 41.333px;
-  width: 54px;
-  height: 54px;
+  left: 12.667px;
+  top: 35px;
+  width: 58.667px;
+  height: 58.667px;
   line-height: 0;
 }
+/* 바닥 그림자: 납작한 동그라미 — 가운데 (165.75, 815.1) · 반지름 47.5 x 4.5 쯤(/1080), 바탕보다 3 단계 어둡다.
+   실제 것은 위아래 끝이 번지지 않는다(줄 811 ~ 819 만, 폭 57 · 77 · 89 · 94 · 95 · 90 · 79 · 61 · 11 — 위아래가 같지 않다). clip-path 의 ellipse 는 끝 줄이 번져
+   한 줄 더 생기므로(2026-12-23: 반지름 4.15 는 맨 아랫줄이 33, 4.46 은 윗줄이 하나 더) 줄마다의 양 끝을 기기 px 계단으로 적는다 — 상자의 왼쪽 위는 (117, 809)/1080.
+   Mascot 에 든 그림자는 끄고 그 자리에 따로 그린다. 그라디언트는 디더링되어 2 ~ 3 단계로 얼룩지므로 단색 면을 clip-path 로 자른다 */
+#root .expr-quiz .eq-avatar svg > ellipse:first-child {
+  display: none;
+}
+#root .expr-quiz .eq-avatar::after {
+  content: '';
+  position: absolute;
+  left: 13px;
+  top: 55px;
+  width: 32.333px;
+  height: 4px;
+  background: rgba(0, 0, 0, 0.075);
+  clip-path: polygon(6.667px 0.667px, 25.667px 0.667px, 25.667px 1px, 29px 1px, 29px 1.333px, 31px 1.333px, 31px 1.667px, 32px 1.667px, 32px 2.333px, 31.333px 2.333px, 31.333px 2.667px, 29.333px 2.667px, 29.333px 3px, 26.333px 3px, 26.333px 3.333px, 18px 3.333px, 18px 3.667px, 14.333px 3.667px, 14.333px 3.333px, 6px 3.333px, 6px 3px, 3px 3px, 3px 2.667px, 1.333px 2.667px, 1.333px 2.333px, 0.333px 2.333px, 0.333px 2px, 0.667px 2px, 0.667px 1.667px, 1.333px 1.667px, 1.333px 1.333px, 3.333px 1.333px, 3.333px 1px, 6.667px 1px);
+}
+/* 말풍선(2026-12-22 u7_eq, /1080): 바깥 x 296.3 ~ 995.6 · y 574.3 ~ 889.7, 테두리 4(3.98) #34383c, 면 #2c2e31, 모서리 48.
+   글자: 원점 x 344.0, 줄 간격 64, 두 줄일 때 첫 줄 밑선 717.0(상자의 가운데에 놓으면 맞는다), 낱말 사이 +1.8 */
 #root .expr-quiz .eq-bubble {
   position: absolute;
-  left: 85.667px;
+  left: 85.333px;
   top: 11.667px;
   display: flex;
   align-items: center;
   box-sizing: border-box;
-  width: 232.667px;
+  width: 233.333px;
   height: 105.333px;
-  padding: 0 34px 0 16px;
-  border: 1px solid #34383c;
-  border-radius: 13px;
-  background: #2f3134;
+  padding: 0 35.333px 0 14.667px;
+  border: 1.334px solid #34383c;
+  border-radius: 16px;
+  background: #2c2e31;
 }
-#root .expr-quiz .eq-bubble::before {
+/* 꼬리: 윗변이 평평한 세모(끝이 왼쪽). 테두리의 바깥 윤곽 — 윗변 y 714.0, 끝 x 267.2(반지름 3 쯤으로 둥글다), 빗변은 한 줄에 0.923 씩 오른쪽으로(y 720.5 에서 268.87) 가서 750 쯤에서 왼쪽 테두리에 닿는다.
+   안쪽 면 — 윗변 718.25, 빗변은 y 720.5 에서 274.5(한 줄에 0.9125), 아래 끝은 y 742 ~ 748 에서 둥글게 테두리의 안쪽(300.25)으로 붙는다.
+   ::before 가 테두리 색 덩어리, ::after 가 그 위의 면(말풍선의 왼쪽 테두리도 그 구간에서 덮는다). 상자는 x 266 ~ 302 · y 713 ~ 752 (/1080) */
+#root .expr-quiz .eq-bubble::before,
+#root .expr-quiz .eq-bubble::after {
   content: '';
   position: absolute;
-  left: -7.333px;
-  top: 47px;
+  left: -11.333px;
+  top: 45px;
   width: 12px;
-  height: 12px;
-  border-left: 1px solid #34383c;
-  border-bottom: 1px solid #34383c;
-  background: #2f3134;
-  transform: rotate(45deg) skew(12deg, 12deg);
+  height: 13px;
+}
+#root .expr-quiz .eq-bubble::before {
+  background: #34383c;
+  clip-path: polygon(11.333px 0.333px, 1.2px 0.333px, 0.847px 0.5px, 0.49px 0.833px, 0.4px 1.167px, 0.4px 1.5px, 0.467px 1.833px, 0.667px 2.167px, 0.957px 2.5px, 9.88px 12.167px, 10.067px 12.433px, 11.333px 12.433px);
+}
+#root .expr-quiz .eq-bubble::after {
+  background: #2c2e31;
+  clip-path: polygon(12px 1.75px, 2.15px 1.75px, 9.22px 9.5px, 9.533px 9.833px, 10.083px 10.167px, 10.583px 10.5px, 10.917px 10.833px, 11.21px 11.167px, 11.377px 11.5px, 11.417px 11.833px, 12px 11.833px);
 }
 #root .expr-quiz .eq-bubble p {
   position: relative;
   margin: 0;
   font-size: 17.333px;
-  line-height: 22.333px;
+  line-height: 21.333px;
+  word-spacing: 0.6px;
   color: #dfdfdf;
   word-break: keep-all;
   overflow-wrap: anywhere;
 }
+/* 뜻(번역)을 볼 때: 글자 크기는 그대로, 줄 간격 68/1080 · #d6d6d6 (2026-11 실제 캡처 — 두 줄의 글자 y 679 ~ 717 · 747 ~ 785. 영어의 줄 간격은 그때도 64 였다) */
 #root .expr-quiz .eq-bubble p[lang='ko'] {
+  /* 15.333px 는 폰에서 기준선이 1/1080 올라가는 크기다(2026-12-23 androidMetrics: 한 줄짜리 글의 줄 713 ~ 751 → 712 ~ 750) → 1 내린다 */
+  top: 0.334px;
   font-size: 15.333px;
+  line-height: 22.667px;
+  word-spacing: 0;
+  color: #d6d6d6;
 }
+/* 번역 단추(2026-12-22 u7_eq): 그림은 x 922 ~ 974 · y 816 ~ 868 (/1080), 회색 #47454e · 자주 #7575db.
+   누르는 자리 32 x 32 는 말풍선의 오른쪽 아래 구석(x 900 ~ 996 · y 794 ~ 890), 그림 상자 19 x 19 는 그 안의 (20, 20)/1080 */
 #root .expr-quiz .eq-trans {
   position: absolute;
-  right: 3px;
-  bottom: 3px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  right: -1.333px;
+  bottom: -1.333px;
+  display: block;
   width: 32px;
   height: 32px;
   padding: 0;
   border: 0;
   background: none;
-  color: #4d5158;
 }
 #root .expr-quiz .eq-trans svg {
-  width: 14px;
-  height: 14px;
+  position: absolute;
+  left: 6.667px;
+  top: 6.667px;
+  width: 19px;
+  height: 19px;
+  fill: #47454e;
 }
-#root .expr-quiz .eq-trans.on {
-  color: #8a7ee0;
+#root .expr-quiz .eq-trans .eq-tr-a,
+#root .expr-quiz .eq-trans.on .eq-tr-sq {
+  fill: #7575db;
+}
+#root .expr-quiz .eq-trans.on .eq-tr-a {
+  fill: #47454e;
 }
 
 /* 설명 알약: 위·아래 칸의 경계에 걸쳐 뜬다 (카드 크기는 그대로) */
@@ -162,40 +242,132 @@
   transform: translateY(-50%);
 }
 
-/* 아래 칸: 문장(어휘 카드와 같은 21.33px / 32.33, 빈칸 상자도 같음) + 뜻(13.33px, 패턴에 해당하는 곳은 초록).
-   두 줄 문장일 때 첫 줄 밑선이 카드 위에서 197.33, 뜻의 글자 위 끝이 266.33 */
+/* 아래 칸: 문장(어휘 카드와 같은 21.33px / 32.33, 빈칸 상자도 같음) + 뜻(패턴에 해당하는 곳은 초록).
+   두 줄 문장일 때 첫 줄 밑선이 카드 위에서 197.33, 뜻의 글자 위 끝이 266.33.
+   2026-12-22 u7_eq(한 줄 문장): 빈칸 y 1107 ~ 1198 · 문장 밑선 1177 · 뜻의 밑선 1314.75 (/1080). 문장 + 뜻 한 덩어리가 칸의 가운데에 온다
+   (두 줄 문장인 11월 캡처 — 첫 줄 밑선 1129.5 · 뜻 밑선 1363.8 — 도 같은 셈으로 0.7 안에 맞는다). */
 #root .expr-quiz .eq-card .qcard-bottom.eq-bottom {
   box-sizing: border-box;
-  height: 213.667px;
-  min-height: 213.667px;
-  padding: 0 16.667px 15.333px;
-  border-radius: 0 0 28px 28px;
+  height: 214px;
+  min-height: 214px;
+  padding: 0 16.667px 18.167px;
+  border-radius: 0 0 20.167px 20.167px;
 }
 #root .expr-quiz .eq-bottom .en {
   padding-bottom: 0;
 }
+/* 낱말 사이: Roboto 의 띄어쓰기보다 2.16 · 2.46 · 3.0/1080 넓다(u7_eq 의 한 줄 문장: 낱말 셋 + 빈칸 — 평균 2.54 = 0.85px. quiz.css 의 1px 로는 셋째 낱말이 1.4 오른쪽).
+   전역 `*` 규칙이 자식마다 되돌리므로 글자가 든 span 에도 준다 */
+#root .expr-quiz .eq-bottom .en,
+#root .expr-quiz .eq-bottom .en span {
+  word-spacing: 0.85px;
+}
+/* 뜻: 나눔바른고딕 42/1080(선언 15.448) · #d6d6d6 — fontmatch 로 낱말 둘을 재어 모두 42 (그 전에는 13.333 = 36.25/1080 로 작았다) */
+/* 15.448px 는 폰에서 기준선이 1/1080 올라가는 크기다(2026-12-23 lineaudit: dy −0.95) → 글줄을 1 내린다 */
 #root .expr-quiz .eq-bottom .eq-ko {
-  margin: 25px 0 0;
-  font-size: 13.333px;
-  line-height: 18px;
-  color: #dfdfdf;
+  position: relative;
+  top: 0.334px;
+  margin: 22.5px 0 0;
+  font-size: 15.448px;
+  line-height: 19.667px;
+  color: #d6d6d6;
 }
 #root .expr-quiz .eq-bottom .eq-ko em.hl {
   color: #34cc78;
   font-style: normal;
 }
+/* 아포스트로피가 든 낱말([I]'[m]): 2026-11 실제 캡처에서 칸 사이는 8.34(앞 칸의 끝 252.83 · 뒤 칸의 시작 261.17), 아포스트로피의 잉크는 그 틈의 256 ~ 260(무게중심 258.44) /1080, 문장의 글자색
+   (우리 것: 칸 사이 8.0 · 무게중심이 앞 칸의 끝에서 4.83 — 실제 5.61. 2026-12-23 다시 잼. 처음 적은 +10 · +22 는 모서리만큼 안쪽에서 잰 값이었다).
+   낱말마다 .blank 는 하나여야 해서(스모크 테스트가 그 수 · 글자를 본다) 바깥 .blank.eq-split 은 상자 없는 묶음이고, 칸은 그 안의 .eq-cell 이 그린다.
+   .eq-cell 의 값은 quiz.css 의 `.blank` + styles.css 의 `.blank > .blank-text` 를 그대로 옮긴 것 — 그쪽이 바뀌면 여기도 같이 바꿀 것 */
+#root .expr-quiz .eq-bottom .blank.eq-split {
+  display: inline;
+  height: auto;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  line-height: inherit;
+  vertical-align: baseline;
+  white-space: nowrap;
+}
+#root .expr-quiz .eq-bottom .eq-cell {
+  position: relative;
+  display: inline-grid;
+  grid-template-columns: 1fr;
+  align-items: baseline;
+  vertical-align: top;
+  box-sizing: border-box;
+  height: 30.333px;
+  min-height: 30.333px;
+  min-width: 0;
+  margin: 0 0 2px;
+  padding: 0 5.333px;
+  border-radius: 6px;
+  background: var(--q-blank);
+  font-size: 21.333px;
+  line-height: 30.333px;
+}
+#root .expr-quiz .eq-bottom .eq-cell > .blank-size,
+#root .expr-quiz .eq-bottom .eq-cell > .blank-text {
+  grid-area: 1 / 1;
+  white-space: pre;
+  line-height: 1.5em;
+}
+#root .expr-quiz .eq-bottom .eq-cell > .blank-size {
+  visibility: hidden;
+}
+#root .expr-quiz .eq-bottom .en .eq-apos {
+  margin: 0 -0.7px 0 -0.167px;
+  color: var(--q-text);
+}
+/* 캐럿: 실제(2026-11 캡처)는 글자의 원점에서 시작하고(상자 왼쪽 끝 + 9.3/1080, 폭 6) 자리를 차지하지 않는다 — 정답이 비칠 때도 상자의 폭이 그대로다.
+   quiz.css 의 값(왼쪽 −0.667, 폭 2 만큼 밀어냄)으로는 캐럿이 2 왼쪽이고, 캐럿 + 비치는 글자가 든 상자가 4 넓어졌다 */
+#root .expr-quiz .eq-bottom .blank .caret {
+  margin-left: 0;
+  margin-right: -2px;
+}
+/* 맞힌 뒤의 칸: 문제 때와 같은 틀(.blank-text > .typed)이라 글자의 밑선이 그대로다 — 글자만 초록.
+   (칸에 글자를 바로 넣으면 줄 높이 가운데에 놓여 2/1080 위로 뜬다: 실제 2026-11 캡처는 힌트 때 · 맞힌 뒤 모두 글자 아래 끝이 1128) */
+#root .expr-quiz .eq-bottom .blank.filled .typed {
+  color: var(--q-green);
+}
 /* 힌트로 채워 준 글자는 초록 */
 #root .expr-quiz .eq-bottom .blank .typed.eq-pre {
   color: var(--q-green);
 }
-/* 길이 보기 전: 빈칸이 한 덩어리 — 오른쪽 끝이 흐려져 길이를 가늠할 수 없다 */
+/* 길이 보기 전: 빈칸이 한 덩어리 — 오른쪽 끝이 흐려져 길이를 가늠할 수 없다.
+   2026-12-22 u7_eq · 11월 캡처: 덩어리의 크기는 정답과 상관없이 **늘 같다** — 왼쪽 끝 490.17 에서 꽉 찬 면이 405.83(x 896 까지), 그 뒤로 옅어지는 끝 53(x 949 까지),
+   다음 글자는 463.3 뒤에서 시작한다(/1080 → 154.444). 옅어지는 끝은 `EqFade`(ExprQuiz.tsx)가 그린다.
+   왼쪽 모서리: 줄마다의 윤곽을 맞대어 6.167 로 골랐다(6 → 줄마다 0.6 덜 깎임, 6.333 → 끝 줄이 1.5 더 깎임; 6.167 은 rms 0.29).
+   상자는 꽉 찬 면까지만이고(+ 0.333 을 끝 밑에 겹친다) 옅어지는 끝은 오른쪽 여백 위에 걸친다: 135.611 + 18.833 = 154.444.
+   친 글자가 덩어리보다 길어지면 상자가 따라 늘어난다(그런 실제 캡처는 없다 — 우리 설계). */
 #root .expr-quiz .eq-bottom .blank.eq-long {
-  max-width: 100%;
-  -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 14px), transparent);
-  mask-image: linear-gradient(90deg, #000 calc(100% - 14px), transparent);
+  min-width: 135.611px;
+  max-width: calc(100% - 18.833px);
+  margin-right: 18.833px;
+  border-radius: 6.167px 0 0 6.167px;
 }
 #root .expr-quiz .eq-bottom .blank.eq-long .blank-size {
-  white-space: nowrap;
+  display: none;
+}
+/* 캐럿은 자리를 차지하지 않으므로(margin-right −2) 친 글자가 덩어리보다 길어지면 글자 칸의 오른쪽 끝 밖에 놓인다 → 잘리지 않게 그만큼(2) 안쪽 여백을 주고 다시 당긴다
+   (2026-12-23: 13 글자를 쳤을 때 캐럿이 사라졌다 — 상자의 폭은 그대로다). 상자가 줄 끝까지 늘어난 뒤에도 더 치면 끝 글자 · 캐럿은 잘린다(가장 긴 정답 25 글자는 들어간다) */
+#root .expr-quiz .eq-bottom .blank.eq-long .blank-text {
+  min-width: 0;
+  margin-right: -2px;
+  padding-right: 2px;
+  overflow: hidden;
+}
+#root .expr-quiz .eq-bottom .blank.eq-long .eq-fade {
+  position: absolute;
+  left: calc(100% - 0.333px);
+  top: -0.333px;
+  width: 17.667px;
+  height: 30.667px;
+  fill: var(--q-blank);
+  pointer-events: none;
 }
 
 /* 도구줄의 '길이 보기' 그림 */
@@ -218,7 +390,7 @@
   display: none;
 }
 #root .expr-quiz .eq-wrap > .info-card {
-  height: 342.333px;
+  height: 342.667px;
   margin: 0;
   border-radius: 0 0 12px 12px;
 }

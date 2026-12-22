@@ -373,3 +373,15 @@
   font-weight: 700;
   white-space: nowrap;
 }
+
+/* ── 폰 기준선 (2026-12-23, docs/SPEC.md 맨 끝 "기기 ↔ 헤드리스" 절) ──
+   15.448 · 16.184px('MB UI') · 12.667px(Pretendard 숫자)은 안드로이드에서 글줄이 1 기기 px 위에 놓인다.
+   12-19 에 헤드리스(Windows)로 맞춘 자리에서 실제(u7_eb1)보다 dy −0.99 ~ −1.01 · 아래 끝 −1 ~ −2 → 글자만 1px 내린다. */
+#root .xmap .xm-title,
+#root .xmap .xm-st-n,
+#root .xmap .xm-pill-t {
+  position: relative;
+  top: 0.334px;
+}
+/* 수(Pretendard 12.667px)는 폰에서 그물눈이 반 px 쯤 위로 그려진다(줄별 잉크: 실제 36 · 503 · 653 … | 폰 463 · 621 · 709 … — 기준선은 같다).
+   1px 을 더 내리면 반대로 반 px 낮아지므로 그대로 둔다 */

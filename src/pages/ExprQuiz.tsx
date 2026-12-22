@@ -1,5 +1,5 @@
 import { useLiveQuery } from 'dexie-react-hooks';
-import { type ReactNode, useCallback, useEffect, useRef, useState } from 'react';
+import { Fragment, type ReactNode, useCallback, useEffect, useRef, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import AfterPanel, { BigBook, type MoreAction, type PanelTool } from '../components/AfterPanel';
 import Icon from '../components/Icon';
@@ -607,6 +607,83 @@ function QLength() {
   );
 }
 
+type EqCell = { /** 칸의 폭을 정하는 글자(정답의 그 토막) */ size: string; text: string; ghost: string; /** 이 칸 앞 · 뒤(낱말 끝)에 글자로 보일 아포스트로피 */ sep: string; end: string };
+
+/**
+ * 낱말 하나를 칸으로 나눈다. 아포스트로피가 든 낱말(I'm · don't)은 그 자리에서 칸이 갈리고 아포스트로피는 칸 사이에 글자로 보인다
+ * (2026-11 실제 캡처 e_q_dialog11: 앞 칸 90.2 ~ 252.8 · 아포스트로피의 잉크 256 ~ 260 · 뒤 칸 261.2 ~ 326.8 /1080, 칸 사이 8.3 — 길이 보기 뒤에는 자판에 아포스트로피 키가 없다).
+ * text 는 지금 보일 글자(친 글자를 앞 칸부터 채운다), ghost 는 정답 보기로 비칠 나머지가 있는지.
+ */
+function eqCells(w: string, text: string, ghost: string): EqCell[] {
+  const bits = w.split(/(['’])/);
+  if (bits.length === 1) return [{ size: w, text, ghost, sep: '', end: '' }];
+  const letters = text.replace(/['’]/g, '');
+  const cells: EqCell[] = [];
+  let off = 0;
+  let sep = '';
+  bits.forEach((b, k) => {
+    if (k % 2 === 1) sep += b;
+    else if (b !== '') {
+      cells.push({ size: b, text: letters.slice(off, off + b.length), ghost: '', sep, end: '' });
+      off += b.length;
+      sep = '';
+    }
+  });
+  if (!cells.length) return [{ size: w, text, ghost, sep: '', end: '' }];
+  cells[cells.length - 1].end = sep;
+  // 낱말보다 길게 친 글자는 마지막 칸에 둔다
+  cells[cells.length - 1].text += letters.slice(off);
+  if (ghost) for (const c of cells) c.ghost = c.size.slice(c.text.length);
+  return cells;
+}
+const eqIsSplit = (cells: EqCell[]) => cells.length > 1 || cells[0].sep !== '' || cells[0].end !== '';
+
+/** 말풍선 구석의 번역 단추 그림 (2026-12-22 u7_eq 에서 trace.py 로 딴 윤곽, 기기 px — 상자 57 x 57 의 왼쪽 위는 화면 (920, 814)/1080).
+ *  네모(글자 모양이 뚫려 있다) · 화살표 둘 · 동그라미(A 가 뚫려 있다). 영어가 보일 때는 동그라미가, 뜻이 보일 때는 네모가 자주색이다(expr.css). */
+const EQ_TR_SQ =
+  'M14.62 13.38L14.62 14.12L15.12 14.88L15.12 15.38L15.88 16.12L16.62 16.12L17.62 13.62L17.38 13.38ZM6.12 5.12L5.12 6.12L4.12 7.88L4.12 9.88L3.88 10.12L3.88 21.88L4.12 22.12L4.12 23.62L5.12 25.62L6.12 26.62L9.12 27.88L22.38 27.88L22.62 27.62L23.88 27.62L25.88 26.62L27.12 25.12L27.88 23.38L27.88 8.12L26.88 6.12L24.38 4.12L21.38 3.88L21.12 3.62L10.88 3.62L10.62 3.88L7.62 4.12ZM9.62 11.12L10.12 10.88L13.62 10.88L15.62 8.62L16.38 8.62L17.38 9.62L17.62 10.62L18.12 10.88L21.88 10.88L22.62 11.62L22.62 12.38L21.88 13.12L20.62 13.62L20.62 14.12L20.12 14.88L20.12 15.62L19.12 17.38L18.38 18.12L18.38 18.88L19.62 19.88L20.38 20.12L21.38 21.38L21.38 22.62L20.88 23.12L19.38 23.12L18.12 22.12L17.62 22.12L16.38 20.88L15.12 21.12L14.12 22.12L12.38 23.12L11.12 23.12L10.62 22.62L10.62 21.38L10.88 20.88L11.88 19.88L12.38 19.88L13.62 18.38L12.12 16.12L11.38 13.88L10.38 13.12L9.88 13.12L9.12 12.38L9.12 11.88Z';
+const EQ_TR_AR =
+  'M35.12 2.38L34.12 3.38L34.12 3.88L35.12 5.62L35.12 6.12L36.12 7.62L36.12 8.12L37.38 9.38L38.38 9.38L38.62 8.88L38.62 7.88L37.38 5.38L38.12 4.88L38.88 4.88L39.62 5.38L41.38 5.88L42.88 6.88L43.38 6.88L44.88 7.88L47.38 10.38L48.38 12.12L49.12 12.88L49.12 13.38L50.12 15.12L50.38 16.88L50.88 17.62L50.88 18.62L51.12 18.88L51.12 21.38L51.62 21.88L52.62 22.12L53.12 21.38L52.88 16.88L51.88 14.62L51.88 13.62L50.88 12.38L50.88 11.62L48.88 8.88L46.38 6.38L45.62 6.12L44.62 5.12L43.38 4.38L42.12 4.12L40.12 3.12L38.88 3.12L37.62 2.62ZM3.38 34.12L2.88 34.88L3.12 39.12L4.12 41.38L4.12 42.38L5.12 43.62L5.12 44.38L7.12 47.12L9.62 49.62L12.62 51.62L13.88 51.88L15.88 52.88L17.12 52.88L18.12 53.38L21.12 53.62L21.88 52.88L21.88 51.88L21.38 51.38L20.88 49.88L19.88 48.38L19.88 47.88L18.88 46.88L18.38 46.62L17.38 46.88L17.38 48.12L18.62 50.62L17.88 51.12L17.12 51.12L16.38 50.62L14.62 50.12L13.12 49.12L12.62 49.12L11.12 48.12L8.62 45.62L7.62 43.88L6.88 43.12L6.88 42.62L5.88 40.88L5.62 39.12L5.12 38.38L5.12 37.38L4.88 37.12L4.88 34.62L4.38 34.12Z';
+const EQ_TR_A =
+  'M39.38 38.38L39.12 38.88L39.12 40.12L39.38 40.38L40.62 40.38L40.88 40.12L40.62 38.62ZM35.88 28.12L34.62 28.62L34.12 29.12L33.62 29.12L31.38 30.88L29.12 33.62L29.12 34.38L28.12 35.88L28.12 37.12L27.62 38.88L27.62 40.88L27.88 41.12L28.12 43.62L28.88 44.88L29.12 45.88L30.12 47.38L33.38 50.38L36.62 51.88L38.12 51.88L38.38 52.12L43.38 51.88L47.38 49.88L49.88 47.38L50.88 45.88L51.12 44.88L51.88 43.62L51.88 42.12L52.38 40.62L51.88 36.12L51.12 34.88L50.88 33.62L48.62 30.88L46.38 29.12L45.88 29.12L44.88 28.38L43.12 27.88L42.12 27.88L41.88 27.62L38.12 27.62L37.88 27.88ZM39.62 32.12L40.38 32.12L42.12 33.62L42.12 34.38L43.12 35.62L43.12 36.38L44.12 37.62L44.12 38.38L45.12 39.62L45.12 40.38L46.12 41.62L46.62 43.88L45.62 45.38L44.12 45.12L42.88 44.12L37.12 44.12L35.12 45.62L34.38 45.62L33.88 45.12L33.88 44.62L33.38 43.88L33.88 41.62L34.88 40.38L34.88 39.62L35.88 38.38L35.88 37.62L36.88 36.38L36.88 35.62L37.88 34.38L37.88 33.62Z';
+
+/** 길이 보기 전의 빈칸(한 덩어리)의 오른쪽 끝: 여섯 겹이 차례로 옅어진다 — 2026-12-22 u7_eq 실측, 기기 px(53 x 92).
+ *  겹마다 오른쪽 끝의 자리가 다르고(x 19 · 22.5 · 28.43 · 35.5 · 43 · 53) 모서리의 윤곽은 같다: EQ_FADE_EDGE = 줄 경계마다 오른쪽 끝에서 들어간 양.
+ *  진하기는 바탕 위의 빈칸 색 1 · 0.85 · 0.70 · 0.49 · 0.287 · 0.106 (실제 #3c4045 → #383b40 → #34373a → #2e3033 → #282a2c → #232426).
+ *  반투명한 면을 겹쳐 칠하면 겹칠 때마다 한 단계씩 어두워지므로(8비트 내림) 밝기 마스크로 그린다 — 겹의 회색 = 진하기 x 255 + 4
+ *  (마스크로 칠할 때도 한 단계 내림된다 — 27 · 73 · 125 · 178 · 217 로는 채널마다 1 씩 어두웠다).
+ *  맨 윗줄은 상자보다 한 줄(1/1080) 위에 있고 아래는 상자와 같이 끝난다(실제 그대로 — 위아래가 같지 않다). */
+const EQ_FADE_EDGE = [17.5, 14.5, 11.75, 9.6, 8, 6.73, 5.7, 4.73, 3.88, 3.18, 2.56, 2.03, 1.58, 1.14, 0.8, 0.55, 0.33, 0.17, 0.05, 0];
+const EQ_FADE_LAYERS: [right: number, grey: number][] = [
+  [53, 31],
+  [43, 77],
+  [35.5, 129],
+  [28.43, 183],
+  [22.5, 221],
+  [19, 255],
+];
+const eqFadePath = (right: number) => {
+  const x = (v: number) => (right - v).toFixed(2);
+  const down = EQ_FADE_EDGE.slice(1).map((v, i) => `L${x(v)} ${i + 1}`);
+  const up = EQ_FADE_EDGE.slice(1)
+    .reverse()
+    .map((v, i) => `L${x(v)} ${74 + i}`);
+  return `M0 0H${x(EQ_FADE_EDGE[0])}${down.join('')}${up.join('')}H0Z`;
+};
+const EQ_FADE_D = EQ_FADE_LAYERS.map(([right]) => eqFadePath(right));
+function EqFade() {
+  return (
+    <svg className="eq-fade" viewBox="0 0 53 92" aria-hidden="true">
+      <mask id="eq-fade-m" maskUnits="userSpaceOnUse" x="0" y="0" width="53" height="92">
+        {EQ_FADE_LAYERS.map(([right, grey], i) => (
+          <path key={right} d={EQ_FADE_D[i]} fill={`rgb(${grey},${grey},${grey})`} />
+        ))}
+      </mask>
+      <rect width="53" height="92" mask="url(#eq-fade-m)" />
+    </svg>
+  );
+}
+
 /** 빈칸이 채워진 문장 (패턴 부분은 초록) — '다른 예문' */
 function FilledExpr({ item }: { item: ExprItem }) {
   const [before, after] = item.en.split('___');
@@ -661,7 +738,7 @@ function ECard({ view, body, onToggleKo, onSpeak }: { view: CardView; /** 카드
         )}
         <div className="qcard-top eq-top">
           <span className="eq-avatar">
-            <Mascot size={54} />
+            <Mascot size={58.667} />
           </span>
           <div className="eq-bubble" onClick={onSpeak}>
             <p lang={view.showKo ? 'ko' : 'en'}>{view.showKo ? <KoText text={item.partner.ko} /> : item.partner.en}</p>
@@ -673,10 +750,10 @@ function ECard({ view, body, onToggleKo, onSpeak }: { view: CardView; /** 카드
               }}
               aria-label="번역 보기"
             >
-              <svg viewBox="0 0 14 14" aria-hidden="true">
-                <rect x="0.600" y="0.600" width="8" height="8" rx="2" fill="none" stroke="currentColor" strokeWidth="1.200" />
-                <circle cx="9.800" cy="9.800" r="4.200" fill="currentColor" />
-                <path d="M8.300 11.600 9.800 7.800l1.500 3.800M8.800 10.500h2" fill="none" stroke="#2f3134" strokeWidth="0.900" strokeLinecap="round" strokeLinejoin="round" />
+              <svg viewBox="0 0 57 57" aria-hidden="true">
+                <path className="eq-tr-ar" d={EQ_TR_AR} />
+                <path className="eq-tr-sq" d={EQ_TR_SQ} fillRule="evenodd" />
+                <path className="eq-tr-a" d={EQ_TR_A} fillRule="evenodd" />
               </svg>
             </button>
           </div>
@@ -692,12 +769,33 @@ function ECard({ view, body, onToggleKo, onSpeak }: { view: CardView; /** 카드
           <p className="en" lang="en">
             {before && <span>{before}</span>}
             {answered ? (
-              targets.map((w, i) => (
-                <span key={i}>
-                  <span className="blank filled">{w}</span>
-                  {i < targets.length - 1 ? ' ' : ''}
-                </span>
-              ))
+              // 맞힌 뒤에도 칸은 그대로 남고 글자만 초록이 된다(2026-11 실제 캡처) — 문제 때와 같은 틀로 그려야 글자의 밑선 · 칸의 폭이 그대로다
+              // (.blank.filled 는 낱말마다 하나이고 그 글자가 곧 낱말이다 — 폭을 재는 숨은 글자는 넣지 않는다)
+              targets.map((w, i) => {
+                const cells = eqCells(w, w, '');
+                const split = eqIsSplit(cells);
+                const word = (c: EqCell) => (
+                  <span className="blank-text">
+                    <span className="typed">{c.size}</span>
+                  </span>
+                );
+                return (
+                  <span key={i}>
+                    <span className={`blank filled${split ? ' eq-split' : ''}`}>
+                      {split
+                        ? cells.map((c, k) => (
+                            <Fragment key={k}>
+                              {c.sep && <span className="eq-apos">{c.sep}</span>}
+                              <span className="eq-cell">{word(c)}</span>
+                              {c.end && <span className="eq-apos">{c.end}</span>}
+                            </Fragment>
+                          ))
+                        : word(cells[0])}
+                    </span>
+                    {i < targets.length - 1 ? ' ' : ''}
+                  </span>
+                );
+              })
             ) : step === 0 ? (
               <span className="blank active eq-long">
                 <span className="blank-text">
@@ -707,6 +805,7 @@ function ECard({ view, body, onToggleKo, onSpeak }: { view: CardView; /** 카드
                 <span className="blank-size" aria-hidden="true">
                   {item.answer}
                 </span>
+                <EqFade />
               </span>
             ) : (
               targets.map((w, i) => {
@@ -716,18 +815,37 @@ function ECard({ view, body, onToggleKo, onSpeak }: { view: CardView; /** 카드
                 // 정답 보기 뒤: 지금까지 친 글자가 정답의 앞부분이면 그 뒤를 주황으로 비춘다 (다르게 쳤으면 비추지 않는다)
                 const ghost = step >= 3 && !ok && shown === w.slice(0, shown.length) ? w.slice(shown.length) : '';
                 // 힌트로 채워 준 글자는 초록
-                const hinted = i === 0 && step >= 2 && !ok && prefix.trim() !== '' && shown === prefix.trim();
+                const hinted = i === 0 && step >= 2 && !ok && prefix.trim() !== '' && bare(shown) === bare(prefix);
+                // 아포스트로피가 든 낱말은 그 자리에서 칸이 갈린다([I]'[m]) — 캐럿은 아직 덜 찬 첫 칸에.
+                // 낱말마다 .blank 는 하나다: 갈린 낱말은 바깥 .blank.eq-split 이 묶음이고 칸은 그 안의 .eq-cell 이 그린다
+                const cells = eqCells(w, ok ? w : shown, ghost);
+                const split = eqIsSplit(cells);
+                const open = cells.findIndex((c) => c.text.length < c.size.length);
+                const at = open < 0 ? cells.length - 1 : open;
+                const inner = (c: EqCell, k: number) => (
+                  <>
+                    <span className="blank-text">
+                      <span className={`typed${hinted ? ' eq-pre' : ''}`}>{c.text}</span>
+                      {view.caret && i === active && k === at && <span className="caret" />}
+                      {c.ghost && <span className="ghost">{c.ghost}</span>}
+                    </span>
+                    <span className="blank-size" aria-hidden="true">
+                      {c.size}
+                    </span>
+                  </>
+                );
                 return (
                   <span key={i}>
-                    <span className={`blank${i === active ? ' active' : ''}${ok ? ' ok' : ''}`}>
-                      <span className="blank-text">
-                        <span className={`typed${hinted ? ' eq-pre' : ''}`}>{ok ? w : shown}</span>
-                        {view.caret && i === active && <span className="caret" />}
-                        {ghost && <span className="ghost">{ghost}</span>}
-                      </span>
-                      <span className="blank-size" aria-hidden="true">
-                        {w}
-                      </span>
+                    <span className={`blank${split ? ' eq-split' : ''}${i === active ? ' active' : ''}${ok ? ' ok' : ''}`}>
+                      {split
+                        ? cells.map((c, k) => (
+                            <Fragment key={k}>
+                              {c.sep && <span className="eq-apos">{c.sep}</span>}
+                              <span className="eq-cell">{inner(c, k)}</span>
+                              {c.end && <span className="eq-apos">{c.end}</span>}
+                            </Fragment>
+                          ))
+                        : inner(cells[0], 0)}
                     </span>
                     {i < targets.length - 1 ? ' ' : ''}
                   </span>
