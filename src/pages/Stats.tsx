@@ -9,9 +9,9 @@ import { getSettings, useSettings } from '../lib/settings';
 import { useCachedQuery, useKeptQuery } from '../lib/liveCache';
 import { useStatusBarColor } from '../lib/statusBar';
 import { getImported } from '../lib/imported';
-import { accParts, dayAmount, dayTime, dayTotal, goalMet, heatLevels, pctOf, pctOfRate, reviewAccuracy, weekdayHabit } from '../lib/stats';
+import { accParts, dayAmount, dayTime, dayTotal, heatLevels, modeDayView, modeTotals, pctOf, pctOfRate, reviewAccuracy, weekdayHabit, type StatMode } from '../lib/stats';
 import { WEEKDAYS_KO, dayOfWeek, formatClock, shiftDate, studyDateOf } from '../lib/time';
-import type { DailyRow, ImportedProgress, StudyMode, ReviewRow } from '../types';
+import type { DailyRow, ImportedProgress, ReviewRow } from '../types';
 import VocabTab from './StatsVocab';
 
 type Tab = 'period' | 'study' | 'vocab';
@@ -429,29 +429,16 @@ function AmountChart({ byDate, today }: { byDate: Map<string, DailyRow>; today: 
 
 /* ---------------- 학습별 ---------------- */
 
-type SMode = Exclude<StudyMode, 'pairs'>;
+type SMode = StatMode;
 const SMODE_LABEL: Record<SMode, string> = { vocab: '어휘', grammar: '문법', expr: '표현', talk: '실전 회화', listening: '리스닝' };
 const MODE_ICON = { grammar: 'gbook', expr: 'chat', talk: 'talk', listening: 'headphones' } as const;
 
-/** 어휘 외 모드의 하루 기록을 어휘와 같은 모양으로 */
-function viewOf(d: DailyRow, mode: SMode, goal: number): DailyRow {
-  if (mode === 'vocab') return d;
-  const m = d.byMode?.[mode];
-  return { date: d.date, total: m?.total ?? 0, solved: m?.solved, newWords: m?.newItems ?? 0, reviews: m?.reviews ?? 0, correct: m?.correct ?? 0, rvCorrect: m?.rvCorrect, timeMs: m?.timeMs ?? 0, knownNew: 0, goal };
-}
-
 function StudyModes({ daily, today, goals, imp }: { daily: DailyRow[]; today: string; goals: Record<SMode, number>; imp: ImportedProgress | null }) {
   const [mode, setMode] = useState<SMode>('vocab');
-  const rows = daily.map((d) => viewOf(d, mode, goals[mode]));
+  const rows = daily.map((d) => modeDayView(d, mode, goals[mode]));
   const byDate = new Map(rows.map((d) => [d.date, d]));
-  // 누적(트로피 · 문제 · 시간)은 말해보카의 수를 그대로 쓴다: 그 앱의 누적 − 하루 기록으로 옮겨 온 몫 = 하루 기록에 없는 나머지
-  const st = imp?.stats?.[mode];
-  const moved = daily.filter((d) => d.imp).map((d) => viewOf(d.imp as DailyRow, mode, goals[mode]));
-  const extra = st && {
-    trophies: (st.trophies ?? 0) - moved.filter((d) => goalMet(d, goals[mode])).length,
-    questions: (st.questions ?? 0) - moved.reduce((s, d) => s + d.total, 0),
-    timeMs: (st.timeMs ?? 0) - moved.reduce((s, d) => s + d.timeMs, 0),
-  };
+  // 누적(트로피 · 문제 · 시간)은 말해보카의 수를 그대로 쓴다(lib/stats.ts 의 modeTotals — 표현 코스 지도의 머리줄과 같은 셈)
+  const totals = modeTotals(daily, imp, mode, goals[mode]);
   return (
     <>
       {/* 머리띠에 이어지는 회색 띠 안의 글자 칩 (고른 칩만 어두운 둥근 네모) */}
@@ -462,7 +449,7 @@ function StudyModes({ daily, today, goals, imp }: { daily: DailyRow[]; today: st
           </button>
         ))}
       </div>
-      <StudyTab key={mode} mode={mode} byDate={byDate} daily={rows} today={today} goal={goals[mode]} extra={extra} />
+      <StudyTab key={mode} mode={mode} byDate={byDate} today={today} totals={totals} />
     </>
   );
 }
@@ -472,7 +459,7 @@ type ResultKey = 'perfect' | 'second' | 'good' | 'nice';
 /** 학습별 '학습 정보' 그림의 기간(실제 앱: 7 · 15 · 31 · 61 · 91일) */
 const SM_SPANS = [7, 15, 31, 61, 91] as const;
 
-function StudyTab({ mode, byDate, daily, today, goal, extra }: { mode: SMode; byDate: Map<string, DailyRow>; daily: DailyRow[]; today: string; goal: number; extra?: { trophies?: number; questions?: number; timeMs?: number } }) {
+function StudyTab({ mode, byDate, today, totals }: { mode: SMode; byDate: Map<string, DailyRow>; today: string; totals: { trophies: number; questions: number; timeMs: number } }) {
   const label = SMODE_LABEL[mode];
   const unit = mode === 'vocab' ? '단어' : mode === 'expr' ? '표현' : '문장';
   // 실제 앱(2026-12 실측): ◀ ▶ 는 주를 넘기는 것이 아니라 보는 기간을 바꾼다(7 · 15 · 31 · 61 · 91일, 늘 오늘에서 끝난다).
@@ -480,9 +467,7 @@ function StudyTab({ mode, byDate, daily, today, goal, extra }: { mode: SMode; by
   const [spanIdx, setSpanIdx] = useState(0);
   const [sel, setSel] = useState<string | null>(null);
   const span = SM_SPANS[spanIdx];
-  const trophies = Math.max(0, daily.filter((d) => d.total > 0 && goalMet(d, goal)).length + (extra?.trophies ?? 0));
-  const totalQ = Math.max(0, daily.reduce((s, d) => s + d.total, 0) + (extra?.questions ?? 0));
-  const totalTime = Math.max(0, daily.reduce((s, d) => s + d.timeMs, 0) + (extra?.timeMs ?? 0));
+  const { trophies, questions: totalQ, timeMs: totalTime } = totals;
   const days = Array.from({ length: span }, (_, i) => shiftDate(today, i - (span - 1)));
   const rows = days.map((d) => byDate.get(d));
   const max = Math.max(5, ...rows.map((r) => r?.total ?? 0));

@@ -118,6 +118,32 @@ export function goalMet(d: DailyRow | undefined, currentGoal: number): boolean {
   return !!d && daySolved(d) >= (d.goal ?? currentGoal);
 }
 
+/** 학습 통계 > 학습별의 모드(발음 구분 연습은 따로 세지 않는다) */
+export type StatMode = Exclude<StudyMode, 'pairs'>;
+
+/** 어휘 외 모드의 하루 기록을 어휘와 같은 모양으로 */
+export function modeDayView(d: DailyRow, mode: StatMode, goal: number): DailyRow {
+  if (mode === 'vocab') return d;
+  const m = d.byMode?.[mode];
+  return { date: d.date, total: m?.total ?? 0, solved: m?.solved, newWords: m?.newItems ?? 0, reviews: m?.reviews ?? 0, correct: m?.correct ?? 0, rvCorrect: m?.rvCorrect, timeMs: m?.timeMs ?? 0, knownNew: 0, goal };
+}
+
+/**
+ * 모드별 누적(트로피 · 총 학습 문제 · 총 학습 시간). 학습 통계 > 학습별과 표현 코스 지도의 머리줄이 같이 쓴다.
+ * 말해보카의 수와 맞도록: 하루 기록의 합 + (그 앱의 누적 − 하루 기록으로 옮겨 온 몫 = 하루 기록에 없는 나머지).
+ */
+export function modeTotals(daily: DailyRow[], imp: ImportedProgress | null | undefined, mode: StatMode, goal: number): { trophies: number; questions: number; timeMs: number } {
+  const rows = daily.map((d) => modeDayView(d, mode, goal));
+  const st = imp?.stats?.[mode];
+  const moved = st ? daily.filter((d) => d.imp).map((d) => modeDayView(d.imp as DailyRow, mode, goal)) : [];
+  const sum = (list: DailyRow[], f: (d: DailyRow) => number) => list.reduce((s, d) => s + f(d), 0);
+  return {
+    trophies: Math.max(0, rows.filter((d) => d.total > 0 && goalMet(d, goal)).length + (st ? (st.trophies ?? 0) - moved.filter((d) => goalMet(d, goal)).length : 0)),
+    questions: Math.max(0, sum(rows, (d) => d.total) + (st ? (st.questions ?? 0) - sum(moved, (d) => d.total) : 0)),
+    timeMs: Math.max(0, sum(rows, (d) => d.timeMs) + (st ? (st.timeMs ?? 0) - sum(moved, (d) => d.timeMs) : 0)),
+  };
+}
+
 /** 복구펜으로 채운 날 */
 export async function getRepairedDays(): Promise<Set<string>> {
   return new Set(((await db.kv.get('repairedDays'))?.value as string[] | undefined) ?? []);

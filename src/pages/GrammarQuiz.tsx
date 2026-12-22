@@ -5,7 +5,6 @@ import AfterPanel, { BigBook, type MoreAction, type PanelTool } from '../compone
 import KoText from '../components/KoText';
 import Mascot from '../components/Mascot';
 import Pterodactyls from '../components/Pterodactyls';
-import { QReveal } from '../components/QuizIcons';
 import { QuizScene, QuizTop } from '../components/QuizShell';
 import { db } from '../db';
 import { GrammarPicker, buildCards, checkGrammar, diffWords, displayAnswer, tokenize, type GrammarCheck, type GrammarQuestion, type WordCard } from '../lib/grammar';
@@ -133,6 +132,39 @@ export default function GrammarQuiz() {
   const cards = useMemo(() => (q ? buildCards(q.s) : []), [q]);
   const tier = useMemo(() => tierOf(cards), [cards]);
   const tk = useMemo(() => (q ? tokenize(q.s.en) : null), [q]);
+  /**
+   * 보기 칩의 폭 (2026-12-19, u7_gq): 실제 앱은 글자 폭을 기기 px(화면 폭의 1/1080 = 1/3 CSS px)로 올림한 뒤 43.9 를 더한다
+   * (couldn't 207.33 → 208 + 43.9 = 251.9, 가장 좁은 칩 103.9). CSS 는 올림을 못 해서 그려진 글자 폭을 재어 넣는다.
+   * 세 크기 단계 모두 같은 식을 쓴다: 새단장 캡처는 m 단계뿐이고, 옛 캡처(11월)의 칩은 식이 달라(끝 글자에 따라 올림 + 38.9 ~ 42.9) 견줄 수 없다.
+   * 한 번 맞춘 칩은 data-fit 로 건너뛴다(글자 · 크기 단계가 같을 때). 글꼴이 늦게 오면 다시 잰다.
+   */
+  const fitBank = (again = false) => {
+    const bank = bankRef.current;
+    if (!bank) return;
+    for (const b of bank.querySelectorAll<HTMLElement>('.gq-word')) {
+      const sp = b.querySelector<HTMLElement>(':scope > span');
+      if (!sp) continue;
+      const key = `${tier}|${sp.textContent ?? ''}`;
+      if (!again && b.dataset.fit === key) continue;
+      const adv = sp.getBoundingClientRect().width;
+      if (!adv) continue;
+      b.style.width = `${Math.max(34.633, Math.ceil(adv * 3 - 0.05) / 3 + 14.633).toFixed(3)}px`;
+      b.dataset.fit = key;
+    }
+  };
+  const fitBankRef = useRef(fitBank);
+  fitBankRef.current = fitBank;
+  useLayoutEffect(() => {
+    fitBankRef.current();
+  });
+  useEffect(() => {
+    // 칩의 글꼴(Roboto)은 칩이 처음 그려질 때에야 불러온다 → 다 오면 다시 잰다
+    const fonts = document.fonts;
+    if (!fonts?.addEventListener) return;
+    const again = () => fitBankRef.current(true);
+    fonts.addEventListener('loadingdone', again);
+    return () => fonts.removeEventListener('loadingdone', again);
+  }, []);
   /** 히스토리 학습: 목록의 문장만 순서대로 */
   const listIds = params.get('ids')?.split(',').filter(Boolean) ?? null;
   const extraTarget = Number(params.get('target')) || 0;
@@ -254,7 +286,7 @@ export default function GrammarQuiz() {
     g.style.width = `${to.width}px`;
     g.style.height = `${to.height}px`;
     g.style.lineHeight = `${to.height}px`;
-    g.style.fontSize = `${tier === 'l' ? 21 : tier === 's' ? 19 : 20}px`;
+    g.style.fontSize = `${tier === 'l' ? 21 : tier === 's' ? 18.5 : 20}px`;
     document.body.appendChild(g);
     const end = () => {
       g.remove();
@@ -526,6 +558,7 @@ export default function GrammarQuiz() {
   return (
     <div className={`quiz-screen vocab-quiz grammar-quiz theme-${settings.studyTheme}${answered ? ' answered' : ''}${note && showPanel ? ' gnote-open' : ''}`}>
       <QuizScene theme={settings.studyTheme} />
+      {settings.studyTheme !== 'sky' && <GqFar />}
       <QuizTop count={count} total={goal} onLeave={() => nav('/')} onSettings={() => nav('/settings/mode/grammar')} />
       {toast && <div className="toast">{toast}</div>}
 
@@ -549,11 +582,8 @@ export default function GrammarQuiz() {
                   {!showPanel && (
                     <button className={`gq-mic ${listening ? 'listening' : ''}`} onClick={() => void sayAnswer()} disabled={!canRecognize()} aria-label="말로 답하기">
                       <svg viewBox="0 0 59.333 59.333" aria-hidden="true">
-                        {/* 플립 실측: 몸통 10.67 × 17.5, 아래 호(반지름 7.5, 굵기 2.4), 대 2 × 5.3, 받침 8.67 × 1.67 */}
-                        <rect x="24.167" y="15.667" width="10.667" height="17.500" rx="5.333" fill="currentColor" />
-                        <path d="M22.400 31.300A7.500 7.500 0 0 0 36.600 31.300" fill="none" stroke="currentColor" strokeWidth="2.400" />
-                        <rect x="28.500" y="36" width="2" height="6" fill="currentColor" />
-                        <rect x="25.167" y="41.333" width="8.667" height="1.700" rx="0.850" fill="currentColor" />
+                        {/* 2026-12-19 새단장 캡처(u7_gq)에서 딴 윤곽(trace.py, 기기 px): 그림 상자 x 903~957 · y 1719~1802 = 원(841 · 1671 에서 시작)의 왼쪽 위에서 62 · 48 */}
+                        <path transform="translate(20.667 16) scale(0.33333)" d="M52.88 46.62L51.62 45.38L50.88 45.12L48.38 45.38L47.12 46.62L46.88 47.62L44.62 51.38L39.88 56.12L35.12 58.88L30.38 60.12L24.12 60.12L19.12 58.88L18.12 58.12L17.12 57.88L16.38 57.12L15.38 56.88L10.88 52.88L8.12 49.12L7.12 46.62L5.12 45.38L3.62 45.38L2.62 45.88L1.12 47.62L0.88 48.88L3.38 53.88L5.62 56.88L9.62 60.88L13.88 63.62L15.12 63.88L16.62 64.88L17.38 64.88L19.38 65.88L23.38 66.38L24.12 67.12L24.12 75.88L23.62 76.38L16.12 76.38L14.12 77.88L13.62 78.88L13.62 80.12L14.88 81.88L16.62 82.62L37.62 82.62L39.38 81.88L40.62 80.12L40.38 78.38L39.38 77.12L38.12 76.38L30.62 76.38L29.88 75.62L29.88 67.38L31.12 66.38L35.12 65.88L36.88 64.88L37.62 64.88L38.62 64.12L40.38 63.62L45.12 60.38L49.12 56.38L51.62 52.62L53.38 48.88L53.38 47.88ZM24.88 0.12L21.12 1.12L17.62 3.12L15.12 5.38L12.38 9.62L11.12 14.38L11.12 39.38L12.12 42.38L12.12 43.38L13.12 45.38L14.62 47.62L17.12 50.12L19.62 51.88L24.88 53.62L27.88 53.88L32.62 52.62L36.38 50.62L39.12 48.12L41.88 43.88L42.88 40.38L42.88 13.38L41.88 9.62L39.88 6.38L36.88 3.38L33.12 1.12L30.62 0.38Z" fill="currentColor" />
                       </svg>
                     </button>
                   )}
@@ -642,7 +672,7 @@ export default function GrammarQuiz() {
             </div>
             <div className="gq-actions">
               <button className="gq-show" onClick={showAnswer} disabled={answered}>
-                <QReveal />
+                <GqReveal />
                 <span>정답 보기</span>
               </button>
               <button className={`gq-submit${picked.length && !revealed ? ' on' : ''}`} onClick={submit} disabled={!picked.length || answered}>
@@ -741,6 +771,46 @@ function GCard({ view, lineRef, onUntap }: { view: CardView; lineRef?: React.Ref
         </div>
       </div>
     </div>
+  );
+}
+
+/**
+ * 카드 뒤의 먼 산 (2026-12-19, u7_gq): 실제 앱의 풍경은 카드 양옆 틈(x 0~40 · 1040~1080 /1080)으로 y 906 부터 옅은 산이 비친다.
+ * 직접 그린 그림이다 — 그 두 틈에서 잰 색과 경계의 높이 · 기울기만 맞췄고, 카드에 가리는 가운데는 지어 그렸다(카드가 넘어갈 때만 보인다).
+ * 좌표는 기기 px(화면 y 890~1484 — 그 아래는 풍경 그림의 옅은 바탕이 덮는다). 풍경(scene-layer)은 제 상자 위로 하늘색을 칠하므로 그 뒤에 두면 가려진다 →
+ * 풍경 다음에 놓고 풍경의 위 끝(1484)에서 끊는다. 뿌리의 자식 규칙(position · z-index 1)에서 빠지도록 quiz-bg-deco 를 같이 단다.
+ *   색은 넷뿐이다(고른 면의 평균): 하늘 #bce4e0 · 안개 띠 #d7f1ed · 밝은 산 #effbec · 산의 몸과 아래 띠 #def2e7.
+ *   오른쪽: 안개 띠 위 끝 912.5(x 1045) ~ 906.5(x 1076), 밝은 산 982 ~ 977 부터, 아래 띠 1403.6(x 1045) · 1408.3(x 1060) · 1415.5(x 1076) 부터
+ *   왼쪽: 번지는 테(966 ~ 972, x 20) 아래 밝은 머리 973 ~ 1009, 그 아래 몸, 비스듬한 밝은 면(x 5 · 20 · 36 에서 1498 · 1447 · 1390), 아래 띠 1511 부터
+ */
+function GqFar() {
+  const hill = 'M-20 995.6L36 965C150 902 250 870 330 870C520 870 700 1050 900 1330L1080 1500V1610H-20Z';
+  const ridge = 'M-20 995.6L36 965C150 902 250 870 330 870C520 870 700 1050 900 1330L1080 1500';
+  return (
+    <div className="quiz-bg-deco gq-far" aria-hidden="true">
+      <svg viewBox="0 890 1080 594" preserveAspectRatio="none">
+        <clipPath id="gq-far-hill">
+          <path d={hill} />
+        </clipPath>
+        <path d="M1080 905.7L1045 912.5C900 941 720 985 520 1010V1610H1080Z" fill="#d7f1ed" />
+        <path d="M1080 977.2L1076 977.4L1060 978.2L1045 982C900 1005 760 1030 600 1050V1610H1080Z" fill="#effbec" />
+        <path d={ridge} fill="none" stroke="#cdeee8" strokeWidth="14" />
+        <path d={ridge} fill="none" stroke="#def3ee" strokeWidth="7" />
+        <path d={hill} fill="#effbec" />
+        <path d="M-20 1009.5H44C180 1009.5 300 985 420 1000C600 1022 760 1150 900 1330L1080 1500V1610H-20Z" fill="#def2e7" clipPath="url(#gq-far-hill)" />
+        <path d="M-4 1528.6L5 1498L20 1447L36 1390L133 1047Q140 1030 150 1046L420 1511H-4Z" fill="#effbec" />
+        <path d="M1080 1417.3L1076 1415.5L1060 1408.3L1045 1403.6C900 1350 780 1300 680 1300C520 1300 420 1420 300 1511H-20V1610H1080Z" fill="#def2e7" />
+      </svg>
+    </div>
+  );
+}
+
+/** '정답 보기' 단추의 체크 (2026-12 새단장): 직접 그린 굽은 체크. 좌표는 기기 px — 상자 58 x 64 (실제 58.00 x 63.87, 넓이 1419 | 1439) */
+function GqReveal() {
+  return (
+    <svg className="gq-reveal" viewBox="0 0 58 64" width="19.333" height="21.333" aria-hidden="true">
+      <path d="M0 37 L12 23.5 C14.5 31 17.5 39 22.5 47.5 C24.5 28 32.5 10.5 47.5 0 C53 5 56.5 12 58 19 C45 29 34 44.5 27.5 64 C14 59.5 3.5 50 0 37Z" fill="currentColor" />
+    </svg>
   );
 }
 

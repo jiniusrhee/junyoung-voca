@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { bestStreak, estimateVocab, goalMet, pctOf, pctOfRate, weekdayHabit } from '../stats';
-import type { DailyRow } from '../../types';
+import { bestStreak, estimateVocab, goalMet, modeTotals, pctOf, pctOfRate, weekdayHabit } from '../stats';
+import type { DailyRow, ImportedProgress } from '../../types';
 import { formatAfter, formatAgo, shiftDate, weekOf } from '../time';
 
 const day = (date: string, total: number, goal?: number) => ({ date, total, newWords: total, reviews: 0, correct: 0, timeMs: 0, goal });
@@ -71,5 +71,39 @@ describe('stats', () => {
     it('has nothing to say before the first same weekday', () => {
       expect(weekdayHabit(mapOf([row(TODAY, 20, 300)]), TODAY)).toBeNull();
     });
+  });
+});
+
+describe('modeTotals (학습별 누적 · 표현 지도의 머리줄)', () => {
+  const md = (total: number, solved = total, timeMs = 0) => ({ total, solved, newItems: 0, reviews: total, correct: solved, timeMs });
+  // 12-01: 옮겨온 20문제(목표 달성) + 이 앱에서 5문제, 12-02: 이 앱에서만 15문제(달성), 12-03: 이 앱에서만 3문제
+  const daily: DailyRow[] = [
+    { date: '2026-12-01', total: 0, newWords: 0, reviews: 0, correct: 0, timeMs: 0, byMode: { expr: md(25, 25, 500) }, imp: { date: '2026-12-01', total: 0, newWords: 0, reviews: 0, correct: 0, timeMs: 0, byMode: { expr: md(20, 20, 400) } } },
+    { date: '2026-12-02', total: 0, newWords: 0, reviews: 0, correct: 0, timeMs: 0, byMode: { expr: md(15, 15, 300) } },
+    { date: '2026-12-03', total: 0, newWords: 0, reviews: 0, correct: 0, timeMs: 0, byMode: { expr: md(3, 3, 60) } },
+  ];
+
+  it('adds what the day records do not hold from the imported totals', () => {
+    // 그 앱의 누적: 트로피 30 · 582문제 · 9000ms — 그 가운데 하루 기록으로 옮겨진 몫은 1 · 20 · 400
+    const imp = { stats: { expr: { trophies: 30, questions: 582, timeMs: 9000 } } } as ImportedProgress;
+    expect(modeTotals(daily, imp, 'expr', 15)).toEqual({ trophies: 2 + 29, questions: 43 + 562, timeMs: 860 + 8600 });
+  });
+
+  it('is the plain sum without imported totals', () => {
+    expect(modeTotals(daily, null, 'expr', 15)).toEqual({ trophies: 2, questions: 43, timeMs: 860 });
+    expect(modeTotals(daily, { stats: {} } as ImportedProgress, 'expr', 15)).toEqual({ trophies: 2, questions: 43, timeMs: 860 });
+  });
+
+  it('never goes below zero', () => {
+    const imp = { stats: { expr: { trophies: 0, questions: 0, timeMs: 0 } } } as ImportedProgress;
+    expect(modeTotals([daily[0]], imp, 'expr', 15)).toEqual({ trophies: 0, questions: 5, timeMs: 100 });
+  });
+
+  it('reads the vocabulary fields for the vocabulary mode', () => {
+    const rows: DailyRow[] = [
+      { date: '2026-12-01', total: 20, solved: 20, newWords: 5, reviews: 15, correct: 18, timeMs: 700, goal: 20 },
+      { date: '2026-12-02', total: 4, solved: 4, newWords: 0, reviews: 4, correct: 4, timeMs: 100, goal: 20 },
+    ];
+    expect(modeTotals(rows, null, 'vocab', 20)).toEqual({ trophies: 1, questions: 24, timeMs: 800 });
   });
 });

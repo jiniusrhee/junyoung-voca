@@ -61,8 +61,8 @@ function Shell() {
     if (!settings || ownsBar) return;
     const dark = document.documentElement.dataset.theme === 'dark';
     const tabs = TABS.includes(loc.pathname) && !(loc.pathname === '/' && settings.level == null);
-    // 사전은 아래 검색 줄(#27292b)이 화면 끝까지 이어진다
-    setNavBarColor(tabs ? (dark ? '#202122' : '#ffffff') : dark ? (loc.pathname === '/dict' ? '#27292b' : '#121212') : '#f4f5f9');
+    // 사전은 아래 검색 줄(#27292b)이 화면 끝까지 이어진다. 표현 코스 지도는 테마와 상관없이 어두운 바탕(#191a1d)이다
+    setNavBarColor(loc.pathname === '/expr' ? '#191a1d' : tabs ? (dark ? '#202122' : '#ffffff') : dark ? (loc.pathname === '/dict' ? '#27292b' : '#121212') : '#f4f5f9');
   }, [loc.pathname, settings]);
   if (!settings) return <div className="screen center muted">불러오는 중…</div>;
   const needsOnboarding = settings.level == null;

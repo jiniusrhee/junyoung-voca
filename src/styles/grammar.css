@@ -18,12 +18,29 @@
   /* 그림 크기는 어휘 퀴즈와 같다 (128 + 37) */
   height: 165px;
 }
+/* 카드 뒤의 먼 산 (2026-12-19 u7_gq, GrammarQuiz 의 GqFar — 직접 그린 그림): 화면 y 890~1484 /1080 = 풍경 그림의 위 끝(바닥에서 369)까지, 높이 198.
+   풍경 다음에 놓인다(풍경과 겹치지 않는다). quiz-bg-deco 의 옛 규칙(동그라미 바탕 · 다크 0.25)은 끈다 */
+#root .vocab-quiz.grammar-quiz > .quiz-bg-deco.gq-far,
+:root[data-theme='dark'] #root .vocab-quiz.grammar-quiz > .quiz-bg-deco.gq-far {
+  position: absolute;
+  inset: auto 0 369px 0;
+  height: 198px;
+  z-index: 0;
+  background: none;
+  opacity: 1;
+  pointer-events: none;
+}
+#root .vocab-quiz.grammar-quiz > .gq-far > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
 
 /* ---------- 카드 ----------
    크기 단계 (2026-11-14, 12문제 실측): 낱말이 적으면 l, 보통 m, 많으면 s (pages/GrammarQuiz.tsx 의 tierOf)
      l: 칩 글자 21px(높이 36.33) · 위 칸 121.33 · 빈 답 줄의 밑줄은 카드 위에서 229
      m: 칩 글자 20px(높이 34.33) · 위 칸 102.33 (한국어가 두 줄이면 114) · 밑줄 218.67 (두 줄이면 224.33)
-     s: 칩 글자 19px(높이 32.67) · 한국어 15.33px · 위 칸 102.33 (두 줄이면 91.67) · 밑줄 218 (두 줄이면 200.67)
+     s: 칩 글자 18.5px(높이 32.67) · 한국어 15.33px · 위 칸 102.33 (두 줄이면 91.67) · 밑줄 218 (두 줄이면 200.67)
    답 줄 묶음(첫 칩 위 ~ 마지막 밑줄 아래)은 아래 칸의 가운데보다 6.5 위에 놓인다(padding-bottom 13). */
 #root .grammar-quiz .gq-wrap,
 #root .grammar-quiz .gq-input {
@@ -34,8 +51,10 @@
   --gf: 21px;
   --gh: 36px;
 }
+/* s 단계의 글자는 19 가 아니라 18.5 (2026-12-19, 옛 캡처 g_three_rows 를 Roboto 로 다시 잼: 답 줄 'does' 의 글자 높이 42.51 · 보기 'thing' 의 폭 120.58 /1080
+   = 57/1080 으로 그린 같은 꼴의 0.971 ~ 0.975 배 → 55.5/1080) */
 #root .grammar-quiz .gq-ts {
-  --gf: 19px;
+  --gf: 18.5px;
   --gh: 32.333px;
 }
 #root .grammar-quiz .gq-wrap {
@@ -45,8 +64,14 @@
 #root .grammar-quiz .gq-wrap.gq-tl {
   --g-top: 121.333px;
 }
+/* 2026-12-19 (u7_gq): 두 줄일 때 위 칸 y 617~962 (345/1080) */
 #root .grammar-quiz .gq-wrap.gq-tm.ko2 {
-  --g-top: 114px;
+  --g-top: 115px;
+}
+/* s 단계(한국어 한 줄): 답 줄이 기기 px 의 반 칸(1166.5)에 걸려 칩이 96 · 밑줄이 1 로 그려졌다 → 0.5/1080 내린다
+   (옛 캡처 g_three_rows: 세 줄의 칩 위 끝 1045 · 1167 · 1289, 밑줄 1147~1148 · 1269~1270 · 1391~1392) */
+#root .grammar-quiz .gq-wrap.gq-ts {
+  --g-pad: 12.667px;
 }
 #root .grammar-quiz .gq-wrap.gq-ts.ko2 {
   --g-top: 91.667px;
@@ -57,15 +82,26 @@
   flex: none;
   flex-direction: column;
   height: 311.667px;
-  /* 어휘 카드(28)보다 모서리가 작다 */
-  border-radius: 10.5px 12px 12px 12px;
+  /* 어휘 카드보다 모서리가 작다. 2026-12-19 (u7_gq, /1080): 위 40.3 · 40.4, 아래 46.0 · 46.2 */
+  border-radius: 13.444px 13.444px 15.367px 15.367px;
 }
 #root .grammar-quiz .gq-card .qcard-top {
   flex: none;
   box-sizing: border-box;
   height: var(--g-top);
   min-height: 0;
-  border-radius: 10.5px 12px 0 0;
+  border-radius: 13.444px 13.444px 0 0;
+}
+/* 한국어 문장 (2026-12-19, u7_gq): 49/1080 (나눔바른고딕 Regular, 어휘의 50 보다 작다) = 선언 18.023, 줄 간격 76/1080 (글자 y 728~773 · 804~849) */
+#root .grammar-quiz .gq-card .qcard-top .ko {
+  font-size: 18.023px;
+  line-height: 25.333px;
+  /* 글자 색은 어휘(#dfdfdf)와 달리 칩 글자와 같은 #d6d6d6 */
+  color: #d6d6d6;
+}
+/* 두 줄이면 글자 덩이가 위 칸 가운데보다 1/1080 위 */
+#root .grammar-quiz .gq-wrap.ko2 .gq-card .qcard-top .ko {
+  padding-bottom: 0.667px;
 }
 /* s 단계: 한국어 문장도 작다 (글자 높이 13.33, 줄 간격 22.67) */
 #root .grammar-quiz .gq-ts .qcard-top .ko {
@@ -76,11 +112,44 @@
   flex: 1;
   min-height: 0;
   padding: 0 16.667px var(--g-pad) 16.667px;
-  border-radius: 0 0 12px 12px;
+  border-radius: 0 0 15.367px 15.367px;
 }
 /* 꼬리표는 단추가 아니다(눌러도 도움말이 없다) */
 #root .grammar-quiz .qcard-tab {
   transition: none;
+}
+/* 머리 (2026-12-19 u7_gq, /1080): 문법은 새단장 뒤에도 옛 모양 — 꼬리표가 카드 위에 바로 붙는다.
+   꼬리표 윗변 y 553.12 (카드 위로 64), x 40.41~285.88('레벨 17-13'), 모서리 34.2 · 34.4, 글자 30 굵게(숫자 Pretendard SemiBold),
+   동그라미 가운데 235.10 · 585.41 지름 41.14 #b6cca9, 물음표 #89a579 */
+#root .vocab-quiz.grammar-quiz .qcard-head {
+  height: 21.333px;
+  min-height: 21.333px;
+}
+#root .vocab-quiz.grammar-quiz .qcard-tab {
+  height: 35px;
+  /* 글자는 가운데보다 1/1080 아래(동그라미는 제자리), 동그라미 오른쪽 여백 30.2/1080 */
+  padding: 0 10.07px 13px 10.167px;
+  gap: 2.27px;
+  border-radius: 11.4px 11.4px 0 0;
+  font-size: 11.034px;
+  font-weight: 700;
+  /* 실제 앱은 글자 폭을 기기 px 로 내림해 놓는다: 글자마다 -0.07/1080. 자간을 주면 calt 가 꺼져 숫자 사이의 '-' 가 내려앉으므로 다시 켠다 */
+  --ls: -0.002;
+  font-feature-settings: 'calt' 1;
+}
+#root .vocab-quiz.grammar-quiz .qcard-tab .tab-q {
+  position: relative;
+  top: -0.333px;
+  box-sizing: border-box;
+  width: 14px;
+  height: 14px;
+  /* 동그라미 지름 41.14/1080 — 상자(42)보다 작다. 물음표는 동그라미 가운데보다 2/1080 아래로 (무게중심 y 582.97 /1080) */
+  padding-top: 1.333px;
+  /* 동그라미는 상자 가운데보다 0.4/1080 아래 · 0.12 오른쪽 (위아래 끝 564.88 · 605.98, 가운데 235.15 · 585.43) — 상자는 기기 px 에 맞춰 놓이므로 그라디언트의 가운데를 옮긴다 */
+  background: radial-gradient(circle at calc(50% + 0.04px) calc(50% + 0.133px), var(--q-tab-q) 6.69px, transparent 7.023px);
+  color: #89a579;
+  font-size: 10px;
+  font-weight: 700;
 }
 
 /* ---------- 답 줄: 칩(높이 --gh) + 밑줄(칩 아래 1.67 에 0.67 두께), 줄 간격 = --gh + 8.33 ---------- */
@@ -95,7 +164,7 @@
   background: repeating-linear-gradient(
     to bottom,
     transparent 0 calc(var(--gh) + 1.667px),
-    #2c2e30 calc(var(--gh) + 1.667px) calc(var(--gh) + 2.333px),
+    #393b3e calc(var(--gh) + 1.667px) calc(var(--gh) + 2.333px),
     transparent calc(var(--gh) + 2.333px) calc(var(--gh) + 8.333px)
   );
   --ls: 0;
@@ -120,6 +189,10 @@
   --ls: 0;
   font-family: var(--font-en);
 }
+/* s 단계(글자 18.5px): 글자 위 끝이 밑줄 위에서 76.0 · 밑선이 33.5 /1080 (옛 캡처 g_three_rows 의 'does') → 글자를 1/1080 내린다 */
+#root .grammar-quiz .gq-ts .gq-chip {
+  line-height: calc(var(--gh) + 0.667px);
+}
 #root .grammar-quiz .gq-chip:disabled {
   opacity: 1;
   color: #d6d6d6;
@@ -129,11 +202,11 @@
   background: #362828;
   color: #cd5851;
 }
-/* 문장 끝 부호('.' · '?'): 가운데가 밑줄 오른쪽 끝에서 7.1 바깥(x 337.1), 마지막 줄의 글자 밑선에 */
+/* 문장 끝 부호('.' · '?'): 가운데가 밑줄 오른쪽 끝에서 6.6 바깥, 마지막 줄의 글자 밑선에 (2026-12-19 u7_gq: 점의 무게중심 x 1009.57 · y 1254.13 /1080) */
 #root .grammar-quiz .gq-end {
   position: absolute;
-  left: calc(100% + 7.1px);
-  bottom: 2.333px;
+  left: calc(100% + 6.6px);
+  bottom: 1.333px;
   height: var(--gh);
   transform: translateX(-50%);
   font-size: var(--gf);
@@ -211,11 +284,12 @@
   color: #d3a334;
 }
 
-/* ---------- 마이크: 지름 59.33, 카드 오른쪽 끝에서 6.83 안쪽, 카드 아래 40 (풍경 위) ---------- */
+/* ---------- 마이크: 지름 59.33, 카드 오른쪽 끝에서 6.83 안쪽, 카드 아래 40 (풍경 위) ----------
+   2026-12-19 u7_gq: 원 x 841.25~1019.0 · y 1671.15~1849.0 /1080 → 1/1080 씩 왼쪽 · 위로 (그림은 svg 안에서 그만큼 되돌린다) */
 #root .grammar-quiz .gq-mic {
   position: absolute;
-  right: 6.833px;
-  top: calc(100% + 40px);
+  right: 7.167px;
+  top: calc(100% + 39.667px);
   z-index: 3;
   width: 59.333px;
   height: 59.333px;
@@ -223,7 +297,13 @@
   border: 0;
   border-radius: 50%;
   background: #252627;
-  box-shadow: 0 1.5px 5px rgba(0, 0, 0, 0.42);
+  /* 2026-12-19 u7_gq: 원 아래 땅이 어두워지는 정도(원 아래 끝에서 3.5 · 11.5 · 19.5 · 27.5 /1080 아래) 39 · 33 · 20 · 12 %,
+     원 위 · 옆으로도 옅게 번진다(윗변에서 2 · 10 · 20 · 30 /1080 밖 12.1 · 7.7 · 3.4 · 1.0 %, 오른쪽 위 45° 14.1 · 8.8 · 4.3 · 1.6 %)
+     → 아래로 진 그림자 둘 + 둘레에 번지는 그림자 하나 (바탕이 고른 584 점에 맞춤, 어긋남 rms 0.4 %) */
+  box-shadow:
+    0 5px 4px rgba(0, 0, 0, 0.21),
+    0 8.5px 15.667px rgba(0, 0, 0, 0.265),
+    0 -0.667px 12.333px rgba(0, 0, 0, 0.215);
   color: #6e66e0;
 }
 #root .grammar-quiz .gq-mic svg {
@@ -253,8 +333,9 @@
   display: flex;
   flex-wrap: wrap;
   align-content: flex-start;
-  gap: 8px 4.667px;
-  padding: 9.333px 20px 0 24.333px;
+  /* 2026-12-19 (u7_gq, /1080): 첫 칩 x 73.05 · y 1911.05, 사이 14.10, 줄 간격 127 */
+  gap: 8px 4.7px;
+  padding: 9px 20px 0 24.333px;
 }
 #root .grammar-quiz .gq-word {
   position: relative;
@@ -262,9 +343,13 @@
   box-sizing: border-box;
   min-width: 34.667px;
   height: calc(var(--gh) + 0.333px);
-  padding: 0 6.533px;
-  border: 0.667px solid #474849;
-  border-radius: 6.667px;
+  /* 칩 폭 = 올림한 글자 폭 + 43.9/1080 (올림은 흉내 내지 않고 평균에 맞춘다: + 44.4). 테두리는 위 · 옆 2, 아래 3 /1080 */
+  padding: 0 6.733px;
+  /* 테두리 색 #454647 (2026-12-19 u7_gq · 11월 캡처 모두: 꽉 찬 테두리 픽셀의 평균 69.05 · 70.05 · 71.05 — #474849 는 디더링된 한 점이었다) */
+  border: 0.667px solid #454647;
+  border-bottom-width: 1px;
+  /* 모서리 18.7/1080 */
+  border-radius: 6.4px;
   background: #202122;
   font-size: var(--gf);
   line-height: calc(var(--gh) - 1px);
@@ -274,6 +359,15 @@
   white-space: nowrap;
   --ls: 0;
   font-family: var(--font-en);
+}
+/* 폭을 재어 넣은 칩(GrammarQuiz 의 fitBank: 올림한 글자 폭 + 43.9/1080, 가장 좁은 칩 103.9): 글자는 가운데, 여백은 폭이 정한다 */
+#root .grammar-quiz .gq-word[data-fit] {
+  min-width: 0;
+  padding: 0;
+}
+/* s 단계(글자 18.5px): 글자 밑선이 칩 위에서 68.6/1080 (옛 캡처 g_three_rows 의 'it') — 글자가 작아진 만큼 1/1080 올라간 것을 되돌린다 */
+#root .grammar-quiz .gq-ts .gq-word {
+  line-height: calc(var(--gh) - 0.333px);
 }
 /* 쓴 칩의 자리: 테두리 없는 조금 밝은 빈 칸 (#252627). 돌아오는 칩이 닿기 전(landing)에도 빈 칸 */
 #root .grammar-quiz .gq-word.used,
@@ -291,15 +385,16 @@
   opacity: 1;
 }
 
-/* 단추 줄: y 804.67~857.33 (높이 52.67, 보기 칸 아래 끝에서 21.33). 정답 보기 x 13.33~86 (#7454a7), 확인 x 95.33~346.33 (꺼짐 #404446 / 켜짐 #6f5fc6) */
+/* 단추 줄 (2026-12-19 새단장 캡처 u7_gq 로 다시 잼, 기기 px): 정답 보기 x 38.01~260.13 · y 2413.34~2572.66 (#ac63e9, 모서리 24.0),
+   확인 x 284.48~1039.80 (꺼짐 #404446 / 켜짐 #6f5fc6, 모서리 24.1). 웹 영역 아래 끝(2591)에서 18.34 */
 #root .grammar-quiz .gq-actions {
   position: absolute;
-  left: 13.333px;
-  right: 13.667px;
-  bottom: 6.333px;
+  left: 12.667px;
+  right: 13.333px;
+  bottom: 6px;
   display: flex;
-  gap: 9.333px;
-  height: 52.667px;
+  gap: 8.167px;
+  height: 53.333px;
 }
 #root .grammar-quiz .gq-show {
   display: flex;
@@ -307,31 +402,32 @@
   flex-direction: column;
   align-items: center;
   box-sizing: border-box;
-  width: 72.667px;
-  height: 52.667px;
-  padding: 8.667px 0 0;
+  width: 74px;
+  height: 53.333px;
+  /* 체크: 상자 x 120~178 · y 2433.06~2496.94 (단추 위에서 20) */
+  padding: 6.667px 0 0;
   border: 0;
-  border-radius: 9px;
-  background: #7454a7;
+  border-radius: 8px;
+  background: #ac63e9;
   font-size: 12.333px;
   line-height: 14px;
   font-weight: 400;
-  color: #dddddd;
+  color: #dedede;
   --ls: 0.0134;
 }
 #root .grammar-quiz .gq-show svg {
   display: block;
-  width: 24.667px;
-  height: 19.3px;
+  width: 19.333px;
+  height: 21.333px;
   margin-bottom: 4.333px;
-  color: #dddddd;
+  color: #dedede;
 }
 #root .grammar-quiz .gq-submit {
   flex: 1;
-  height: 52.667px;
+  height: 53.333px;
   padding: 0;
   border: 0;
-  border-radius: 9px;
+  border-radius: 8px;
   background: #404446;
   font-size: 17px;
   font-weight: 400;
@@ -380,12 +476,14 @@
     visibility: hidden;
   }
 }
-/* 머리띠: 카드와 같은 폭, 카드 위로 26 (y 179.67~205.67), #3c3356, 위 모서리 12 */
+/* 머리띠: 카드 위로 26 (y 179.67~205.67), #3c3255, 위 모서리 12 */
 #root .grammar-quiz .gq-band {
   position: absolute;
-  left: 0;
-  right: 0;
-  top: -6.667px;
+  /* 2026-12-19 11월 캡처(g_short_answered · g_green_note)를 다시 잼: 띠 x 41.0~1039.3 /1080 (카드보다 양옆으로 1/1080 좁다), 색 평균 60 · 50 · 85 */
+  left: 0.333px;
+  right: 0.333px;
+  /* 머리가 2 높아진 만큼(21.33) 내려 제자리에 둔다 */
+  top: -4.667px;
   z-index: 0;
   display: flex;
   align-items: center;
@@ -393,7 +491,7 @@
   height: 40px;
   padding: 0 80px 14.333px 8.833px;
   border-radius: 13px 13px 0 0;
-  background: #3c3356;
+  background: #3c3255;
   color: #faf9fe;
   animation: gqBandRise 0.133s 0.233s cubic-bezier(0.2, 0.7, 0.3, 1) both;
 }
@@ -440,17 +538,28 @@
   display: inline-flex;
   align-items: center;
   height: 23.667px;
-  margin: 1px 1.333px 0 0;
+  /* 2026-12-19 옛 캡처(g_short_answered)와 다시 맞댐: 배지 칸(오른쪽 13 · 위 3)에서 오른쪽으로 4.333, 위로 0.333 나가야 제자리(y 561~632, 오른쪽 끝 1014 /1080) */
+  margin: -0.333px -4.333px 0 0;
   padding: 0 7.333px 0 5.333px;
   border-radius: 6px;
   background: #288090;
-  box-shadow: 0 1px 2.5px rgba(0, 0, 0, 0.3);
   font-size: 11.667px;
   line-height: 1;
   font-weight: 700;
   color: #fff;
   white-space: nowrap;
   animation: gqDueIn 0.117s cubic-bezier(0.2, 0.7, 0.3, 1.3) both;
+}
+/* 배지 아래 카드에 지는 그림자 (2026-12-19, 11월 캡처 g_short_answered 를 다시 잼): 몸통 아래 줄(633)부터 6 · 5 · 4 · 4 · 3 · 2 · 1 · 1 단계, 몸통 옆(617~624)에는 없다.
+   New 배지와 같은 방식 — 몸통 모양의 그림자를 카드 위(배지 위 끝에서 18.667 아래)에서만 보이게 자른다 */
+#root .grammar-quiz .gq-due::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  box-shadow: 0 3.5px 1.667px -2.333px rgba(0, 0, 0, 0.19);
+  clip-path: inset(18.667px -4px -8px -4px);
 }
 #root .grammar-quiz .gq-due::after {
   content: '';
@@ -684,7 +793,7 @@
    몸통 y 187.33~211 (높이 23.67), 오른쪽 끝 x 333.67, 글자 좌우 7.33, 꼬리 폭 7 · 높이 3.67(끝이 둥글다). 카드 윗변(206)을 5 덮는다. */
 #root .grammar-quiz .qcard-badges {
   right: 13px;
-  top: 1px;
+  top: 3px;
   height: 23.667px;
   z-index: 6;
 }
@@ -694,14 +803,43 @@
   padding: 0 7.333px;
   border-radius: 7px;
 }
+/* New (2026-12-19 u7_gq, /1080): 몸통 x 896~1001.6 · y 562~633.4, #e56a77, 글자 N 의 왼쪽 918 · w 의 오른쪽 981 */
+#root .vocab-quiz.grammar-quiz {
+  --q-badge-new: #e56a77;
+}
+#root .grammar-quiz .badge-new {
+  /* 오른쪽 끝 1001.5 — 다른 배지의 자리는 건드리지 않게 이 배지만 0.78/1080 오른쪽으로 */
+  left: 0.26px;
+  padding: 0 6.4px 0 6.8px;
+}
+/* N일 전 (11월 캡처 g_two_line_ko_m 의 '302일 전', /1080): 몸통 x 837.29~1001.47, 글자 858~978 → 글자 좌우 20.7 · 23.5 (7.333 씩이면 몸통이 3.3 넓다) */
+#root .grammar-quiz .badge-ago {
+  padding: 0 6.5px 0 6.9px;
+}
+/* 배지 아래 카드에 지는 옅은 그림자 (2026-12-19 u7_gq): 몸통 바로 아래 줄(634)이 8 단계, 635 6~7, 636 4~5, 637 3, 638 2, 639~640 1 단계 어둡고,
+   아래 모서리 옆으로도 둥글게 따라 번진다(631 줄에서 모서리 밖으로 5 · 4 · 2 · 2 · 1 · 1). 하늘(617 위)에는 없다.
+   → 몸통과 같은 모양(모서리 7)의 그림자 하나를 카드 위에서만 보이게 자른다(배지 위 끝에서 18.333 아래 = 카드 윗변).
+   값은 카드 위 그림자 픽셀 3522 개를 실제와 맞대어 고른 것(어긋남 rms 0.22 단계 — 아래로 3.333 · 3.667 은 0.34 · 0.40). 아래쪽 띠에만 걸었던 예전 그림자는 모서리 옆에 그림자 없는 틈이 생겼다.
+   'N일 전' 배지도 같다(11월 캡처 g_two_line_ko_m: 634 부터 7 · 6 · 4 · 3 · 2 · 1 · 1 단계) */
+#root .grammar-quiz .badge-new::before,
+#root .grammar-quiz .badge-ago::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  box-shadow: 0 3.5px 1.333px -2.333px rgba(0, 0, 0, 0.2);
+  clip-path: inset(18.333px -4px -8px -4px);
+}
 #root .grammar-quiz .badge-new::after,
 #root .grammar-quiz .badge-ago::after {
   left: 50%;
   top: calc(100% - 0.333px);
-  width: 7.333px;
+  /* 2026-12-19 u7_gq: 꼬리 폭 y 634 에서 21 · 638 에서 15 · 642 에서 9 /1080, 끝 줄 643 */
+  width: 8.2px;
   height: 4px;
-  margin-left: -3.667px;
-  clip-path: polygon(0 0, 100% 0, 68% 82%, 58% 100%, 42% 100%, 32% 82%);
+  margin-left: -4.1px;
+  clip-path: polygon(0 0, 100% 0, 69% 82%, 58% 100%, 42% 100%, 31% 82%);
 }
 /* '확인' 글자: 47/1080, x 206.67~233.33 · y 823~837.67 (2026-11-28 다시 잼) */
 #root .grammar-quiz .gq-submit {
