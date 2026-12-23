@@ -330,7 +330,8 @@ Vite + React + TypeScript, Dexie(IndexedDB), ts-fsrs(복습 스케줄), vite-plu
 
 - **실제 앱은 Cocos Creator 로 만든 앱이다**(웹 화면이 아니다): 글은 라벨마다 따로 그려지고 라벨의 폭 · 자리는 정수 px 다. 글줄이 낱말마다 0.x ~ 2px 씩 다르게 어긋나면 자간이 아니라 이것부터 의심한다.
 - 어휘 카드의 영어 문장은 낱말마다 따로 놓는다: `lib/enLayout.ts`(규칙 — 폭 올림 + 18, 끝 문장부호는 오른쪽 끝 · 몸통은 가운데, 줄임말은 두 조각, 빈칸 = 정답 폭 올림 + 32) + `components/EnWords.tsx`(`.ew` 판, `useEnLayout`).
-  `QuizCard` 의 `<p className="en enw">` 에만 쓴다 — 표현 · 리스닝 · 문법 · 다른 예문 카드는 실제와 맞대 본 뒤에 옮길 것(지금은 예전 `word-spacing: 1px`).
+  어휘 카드(`QuizCard` 의 `<p className="en enw">`, `useEnLayout`)와 표현 카드(`ExprQuiz` 의 문장 · 말풍선, `useEnWords` — 빈칸의 폭은 건드리지 않는다. 말풍선은 글자 52 · 판 사이 14)에 쓴다.
+  리스닝 · 문법 · 다른 예문 카드(`InfoCard` · `FilledSentence`)는 실제와 맞대 본 뒤에 옮길 것(지금은 예전 `word-spacing`).
 - 글자 폭은 canvas `measureText`(64px)로 잰다(DOM 폭은 1/64 px 로 끊긴다). 글꼴은 실제 앱과 같은 **Roboto 2014년판**(`public/fonts/Roboto-Regular-2014.ttf`, 공개 저장소의 파일 — 'MB Roboto' 의 보통 굵기, 문장에는 `--font-sent`).
   요즘 Roboto 는 글자 폭이 1/2048em 씩 달라 올림한 자리가 1px 갈린다. 테스트(`enLayout.test.ts`)의 기대값은 실제 화면에서 읽은 자리다 — 규칙을 바꿀 때는 `sentfit.py` 로 실제 캡처에 먼저 돌려 본다.
 - `<p>` 바로 아래에 글(띄어쓰기 포함)을 두면 styles.css 의 옛 `.en { letter-spacing: -0.005em }` 가 걸린다(span 안의 글에는 전역 `*` 규칙이 0 으로 되돌려서 드러나지 않았다).

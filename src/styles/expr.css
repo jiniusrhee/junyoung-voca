@@ -194,6 +194,27 @@
   word-break: keep-all;
   overflow-wrap: anywhere;
 }
+/* 영어일 때는 낱말마다 따로 놓이는 판이다(2026-12-23 u7_eq — lib/enLayout.ts: 폭 올림, 판 사이 14/1080. 'that' 344 · 'to' 449 · 'you' 510 · '.' 593).
+   폭 · 자리는 useEnWords 가 입힌다. word-spacing 은 그 전의 값(14 단위 − Roboto 의 띄어쓰기) */
+#root .expr-quiz .eq-bubble p.enw {
+  --font-en: var(--font-sent);
+  font-family: var(--font-sent);
+  letter-spacing: 0;
+  word-spacing: calc(4.667px - 0.24756em);
+}
+#root .expr-quiz .eq-bubble p.enw .ew {
+  display: inline-block;
+  position: relative;
+  white-space: nowrap;
+  vertical-align: baseline;
+  word-spacing: 0;
+}
+#root .expr-quiz .eq-bubble p.enw .ew-b,
+#root .expr-quiz .eq-bubble p.enw .ew-p {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
 /* 뜻(번역)을 볼 때: 글자 크기는 그대로, 줄 간격 68/1080 · #d6d6d6 (2026-11 실제 캡처 — 두 줄의 글자 y 679 ~ 717 · 747 ~ 785. 영어의 줄 간격은 그때도 64 였다) */
 #root .expr-quiz .eq-bubble p[lang='ko'] {
   /* 15.333px 는 폰에서 기준선이 1/1080 올라가는 크기다(2026-12-23 androidMetrics: 한 줄짜리 글의 줄 713 ~ 751 → 712 ~ 750) → 1 내린다 */

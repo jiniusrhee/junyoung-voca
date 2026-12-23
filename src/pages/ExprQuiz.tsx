@@ -2,6 +2,7 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { Fragment, type ReactNode, useCallback, useEffect, useRef, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import AfterPanel, { BigBook, type MoreAction, type PanelTool } from '../components/AfterPanel';
+import { enRuns, enTextItems, useEnWords, useSegCeil, type EnItem } from '../components/EnWords';
 import Icon from '../components/Icon';
 import InfoCard from '../components/InfoCard';
 import Keyboard from '../components/Keyboard';
@@ -705,6 +706,103 @@ function ECard({ view, body, onToggleKo, onSpeak }: { view: CardView; /** 카드
   const [before, after] = item.en.split('___');
   const prefix = exprPrefix(item.answer);
   const flashCls = flash ? `is-${flash.kind}` : '';
+  const enRef = useRef<HTMLParagraphElement>(null);
+  useEnWords(enRef);
+  // 상대의 말(말풍선)도 낱말 판이다(52/1080 · 판 사이 14), 뜻은 색이 다른 조각마다 폭이 올림된다
+  const bubRef = useRef<HTMLParagraphElement>(null);
+  useEnWords(bubRef);
+  const koRef = useRef<HTMLParagraphElement>(null);
+  useSegCeil(koRef);
+  // 빈칸: 맞힌 뒤 · 한 덩어리(step 0) · 낱말마다
+  const blankNodes: ReactNode[] = answered
+    ? (
+        // 맞힌 뒤에도 칸은 그대로 남고 글자만 초록이 된다(2026-11 실제 캡처) — 문제 때와 같은 틀로 그려야 글자의 밑선 · 칸의 폭이 그대로다
+        // (.blank.filled 는 낱말마다 하나이고 그 글자가 곧 낱말이다 — 폭을 재는 숨은 글자는 넣지 않는다)
+        targets.map((w, i) => {
+          const cells = eqCells(w, w, '');
+          const split = eqIsSplit(cells);
+          const word = (c: EqCell) => (
+            <span className="blank-text">
+              <span className="typed">{c.size}</span>
+            </span>
+          );
+          return (
+              <span key={i} className={`blank filled${split ? ' eq-split' : ''}`}>
+                {split
+                  ? cells.map((c, k) => (
+                      <Fragment key={k}>
+                        {c.sep && <span className="eq-apos">{c.sep}</span>}
+                        <span className="eq-cell">{word(c)}</span>
+                        {c.end && <span className="eq-apos">{c.end}</span>}
+                      </Fragment>
+                    ))
+                  : word(cells[0])}
+              </span>
+          );
+        })
+      )
+    : step === 0
+      ? [
+        <span key="long" className="blank active eq-long">
+          <span className="blank-text">
+            <span className="typed">{shownInput(input, item.answer)}</span>
+            {view.caret && input !== '' && <span className="caret" />}
+          </span>
+          <span className="blank-size" aria-hidden="true">
+            {item.answer}
+          </span>
+          <EqFade />
+        </span>,
+        ]
+      : (
+        targets.map((w, i) => {
+          const t = typed[i] ?? '';
+          const ok = i < active && bare(t) === bare(w);
+          const shown = shownWord(t, w);
+          // 정답 보기 뒤: 지금까지 친 글자가 정답의 앞부분이면 그 뒤를 주황으로 비춘다 (다르게 쳤으면 비추지 않는다)
+          const ghost = step >= 3 && !ok && shown === w.slice(0, shown.length) ? w.slice(shown.length) : '';
+          // 힌트로 채워 준 글자는 초록
+          const hinted = i === 0 && step >= 2 && !ok && prefix.trim() !== '' && bare(shown) === bare(prefix);
+          // 아포스트로피가 든 낱말은 그 자리에서 칸이 갈린다([I]'[m]) — 캐럿은 아직 덜 찬 첫 칸에.
+          // 낱말마다 .blank 는 하나다: 갈린 낱말은 바깥 .blank.eq-split 이 묶음이고 칸은 그 안의 .eq-cell 이 그린다
+          const cells = eqCells(w, ok ? w : shown, ghost);
+          const split = eqIsSplit(cells);
+          const open = cells.findIndex((c) => c.text.length < c.size.length);
+          const at = open < 0 ? cells.length - 1 : open;
+          const inner = (c: EqCell, k: number) => (
+            <>
+              <span className="blank-text">
+                <span className={`typed${hinted ? ' eq-pre' : ''}`}>{c.text}</span>
+                {view.caret && i === active && k === at && <span className="caret" />}
+                {c.ghost && <span className="ghost">{c.ghost}</span>}
+              </span>
+              <span className="blank-size" aria-hidden="true">
+                {c.size}
+              </span>
+            </>
+          );
+          return (
+              <span key={i} className={`blank${split ? ' eq-split' : ''}${i === active ? ' active' : ''}${ok ? ' ok' : ''}`}>
+                {split
+                  ? cells.map((c, k) => (
+                      <Fragment key={k}>
+                        {c.sep && <span className="eq-apos">{c.sep}</span>}
+                        <span className="eq-cell">{inner(c, k)}</span>
+                        {c.end && <span className="eq-apos">{c.end}</span>}
+                      </Fragment>
+                    ))
+                  : inner(cells[0], 0)}
+              </span>
+          );
+        })
+        );
+  // 문장을 낱말 판 · 띄어쓰기 · 빈칸으로 푼다 (띄어쓰기 없이 붙은 것끼리는 enRuns 가 한 덩이로 묶는다)
+  const enItems: EnItem[] = [...enTextItems(before ?? '', 'b')];
+  blankNodes.forEach((node, i) => {
+    if (i) enItems.push({ space: true });
+    enItems.push({ node });
+  });
+  enItems.push(...enTextItems(after ?? '', 'a'));
   return (
     <div className={`qcard-wrap eq-wrap${answered ? ' done' : ''}`}>
       <div className="qcard-head eq-head">
@@ -739,7 +837,15 @@ function ECard({ view, body, onToggleKo, onSpeak }: { view: CardView; /** 카드
             <Mascot size={58.667} />
           </span>
           <div className="eq-bubble" onClick={onSpeak}>
-            <p lang={view.showKo ? 'ko' : 'en'}>{view.showKo ? <KoText text={item.partner.ko} /> : item.partner.en}</p>
+            {view.showKo ? (
+              <p key="ko" lang="ko">
+                <KoText text={item.partner.ko} />
+              </p>
+            ) : (
+              <p key="en" lang="en" className="enw" ref={bubRef}>
+                {enRuns(enTextItems(item.partner.en, 'p'))}
+              </p>
+            )}
             <button
               className={`eq-trans${view.showKo ? ' on' : ''}`}
               onClick={(e) => {
@@ -764,95 +870,11 @@ function ECard({ view, body, onToggleKo, onSpeak }: { view: CardView; /** 카드
           </div>
         )}
         <div className="qcard-bottom eq-bottom">
-          <p className="en" lang="en">
-            {before && <span>{before}</span>}
-            {answered ? (
-              // 맞힌 뒤에도 칸은 그대로 남고 글자만 초록이 된다(2026-11 실제 캡처) — 문제 때와 같은 틀로 그려야 글자의 밑선 · 칸의 폭이 그대로다
-              // (.blank.filled 는 낱말마다 하나이고 그 글자가 곧 낱말이다 — 폭을 재는 숨은 글자는 넣지 않는다)
-              targets.map((w, i) => {
-                const cells = eqCells(w, w, '');
-                const split = eqIsSplit(cells);
-                const word = (c: EqCell) => (
-                  <span className="blank-text">
-                    <span className="typed">{c.size}</span>
-                  </span>
-                );
-                return (
-                  <span key={i}>
-                    <span className={`blank filled${split ? ' eq-split' : ''}`}>
-                      {split
-                        ? cells.map((c, k) => (
-                            <Fragment key={k}>
-                              {c.sep && <span className="eq-apos">{c.sep}</span>}
-                              <span className="eq-cell">{word(c)}</span>
-                              {c.end && <span className="eq-apos">{c.end}</span>}
-                            </Fragment>
-                          ))
-                        : word(cells[0])}
-                    </span>
-                    {i < targets.length - 1 ? ' ' : ''}
-                  </span>
-                );
-              })
-            ) : step === 0 ? (
-              <span className="blank active eq-long">
-                <span className="blank-text">
-                  <span className="typed">{shownInput(input, item.answer)}</span>
-                  {view.caret && input !== '' && <span className="caret" />}
-                </span>
-                <span className="blank-size" aria-hidden="true">
-                  {item.answer}
-                </span>
-                <EqFade />
-              </span>
-            ) : (
-              targets.map((w, i) => {
-                const t = typed[i] ?? '';
-                const ok = i < active && bare(t) === bare(w);
-                const shown = shownWord(t, w);
-                // 정답 보기 뒤: 지금까지 친 글자가 정답의 앞부분이면 그 뒤를 주황으로 비춘다 (다르게 쳤으면 비추지 않는다)
-                const ghost = step >= 3 && !ok && shown === w.slice(0, shown.length) ? w.slice(shown.length) : '';
-                // 힌트로 채워 준 글자는 초록
-                const hinted = i === 0 && step >= 2 && !ok && prefix.trim() !== '' && bare(shown) === bare(prefix);
-                // 아포스트로피가 든 낱말은 그 자리에서 칸이 갈린다([I]'[m]) — 캐럿은 아직 덜 찬 첫 칸에.
-                // 낱말마다 .blank 는 하나다: 갈린 낱말은 바깥 .blank.eq-split 이 묶음이고 칸은 그 안의 .eq-cell 이 그린다
-                const cells = eqCells(w, ok ? w : shown, ghost);
-                const split = eqIsSplit(cells);
-                const open = cells.findIndex((c) => c.text.length < c.size.length);
-                const at = open < 0 ? cells.length - 1 : open;
-                const inner = (c: EqCell, k: number) => (
-                  <>
-                    <span className="blank-text">
-                      <span className={`typed${hinted ? ' eq-pre' : ''}`}>{c.text}</span>
-                      {view.caret && i === active && k === at && <span className="caret" />}
-                      {c.ghost && <span className="ghost">{c.ghost}</span>}
-                    </span>
-                    <span className="blank-size" aria-hidden="true">
-                      {c.size}
-                    </span>
-                  </>
-                );
-                return (
-                  <span key={i}>
-                    <span className={`blank${split ? ' eq-split' : ''}${i === active ? ' active' : ''}${ok ? ' ok' : ''}`}>
-                      {split
-                        ? cells.map((c, k) => (
-                            <Fragment key={k}>
-                              {c.sep && <span className="eq-apos">{c.sep}</span>}
-                              <span className="eq-cell">{inner(c, k)}</span>
-                              {c.end && <span className="eq-apos">{c.end}</span>}
-                            </Fragment>
-                          ))
-                        : inner(cells[0], 0)}
-                    </span>
-                    {i < targets.length - 1 ? ' ' : ''}
-                  </span>
-                );
-              })
-            )}
-            {after && <span>{after}</span>}
+          {/* 낱말마다 따로 놓이는 판(.ew) — 실제 앱의 배치 규칙은 lib/enLayout.ts (u7_eq: Neither 90 · can 315 · I. 437). 빈칸의 폭은 이 화면의 규칙 그대로 */}
+          <p className="en enw" lang="en" ref={enRef}>
+            {enRuns(enItems)}
           </p>
-          <p className="eq-ko">
+          <p className="eq-ko" ref={koRef}>
             <KoSentence ko={item.ko} />
           </p>
         </div>

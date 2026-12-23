@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, type ReactNode, type RefObject } from 'react';
-import { applyEnLayout, applyLabelCeil, applySegCeil, resetEnMeasure, splitEnWord } from '../lib/enLayout';
+import { applyEnLayout, applyEnWords, applyLabelCeil, applySegCeil, resetEnMeasure, splitEnWord } from '../lib/enLayout';
 
 /**
  * 영어 학습 문장의 낱말 하나 — 실제 앱처럼 낱말마다 따로 놓이는 판(.ew).
@@ -74,9 +74,17 @@ function useFit(ref: RefObject<HTMLElement | null>, apply: (el: HTMLElement) => 
   }, [ref, apply]);
 }
 
-/** 영어 문장(<p class="en enw">): 낱말 판의 폭 · 자리 */
+/** 영어 문장(<p class="en enw">): 낱말 판의 폭 · 자리 + 빈칸의 폭 (어휘 카드) */
 export function useEnLayout(ref: RefObject<HTMLElement | null>): void {
   useFit(ref, applyEnLayout);
+}
+
+const applyWordsOnly = (el: HTMLElement) => {
+  applyEnWords(el);
+};
+/** 영어 문장: 낱말 판만 (빈칸의 폭은 화면이 스스로 정한다 — 표현 카드) */
+export function useEnWords(ref: RefObject<HTMLElement | null>): void {
+  useFit(ref, applyWordsOnly);
 }
 
 /** 색이 다른 조각이 이어진 문장(한국어 문장): 조각마다 폭을 올림 */

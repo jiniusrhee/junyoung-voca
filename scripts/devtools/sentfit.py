@@ -5,7 +5,7 @@
    spec.json = [[캡처(경로, 또는 $SP/phone 안의 이름), 줄 원점 x, [[y0, y1, "The [hearing]'s tomorrow to"], …]], …]
      - 줄마다 글자가 든 세로 범위(y0 ~ y1, 기기 px)와 그 줄의 글. 빈칸은 [정답](바로 붙는 글은 뒤에 이어서), 정답을 모르면 [].
    낱말 본보기(폭 + 열별 잉크)는 앱이 떠 있는 Chrome 의 canvas 로 만든다: 기본 = 헤드리스(CDP_PORT, 9333), --phone = 폰의 디버그 앱(PHONE_CDP_PORT, 9225).
-   글꼴은 FAM(기본 'MB Roboto' = 실제 앱과 같은 Roboto 2014년판).
+   글꼴은 FAM(기본 'MB Roboto' = 실제 앱과 같은 Roboto 2014년판), 글자 크기는 SIZE(기본 64), 낱말 사이는 GAP(기본 18).
    찍는 값: 조각마다 '찾은 자리 − 예측'(px). '!' 뒤는 맞춤의 남은 오차(0.006 을 넘을 때만) — 크면 글이 다르거나 다른 것이 끼어든 것이다.
    낱말마다 ±0.12 ~ 0.25 로 한결같이 나오는 값은 그물눈의 치우침이다(자리가 아니다)."""
 import sys, json, math, re, subprocess, os
@@ -15,7 +15,7 @@ sys.stdout.reconfigure(encoding='utf-8')
 HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.dirname(os.path.dirname(HERE))
 args = [a for a in sys.argv[1:] if not a.startswith('--')]; PHONE = '--phone' in sys.argv
 SPEC = json.load(open(args[0], encoding='utf-8'))
-GAP, PAD, K, EPS = 18, 32, 8, 1e-4
+GAP, PAD, K, EPS = float(os.environ.get('GAP', 18)), 32, 8, 1e-4
 
 def split(tok):
     """토막 → (몸통 앞 조각, 줄임말의 뒤 조각 | None, 끝 문장부호 | None) — lib/enLayout.ts 의 splitEnWord 와 같은 규칙"""
@@ -35,7 +35,7 @@ for cap, ox, lines in SPEC:
             a, b, p = split(t)
             strs.update(s for s in (t, a, b, p, a + (b or '')) if s)
 js = open(os.path.join(HERE, 'sentfit_tpl.js'), encoding='utf-8').read()
-js = '\n'.join(l for l in js.split('\n') if not l.startswith('//')).replace('__WORDS__', json.dumps(sorted(strs))).replace('__FAM__', os.environ.get('FAM', 'MB Roboto'))
+js = '\n'.join(l for l in js.split('\n') if not l.startswith('//')).replace('__WORDS__', json.dumps(sorted(strs))).replace('__FAM__', os.environ.get('FAM', 'MB Roboto')).replace('__SIZE__', os.environ.get('SIZE', '64'))
 cmd, env = (['node', 'scripts/devtools/remote.mjs', js], {**os.environ, 'DEVTOOLS_PORT': os.environ.get('PHONE_CDP_PORT', '9225')}) if PHONE else (['node', 'scripts/devtools/ev.mjs', js], os.environ)
 r = subprocess.run(cmd, cwd=REPO, capture_output=True, text=True, encoding='utf-8', env=env)
 try: T = json.loads(r.stdout.strip().split('\n')[-1])

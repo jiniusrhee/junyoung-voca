@@ -122,17 +122,18 @@ function measurer(font: string): ((s: string) => number) | null {
 const px = (units: number) => `${+(units / EN_UNIT).toFixed(6)}px`;
 
 /**
- * `root`(영어 문장의 <p>) 안의 낱말 판(.ew > .ew-a [.ew-b] [.ew-p])과 빈칸(.blank)에 실제 앱과 같은 폭 · 자리를 입힌다.
+ * `root`(영어 문장의 <p>) 안의 낱말 판(.ew > .ew-a [.ew-b] [.ew-p])에 실제 앱과 같은 폭 · 자리를 입히고, 판 사이의 띄어쓰기를 18 단위로 맞춘다.
  * 글자 폭은 canvas 로 잰다 — DOM 의 폭은 1/64 CSS px 로 끊겨서 189.03 같은 값의 올림(190)을 놓친다.
+ * 재는 함수를 돌려준다(canvas 를 못 쓰면 null).
  */
-export function applyEnLayout(root: HTMLElement): void {
+export function applyEnWords(root: HTMLElement): ((s: string) => number) | null {
   const cs = getComputedStyle(root);
   const size = Math.round(parseFloat(cs.fontSize) * EN_UNIT);
-  if (!size) return;
+  if (!size) return null;
   const W = measurer(`${cs.fontStyle} ${cs.fontWeight} ${size}px ${cs.fontFamily}`);
-  if (!W) return;
-  // 판 사이의 띄어쓰기 글자가 꼭 18 단위가 되게 (글자 크기를 줄인 화면에서는 같은 비율로)
-  root.style.wordSpacing = px(Math.round((EN_GAP * size) / EN_SIZE) - W(' '));
+  if (!W) return null;
+  // 판 사이의 띄어쓰기 글자가 꼭 18 단위가 되게. 글자가 작은 문장은 같은 비율을 내림한다(표현 카드의 말풍선: 52 → 14 — u7_eq 에서 잰 값)
+  root.style.wordSpacing = px(Math.floor((EN_GAP * size) / EN_SIZE + EPS) - W(' '));
   root.querySelectorAll<HTMLElement>('.ew').forEach((el) => {
     const a = el.querySelector<HTMLElement>('.ew-a');
     if (!a) return;
@@ -144,6 +145,13 @@ export function applyEnLayout(root: HTMLElement): void {
     if (b && slot.b !== undefined) b.style.left = px(slot.b);
     if (p && slot.p !== undefined) p.style.left = px(slot.p);
   });
+  return W;
+}
+
+/** 낱말 판 + 빈칸(.blank)의 폭(정답 폭의 올림 + 32) — 어휘 카드. 빈칸의 폭을 스스로 정하는 화면(표현)은 `applyEnWords` 만 쓴다 */
+export function applyEnLayout(root: HTMLElement): void {
+  const W = applyEnWords(root);
+  if (!W) return;
   root.querySelectorAll<HTMLElement>('.blank').forEach((el) => {
     const sizer = el.querySelector('.blank-size');
     const text = (sizer ? sizer.textContent : el.textContent) ?? '';
