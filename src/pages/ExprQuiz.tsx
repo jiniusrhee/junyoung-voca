@@ -2,7 +2,7 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { Fragment, type ReactNode, useCallback, useEffect, useRef, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import AfterPanel, { BigBook, type MoreAction, type PanelTool } from '../components/AfterPanel';
-import { EnPlate, enPlainItems, enRuns, enTextItems, useEnWords, useExWords, useSegCeil, type EnItem } from '../components/EnWords';
+import { enPlainItems, EnPlate, enRuns, enTextItems, type EnItem, useEnWords, useEqWords, useExWords, useSegCeil } from '../components/EnWords';
 import InfoCard from '../components/InfoCard';
 import Keyboard from '../components/Keyboard';
 import KoText from '../components/KoText';
@@ -731,7 +731,8 @@ function ECard({ view, body, onToggleKo, onSpeak }: { view: CardView; /** 카드
   const prefix = exprPrefix(item.answer);
   const flashCls = flash ? `is-${flash.kind}` : '';
   const enRef = useRef<HTMLParagraphElement>(null);
-  useEnWords(enRef);
+  // 낱말 판 + 낱말 칩의 폭(낱말 폭의 올림 + 32 — 새단장 뒤 어휘 카드의 빈칸과 같은 규칙. lib/enLayout.ts 의 applyEqChips)
+  useEqWords(enRef);
   // 상대의 말(말풍선)도 낱말 판이다(52/1080 · 판 사이 14), 뜻은 색이 다른 조각마다 폭이 올림된다
   const bubRef = useRef<HTMLParagraphElement>(null);
   useEnWords(bubRef);
@@ -751,12 +752,12 @@ function ECard({ view, body, onToggleKo, onSpeak }: { view: CardView; /** 카드
             </span>
           );
           return (
-              <span key={i} className={`blank filled${split ? ' eq-split' : ''}`}>
+              <span key={i} className={`blank filled${split ? ' eq-split' : ''}`} data-eqw={split ? undefined : cells[0].size}>
                 {split
                   ? cells.map((c, k) => (
                       <Fragment key={k}>
                         {c.sep && <span className="eq-apos">{c.sep}</span>}
-                        <span className="eq-cell">{word(c)}</span>
+                        <span className="eq-cell" data-eqw={c.size}>{word(c)}</span>
                         {c.end && <span className="eq-apos">{c.end}</span>}
                       </Fragment>
                     ))
@@ -806,12 +807,12 @@ function ECard({ view, body, onToggleKo, onSpeak }: { view: CardView; /** 카드
             </>
           );
           return (
-              <span key={i} className={`blank${split ? ' eq-split' : ''}${i === active ? ' active' : ''}${ok ? ' ok' : ''}`}>
+              <span key={i} className={`blank${split ? ' eq-split' : ''}${i === active ? ' active' : ''}${ok ? ' ok' : ''}`} data-eqw={split ? undefined : cells[0].size}>
                 {split
                   ? cells.map((c, k) => (
                       <Fragment key={k}>
                         {c.sep && <span className="eq-apos">{c.sep}</span>}
-                        <span className="eq-cell">{inner(c, k)}</span>
+                        <span className="eq-cell" data-eqw={c.size}>{inner(c, k)}</span>
                         {c.end && <span className="eq-apos">{c.end}</span>}
                       </Fragment>
                     ))

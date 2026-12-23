@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, type ReactNode, type RefObject } from 'react';
-import { applyEnLayout, applyEnWords, applyInkPlates, applyLabelCeil, applySegCeil, EX_GAP, resetEnMeasure, splitEnWord } from '../lib/enLayout';
+import { applyEnLayout, applyEnWords, applyEqChips, applyLabelCeil, applySegCeil, applyWordSlots, EX_GAP, resetEnMeasure, splitEnWord } from '../lib/enLayout';
 
 /**
  * 영어 학습 문장의 낱말 하나 — 실제 앱처럼 낱말마다 따로 놓이는 판(.ew).
@@ -113,6 +113,15 @@ export function useEnWords(ref: RefObject<HTMLElement | null>): void {
 const applyExWords = (el: HTMLElement) => {
   applyEnWords(el, EX_GAP);
 };
+const applyEqWords = (el: HTMLElement) => {
+  applyEnWords(el);
+  applyEqChips(el);
+};
+/** 표현 카드의 영어 문장: 낱말 판 + 낱말 칩(`data-eqw`)의 폭 */
+export function useEqWords(ref: RefObject<HTMLElement | null>): void {
+  useFit(ref, applyEqWords);
+}
+
 /** '다른 예문' 카드의 영어 문장(<p class="ex-en enw">): 낱말 판, 판 사이 14.37 */
 export function useExWords(ref: RefObject<HTMLElement | null>): void {
   useFit(ref, applyExWords);
@@ -128,7 +137,7 @@ export function useLabelCeil(ref: RefObject<HTMLElement | null>): void {
   useFit(ref, applyLabelCeil);
 }
 
-/** 리스닝 문장(<p class="en lq-en">): 낱말 칸의 폭 = 잉크의 오른쪽 끝 */
-export function useInkPlates(ref: RefObject<HTMLElement | null>): void {
-  useFit(ref, applyInkPlates);
+/** 리스닝 문장(<p class="en lq-en">): 낱말 칸 = 어휘 카드와 같은 낱말 판(폭 올림 + 18). 11월 버전의 '잉크 끝' 규칙은 lib/enLayout.ts 의 applyInkPlates */
+export function useLqSlots(ref: RefObject<HTMLElement | null>): void {
+  useFit(ref, applyWordSlots);
 }

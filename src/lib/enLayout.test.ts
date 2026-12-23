@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ceilGap, enBlankWidth, enSlot, splitEnWord } from './enLayout';
+import { ceilGap, enBlankWidth, enSlot, eqChipWidthNov, splitEnWord } from './enLayout';
 
 /**
  * 글자 폭(단위 = 1/1080 화면 폭, Roboto 2014년판 64 단위) — 폰의 canvas 로 잰 값.
@@ -109,5 +109,29 @@ describe('ceilGap — 라벨 폭을 올림하고 남는 몫', () => {
     expect(ceilGap(483)).toBe(0);
     expect(ceilGap(483.00000001)).toBe(0);
     expect(ceilGap(482.6)).toBeCloseTo(0.4, 5);
+  });
+});
+
+describe('eqChipWidthNov — 11월 버전의 표현 낱말 칩(예전 실제 캡처 e_q_answered · e_q_clean14 에서 읽은 폭)', () => {
+  // Roboto 2014, 64 단위: 글자 폭과 오른쪽 잉크 끝(끝 글자로 쓰인 것만)
+  const ADV: Record<string, number> = { I: 17.406, s: 33, t: 20.906, h: 35.25, i: 15.531, e: 33.906, b: 35.906, u: 35.281, o: 36.5, T: 38.188, a: 34.813, g: 35.906, r: 21.656, n: 35.313, w: 48.094 };
+  const INK: Record<string, number> = { s: 30, e: 32, o: 34, t: 19 };
+  const adv = (c: string) => ADV[c];
+  const ink = (c: string) => INK[c];
+  it.each([
+    ['Is', 83],
+    ['this', 138],
+    ['the', 124],
+    ['bus', 137],
+    ['to', 91],
+    ['That', 163],
+    ['s', 66],
+    ['great', 182],
+    ['news', 183],
+  ])('%s → %d', (word, width) => {
+    expect(eqChipWidthNov(word, adv, ink)).toBe(width);
+  });
+  it('빈 낱말은 0', () => {
+    expect(eqChipWidthNov('', adv, ink)).toBe(0);
   });
 });

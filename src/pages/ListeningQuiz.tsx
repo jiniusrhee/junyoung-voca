@@ -4,7 +4,7 @@ import { useNavigate, useSearchParams } from 'react-router-dom';
 import AfterPanel, { type MoreAction, type PanelTool } from '../components/AfterPanel';
 import Keyboard from '../components/Keyboard';
 import KoText from '../components/KoText';
-import { useInkPlates } from '../components/EnWords';
+import { useLqSlots } from '../components/EnWords';
 import Mascot from '../components/Mascot';
 import Pterodactyls from '../components/Pterodactyls';
 import { QKeyboard, QMic, QReveal } from '../components/QuizIcons';
@@ -906,8 +906,8 @@ function LCard({
   const { item, words, done, answered, flash } = view;
   const localRef = useRef<HTMLParagraphElement | null>(null);
   const ref = enRef ?? localRef;
-  // 낱말 칸의 폭 · 사이(실제 앱의 규칙 — lib/enLayout.ts 의 applyInkPlates)
-  useInkPlates(ref);
+  // 낱말 칸의 폭 · 사이: 새단장 뒤의 어휘 · 표현 문장과 같은 낱말 판(lib/enLayout.ts 의 applyWordSlots — 11월 버전의 규칙은 applyInkPlates)
+  useLqSlots(ref);
   const wrapRef = useRef<HTMLDivElement | null>(null);
   const [tailX, setTailX] = useState<number | null>(null);
   const tip = view.tipOpen != null ? (view.tips[view.tipOpen] ?? null) : null;

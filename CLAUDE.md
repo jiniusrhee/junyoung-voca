@@ -332,10 +332,11 @@ Vite + React + TypeScript, Dexie(IndexedDB), ts-fsrs(복습 스케줄), vite-plu
 - 어휘 카드의 영어 문장은 낱말마다 따로 놓는다: `lib/enLayout.ts`(규칙 — 폭 올림 + 18, 끝 문장부호는 오른쪽 끝 · 몸통은 가운데, 줄임말은 두 조각, 빈칸 = 정답 폭 올림 + 32) + `components/EnWords.tsx`(`.ew` 판, `useEnLayout`).
   어휘 카드(`QuizCard` 의 `<p className="en enw">`, `useEnLayout`)와 표현 카드(`ExprQuiz` 의 문장 · 말풍선, `useEnWords` — 빈칸의 폭은 건드리지 않는다. 말풍선은 글자 52 · 판 사이 14)에 쓴다.
   문법 · 다른 예문 카드(`InfoCard` · `FilledSentence`)는 실제와 맞대 본 뒤에 옮길 것(지금은 예전 `word-spacing`).
-- **리스닝 문장은 규칙이 다르다**(예전 캡처 `ref/flip/l_*.png` 로 확인, SPEC 맨 끝 "리스닝 문장의 낱말 배치" 절): 낱말 칸의 폭 = 원점에서 **마지막 글자의 잉크가 끝나는 곳**까지(+ 0.75), 칸 사이 18.
-  `applyInkPlates`(`useInkPlates`) 가 `.lq-w` 에 폭을 입힌다. 잉크의 끝은 canvas `actualBoundingBoxRight` 를 여덟 배 크기로 재서 나눈다(제 크기로 재면 기기마다 1px 씩 다르다).
+- **11월(새단장 전) 캡처로 문장의 배치 규칙을 읽지 말 것**(12-23 오후에 바로잡음, SPEC 맨 끝 "11월 버전 ↔ 새단장" 절): 그때는 어휘 · 표현 · 리스닝의 문장이 모두 '글자 단위 라벨'이었다(낱말 칸 = 마지막 글자의 잉크 끝 + 0.75, 칸 사이 18 → 낱말 사이가 끝 글자에 따라 13.9 ~ 20.1). 새단장(1.2.441)에서 어휘 · 표현 문장이 낱말 판(폭 올림 + 18)으로 바뀌었다.
+  리스닝은 새 캡처에 낱말이 보이는 것이 없어 **같이 바뀐 것으로 보고** 낱말 판으로 둔다: `applyWordSlots`(`useLqSlots`)가 `.lq-w` 에 폭을 입힌다. 11월의 규칙은 `applyInkPlates` 로 남겨 두었다 — 실제 앱의 리스닝 결과 화면을 볼 수 있게 되면 `wordpitch.py` 로 읽어 정한다(낱말 사이가 한결같이 18 ~ 19 면 낱말 판, 끝 글자에 따라 14 ~ 20 이면 잉크 끝).
+  표현의 낱말 칩도 같다: 지금은 '낱말 폭의 올림 + 32'(`applyEqChips`, 새 어휘 카드의 빈칸과 같은 규칙), 11월의 칩(글자마다 반올림한 폭 + 끝 글자의 잉크 끝 + 36)은 `eqChipWidthNov`.
   칸 사이의 밑줄 · 회색 줄은 앞 낱말의 `::after`(`.lq-gb` · `.lq-gs`), 한 글자 낱말 + 뒤 낱말은 `.lq-run`. 규칙을 모르는 문장은 `wordpitch.py`(토막마다 원점 · 거리 · 폭)로 먼저 읽는다.
-  새단장 전의 캡처(`ref/flip/*.png`, 11월)도 글의 배치를 볼 때는 쓸 수 있다 — 실제 앱이 막혀 있을 때 먼저 뒤져 볼 것.
+  11월 캡처(`ref/flip/*.png`)는 화면의 구조 · 색 · 그림 · 낱말 라벨이 따로인 화면(예문 카드)을 볼 때는 쓸 수 있다 — 쓴 것은 SPEC 에 '새단장 뒤는 확인 못 함' 이라고 적는다.
 - 글자 폭은 canvas `measureText`(64px)로 잰다(DOM 폭은 1/64 px 로 끊긴다). 글꼴은 실제 앱과 같은 **Roboto 2014년판**(`public/fonts/Roboto-Regular-2014.ttf`, 공개 저장소의 파일 — 'MB Roboto' 의 보통 굵기, 문장에는 `--font-sent`).
   요즘 Roboto 는 글자 폭이 1/2048em 씩 달라 올림한 자리가 1px 갈린다. 테스트(`enLayout.test.ts`)의 기대값은 실제 화면에서 읽은 자리다 — 규칙을 바꿀 때는 `sentfit.py` 로 실제 캡처에 먼저 돌려 본다.
 - `<p>` 바로 아래에 글(띄어쓰기 포함)을 두면 styles.css 의 옛 `.en { letter-spacing: -0.005em }` 가 걸린다(span 안의 글에는 전역 `*` 규칙이 0 으로 되돌려서 드러나지 않았다).

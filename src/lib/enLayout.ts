@@ -242,8 +242,35 @@ export function applyLabelCeil(el: HTMLElement): void {
   el.style.paddingRight = gap ? px(gap) : '';
 }
 
-// ── 리스닝의 문장: 낱말 칸 = 글자의 오른쪽 잉크 끝 ───────────────────────────
-// 리스닝 카드의 문장은 어휘 카드와 다른 라벨로 그려진다: 낱말 칸의 폭이 '글자 폭'(다음 글자가 놓일 자리)이 아니라
+// ── 리스닝의 문장 ───────────────────────────────────────────────────────────
+// 2026-12-23 오후에 바로잡음: 아래의 '잉크 끝' 규칙은 **11월(새단장 전) 버전**의 것이다. 같은 11월 캡처의 어휘 카드(s2_c1 · m_q1 · q_done_button) ·
+// 표현 카드(e_q_clean15 · e_q_answered)의 문장도 낱말 사이가 13.9 ~ 20.1 로 끝 글자에 따라 달랐다 — 그때는 모든 학습 문장이 이 방식이었다.
+// 새단장(1.2.441)의 어휘 · 표현 문장은 '낱말 판'(폭 올림 + 18 — 낱말 사이 80여 곳, 표현의 'can' 뒤 18.5: 잉크 끝 규칙이면 14.65)으로 바뀌었다.
+// 리스닝의 새 캡처에는 낱말이 보이는 것이 없지만(u7_lq 는 문제 상태) 두 화면이 같이 바뀐 것으로 보아 리스닝도 낱말 판일 것이다
+// → 화면에는 `applyWordSlots`(낱말 판)를 쓰고, 예전 규칙 `applyInkPlates` 는 실제 앱에서 리스닝의 결과 화면을 확인할 때까지 남겨 둔다.
+
+/**
+ * `root`(리스닝 문장의 <p>) 안의 낱말 칸(.lq-w)을 어휘 카드와 같은 낱말 판으로: 칸의 폭 = 토막 폭의 올림(끝 문장부호 · 줄임말의 규칙은 `enSlot`), 칸 사이(.lq-sp) 18 단위.
+ * 칸 안의 글자는 그대로 흘린다(문장부호를 오른쪽 끝에 붙이는 0 ~ 2 단위의 자리 맞춤은 하지 않는다).
+ */
+export function applyWordSlots(root: HTMLElement): void {
+  const cs = getComputedStyle(root);
+  const size = Math.round(parseFloat(cs.fontSize) * EN_UNIT);
+  if (!size) return;
+  const W = measurer(`${cs.fontStyle} ${cs.fontWeight} ${size}px ${cs.fontFamily}`);
+  if (!W) return;
+  const gap = px(Math.floor((EN_GAP * size) / EN_SIZE + EPS) - W(' '));
+  root.querySelectorAll<HTMLElement>('.lq-w').forEach((el) => {
+    const t = el.textContent ?? '';
+    el.style.width = t ? px(enSlot(splitEnWord(t), W).width) : '';
+  });
+  root.querySelectorAll<HTMLElement>('.lq-sp').forEach((el) => {
+    el.style.wordSpacing = gap;
+  });
+}
+
+// ── 11월 버전의 리스닝 문장: 낱말 칸 = 글자의 오른쪽 잉크 끝 ─────────────────
+// (그때의) 리스닝 카드의 문장은 지금의 어휘 카드와 다른 라벨로 그려졌다: 낱말 칸의 폭이 '글자 폭'(다음 글자가 놓일 자리)이 아니라
 // 마지막 글자의 **잉크가 끝나는 곳**까지다. 그래서 낱말 사이가 끝 글자에 따라 다르다 — 오른쪽 여백이 큰 글자(I · d · n)로 끝나면 좁고
 // (글자 폭 + 13.8), 여백이 없는 글자(f · y · k · r)로 끝나면 넓다(+ 19.8).
 // 2026-12-23: 예전 실제 캡처 다섯 장(l_perfect · l_good · l_nicetry · l_mc_done · l_tip)의 낱말 36개에서
@@ -279,6 +306,7 @@ function inkMeasurer(size: number, font: (px: number) => string): ((s: string) =
 }
 
 /**
+ * (11월 버전의 규칙 — 지금 화면은 `applyWordSlots` 를 쓴다)
  * `root`(리스닝 문장의 <p>) 안의 낱말(.lq-w)마다 폭을 '잉크의 오른쪽 끝 + 0.75' 로, 낱말 사이의 띄어쓰기(.lq-sp)를 18 단위로 맞춘다.
  * 낱말 안의 글자는 그대로 흘린다(끝 문장부호 · 줄임말도 한 덩어리 — 실제는 따로 그려 1 ~ 2 단위 어긋나지만 규칙을 다 읽지 못했다).
  */
@@ -298,5 +326,40 @@ export function applyInkPlates(root: HTMLElement): void {
   });
   root.querySelectorAll<HTMLElement>('.lq-sp').forEach((el) => {
     el.style.wordSpacing = gap;
+  });
+}
+
+// ── 표현 퀴즈의 낱말 칩 ─────────────────────────────────────────────────────
+// 표현 카드의 빈칸(길이 보기 뒤) · 맞힌 뒤의 초록 낱말은 낱말마다 칩 하나다(칩 사이 18 · 글자의 원점은 칩의 왼쪽 끝 + 16).
+// 새단장(1.2.441) 뒤의 칩을 찍은 캡처는 없다. 같은 버전의 어휘 카드에서 빈칸의 폭이 '정답 폭의 올림 + 32' 이므로 칩도 그 규칙으로 둔다(`applyEqChips`).
+//
+// 11월 버전의 칩은 달랐다 — 예전 캡처(e_q_answered · e_q_clean14)의 칩 아홉:
+//   Is 83 · this 138 · the 124 · bus 137 · to 91 · That 163 · s 66 · great 182 · news 183
+// '폭의 올림 + 32' 로는 다섯이 1 ~ 3 좁다. 그때는 글자마다 따로 놓이는 라벨이었다: 앞 글자들은 저마다 **반올림한 폭**만큼 나아가고(커닝 없음),
+// 칩은 **마지막 글자의 잉크가 끝나는 곳에서 20 뒤**에 끝난다 — 아홉이 모두 맞는다(`eqChipWidthNov`). 새 버전이 아직 이 방식이면 `applyEqChips` 를 이것으로 돌린다.
+
+/** 11월 버전의 칩: 폭 = 글자 줄의 잉크 끝 + 이 값(단위, 글자 64 기준 — 왼쪽 16 + 오른쪽 20) */
+export const EQ_CHIP_PAD_NOV = 36;
+
+/** 11월 버전의 낱말 칩의 폭(단위). `measure` = 글자 폭, `ink` = 글자의 오른쪽 잉크 끝, `k` = 글자 크기 / 64 */
+export function eqChipWidthNov(word: string, measure: (s: string) => number, ink: (s: string) => number, k = 1): number {
+  const ch = Array.from(word);
+  if (!ch.length) return 0;
+  let w = 0;
+  for (let i = 0; i < ch.length - 1; i++) w += Math.floor(measure(ch[i]) + 0.5);
+  return Math.floor(w + ink(ch[ch.length - 1]) + EQ_CHIP_PAD_NOV * k + 0.5 + EPS);
+}
+
+/** `root`(표현 카드의 영어 문장) 안의 칩(`data-eqw` = 그 칸의 낱말)에 폭을 입힌다: 낱말 폭의 올림 + 32(친 글이 더 길면 칩이 늘어나도록 최소 폭으로) */
+export function applyEqChips(root: HTMLElement): void {
+  const cs = getComputedStyle(root);
+  const size = Math.round(parseFloat(cs.fontSize) * EN_UNIT);
+  if (!size) return;
+  const W = measurer(`${cs.fontStyle} ${cs.fontWeight} ${size}px ${cs.fontFamily}`);
+  if (!W) return;
+  const pad = (EN_BLANK_PAD * size) / EN_SIZE;
+  root.querySelectorAll<HTMLElement>('[data-eqw]').forEach((el) => {
+    const t = el.dataset.eqw ?? '';
+    el.style.minWidth = t ? px(Math.ceil(W(t) - EPS) + pad) : '';
   });
 }
