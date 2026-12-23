@@ -9,7 +9,7 @@ import KoText from '../components/KoText';
 import Mascot from '../components/Mascot';
 import Pterodactyls from '../components/Pterodactyls';
 import { KoSentence } from '../components/QuizCard';
-import { QBookOutline, QHint, QKeyboard, QMic, QReveal, QSpeak } from '../components/QuizIcons';
+import { CheckStamp, QBookOutline, QHint, QKeyboard, QMic, QReveal, QSpeak } from '../components/QuizIcons';
 import { VOICE_BAR_D } from '../components/voiceBarArt';
 import VoiceMic from '../components/VoiceMic';
 import { QuizScene, QuizTop } from '../components/QuizShell';
@@ -198,7 +198,7 @@ export default function ExprQuiz() {
       setKbLeaving(true);
       setPanelEnter(true);
       later(() => setKbLeaving(false), 400);
-      later(() => setPanelEnter(false), 450);
+      later(() => setPanelEnter(false), 480);
     }, 400);
     later(() => setRevealDue(true), 770);
     if (counts && !listIds) {
@@ -723,9 +723,7 @@ function ECard({ view, body, onToggleKo, onSpeak }: { view: CardView; /** 카드
       <div className={`qcard eq-card ${flashCls}`} key={flash?.key ?? 0} hidden={!!body}>
         {flash?.kind === 'correct' && (
           <span className="mark-check" aria-hidden="true">
-            <svg viewBox="0 0 65.500 51.700">
-              <polygon points="0,25.200 20.500,12.800 30.500,31.100 50,0 65.500,11.400 31.900,51.700" fill="currentColor" />
-            </svg>
+            <CheckStamp />
           </span>
         )}
         {flash?.kind === 'wrong' && (

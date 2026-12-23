@@ -3,7 +3,7 @@ import { answerWords, layoutSentence, splitBold, splitInput, type SentenceSeg } 
 import type { StoredWord, Tone, WordSentence } from '../types';
 import Icon from './Icon';
 import KoText from './KoText';
-import { QHeart } from './QuizIcons';
+import { CheckStamp, QHeart } from './QuizIcons';
 
 /** 카드 오른쪽 위 배지: New / N일 전 / 재도전(틀렸던 단어) / N 뒤 복습(정답 뒤) — 말해보카 */
 export type CardBadge = { kind: 'new' } | { kind: 'ago'; text: string } | { kind: 'retry' } | { kind: 'due'; text: string };
@@ -157,11 +157,8 @@ export default function QuizCard(p: Props) {
       <div className={`qcard ${flashCls}`} key={flash?.key ?? 0}>
         {flash?.kind === 'correct' && (
           <span className="mark-check" aria-hidden="true">
-            {/* 말해보카 실측(2026-11-11, 60fps): 각진 체크(정답 보기 아이콘과 같은 모양) 65.5 × 51.7, 카드 왼쪽 18.4 · 위로 28.1.
-                정답 67ms 뒤 왼쪽에서 오른쪽으로 67ms 동안 그려지고, 5.3px 떠오른 뒤 1.02초에 사라진다 */}
-            <svg viewBox="0 0 65.500 51.700">
-              <polygon points="0,25.200 20.500,12.800 30.500,31.100 50,0 65.500,11.400 31.900,51.700" fill="currentColor" />
-            </svg>
+            {/* 실제 1.2.441(녹화 ans1): 굽은 체크가 펜으로 쓰듯 그려지고(답한 순간부터 0.3초) 1.28초 뒤 한 프레임에 사라진다 — QuizIcons 의 CheckStamp */}
+            <CheckStamp />
           </span>
         )}
         {flash?.kind === 'wrong' && (

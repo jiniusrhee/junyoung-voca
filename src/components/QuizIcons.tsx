@@ -1,3 +1,4 @@
+import { useId } from 'react';
 import { WEEK_CHECK, WEEK_FLAMES } from './weekFlameArt';
 
 /**
@@ -121,6 +122,37 @@ export function QReveal() {
     <svg className="qi qi-reveal" viewBox="0 0 63 69" width="21" height="23" aria-hidden="true">
       <path
         d="M53.88 0.88C36.81 10.66 26.82 34.17 25.62 52.88C18.68 45.82 17.98 33.49 13.38 26.38C6.67 31.59 3.72 36.1 0.12 42.38C6.12 54.34 15.87 62.82 27.38 68.88L30.62 68.88C36.6 51.98 45.71 34.21 62.38 23.88L62.88 19.12C60.26 13.08 58.1 6.09 53.88 0.88Z"
+        fill="currentColor"
+      />
+    </svg>
+  );
+}
+
+/**
+ * 정답 도장: 굽은 체크 (2026-12 새단장 — 실제 1.2.441 의 녹화 ans1 에서 멈춰 있는 17프레임을 평균해 딴 윤곽을 모서리 일곱에서 끊어 3차 곡선으로 맞춤).
+ * 상자 163.7 x 180.03(기기 px): 카드 왼쪽에서 43.65 · 카드 위로 116.15. '정답 보기' 의 체크(QReveal)와 같은 계열이지만 꼴이 조금 다르다(겹침 0.96).
+ * 펜으로 쓰듯 그려진다: 짧은 획(왼쪽 위 → 아래 꼭지)을 0.1초, 이어서 긴 획(꼭지 → 오른쪽 위)을 0.2초 — 끝이 둥근 굵은 선 둘을 mask 로 써서 드러낸다(quiz.css 의 penDraw).
+ */
+export function CheckStamp() {
+  const id = useId();
+  return (
+    <svg viewBox="0 0 163.7 180.03" aria-hidden="true">
+      <mask id={id} maskUnits="userSpaceOnUse" x="-50" y="-50" width="264" height="280">
+        {/* 짧은 획은 두 획이 갈리는 선(안쪽 꼭짓점 ~ 아래 꼭짓점)의 왼쪽에서만 드러난다 — 붓끝이 긴 획 자리까지 번지지 않게 */}
+        <clipPath id={`${id}a`}>
+          <path d="M-50 -50H18.4L90.4 240H-50Z" />
+        </clipPath>
+        <g clipPath={`url(#${id}a)`}>
+          {/* 둥근 붓끝(폭 42)이 앞서고, 획의 제 폭(58)은 그 뒤 20 쯤에서 따라온다 */}
+          <path className="pen pen-a" d="M17.4 89.2L69.4 157.2" pathLength="1" fill="none" stroke="#fff" strokeWidth="42" strokeLinecap="round" />
+          <path className="pen pen-a2" d="M5.3 73.3L69.4 157.2" pathLength="1" fill="none" stroke="#fff" strokeWidth="58" />
+        </g>
+        <path className="pen pen-b" d="M69.4 157.2C80 125 112 62 151 28.2" pathLength="1" fill="none" stroke="#fff" strokeWidth="78" strokeLinecap="round" />
+        <rect className="pen-all" x="-50" y="-50" width="264" height="280" fill="#fff" />
+      </mask>
+      <path
+        mask={`url(#${id})`}
+        d="M138.72 0C97.4 25.48 71.48 78.52 64.14 134.36C47.68 117.51 43.67 85.55 34.95 67.75C24.03 71.52 1.19 98.03 0 110.77C12.35 139.22 44.62 168.61 75.47 180.03C97.85 128.38 117.59 91.09 161.97 59.5C164.1 57.3 164 53.6 162.67 51.08C157.82 35.17 150.08 12.75 138.72 0Z"
         fill="currentColor"
       />
     </svg>

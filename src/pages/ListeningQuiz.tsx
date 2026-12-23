@@ -352,7 +352,7 @@ export default function ListeningQuiz() {
       setPanelEnter(true);
       // 입력 칸은 내려가는 움직임(kbSink)이 끝나면 치운다 — 아래 onAnimationEnd. 움직임이 꺼진 환경을 위한 대비
       later(() => setZoneLeaving(false), 400);
-      later(() => setPanelEnter(false), 450);
+      later(() => setPanelEnter(false), 480);
       // 못 맞힌 문장은 TIP 이 저절로 펼쳐진다
       if (r === 'nice' && tips.length) {
         setTipOpen(0);

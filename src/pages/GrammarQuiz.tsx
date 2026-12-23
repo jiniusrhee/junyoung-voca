@@ -377,13 +377,13 @@ export default function GrammarQuiz() {
     setFlash({ kind: asFailed ? 'wrong' : 'correct', key: Date.now() });
     if (!asFailed) sfx('correct');
     setPhase('answered');
-    // 보기 칸 → 패널 (정답 0.4초 뒤, 0.12초 동안), 배지 0.77초 뒤, 익룡은 진행 수가 오를 때만
+    // 보기 칸 → 패널 (정답 0.4초 뒤, 0.24초 동안 — 곡선은 quiz.css 의 '자판 ↔ 정답 패널'), 배지 0.77초 뒤, 익룡은 진행 수가 오를 때만
     later(() => {
       setPanelReady(true);
       setBankLeaving(true);
       setPanelEnter(true);
-      later(() => setBankLeaving(false), 120);
-      later(() => setPanelEnter(false), 450);
+      later(() => setBankLeaving(false), 250);
+      later(() => setPanelEnter(false), 480);
     }, 400);
     later(() => setRevealDue(true), 770);
     if (clean && !listIds) {

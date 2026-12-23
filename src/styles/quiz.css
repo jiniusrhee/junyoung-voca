@@ -46,7 +46,7 @@
   --q-track: #a9d8d0;
   --q-fill-a: #ab7a65;
   --q-fill-b: #ba8a74;
-  --q-stamp-ok: #5bc443;
+  --q-stamp-ok: #5ac63d;
   --q-stamp-bad: #d54b30;
   --q-wrong-top: #322123;
   --q-wrong-bottom: #271b1c;
@@ -516,6 +516,68 @@
 #root .vocab-quiz.answered .badge-retry {
   animation: badgeOut 0.05s 0.3s linear forwards;
 }
+/* 새단장(qc2 — 실제 1.2.441 녹화 ans1): 옛 배지는 답한 프레임부터 카드 뒤로 내려앉는다(0.1초, 갈수록 빨라짐: 16ms 에 2 · 33ms 에 8 · 50ms 에 17/1080).
+   0.3초 뒤 하트 탭과 'N 뒤 복습' 탭이 카드 뒤에서 함께 솟는다: 14/1080 넘쳤다가 바로 다음 프레임에 6 아래로 내려앉고 4 · 3 · 2 · 0 으로 제자리(프레임마다 한 값씩 — 7 프레임).
+   그동안 탭 줄은 오른쪽 끝을 잡고 가로로 0.83% 넓다(왼쪽 끝이 2 ~ 3/1080 왼쪽) */
+#root .vocab-quiz.answered .qc2 .badge-new,
+#root .vocab-quiz.answered .qc2 .badge-ago,
+#root .vocab-quiz.answered .qc2 .badge-retry {
+  animation: badgeSink 0.1s cubic-bezier(0.333, 0, 0.667, 0.333) forwards;
+}
+@keyframes badgeSink {
+  to {
+    transform: translateY(24.333px);
+  }
+}
+#root .vocab-quiz .qc2 .heart-btn,
+#root .vocab-quiz .qc2 .badge-due {
+  animation: tabRise 0.1167s linear backwards;
+}
+#root .vocab-quiz .qc2 .qcard-badges:has(.badge-due) {
+  transform-origin: 100% 100%;
+  animation: tabsWide 0.1167s linear backwards;
+}
+@keyframes tabRise {
+  0% {
+    transform: translateY(22px);
+  }
+  14.29% {
+    transform: translateY(2.667px);
+  }
+  28.57% {
+    transform: translateY(-4.667px);
+  }
+  42.86% {
+    transform: translateY(2px);
+  }
+  57.14% {
+    transform: translateY(1.333px);
+  }
+  71.43% {
+    transform: translateY(1px);
+  }
+  85.71% {
+    transform: translateY(0.667px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+@keyframes tabsWide {
+  0%,
+  57.14% {
+    transform: scaleX(1.0083);
+  }
+  71.43% {
+    transform: scaleX(1.0065);
+  }
+  85.71% {
+    transform: scaleX(1.004);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
 @keyframes popIn {
   from {
     transform: scale(0.4);
@@ -727,43 +789,90 @@
   color: var(--q-pill-bad);
 }
 
-/* 도장 (말해보카 60fps 녹화 실측 2026-11-11)
-   정답 체크: 정답 67ms 뒤 왼쪽→오른쪽으로 67ms 동안 그려지고, 이어서 67ms 동안 5.3px 떠오른다. 1.02초에 83ms 동안 사라진다.
-   오답 느낌표: 누른 뒤 67ms 에 크기 변화 없이 바로 나타나고 1.18초(카드 색이 돌아올 때) 바로 사라진다. */
+/* 도장
+   정답 체크(2026-12-23 다시 잼 — 실제 1.2.441 의 녹화 ans1): 굽은 체크 163.7 x 180.03/1080, 카드 왼쪽에서 43.65 · 카드 위로 116.15, #5ac63d.
+     답한 프레임부터 펜으로 쓰듯 그려진다(짧은 획 → 긴 획, 모두 0.3초쯤 — 처음부터 제자리에 그려지고 떠오르지 않는다). 1.28초 뒤 한 프레임에 사라진다.
+   오답 느낌표(11월 실측): 누른 뒤 67ms 에 크기 변화 없이 바로 나타나고 1.18초(카드 색이 돌아올 때) 바로 사라진다. */
 #root .vocab-quiz .mark-check,
 #root .quiz-screen.vocab-quiz .qcard .mark-check {
   position: absolute;
-  left: 18.4px;
-  top: -28.1px;
-  width: 65.5px;
-  height: 51.7px;
+  left: 14.55px;
+  top: -38.717px;
+  width: 54.567px;
+  height: 60.01px;
   z-index: 5;
   color: var(--q-stamp-ok);
   filter: none;
   opacity: 1;
   transform: none;
-  animation: checkWipe 0.067s 0.05s linear both, checkRise 0.067s 0.117s ease-out both, stampOut 0.12s 1.017s linear forwards;
+  animation: stampOut 0.017s 1.27s linear forwards;
   pointer-events: none;
 }
 #root .vocab-quiz .mark-check svg {
   display: block;
-  width: 65.5px;
-  height: 51.7px;
+  width: 54.567px;
+  height: 60.01px;
+  overflow: visible;
 }
-@keyframes checkWipe {
+/* 펜: 길이 1 짜리 선(pathLength)의 dash 를 0 → 1 로. 간격을 3 으로 둬서 시작 전에는 끝점에 점이 찍히지 않는다.
+   실제(녹화 ans1): 답한 프레임에 벌써 붓자국이 찍혀 있고(짧은 획의 3할) 다음 프레임에 훌쩍 자란 뒤 고르게 내려가 0.1초에 꼭짓점, 0.3초에 끝.
+   획 · 색 · 테처럼 합성기가 돌리지 않는 움직임은 폰에서 한 프레임 늦게 시작한다(답한 프레임과 그다음 프레임이 같은 값) → 16.7ms 앞당겨 둔다 */
+#root .vocab-quiz .mark-check .pen {
+  stroke-dasharray: 1 3;
+  stroke-dashoffset: 1;
+}
+#root .vocab-quiz .mark-check .pen-a {
+  stroke-dashoffset: 0.57;
+  animation: penDrawA 0.104s -0.0167s linear forwards;
+}
+#root .vocab-quiz .mark-check .pen-a2 {
+  stroke-dashoffset: 0.519;
+  animation: penDrawA2 0.104s -0.0167s linear forwards;
+}
+#root .vocab-quiz .mark-check .pen-b {
+  visibility: hidden;
+  animation: penDraw 0.2s 0.087s linear forwards;
+}
+#root .vocab-quiz .mark-check .pen-all {
+  visibility: hidden;
+  animation: penAll 0.017s 0.31s linear forwards;
+}
+@keyframes penDrawA {
+  0% {
+    stroke-dashoffset: 0.57;
+  }
+  16% {
+    stroke-dashoffset: 0.42;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes penDrawA2 {
+  0% {
+    stroke-dashoffset: 0.519;
+  }
+  16% {
+    stroke-dashoffset: 0.397;
+  }
+  100% {
+    stroke-dashoffset: 0.057;
+  }
+}
+@keyframes penDraw {
   from {
-    clip-path: inset(0 100% 0 0);
+    visibility: visible;
+    stroke-dashoffset: 1;
   }
   to {
-    clip-path: inset(0 0 0 0);
+    visibility: visible;
+    stroke-dashoffset: 0;
   }
 }
-@keyframes checkRise {
-  from {
-    transform: translateY(5.333px);
-  }
+@keyframes penAll {
+  from,
   to {
-    transform: translateY(0);
+    visibility: visible;
   }
 }
 #root .vocab-quiz .mark-bang,
@@ -829,11 +938,74 @@
 #root .quiz-screen.vocab-quiz .qcard.is-wrong:has(.pill) .qcard-top {
   animation: wrongCardT 1.18s linear forwards;
 }
+/* 정답(2026-12-23 — 실제 1.2.441 의 녹화 ans1 을 프레임마다):
+     카드의 아래 칸이 0.1초 동안 8단계 밝아졌다가(#202122 → #28292a) 0.98초부터 0.17초 동안 돌아온다. 위 칸은 0.08 ~ 0.15초에 두 단계 어두워졌다 1.05초부터 0.07초 동안 돌아온다.
+     카드의 면이 0.03초 동안 부풀었다가(위아래 3.5 · 좌우 4/1080, 글자는 제자리. 첫 프레임은 사방 2) 0.29초 뒤 돌아온다 — 카드 색의 테(box-shadow 둘을 좌우로 벌려서)로 그린다.
+     합성기가 돌리지 않는 움직임이라 16.7ms 앞당겨 둔다(도장의 펜과 같은 까닭) */
 #root .quiz-screen.vocab-quiz .qcard.is-correct,
 #root .quiz-screen.vocab-quiz .qcard.is-correct .qcard-top,
 :root[data-theme='dark'] #root .quiz-screen.vocab-quiz .qcard.is-correct,
 :root[data-theme='dark'] #root .quiz-screen.vocab-quiz .qcard.is-correct .qcard-top {
   animation: none;
+}
+/* 문법 카드는 새단장 뒤의 답하는 순간을 아직 보지 못했다 — 예전대로 둔다 */
+#root .quiz-screen.vocab-quiz:not(.grammar-quiz) .qcard.is-correct,
+:root[data-theme='dark'] #root .quiz-screen.vocab-quiz:not(.grammar-quiz) .qcard.is-correct {
+  animation:
+    okCardB 1.15s -0.0167s linear forwards,
+    okCardRing 0.323s -0.0167s linear forwards;
+}
+#root .quiz-screen.vocab-quiz:not(.grammar-quiz) .qcard.is-correct .qcard-top,
+:root[data-theme='dark'] #root .quiz-screen.vocab-quiz:not(.grammar-quiz) .qcard.is-correct .qcard-top {
+  animation: okCardT 1.115s -0.0167s linear forwards;
+}
+@keyframes okCardB {
+  0% {
+    background: var(--q-card-bottom);
+  }
+  8.7%,
+  85.2% {
+    background: #28292a;
+  }
+  100% {
+    background: var(--q-card-bottom);
+  }
+}
+@keyframes okCardT {
+  0%,
+  7.2% {
+    background: var(--q-card-top);
+  }
+  13.2%,
+  94% {
+    background: #232526;
+  }
+  100% {
+    background: var(--q-card-top);
+  }
+}
+@keyframes okCardRing {
+  0% {
+    box-shadow:
+      0 0 0 0 var(--q-card-top),
+      0 0 0 0 var(--q-card-top);
+  }
+  5.17% {
+    box-shadow:
+      0 0 0 0.667px var(--q-card-top),
+      0 0 0 0.667px var(--q-card-top);
+  }
+  10.3%,
+  89.8% {
+    box-shadow:
+      -0.167px 0 0 1.167px var(--q-card-top),
+      0.167px 0 0 1.167px var(--q-card-top);
+  }
+  100% {
+    box-shadow:
+      0 0 0 0 var(--q-card-top),
+      0 0 0 0 var(--q-card-top);
+  }
 }
 @keyframes wrongCardB {
   0% {
@@ -876,15 +1048,17 @@
   right: 0;
   bottom: 0;
 }
-/* 자판 ↔ 정답 패널 (말해보카 60fps 녹화 실측 2026-11-11)
-   정답 0.8초 뒤: 패널이 아래에서 올라와 자판을 덮고(0.1초), 자판은 그동안 조금만 내려간다. 말풍선은 자판 자리에서 14.7px 위로 올라가며 2.7px 넘쳤다 돌아온다.
-   다음 문제: 카드가 움직이기 시작하고 0.17초 뒤, 자판이 아래에서 올라와 패널을 덮는다(0.12초). */
+/* 자판 ↔ 정답 패널 (2026-12-23 다시 잼: 실제 1.2.441 의 녹화 ans1 을 프레임마다 — docs/SPEC.md 맨 끝 "답하는 순간 · 정답 뒤 전환" 절)
+   정답 0.8초 뒤: 패널이 화면 밑(내비게이션 바 아래 끝 — 웹 영역보다 15 아래)에서 0.24초 동안 감속하며 올라와 자판을 덮는다(cubic-bezier(0, 0, 0.2, 1)).
+   자판은 같은 박자로 64px 만 내려간다. '^' 단추는 패널에 붙어 같이 올라온다. 말풍선은 자판이 떠나도 제자리에 있다가 0.103초 뒤부터 0.24초 동안 올라가
+   2px 넘치고, 0.04초 머문 뒤 0.082초에 돌아온다.
+   다음 문제(11월 실측 그대로): 카드가 움직이기 시작하고 0.17초 뒤, 자판이 아래에서 올라와 패널을 덮는다(0.12초). */
 #root .vocab-quiz .quiz-bottom > .quiz-input.enter {
   animation: slideUp 0.117s cubic-bezier(0.2, 0.7, 0.3, 1) 0.167s both;
   z-index: 2;
 }
 #root .vocab-quiz .quiz-bottom > .quiz-input.leave {
-  animation: kbSink 0.1s linear forwards;
+  animation: kbSink 0.24s cubic-bezier(0, 0, 0.2, 1) forwards;
   pointer-events: none;
   z-index: 0;
 }
@@ -900,7 +1074,10 @@
 }
 #root .vocab-quiz .after.enter .after-body {
   background: var(--q-panel);
-  animation: slideUp 0.1s linear both;
+  animation: panelRise 0.24s cubic-bezier(0, 0, 0.2, 1) both;
+}
+#root .vocab-quiz .after.enter .more-btn {
+  animation: moreRide 0.24s cubic-bezier(0, 0, 0.2, 1) both;
 }
 #root .vocab-quiz .after.leave {
   background: none;
@@ -908,8 +1085,8 @@
 #root .vocab-quiz .after.leave .after-body {
   background: var(--q-panel);
 }
-#root .vocab-quiz .after.enter .bubble-row {
-  animation: bubbleRise 0.35s 0.07s linear both;
+#root .vocab-quiz .after.enter .bubble-row .bubble {
+  animation: bubbleRise 0.362s 0.103s linear both;
 }
 #root .vocab-quiz .after.leave {
   pointer-events: none;
@@ -922,14 +1099,34 @@
 }
 @keyframes bubbleRise {
   0% {
-    transform: translateY(14.667px);
-    animation-timing-function: cubic-bezier(0.2, 0.7, 0.3, 1);
+    transform: translateY(var(--bubble-drop, 15.333px));
+    animation-timing-function: cubic-bezier(0.215, 0.61, 0.355, 1);
   }
-  57% {
-    transform: translateY(-2.667px);
-    animation-timing-function: ease-in-out;
+  66.3% {
+    transform: translateY(-2px);
+    animation-timing-function: linear;
+  }
+  77.3% {
+    transform: translateY(-2px);
+    animation-timing-function: linear;
   }
   100% {
+    transform: translateY(0);
+  }
+}
+@keyframes panelRise {
+  from {
+    transform: translateY(calc(100% + 15px));
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+@keyframes moreRide {
+  from {
+    transform: translateY(calc(var(--panel-h) + 15px));
+  }
+  to {
     transform: translateY(0);
   }
 }
@@ -3742,7 +3939,7 @@
 
 /* ── 정답 뒤 패널 · 말풍선 (2026-12-23, 실제 1.2.441 u7_a_panel · 녹화 ans1 을 소수 px 로 다시 잼 — docs/SPEC.md 맨 끝 "정답 뒤 패널" 절) ──
    말풍선(입력 중 · 정답 뒤 공통): 높이 109.55 · 모서리 24.75 · 색 #6e66e0(--q-bubble). 폭 = 글자 폭 + 61.3 이고 글자는 왼쪽에서 29.8 뒤에 시작한다
-   ('hearing' 상자 x 403.34 ~ 676.98, 'h' 의 원점 433.1). 정답 뒤에는 y 1814.11 ~ 1923.66, 입력 중에는 도구줄 위 끝에서 11.5 아래(y 1855.5 ~ 1964.8).
+   ('hearing' 상자 x 403.34 ~ 676.98, 'h' 의 원점 433.1). 정답 뒤에는 y 1814.11 ~ 1923.66, 입력 중에는 도구줄 위 끝에서 15.6 아래(y 1859.6 ~ 1969.2) — 글자를 칠 때마다 4.45 튀었다 돌아온다(Quiz.tsx 의 typedBubble).
    꼬리: 밑변 37.9 · 옆변의 기울기 0.815 · 끝은 반지름 11.3 으로 둥글고 말풍선 아래 16.66 까지. 가운데가 말풍선보다 0.3 왼쪽 */
 #root .quiz-screen.vocab-quiz .bubble {
   box-sizing: border-box;
@@ -3751,7 +3948,7 @@
   border-radius: 8.25px;
 }
 #root .quiz-screen.vocab-quiz .toolbar .bubble {
-  margin-top: 3.667px;
+  margin-top: 5.2px;
 }
 #root .quiz-screen.vocab-quiz .bubble::after {
   left: calc(50% - 6.413px);

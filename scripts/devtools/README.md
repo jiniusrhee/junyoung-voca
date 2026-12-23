@@ -129,3 +129,10 @@ Git Bash 에서 `/sdcard/...` 나 `"/all"` 같은 인자는 경로로 바뀌므�
     **답하면 학습 기록이 정말로 바뀐다** — `dbsnap.js`(cards · reviews · daily 를 `window.__snap` 에 떠 둠) → 찍기 → `dbrestore.js`(되돌림)를 스스로 돌리고 끝에 `restore -> …` 를 찍는다(폰에서도 같다).
   - `glyphx.py <x0,y0,x1,y1> <캡처…>`(SP): 글줄을 낱자 덩이로 나눠 덩이마다 왼쪽 · 오른쪽 끝(소수 px) · 잉크 양을 나란히. 글줄이 '밀린 것'인지 '굵기 · 낱말 사이가 다른 것'인지 가를 때.
   - `rfit.py <캡처> <tl|tr|bl|br> <x0> <y0> <조각 크기> <안쪽 r,g,b> [rmin rmax]`(SP): 작은 상자의 모서리 반지름을 덮임 비율로 맞춘다(`cfit.py` 는 54 ~ 76px 의 큰 모서리용).
+- 답하는 순간의 움직임(2026-12-23, docs/SPEC.md 맨 끝 "답하는 순간 · 정답 뒤 전환" 절):
+  - `quiz-answer-rec.sh <이름> [글자 사이 ms]`(SP · `ANDROID_SERIAL` · `LIMIT` · `HOLD`): 폰의 디버그 앱에서 어휘 한 문제를 쳐서 맞히는 동안을 녹화하고 프레임(`$SP/orec/<이름>/f_NNNN.png` + `pts.txt`)을 뽑는다.
+    기록은 `dbsnap.js` · `dbrestore.js` 로 되돌린다(끝의 `restore(phone) -> …` 확인). 폰의 미디어 소리는 0 으로 둘 것(정답 뒤에 문장을 읽는다).
+    실제 앱의 녹화도 같은 꼴로 뽑아 두면(`ffmpeg -fps_mode passthrough -start_number 0` + `ffprobe … frame=pts_time`) 아래 도구에 그대로 쓴다. N 번째 프레임 = pts.txt 의 N 번째 줄(0 부터).
+  - `answertl.py <프레임 폴더> [t0|-] [앞 프레임] [뒤 프레임]`: 답한 프레임(t0)을 찾아 그 뒤를 프레임마다 — 카드의 네 끝(테) · 옛 배지 · 새 탭의 위 끝 · 도장의 넓이와 상자 · 카드 위/아래 칸의 색. 바뀐 줄만 찍는다.
+  - `paneltl.py <프레임 폴더> <a> <b>`: 자판(도구줄) 위 끝 · 패널 위 끝 · 보라 말풍선의 위 끝(소수 px) · '^' 단추를 프레임마다(자판 ↔ 패널 전환, 글자를 칠 때 말풍선의 튐).
+  - `stamptrace.py <그림> <x,y,w,h> <out.txt>`: 여러 바탕(하늘 · 탭 · 카드)에 걸친 한 색 그림의 윤곽을 딴다(`trace.py` 는 바탕이 하나일 때) → `bezfit.py` → `CheckStamp`.

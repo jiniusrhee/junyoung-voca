@@ -655,7 +655,7 @@
   height: 263.333px;
 }
 #root .listen-quiz .quiz-bottom > .lq-mc.leave {
-  animation: kbSink 0.1s linear forwards;
+  animation: kbSink 0.24s cubic-bezier(0, 0, 0.2, 1) forwards;
   pointer-events: none;
 }
 #root .listen-quiz .quiz-bottom > .lq-mc.enter {

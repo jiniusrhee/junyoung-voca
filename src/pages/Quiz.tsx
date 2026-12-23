@@ -302,12 +302,12 @@ export default function Quiz({ mode }: { mode: 'study' | 'test' }) {
     };
   }, [hfr]);
 
-  /** 자판 → 정답 패널: 패널이 올라와 자판을 덮는 0.12초 동안만 자판을 남겨 두고, 말풍선이 자리 잡을 때까지 'enter' */
+  /** 자판 → 정답 패널: 패널이 올라와 자판을 덮는 0.24초 동안만 자판을 남겨 두고, 말풍선이 자리 잡을 때까지(0.103 + 0.362초) 'enter' */
   const toPanel = () => {
     setKbLeaving(true);
     setPanelEnter(true);
-    window.setTimeout(() => setKbLeaving(false), 120);
-    window.setTimeout(() => setPanelEnter(false), 450);
+    window.setTimeout(() => setKbLeaving(false), 250);
+    window.setTimeout(() => setPanelEnter(false), 480);
   };
   const showToast = (msg: string) => {
     // 같은 문구를 다시 띄워도 애니메이션이 처음부터 돌도록 한 번 비운다. 2.63초 뒤 사라진다 (말해보카 실측)
@@ -898,7 +898,7 @@ export default function Quiz({ mode }: { mode: 'study' | 'test' }) {
       setRevealDue(false);
       return;
     }
-    const t1 = window.setTimeout(() => setRevealDue(true), 370);
+    const t1 = window.setTimeout(() => setRevealDue(true), 300);
     const t2 = window.setTimeout(() => {
       setPanelReady(true);
       toPanel();
@@ -920,6 +920,24 @@ export default function Quiz({ mode }: { mode: 'study' | 'test' }) {
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [phase, cardKey]);
+
+  // 글자를 칠 때마다 입력 말풍선이 4.45/1080 만큼 튀어 올랐다 돌아온다 (실제 1.2.441 녹화 ans1: 글자가 바뀐 프레임에는 제자리, 다음 프레임에 −3.6 → −4.45,
+  // 0.085초까지 머물다 0.115초에 제자리. 손가락을 누르고 있는 시간과는 상관없다 — adb 의 한 프레임짜리 탭에서도 같다)
+  const typedBubble = useRef<HTMLButtonElement>(null);
+  const typedText = live?.input ?? '';
+  useLayoutEffect(() => {
+    const el = typedBubble.current;
+    if (!el || !typedText || !el.animate) return;
+    el.animate(
+      [
+        { transform: 'translateY(0)', easing: 'cubic-bezier(0, 0, 0.2, 1)' },
+        { transform: 'translateY(-1.483px)', offset: 0.34, easing: 'linear' },
+        { transform: 'translateY(-1.483px)', offset: 0.72, easing: 'cubic-bezier(0.42, 0, 1, 1)' },
+        { transform: 'translateY(0)' },
+      ],
+      { duration: 117 },
+    );
+  }, [typedText]);
 
   // 넘긴 뒤: 새 카드가 4.7px 넘친 자리에서 잠깐 머물다 제자리로 돌아온다
   useLayoutEffect(() => {
@@ -1657,7 +1675,7 @@ export default function Quiz({ mode }: { mode: 'study' | 'test' }) {
                             </button>
                           </span>
                         )}
-                        <button className={`bubble${live.showedAnswer ? ' flat' : ''}`} lang="en" onClick={() => hit && setTypedPop((v) => !v)}>
+                        <button ref={typedBubble} className={`bubble${live.showedAnswer ? ' flat' : ''}`} lang="en" onClick={() => hit && setTypedPop((v) => !v)}>
                           {text.split(' ').map((tok, n) => (
                             <span key={n} className={knownTokens?.has(tok.toLowerCase()) ? 'u' : ''}>
                               {n > 0 ? ' ' : ''}

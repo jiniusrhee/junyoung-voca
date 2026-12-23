@@ -319,4 +319,10 @@ Vite + React + TypeScript, Dexie(IndexedDB), ts-fsrs(복습 스케줄), vite-plu
 - 글줄의 dx 가 0.5 를 넘으면 `glyphx.py` 로 낱자 덩이의 끝을 본다: 덩이마다 같은 만큼 밀렸으면 자리, 뒤로 갈수록 벌어지면 자간 · 낱말 사이, 양 끝이 같이 넓으면 굵기(헤드리스는 흰 글자를 굵게 그린다 — 폰에서 확인).
   예전 자간 보정 `--ls` 가 남은 칸은 전역 규칙(`* { word-spacing: calc(var(--ls) * -1em) }`) 때문에 **낱말 사이가 좁아진다**(큰 단추의 글자에서 걸렸다).
 - 실제 앱은 어휘 카드의 출처 줄을 4.5초마다 다른 출처로 바꾼다. 실제 캡처의 출처 줄이 1 ~ 2px 어긋나 보이면 바뀌는 도중에 찍힌 것일 수 있다(녹화의 멈춘 구간으로 확인).
+- 답하는 순간(12-23, SPEC 맨 끝 "답하는 순간 · 정답 뒤 전환" 절): 실제 녹화 `ans1` 과 폰의 디버그 앱 녹화를 프레임마다 맞댔다 — `quiz-answer-rec.sh`(녹화 + 프레임, 기록은 되돌림) → `answertl.py` · `paneltl.py`.
+  도장은 `QuizIcons.tsx` 의 `CheckStamp`(굽은 체크가 붓으로 쓰듯 드러남 — 어휘 · 표현. 문법은 예전 도장), 카드의 테 · 색 번쩍임은 `okCardRing` · `okCardB` · `okCardT`, 옛 배지 · 새 탭은 `badgeSink` · `tabRise` · `tabsWide`,
+  자판 ↔ 패널은 `panelRise` · `kbSink` · `moreRide` · `bubbleRise`(quiz.css), 글자를 칠 때 말풍선의 튐은 `Quiz.tsx` 의 `typedBubble`.
+  **멈춘 캡처 한 장으로 자리를 정하지 말 것** — 입력 중 말풍선을 '튀는 도중'의 프레임에 맞춰 4.5px 올려 두었었다. 움직이는 것은 앞뒤 프레임으로 멈춘 자리를 확인한다.
+  **폰의 Chrome 은 합성기가 돌리지 않는 CSS 애니메이션(box-shadow · background · stroke-dashoffset)을 한 프레임 늦게 시작한다**(첫 두 프레임이 같은 값) → 그런 것은 `animation-delay: -0.0167s`. transform · opacity 는 제때 시작한다.
+  실제 녹화는 화면이 바뀔 때만 프레임이 생기고 답한 직후에는 프레임이 밀린다(찍힌 시각 ≠ 내용의 시각 — 속도를 아는 다른 움직임으로 내용의 시각을 가늠한다).
 
