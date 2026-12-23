@@ -1,7 +1,8 @@
-import { Fragment, type ReactNode } from 'react';
-import { answerWords, layoutSentence, splitBold, splitInput, type SentenceSeg } from '../lib/text';
+import { useRef, type ReactNode } from 'react';
+import { answerWords, layoutSentence, splitBold, splitInput } from '../lib/text';
 import type { StoredWord, Tone, WordSentence } from '../types';
 import Icon from './Icon';
+import { enRuns, enTextItems, useEnLayout, type EnItem } from './EnWords';
 import KoText from './KoText';
 import { CheckStamp, QHeart } from './QuizIcons';
 
@@ -38,36 +39,6 @@ interface Props {
   source?: string;
   overlay?: ReactNode;
   levelHelp?: boolean;
-}
-
-/**
- * 하이픈으로 이어진 칸들(up-and-coming)은 한 단어처럼 줄 끝에서 갈라지지 않는다(말해보카 실측: 묶음째 다음 줄로 넘어감).
- * 띄어쓰기로 나뉜 칸들은 보통 낱말처럼 사이에서 줄이 바뀔 수 있다.
- */
-function groupSegs(segs: SentenceSeg[]): { joined: boolean; segs: SentenceSeg[] }[] {
-  const out: { joined: boolean; segs: SentenceSeg[] }[] = [];
-  let i = 0;
-  while (i < segs.length) {
-    const s = segs[i];
-    if (s.kind === 'blank') {
-      const run: SentenceSeg[] = [s];
-      let j = i + 1;
-      while (j + 1 < segs.length) {
-        const sep = segs[j];
-        const nxt = segs[j + 1];
-        if (sep.kind === 'text' && sep.text === '-' && nxt.kind === 'blank') {
-          run.push(sep, nxt);
-          j += 2;
-        } else break;
-      }
-      out.push({ joined: run.length > 1, segs: run });
-      i = j;
-    } else {
-      out.push({ joined: false, segs: [s] });
-      i += 1;
-    }
-  }
-  return out;
 }
 
 export function KoSentence({ ko }: { ko: string }) {
@@ -117,6 +88,53 @@ export default function QuizCard(p: Props) {
   const flashCls = flash ? `is-${flash.kind}` : '';
   // 말해보카: 정답 보기를 누르면 입력이 비워지고 정답 전체가 칸에 비친다 (힌트로 본 앞글자는 초록, 나머지는 주황). 한 글자라도 치면 사라진다
   const ghostFull = showedAnswer && input === '';
+  const enRef = useRef<HTMLParagraphElement>(null);
+  useEnLayout(enRef);
+
+  const blankNode = (idx: number, key: number): ReactNode => {
+    const target = words[idx];
+    if (state === 'answered') {
+      return (
+        <span key={key} className="blank filled">
+          {target}
+        </span>
+      );
+    }
+    const t = typed[idx];
+    // 칸 너비 = 정답 글자의 실제 너비(같은 글꼴로 숨겨서 잼). 더 길게 치면 글자에 맞춰 늘어난다 (말해보카)
+    const sizer = p.blankMatchesLength ? target : 'abc';
+    // 앞 칸이 맞으면 초록으로 잠긴다
+    const ok = idx < active && t.toLowerCase() === target.toLowerCase();
+    const isActive = idx === active;
+    return (
+      <span key={key} className={`blank ${isActive ? 'active' : ''} ${ok ? 'ok' : ''}`}>
+        <span className="blank-text">
+          {ghostFull ? (
+            <>
+              {p.showCaret && isActive && <span className="caret" />}
+              {hintParts[idx] && <span className="ghost pre">{target.slice(0, hintParts[idx].length)}</span>}
+              <span className="ghost">{target.slice(hintParts[idx]?.length ?? 0)}</span>
+            </>
+          ) : (
+            <>
+              <span className="typed">{ok ? target : t}</span>
+              {p.showCaret && isActive && <span className="caret" />}
+              {input === '' && hintParts[idx] && <span className="ghost">{hintParts[idx]}</span>}
+            </>
+          )}
+        </span>
+        <span className="blank-size" aria-hidden="true">
+          {sizer}
+        </span>
+      </span>
+    );
+  };
+  // 문장을 낱말 판 · 띄어쓰기 · 빈칸으로 푼다. 띄어쓰기 없이 붙은 것(빈칸 + 's · 하이픈으로 이은 빈칸들)은 enRuns 가 한 덩이로 묶는다
+  const enItems: EnItem[] = [];
+  layoutSentence(sentence.en, sentence.answer).forEach((seg, i) => {
+    if (seg.kind === 'text') enItems.push(...enTextItems(seg.text, `t${i}`));
+    else enItems.push({ node: blankNode(seg.idx, i) });
+  });
 
   return (
     // qc2: 2026-12 새단장 뒤의 카드 머리 — 카드 뒤의 초록 받침(위로 6 비친다)에 레벨 탭이 달려 있고, 배지는 받침 위에 선 탭 모양이다 (styles/quiz.css 맨 끝)
@@ -210,55 +228,9 @@ export default function QuizCard(p: Props) {
           </div>
         )}
         <div className="qcard-bottom">
-          <p className="en" lang="en">
-            {groupSegs(layoutSentence(sentence.en, sentence.answer)).map((grp, gi) => {
-              const nodes = grp.segs.map((seg, i) => {
-              if (seg.kind === 'text') return <span key={i}>{seg.text}</span>;
-              const target = words[seg.idx];
-              if (state === 'answered') {
-                return (
-                  <span key={i} className="blank filled">
-                    {target}
-                  </span>
-                );
-              }
-              const t = typed[seg.idx];
-              // 칸 너비 = 정답 글자의 실제 너비(같은 글꼴로 숨겨서 잼). 더 길게 치면 글자에 맞춰 늘어난다 (말해보카)
-              const sizer = p.blankMatchesLength ? target : 'abc';
-              // 앞 칸이 맞으면 초록으로 잠긴다
-              const ok = seg.idx < active && t.toLowerCase() === target.toLowerCase();
-              const isActive = seg.idx === active;
-              return (
-                <span key={i} className={`blank ${isActive ? 'active' : ''} ${ok ? 'ok' : ''}`}>
-                  <span className="blank-text">
-                    {ghostFull ? (
-                      <>
-                        {p.showCaret && isActive && <span className="caret" />}
-                        {hintParts[seg.idx] && <span className="ghost pre">{target.slice(0, hintParts[seg.idx].length)}</span>}
-                        <span className="ghost">{target.slice(hintParts[seg.idx]?.length ?? 0)}</span>
-                      </>
-                    ) : (
-                      <>
-                        <span className="typed">{ok ? target : t}</span>
-                        {p.showCaret && isActive && <span className="caret" />}
-                        {input === '' && hintParts[seg.idx] && <span className="ghost">{hintParts[seg.idx]}</span>}
-                      </>
-                    )}
-                  </span>
-                  <span className="blank-size" aria-hidden="true">
-                    {sizer}
-                  </span>
-                </span>
-              );
-              });
-              return grp.joined ? (
-                <span key={gi} className="blank-group">
-                  {nodes}
-                </span>
-              ) : (
-                <Fragment key={gi}>{nodes}</Fragment>
-              );
-            })}
+          {/* 낱말마다 따로 놓이는 판(.ew) — 실제 앱의 배치 규칙은 lib/enLayout.ts. 폭 · 자리는 useEnLayout 이 입힌다 */}
+          <p className="en enw" lang="en" ref={enRef}>
+            {enRuns(enItems)}
           </p>
           <p className="source">[어휘 출처] {p.source ?? `준영보카 레벨 ${word.level} 단어장`}</p>
         </div>

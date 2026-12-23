@@ -673,6 +673,39 @@
 #root .vocab-quiz .qcard-bottom .en span {
   word-spacing: 1px;
 }
+/* 어휘 카드의 영어 문장 (2026-12-23): 실제 앱은 문장을 한 줄의 글로 흘리지 않고 낱말마다 따로 그린 판을 늘어놓는다
+   — 판의 폭은 글자 폭을 1/1080 단위로 올림한 값, 판 사이는 18 단위. 폭 · 자리는 lib/enLayout.ts 가 재서 입히고(components/EnWords.tsx)
+   여기서는 판의 꼴만 정한다. 글꼴은 숫자 · 부호까지 Roboto(실제 앱과 같은 2014년판 — fonts.css 의 --font-sent).
+   word-spacing 은 스크립트가 입히기 전의 값(18 단위 − Roboto 의 띄어쓰기 0.2476em) */
+#root .vocab-quiz .qcard-bottom .en.enw {
+  --font-en: var(--font-sent);
+  font-family: var(--font-sent);
+  word-spacing: calc(6px - 0.24756em);
+  font-kerning: normal;
+  /* styles.css 의 옛 `.en { letter-spacing: -0.005em }` 가 <p> 바로 아래의 띄어쓰기 글자에 걸려 판 사이가 0.3/1080 씩 좁았다 */
+  letter-spacing: 0;
+}
+#root .vocab-quiz .qcard-bottom .en.enw span {
+  word-spacing: 0;
+}
+#root .vocab-quiz .qcard-bottom .en.enw .ew {
+  display: inline-block;
+  position: relative;
+  white-space: nowrap;
+  vertical-align: baseline;
+  word-spacing: 0;
+}
+/* 끝 문장부호 · 줄임말의 뒤 조각은 따로 그린 글자라 앞 글자와 커닝이 없다 — 판 안의 제자리에 따로 놓는다 */
+#root .vocab-quiz .qcard-bottom .en.enw .ew-b,
+#root .vocab-quiz .qcard-bottom .en.enw .ew-p {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+/* 띄어쓰기 없이 붙은 것끼리(빈칸 + 's · 하이픈으로 이은 빈칸들)는 줄 끝에서 갈라지지 않는다 */
+#root .vocab-quiz .qcard-bottom .en.enw .en-run {
+  white-space: nowrap;
+}
 #root .vocab-quiz .qcard-bottom .source {
   margin: 0;
   /* 실제 28/1080 = 선언 10.299 (영문자도 나눔바른고딕) */
@@ -3796,6 +3829,8 @@
   color: #89a579;
   font-size: 10px;
   font-weight: 700;
+  /* 폰에서 '?' 가 1/1080 위에 그려진다(동그라미는 제자리) → 글자만 내린다 (2026-12-23, 폰 캡처 ↔ u7_q0) */
+  padding-top: 0.667px;
 }
 #root .vocab-quiz .qc2 .qcard-badges {
   /* 2026-12-19 소수 px: 'N일 전' 상자 x 825.3 ~ 987.7, 위 y 581.3.
@@ -3885,6 +3920,9 @@
 #root .vocab-quiz .qcard-top .note {
   margin-top: 0.334px;
   margin-bottom: -0.334px;
+  /* 글줄 전체가 실제보다 0.8/1080 왼쪽이었다(폰 · 헤드리스 같음 — 잉크 x 479.3 ~ 986.4) */
+  position: relative;
+  left: 0.267px;
 }
 /* 도구줄의 '힌트 보기' · '음성 모드' (11.77px — 올라간다): 실제보다 1.0px 위 → 1px 내림 */
 #root .vocab-quiz .toolbar .tool-btn > span:last-child {

@@ -36,7 +36,7 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,png,svg,woff2}'],
+        globPatterns: ['**/*.{js,css,html,png,svg,woff2,ttf}'],
         runtimeCaching: [
           {
             urlPattern: ({ url }) => url.hostname === 'cdn.jsdelivr.net',

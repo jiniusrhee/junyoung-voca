@@ -1,0 +1,149 @@
+/**
+ * 영어 학습 문장의 낱말 배치 — 실제 앱(말해보카 1.2.441)과 같은 규칙.
+ *
+ * 그 앱은 문장을 한 덩어리의 글로 흘리지 않는다. 띄어쓰기로 나뉜 토막마다 따로 그린 글자 판을 왼쪽부터 늘어놓는다:
+ *   - 판의 폭 = 글자 폭을 1 단위로 **올림**한 값, 판 사이 = 18 단위 (단위 = 화면 폭의 1/1080 = 폭 360 기준 CSS 1/3 px)
+ *   - 끝 문장부호(War. → War + .)는 따로 그려 토막의 오른쪽 끝에 붙이고, 몸통은 남은 자리의 가운데(정수, 0 쪽으로)에 놓는다
+ *     → 'r.' 처럼 커닝이 큰 짝에서는 몸통이 2 단위 왼쪽으로 가고 마침표는 커닝 없이 떨어져 그려진다
+ *   - 줄임말(can't → ca + n't, it's → it + 's)도 두 조각이다: 뒤 조각은 '통째로 그렸을 때의 자리'를 **내림**한 곳
+ *   - 빈칸 상자의 폭 = 정답 글자 폭(올림) + 32
+ * 그래서 낱말의 왼쪽 끝은 언제나 정수 단위에 놓이고, 낱말 사이는 Roboto 의 띄어쓰기(15.84)보다 2.2 ~ 3.2 넓다.
+ *
+ * 2026-12-23: 실제 캡처 · 녹화의 문장 스무 개에서 낱말 · 조각의 원점을 1/8 단위로 읽어 확인했다
+ * (낱말 간격 80여 곳 · 문장부호 24곳 · 줄임말 7곳이 모두 들어맞음 — docs/SPEC.md 맨 끝 "영어 문장의 낱말 배치" 절).
+ */
+
+/** 낱말 사이(단위) */
+export const EN_GAP = 18;
+/** 빈칸 상자 = 정답 폭(올림) + 이 값 */
+export const EN_BLANK_PAD = 32;
+/** CSS px 하나에 든 단위 수 (화면 폭 360 CSS px = 1080 단위) */
+export const EN_UNIT = 3;
+/** 실제 앱의 글자 크기(단위) — 위의 두 값은 이 크기에서 잰 것 */
+export const EN_SIZE = 64;
+
+const EPS = 1e-4;
+
+export interface EnPieces {
+  /** 몸통(줄임말이면 앞 조각) */
+  a: string;
+  /** 줄임말의 뒤 조각: n't · 's · 're · 'm · 've · 'll · 'd */
+  b?: string;
+  /** 끝 문장부호 */
+  p?: string;
+}
+
+/** 토막을 실제 앱이 따로 그리는 조각으로 나눈다 */
+export function splitEnWord(word: string): EnPieces {
+  let body = word;
+  let p: string | undefined;
+  const pm = /^(.*[^.,?!;:])([.,?!;:]+)$/.exec(word);
+  if (pm) {
+    body = pm[1];
+    p = pm[2];
+  }
+  const cm = /^(.+?)(n['’]t|['’][a-z]{1,2})$/i.exec(body);
+  if (cm) return { a: cm[1], b: cm[2], p };
+  return { a: body, p };
+}
+
+export interface EnSlot {
+  /** 토막이 차지하는 폭 */
+  width: number;
+  /** 몸통의 왼쪽 끝(토막의 왼쪽 끝 기준) */
+  a: number;
+  b?: number;
+  p?: number;
+}
+
+/**
+ * 토막 하나의 자리(단위). `measure` 는 그 글꼴 · 크기로 그린 글자 폭(커닝 포함, 단위)을 돌려준다.
+ */
+export function enSlot(pc: EnPieces, measure: (s: string) => number): EnSlot {
+  const ceil = (s: string) => Math.ceil(measure(s) - EPS);
+  const body = pc.a + (pc.b ?? '');
+  let bodyW: number;
+  let bx: number | undefined;
+  if (pc.b) {
+    // 줄임말: 뒤 조각의 자리 = 통째로 그렸을 때 그 조각이 시작하는 곳(내림), 몸통 폭 = 그 자리 + 뒤 조각의 폭(올림)
+    bx = Math.floor(measure(body) - measure(pc.b) + EPS);
+    bodyW = bx + ceil(pc.b);
+  } else {
+    bodyW = ceil(body);
+  }
+  if (!pc.p) return { width: bodyW, a: 0, b: bx };
+  // 끝 문장부호: 토막 폭 = 통째 폭(올림), 부호는 오른쪽 끝에, 몸통은 남은 자리의 가운데
+  const width = ceil(body + pc.p);
+  const pw = ceil(pc.p);
+  const off = Math.trunc((width - pw - bodyW) / 2) || 0;
+  return { width, a: off, b: bx === undefined ? undefined : off + bx, p: width - pw };
+}
+
+/** 빈칸 상자의 폭(단위) */
+export function enBlankWidth(answer: string, measure: (s: string) => number): number {
+  return Math.ceil(measure(answer) - EPS) + EN_BLANK_PAD;
+}
+
+// ── 화면에 입히기 ──────────────────────────────────────────────────────────
+
+let ctx: CanvasRenderingContext2D | null | undefined;
+const widths = new Map<string, number>();
+
+/** 글꼴이 늦게 실리면 그 전에 잰 폭은 버린다 */
+export function resetEnMeasure(): void {
+  widths.clear();
+}
+
+function measurer(font: string): ((s: string) => number) | null {
+  if (ctx === undefined) {
+    try {
+      ctx = document.createElement('canvas').getContext('2d') ?? null;
+    } catch {
+      ctx = null;
+    }
+  }
+  const c = ctx;
+  if (!c) return null;
+  return (s: string) => {
+    const key = `${font}\n${s}`;
+    let w = widths.get(key);
+    if (w === undefined) {
+      c.font = font;
+      w = c.measureText(s).width;
+      widths.set(key, w);
+    }
+    return w;
+  };
+}
+
+const px = (units: number) => `${+(units / EN_UNIT).toFixed(6)}px`;
+
+/**
+ * `root`(영어 문장의 <p>) 안의 낱말 판(.ew > .ew-a [.ew-b] [.ew-p])과 빈칸(.blank)에 실제 앱과 같은 폭 · 자리를 입힌다.
+ * 글자 폭은 canvas 로 잰다 — DOM 의 폭은 1/64 CSS px 로 끊겨서 189.03 같은 값의 올림(190)을 놓친다.
+ */
+export function applyEnLayout(root: HTMLElement): void {
+  const cs = getComputedStyle(root);
+  const size = Math.round(parseFloat(cs.fontSize) * EN_UNIT);
+  if (!size) return;
+  const W = measurer(`${cs.fontStyle} ${cs.fontWeight} ${size}px ${cs.fontFamily}`);
+  if (!W) return;
+  // 판 사이의 띄어쓰기 글자가 꼭 18 단위가 되게 (글자 크기를 줄인 화면에서는 같은 비율로)
+  root.style.wordSpacing = px(Math.round((EN_GAP * size) / EN_SIZE) - W(' '));
+  root.querySelectorAll<HTMLElement>('.ew').forEach((el) => {
+    const a = el.querySelector<HTMLElement>('.ew-a');
+    if (!a) return;
+    const b = el.querySelector<HTMLElement>('.ew-b');
+    const p = el.querySelector<HTMLElement>('.ew-p');
+    const slot = enSlot({ a: a.textContent ?? '', b: b?.textContent || undefined, p: p?.textContent || undefined }, W);
+    el.style.width = px(slot.width);
+    a.style.marginLeft = slot.a ? px(slot.a) : '';
+    if (b && slot.b !== undefined) b.style.left = px(slot.b);
+    if (p && slot.p !== undefined) p.style.left = px(slot.p);
+  });
+  root.querySelectorAll<HTMLElement>('.blank').forEach((el) => {
+    const sizer = el.querySelector('.blank-size');
+    const text = (sizer ? sizer.textContent : el.textContent) ?? '';
+    if (text) el.style.minWidth = px(enBlankWidth(text, W));
+  });
+}
