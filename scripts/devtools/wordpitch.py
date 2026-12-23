@@ -3,7 +3,7 @@
    리스닝의 결과 문장에서 '칸 = 잉크의 오른쪽 끝 + 18.75' 를 찾은 도구(2026-12-23, docs/SPEC.md 맨 끝 절).
 
    spec.json = [[캡처 경로(저장소 기준 또는 절대), 줄 원점 x, [[y0, y1, "Never regret pursuing your"], …]], …]  — sentfit.py 와 같은 꼴(빈칸 표시는 없다)
-   낱말 본보기는 폰의 디버그 앱(WebView DevTools, PHONE_CDP_PORT 기본 9225)의 canvas 로 만든다. FAM · SIZE · LMIN(글자로 칠 밝기, 기본 40) · BELOW(기준선 아래로 볼 줄 수) · OUT(결과 json).
+   낱말 본보기는 폰의 디버그 앱(WebView DevTools, PHONE_CDP_PORT 기본 9225)의 canvas 로 만든다. FAM · SIZE · LMIN(글자로 칠 밝기, 기본 40) · BELOW(기준선 아래로 볼 줄 수) · OUT(결과 json) · LO(다음 토막을 찾기 시작할 자리, 기본 +6 — 붙어 있는 조각을 따로 볼 때는 -4).
    밑줄이 그어진 문장은 y1 을 밑줄의 첫 줄로, BELOW 를 '기준선 ~ 밑줄' 의 줄 수(리스닝: 9)로 준다."""
 import sys, json, math, re, subprocess, os
 import numpy as np
@@ -11,7 +11,7 @@ from PIL import Image
 sys.stdout.reconfigure(encoding='utf-8')
 HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.dirname(os.path.dirname(HERE))
 SPEC = json.load(open(sys.argv[1], encoding='utf-8')); K = 8
-LMIN = float(os.environ.get('LMIN', 40)); SIZE = os.environ.get('SIZE', '64')
+LMIN = float(os.environ.get('LMIN', 40)); SIZE = os.environ.get('SIZE', '64'); LO = float(os.environ.get('LO', 6))
 strs = set()
 for cap, ox, lines in SPEC:
     for y0, y1, txt in lines: strs.update(txt.split())
@@ -48,7 +48,7 @@ for cap, ox, lines in SPEC:
     for y0, y1, txt in lines:
         D = prof(cap, y0, y1); toks = txt.split(); x = ox; prev = None; out = []
         for i, t in enumerate(toks):
-            lo, hi = (x - 4, x + 4) if i == 0 else (x + 6, x + 30)
+            lo, hi = (x - 4, x + 4) if i == 0 else (x + LO, x + 30)
             d, o = fit(D, t, lo, hi)
             if o is None: out.append((t, None, None)); x = x + T[t]['adv'] + 16; continue
             out.append((t, o, d)); x = o + T[t]['adv']

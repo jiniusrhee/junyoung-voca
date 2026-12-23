@@ -14,12 +14,12 @@ import Icon from '../components/Icon';
 import Keyboard from '../components/Keyboard';
 import Mascot from '../components/Mascot';
 import VocabSettings from '../components/VocabSettings';
-import { QBack, QBonus, QBookOutline, QGear, QHead, QHint, QKeyboard, QMic, QReveal, QSpeak, QStreak, QSwap, QTrophy } from '../components/QuizIcons';
+import { QBack, QBonus, QBookOutline, QGear, QHead, QHint, QKeyboard, QMic, QReveal, QSpeakAi, QStreak, QSwap, QTrophy } from '../components/QuizIcons';
 import { VOICE_BAR_D, VOICE_HAND_D } from '../components/voiceBarArt';
 import VoiceMic from '../components/VoiceMic';
 import { useStreakDone } from '../components/QuizShell';
 import KoText from '../components/KoText';
-import QuizCard, { FilledSentence, type CardBadge, type CardFlash } from '../components/QuizCard';
+import QuizCard, { ExSentence, type CardBadge, type CardFlash } from '../components/QuizCard';
 import { Backdrop, useLeaveGuard } from '../components/StudyChrome';
 import { db } from '../db';
 import { comprehension, computeStreak, estimateVocab, grantRepairPen, daySolved } from '../lib/stats';
@@ -1336,15 +1336,14 @@ export default function Quiz({ mode }: { mode: 'study' | 'test' }) {
         {others.length === 0 && <p className="overlay-empty">예문을 준비중입니다.</p>}
         {others.map(({ s, i }) => (
           <div key={i} className="ex-item big">
-            <p className="ex-en" lang="en">
-              <FilledSentence sentence={s} />
-            </p>
-            {/* 말해보카는 이 자리에 예문 출처를 적는다. 우리는 출처 대신 그 문장의 뜻을 같은 모양(작은 회색, 오른쪽 정렬)으로 보여 준다 */}
-            <p className="ex-src">
+            {/* 실제 앱(ref/flip/p_other.png): 영어(낱말 판) · 뜻(왼쪽) · 출처(작은 회색, 오른쪽) · 가는 선 · 스피커. 출처는 어휘 카드의 출처 줄과 같은 글 */}
+            <ExSentence sentence={s} />
+            <p className="ex-ko">
               <KoText text={s.ko.split('**').join('')} />
             </p>
+            <p className="ex-src">준영보카 레벨 {w.level} 단어장</p>
             <button className="ex-play" onClick={() => speak(fullSentence(s.en, s.answer), settings.speechRate === 'slow')} aria-label="듣기">
-              <QSpeak />
+              <QSpeakAi />
             </button>
           </div>
         ))}
@@ -1455,6 +1454,8 @@ export default function Quiz({ mode }: { mode: 'study' | 'test' }) {
           </div>
         </>
       )}
+      {/* '다른 예문' 이 열린 동안 카드 둘레가 어두워진다 (실제 앱 — styles/quiz.css 의 .ex-dim) */}
+      {infoCard && <div className="ex-dim" aria-hidden="true" />}
       <header className="quiz-top">
         {guard.modal}
         <button className="qt-btn qt-back" onClick={mode === 'test' ? () => nav('/') : guard.leave} aria-label="나가기">

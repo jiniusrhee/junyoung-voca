@@ -94,7 +94,7 @@
   display: block;
 }
 /* 바탕(풍경·하늘 장식)과 팝업류(modal-dim, 팁, 설정 오버레이, 토스트, 추가 시트)는 제외: 팝업은 fixed 로 화면 전체를 덮어야 한다 */
-#root .vocab-quiz > *:not(.scene-layer):not(.sea-layer):not(.quiz-bg-deco):not(.modal-dim):not(.fav-tip):not(.vs-overlay):not(.toast):not(.extra-sheet-dim) {
+#root .vocab-quiz > *:not(.scene-layer):not(.sea-layer):not(.ex-dim):not(.quiz-bg-deco):not(.modal-dim):not(.fav-tip):not(.vs-overlay):not(.toast):not(.extra-sheet-dim) {
   position: relative;
   z-index: 1;
 }
@@ -1830,20 +1830,68 @@
 #root .vocab-quiz .info-card .ex-item.big {
   position: relative;
   margin: 0;
-  padding: 16px 18.667px 0;
+  padding: 16px 19px 0;
   border: none;
-  border-bottom: 8px solid #1e1f20;
   border-radius: 0;
   background: none;
 }
-#root .vocab-quiz .info-card .ex-item.big:last-child {
-  border-bottom: none;
+/* 예문 아래의 어두운 띠(24/1080, #202122 — 맨 윗줄 1/1080 은 더 어둡다). 예문이 하나뿐이어도 그 아래에 있다(p_other) */
+#root .vocab-quiz .info-card .ex-item.big::after {
+  content: '';
+  display: block;
+  height: 8px;
+  margin: 0 -19px;
+  background: linear-gradient(#1b1e1d 0.334px, #202122 0.334px);
 }
 #root .vocab-quiz .info-card .ex-en {
   margin: 0;
   font-size: 17.333px;
   line-height: 21.333px;
   color: #d6d6d6;
+}
+/* 어휘의 '다른 예문'(2026-12-23, 예전 실제 캡처 p_other): 영어는 56/1080 의 낱말 판(판 사이 14.37 — lib/enLayout.ts 의 EX_GAP, useExWords 가 입힌다),
+   줄 간격 64. word-spacing 은 스크립트가 입히기 전의 값 */
+#root .vocab-quiz .info-card .ex-en.enw {
+  --font-en: var(--font-sent);
+  font-family: var(--font-sent);
+  font-size: 18.667px;
+  font-kerning: normal;
+  letter-spacing: 0;
+  word-spacing: calc(4.79px - 0.24756em);
+}
+#root .vocab-quiz .info-card .ex-en.enw span {
+  word-spacing: 0;
+}
+#root .vocab-quiz .info-card .ex-en.enw .ew {
+  display: inline-block;
+  position: relative;
+  white-space: nowrap;
+  vertical-align: baseline;
+  word-spacing: 0;
+}
+#root .vocab-quiz .info-card .ex-en.enw .ew-b,
+#root .vocab-quiz .info-card .ex-en.enw .ew-p {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+#root .vocab-quiz .info-card .ex-en.enw .en-run {
+  white-space: nowrap;
+}
+#root .vocab-quiz .info-card .ex-en.enw .ex-ans {
+  color: var(--q-green);
+}
+/* 뜻: 왼쪽 맞춤 */
+#root .vocab-quiz .info-card .ex-ko {
+  margin: 7.333px 0 0;
+  padding: 0;
+  font-size: 13.977px;
+  font-weight: 400;
+  line-height: 19px;
+  color: #a4a6ad;
+  text-align: left;
+  word-break: keep-all;
+  opacity: 1;
 }
 #root .vocab-quiz .info-card .ex-en .blank.filled {
   display: inline;
@@ -1858,22 +1906,22 @@
   color: var(--q-green);
 }
 #root .vocab-quiz .info-card .ex-src {
-  margin: 8.4px 4.333px 0 0;
-  padding-right: 0.9px;
-  font-size: 10.5px;
+  margin: 8px 2.667px 0 0;
+  padding-right: 0;
+  font-size: 10.299px;
   line-height: 13px;
-  color: #616365;
+  color: #666568;
   text-align: right;
 }
 #root .vocab-quiz .info-card .ex-play {
   display: flex;
   width: calc(100% + 6.667px);
-  height: 45px;
-  margin: 11.5px -3.333px 0;
+  height: 45.333px;
+  margin: 10.9px -3.333px 0;
   padding: 0;
   align-items: center;
   justify-content: center;
-  border-top: 1px solid #2c2e31;
+  border-top: 0.667px solid #34393d;
   color: #70777c;
   background: none;
   position: static;
@@ -1883,12 +1931,31 @@
   transform: none;
   border-radius: 0;
 }
+/* 'AI' 가 붙은 스피커: 가운데에서 2/1080 왼쪽 · 1/1080 위 (p_other: x 507 ~ 568, y 1232 ~ 1278) */
+#root .vocab-quiz .info-card .ex-play .qi-speak-ai {
+  position: relative;
+  left: -0.667px;
+  top: -0.333px;
+}
 #root .vocab-quiz .info-card .overlay-empty,
 #root .vocab-quiz .info-card .overlay-sub {
   margin: 0;
   padding: 24px 18.667px;
   color: #8a8c8f;
   font-size: 14px;
+}
+/* ---------- '다른 예문' 이 열린 동안 카드 둘레가 어두워진다 (2026-12-23, 예전 실제 캡처 p_other · e_q_examples 를 같은 날의 답한 화면과 나눠서 잰 것) ----------
+   화면 위 끝 ~ 정답 패널의 위 끝을 덮는 세로 그라디언트: 색 rgb(16,42,26), 알파는 위 2.7 에서 0 → 가운데(289 ~ 343) 0.5 → 아래 602.7 에서 0. 가로로는 고르다.
+   풍경 · (표현의) 띠 · 배지 위, 예문 카드 아래. 어휘 · 표현이 같은 자리 · 같은 값이다. 멈춘 자리는 잰 값을 그대로 이은 것(위아래가 대칭이 아니다) */
+#root .vocab-quiz > .ex-dim {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: calc(var(--panel-h) + 15px);
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(to bottom, rgba(16, 42, 26, 0) 0.44%, rgba(16, 42, 26, 0.006) 2.64%, rgba(16, 42, 26, 0.017) 4.84%, rgba(16, 42, 26, 0.038) 7.04%, rgba(16, 42, 26, 0.056) 9.24%, rgba(16, 42, 26, 0.077) 11.44%, rgba(16, 42, 26, 0.103) 13.64%, rgba(16, 42, 26, 0.13) 15.84%, rgba(16, 42, 26, 0.16) 18.04%, rgba(16, 42, 26, 0.19) 20.24%, rgba(16, 42, 26, 0.207) 21.34%, rgba(16, 42, 26, 0.24) 23.54%, rgba(16, 42, 26, 0.272) 25.74%, rgba(16, 42, 26, 0.303) 27.94%, rgba(16, 42, 26, 0.334) 30.14%, rgba(16, 42, 26, 0.379) 33.44%, rgba(16, 42, 26, 0.419) 36.74%, rgba(16, 42, 26, 0.456) 40.04%, rgba(16, 42, 26, 0.479) 43.34%, rgba(16, 42, 26, 0.497) 46.64%, rgba(16, 42, 26, 0.5) 48.29%, rgba(16, 42, 26, 0.5) 56.55%, rgba(16, 42, 26, 0.474) 59.85%, rgba(16, 42, 26, 0.44) 63.15%, rgba(16, 42, 26, 0.401) 66.45%, rgba(16, 42, 26, 0.36) 69.75%, rgba(16, 42, 26, 0.313) 73.05%, rgba(16, 42, 26, 0.266) 76.35%, rgba(16, 42, 26, 0.218) 79.65%, rgba(16, 42, 26, 0.168) 82.95%, rgba(16, 42, 26, 0.138) 85.15%, rgba(16, 42, 26, 0.111) 87.35%, rgba(16, 42, 26, 0.081) 89.55%, rgba(16, 42, 26, 0.057) 91.75%, rgba(16, 42, 26, 0.039) 93.95%, rgba(16, 42, 26, 0.018) 96.15%, rgba(16, 42, 26, 0.004) 98.35%, rgba(16, 42, 26, 0) 99.45%);
 }
 /* 다른 예문이 열려 있는 동안 정답 말풍선은 보이지 않는다 ('^' 버튼은 그대로) */
 #root .vocab-quiz.examples-open .after .bubble-row .bubble {

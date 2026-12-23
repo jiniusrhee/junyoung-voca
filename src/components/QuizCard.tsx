@@ -2,7 +2,7 @@ import { useRef, type ReactNode } from 'react';
 import { answerWords, layoutSentence, splitBold, splitInput } from '../lib/text';
 import type { StoredWord, Tone, WordSentence } from '../types';
 import Icon from './Icon';
-import { enRuns, enTextItems, useEnLayout, useLabelCeil, useSegCeil, type EnItem } from './EnWords';
+import { enRuns, enTextItems, useEnLayout, useExWords, useLabelCeil, useSegCeil, type EnItem } from './EnWords';
 import KoText from './KoText';
 import { CheckStamp, QHeart } from './QuizIcons';
 
@@ -74,6 +74,33 @@ export function FilledSentence({ sentence }: { sentence: WordSentence }) {
         ),
       )}
     </>
+  );
+}
+
+/**
+ * '다른 예문' 카드의 영어 문장 — 실제 앱처럼 낱말마다 따로 놓이는 판(글자 56/1080, 판 사이 14.37 — lib/enLayout.ts 의 EX_GAP).
+ * 정답 낱말은 초록 판 하나이고, 바로 뒤의 문장부호는 그 판의 끝(올림한 폭)에 붙는다.
+ */
+export function ExSentence({ sentence }: { sentence: WordSentence }) {
+  const ref = useRef<HTMLParagraphElement>(null);
+  useExWords(ref);
+  const words = answerWords(sentence.answer);
+  const items: EnItem[] = [];
+  layoutSentence(sentence.en, sentence.answer).forEach((seg, i) => {
+    if (seg.kind === 'text') items.push(...enTextItems(seg.text, `t${i}`));
+    else
+      items.push({
+        node: (
+          <span key={i} className="ew ex-ans">
+            <span className="ew-a">{words[seg.idx]}</span>
+          </span>
+        ),
+      });
+  });
+  return (
+    <p className="ex-en enw" lang="en" ref={ref}>
+      {enRuns(items)}
+    </p>
   );
 }
 
