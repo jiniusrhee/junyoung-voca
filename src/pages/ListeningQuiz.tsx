@@ -1,9 +1,10 @@
 import { useLiveQuery } from 'dexie-react-hooks';
-import { type CSSProperties, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { type CSSProperties, type ReactNode, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import AfterPanel, { type MoreAction, type PanelTool } from '../components/AfterPanel';
 import Keyboard from '../components/Keyboard';
 import KoText from '../components/KoText';
+import { useInkPlates } from '../components/EnWords';
 import Mascot from '../components/Mascot';
 import Pterodactyls from '../components/Pterodactyls';
 import { QKeyboard, QMic, QReveal } from '../components/QuizIcons';
@@ -905,6 +906,8 @@ function LCard({
   const { item, words, done, answered, flash } = view;
   const localRef = useRef<HTMLParagraphElement | null>(null);
   const ref = enRef ?? localRef;
+  // 낱말 칸의 폭 · 사이(실제 앱의 규칙 — lib/enLayout.ts 의 applyInkPlates)
+  useInkPlates(ref);
   const wrapRef = useRef<HTMLDivElement | null>(null);
   const [tailX, setTailX] = useState<number | null>(null);
   const tip = view.tipOpen != null ? (view.tips[view.tipOpen] ?? null) : null;
@@ -976,31 +979,59 @@ function LCard({
         </div>
         <div className="qcard-bottom">
           <p className="en lq-en" lang="en" ref={ref}>
-            {words.map((w, i) => {
-              const filled = i < done;
-              const tipHl = tip && i >= tip.from && i <= tip.to;
-              const rv = view.reveal != null && i >= view.reveal;
-              // 색: 뜻 팝업의 낱말은 빨강, TIP 이 짚는 낱말은 보라, 정답 보기로 나온 낱말과 틀린 적이 있는 자리는 흰색, 나머지는 초록
-              const cls = !filled ? 'lq-b' : view.pop === i ? 'lq-red' : tipHl ? 'lq-hl' : rv || (view.white.has(i) && !view.allGreen) ? 'lq-wh' : 'lq-g';
-              const sung = filled && i < view.sung;
-              const last = i === words.length - 1;
-              // 낱말 사이의 빈칸: 양쪽이 다 비어 있으면 회색 줄이, 양쪽 다 밑줄이면 초록 밑줄이 이어진다. 한 글자 낱말(I · a) 뒤에서는 줄이 바뀌지 않는다
-              const spBlank = !last && i + 1 >= done && !filled;
-              const spSung = !last && sung && i + 1 < view.sung;
-              return (
-                <span key={i}>
+            {(() => {
+              // 낱말 칸 · 띄어쓰기를 줄에 놓을 차례로: 한 글자 낱말(I · a)은 뒤의 낱말과 한 덩이(.lq-run)라 그 사이에서 줄이 바뀌지 않는다
+              const out: ReactNode[] = [];
+              let run: ReactNode[] = [];
+              words.forEach((w, i) => {
+                const filled = i < done;
+                const tipHl = tip && i >= tip.from && i <= tip.to;
+                const rv = view.reveal != null && i >= view.reveal;
+                // 색: 뜻 팝업의 낱말은 빨강, TIP 이 짚는 낱말은 보라, 정답 보기로 나온 낱말과 틀린 적이 있는 자리는 흰색, 나머지는 초록
+                const cls = !filled ? 'lq-b' : view.pop === i ? 'lq-red' : tipHl ? 'lq-hl' : rv || (view.white.has(i) && !view.allGreen) ? 'lq-wh' : 'lq-g';
+                const sung = filled && i < view.sung;
+                const last = i === words.length - 1;
+                // 낱말 사이의 빈칸: 양쪽이 다 비어 있으면 회색 줄이, 양쪽 다 밑줄이면 초록 밑줄이 이어진다(앞 낱말의 ::after 가 긋는다 — 줄 끝에서도 남는다)
+                const spBlank = !last && i + 1 >= done && !filled;
+                const spSung = !last && sung && i + 1 < view.sung;
+                run.push(
                   <span
+                    key={i}
                     data-w={i}
-                    className={`lq-w ${cls}${rv ? ' lq-rv' : ''}${sung ? ' lq-sung' : ''}`}
+                    className={`lq-w ${cls}${rv ? ' lq-rv' : ''}${sung ? ' lq-sung' : ''}${spBlank ? ' lq-gb' : ''}${spSung ? ' lq-gs' : ''}`}
                     style={rv ? ({ '--i': i - (view.reveal ?? 0) } as CSSProperties) : undefined}
                     onClick={answered && onPop ? () => onPop(view.pop === i ? null : i) : undefined}
                   >
                     {w.show}
-                  </span>
-                  {!last && <span className={`lq-sp${spBlank ? ' lq-b' : ''}${spSung ? ' lq-sung' : ''}`}>{w.type.length === 1 ? ' ' : ' '}</span>}
-                </span>
-              );
-            })}
+                  </span>,
+                );
+                if (!last && w.type.length === 1) {
+                  run.push(
+                    <span key={`s${i}`} className="lq-sp">
+                      {'\u00a0'}
+                    </span>,
+                  );
+                  return;
+                }
+                out.push(
+                  run.length === 1 ? (
+                    run[0]
+                  ) : (
+                    <span key={`r${i}`} className="lq-run">
+                      {run}
+                    </span>
+                  ),
+                );
+                run = [];
+                if (!last)
+                  out.push(
+                    <span key={`s${i}`} className="lq-sp">
+                      {' '}
+                    </span>,
+                  );
+              });
+              return out;
+            })()}
           </p>
         </div>
         {view.tipBtn && !tip && (

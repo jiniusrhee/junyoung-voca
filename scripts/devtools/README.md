@@ -126,7 +126,7 @@ Git Bash 에서 `/sdcard/...` 나 `"/all"` 같은 인자는 경로로 바뀌므�
   - `inkstat.py <x0,y0,x1,y1> <캡처…>`(SP): 그 영역의 잉크 상자 · 넓이 · 무게중심 · 색을 캡처마다 한 줄로. `pdiff.py <a> <b> [y0 y1] [문턱]`: 두 캡처의 다른 픽셀을 덩어리별 상자로(고치기 전후가 같은지 볼 때도).
 - 정답 뒤 · 치는 중 상태(2026-12-23, docs/SPEC.md 맨 끝 "정답 뒤 패널" 절):
   - `quiz-answer-shot.sh [이름]`(`HINT=1` · `TYPE=heari` · `TEXTJS="파일…"` · `AUDIT=1 REAL=…` · `ADB_SHOT=1`): 어휘 퀴즈를 답한 뒤(정답 패널) 또는 글자를 치는 중 상태로 찍는다.
-    **답하면 학습 기록이 정말로 바뀐다** — `dbsnap.js`(cards · reviews · daily 를 `window.__snap` 에 떠 둠) → 찍기 → `dbrestore.js`(되돌림)를 스스로 돌리고 끝에 `restore -> …` 를 찍는다(폰에서도 같다).
+    **답하면 학습 기록이 정말로 바뀐다** — `dbsnap.js`(cards · reviews · daily · mcards 를 `window.__snap` 에 떠 둠) → 찍기 → `dbrestore.js`(되돌림)를 스스로 돌리고 끝에 `restore -> …` 를 찍는다(폰에서도 같다).
   - `glyphx.py <x0,y0,x1,y1> <캡처…>`(SP): 글줄을 낱자 덩이로 나눠 덩이마다 왼쪽 · 오른쪽 끝(소수 px) · 잉크 양을 나란히. 글줄이 '밀린 것'인지 '굵기 · 낱말 사이가 다른 것'인지 가를 때.
   - `rfit.py <캡처> <tl|tr|bl|br> <x0> <y0> <조각 크기> <안쪽 r,g,b> [rmin rmax]`(SP): 작은 상자의 모서리 반지름을 덮임 비율로 맞춘다(`cfit.py` 는 54 ~ 76px 의 큰 모서리용).
 - 답하는 순간의 움직임(2026-12-23, docs/SPEC.md 맨 끝 "답하는 순간 · 정답 뒤 전환" 절):
@@ -140,4 +140,7 @@ Git Bash 에서 `/sdcard/...` 나 `"/all"` 같은 인자는 경로로 바뀌므�
   - `sentfit.py <spec.json> [--phone]`(SP): 캡처의 영어 학습 문장에서 낱말 조각(몸통 · 줄임말의 뒤 조각 · 끝 문장부호)마다 원점을 1/8 px 로 찾아 낱말 판 규칙(`src/lib/enLayout.ts`)의 예측과 나란히 찍는다.
     실제 캡처에 돌리면 규칙이, 우리 캡처에 돌리면 구현이 맞는지 본다. 낱말 본보기는 앱이 떠 있는 Chrome 의 canvas 로 만든다(`sentfit_tpl.js` — 기본 헤드리스, `--phone` 은 폰의 디버그 앱).
     spec = `[[캡처, 줄 원점 x, [[y0, y1, "The [hearing]'s tomorrow to"], …]], …]`(빈칸은 `[정답]`).
+    초록 글 · 밑줄이 있는 문장(리스닝)은 `LMIN=40`(글자로 칠 밝기) · `BELOW=9`(기준선 아래로 볼 줄 수 — y1 은 밑줄의 첫 줄).
+  - `wordpitch.py <spec.json>`: 규칙을 모르는 문장에서 토막(통째)마다 원점 · 다음 토막까지의 거리 · 글자 폭 · 그 차이를 찍는다(폰의 canvas 로 본보기를 만든다. `BELOW` · `LMIN` · `OUT`).
+    리스닝 문장의 규칙(칸 = 잉크의 오른쪽 끝 + 18.75)을 이것으로 찾았다 — 거리에서 글자 폭을 뺀 값이 낱말마다 다르면 끝 글자의 오른쪽 여백과 견줘 본다.
   - 글꼴 판 가리기: `ttfinfo.py`(이름 · 판) + 저장소의 글꼴 파일이 공개본과 같은지는 `git hash-object` / sha256 으로(`public/fonts/README.md` 에 적힌 값).

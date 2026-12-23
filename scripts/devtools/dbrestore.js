@@ -1,7 +1,7 @@
 (async()=>{const snap=window.__snap;if(!snap)return 'no snapshot';
 const db=await new Promise((res,rej)=>{const r=indexedDB.open('junyoung-voca');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);});
 const out={};
-for(const s of ['cards','reviews','daily']){
+for(const s of ['cards','reviews','daily','mcards'].filter(n=>db.objectStoreNames.contains(n))){
   const cur=await new Promise((res,rej)=>{const tx=db.transaction(s,'readonly');const st=tx.objectStore(s);const a=st.getAll();const k=st.getAllKeys();tx.oncomplete=()=>res({rows:a.result,keys:k.result});tx.onerror=()=>rej(tx.error);});
   const K=k=>JSON.stringify(k);const before=new Map(snap[s].keys.map((k,i)=>[K(k),snap[s].rows[i]]));const now=new Map(cur.keys.map((k,i)=>[K(k),cur.rows[i]]));
   let del=0,put=0;

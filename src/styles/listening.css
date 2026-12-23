@@ -95,6 +95,32 @@
   /* 가운데 맞춤이라 여백의 절반만큼 움직인다: 첫 줄 밑선이 카드 위에서 183.33 */
   margin-top: -3.667px;
 }
+/* 낱말 칸 (2026-12-23): 실제 앱은 낱말마다 따로 그린 칸을 늘어놓는데, 칸의 폭이 글자 폭이 아니라 '마지막 글자의 잉크가 끝나는 곳'까지다
+   (끝 글자에 따라 낱말 사이가 글자 폭 + 13.8 ~ 19.8 — 예전처럼 띄어쓰기 + 3 으로 흘리면 여섯 낱말 줄의 끝이 12/1080 쯤 오른쪽이었다).
+   폭과 띄어쓰기는 lib/enLayout.ts 의 applyInkPlates 가 재서 입힌다. 글꼴은 어휘 카드와 같은 Roboto 2014년판.
+   칸의 높이는 글꼴의 높이 그대로(line-height: normal) — 밑줄 · 회색 줄의 자리(--lq-base)가 칸의 위 끝에서 잰 값이다 */
+#root .listen-quiz .qcard-bottom .lq-en {
+  --font-en: var(--font-sent);
+  font-family: var(--font-sent);
+  font-kerning: normal;
+  letter-spacing: 0;
+}
+#root .listen-quiz .qcard-bottom .lq-en .lq-w {
+  display: inline-block;
+  position: relative;
+  white-space: nowrap;
+  vertical-align: baseline;
+  line-height: normal;
+  word-spacing: 0;
+}
+/* 한 글자 낱말(I · a) + 뒤의 낱말: 줄 끝에서 갈라지지 않는다(칸이 inline-block 이라 줄바꿈 없는 띄어쓰기만으로는 붙지 않는다) */
+#root .listen-quiz .qcard-bottom .lq-en .lq-run {
+  white-space: nowrap;
+}
+#root .listen-quiz .qcard-bottom .lq-en .lq-sp {
+  /* 스크립트가 입히기 전의 값: 18 단위 − Roboto 의 띄어쓰기(0.2476em) */
+  word-spacing: calc(6px - 0.24756em);
+}
 #root .listen-quiz .lq-w {
   color: #3bba74;
 }
@@ -107,13 +133,28 @@
 #root .listen-quiz .lq-w.lq-red {
   color: #b64541;
 }
-#root .listen-quiz .lq-w.lq-b,
-#root .listen-quiz .lq-sp.lq-b {
+#root .listen-quiz .lq-w.lq-b {
   color: transparent;
   background: linear-gradient(#474c50, #474c50) no-repeat 0 var(--lq-base, 0.912em) / 100% 1.333px;
 }
-#root .listen-quiz .lq-w.lq-sung,
-#root .listen-quiz .lq-sp.lq-sung {
+#root .listen-quiz .lq-w.lq-sung {
+  background: linear-gradient(#007345, #007345) no-repeat 0 calc(var(--lq-base, 0.912em) + 3.333px) / 100% 1.333px;
+}
+/* 낱말 사이(18/1080)의 줄: 앞 낱말의 칸에서 이어 긋는다 — 줄 끝에서도 남는다(실제: 줄의 마지막 낱말 뒤로 밑줄이 18 더 나간다) */
+#root .listen-quiz .lq-w.lq-gb::after,
+#root .listen-quiz .lq-w.lq-gs::after {
+  content: '';
+  position: absolute;
+  left: 100%;
+  top: 0;
+  width: 6px;
+  height: 100%;
+  pointer-events: none;
+}
+#root .listen-quiz .lq-w.lq-gb::after {
+  background: linear-gradient(#474c50, #474c50) no-repeat 0 var(--lq-base, 0.912em) / 100% 1.333px;
+}
+#root .listen-quiz .lq-w.lq-gs::after {
   background: linear-gradient(#007345, #007345) no-repeat 0 calc(var(--lq-base, 0.912em) + 3.333px) / 100% 1.333px;
 }
 /* 정답 보기: 낱말이 67ms 간격으로 하나씩 나타난다 */
@@ -131,7 +172,8 @@
   pointer-events: none;
   transform-origin: 50% 50%;
   --ls: 0;
-  font-family: var(--font-en);
+  --font-en: var(--font-sent);
+  font-family: var(--font-sent);
 }
 .lq-ghost.wh {
   color: #dfdfdf;

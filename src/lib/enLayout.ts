@@ -89,11 +89,14 @@ export function enBlankWidth(answer: string, measure: (s: string) => number): nu
 let ctx: CanvasRenderingContext2D | null | undefined;
 const widths = new Map<string, number>();
 
+const inks = new Map<string, number>();
+
 let gen = 0;
 
 /** 글꼴이 늦게 실리면 그 전에 잰 폭은 버린다 */
 export function resetEnMeasure(): void {
   widths.clear();
+  inks.clear();
   gen++;
 }
 
@@ -229,4 +232,63 @@ export function applyLabelCeil(el: HTMLElement): void {
   if (!W || !text) return;
   const gap = ceilGap(W(text));
   el.style.paddingRight = gap ? px(gap) : '';
+}
+
+// ── 리스닝의 문장: 낱말 칸 = 글자의 오른쪽 잉크 끝 ───────────────────────────
+// 리스닝 카드의 문장은 어휘 카드와 다른 라벨로 그려진다: 낱말 칸의 폭이 '글자 폭'(다음 글자가 놓일 자리)이 아니라
+// 마지막 글자의 **잉크가 끝나는 곳**까지다. 그래서 낱말 사이가 끝 글자에 따라 다르다 — 오른쪽 여백이 큰 글자(I · d · n)로 끝나면 좁고
+// (글자 폭 + 13.8), 여백이 없는 글자(f · y · k · r)로 끝나면 넓다(+ 19.8).
+// 2026-12-23: 예전 실제 캡처 다섯 장(l_perfect · l_good · l_nicetry · l_mc_done · l_tip)의 낱말 36개에서
+// '다음 낱말까지의 거리 − 잉크의 오른쪽 끝' = 18.8 ± 0.7(글자 폭으로 세면 16.4 ± 1.75).
+// 잉크의 끝은 canvas 의 actualBoundingBoxRight 로 읽는데, 제 크기(64)로 재면 글자 그림의 칸(정수)에 맞춰 0 ~ 0.6 크게 나오고 그 몫이 기기마다 다르다
+// (Windows 의 Chrome 과 폰이 낱말마다 1 단위씩 달랐다) → 여덟 배 크기로 재서 나눈다(윤곽의 끝에 1/8 단위까지 가깝다).
+
+/** 리스닝 문장의 낱말 칸 = 잉크의 오른쪽 끝 + 이 값(단위, 글자 64 기준) */
+export const INK_PAD = 0.75;
+/** 리스닝 문장의 낱말 칸 사이(단위, 글자 64 기준) */
+export const INK_GAP = 18;
+
+/** 잉크를 잴 때 키우는 배수 */
+const INK_ZOOM = 8;
+
+/** `font(px)` 가 만드는 글꼴 문자열로 글의 오른쪽 잉크 끝(크기 `size` 기준 단위)을 재는 함수 */
+function inkMeasurer(size: number, font: (px: number) => string): ((s: string) => number) | null {
+  const big = font(size * INK_ZOOM);
+  if (!measurer(big)) return null;
+  const c = ctx;
+  if (!c) return null;
+  return (s: string) => {
+    const key = `${big}\n${s}`;
+    let r = inks.get(key);
+    if (r === undefined) {
+      c.font = big;
+      const m = c.measureText(s);
+      r = (Number.isFinite(m.actualBoundingBoxRight) ? m.actualBoundingBoxRight : m.width) / INK_ZOOM;
+      inks.set(key, r);
+    }
+    return r;
+  };
+}
+
+/**
+ * `root`(리스닝 문장의 <p>) 안의 낱말(.lq-w)마다 폭을 '잉크의 오른쪽 끝 + 0.75' 로, 낱말 사이의 띄어쓰기(.lq-sp)를 18 단위로 맞춘다.
+ * 낱말 안의 글자는 그대로 흘린다(끝 문장부호 · 줄임말도 한 덩어리 — 실제는 따로 그려 1 ~ 2 단위 어긋나지만 규칙을 다 읽지 못했다).
+ */
+export function applyInkPlates(root: HTMLElement): void {
+  const cs = getComputedStyle(root);
+  const size = Math.round(parseFloat(cs.fontSize) * EN_UNIT);
+  if (!size) return;
+  const font = (n: number) => `${cs.fontStyle} ${cs.fontWeight} ${n}px ${cs.fontFamily}`;
+  const W = measurer(font(size));
+  const ink = inkMeasurer(size, font);
+  if (!W || !ink) return;
+  const k = size / EN_SIZE;
+  const gap = px(INK_GAP * k - W(' '));
+  root.querySelectorAll<HTMLElement>('.lq-w').forEach((el) => {
+    const t = el.textContent ?? '';
+    el.style.width = t ? px(ink(t) + INK_PAD * k) : '';
+  });
+  root.querySelectorAll<HTMLElement>('.lq-sp').forEach((el) => {
+    el.style.wordSpacing = gap;
+  });
 }

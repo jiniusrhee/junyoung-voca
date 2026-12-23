@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, type ReactNode, type RefObject } from 'react';
-import { applyEnLayout, applyEnWords, applyLabelCeil, applySegCeil, resetEnMeasure, splitEnWord } from '../lib/enLayout';
+import { applyEnLayout, applyEnWords, applyInkPlates, applyLabelCeil, applySegCeil, resetEnMeasure, splitEnWord } from '../lib/enLayout';
 
 /**
  * 영어 학습 문장의 낱말 하나 — 실제 앱처럼 낱말마다 따로 놓이는 판(.ew).
@@ -95,4 +95,9 @@ export function useSegCeil(ref: RefObject<HTMLElement | null>): void {
 /** 오른쪽 맞춤 라벨 하나(출처 줄): 글의 끝을 올림하고 남는 몫만큼 앞에 */
 export function useLabelCeil(ref: RefObject<HTMLElement | null>): void {
   useFit(ref, applyLabelCeil);
+}
+
+/** 리스닝 문장(<p class="en lq-en">): 낱말 칸의 폭 = 잉크의 오른쪽 끝 */
+export function useInkPlates(ref: RefObject<HTMLElement | null>): void {
+  useFit(ref, applyInkPlates);
 }
