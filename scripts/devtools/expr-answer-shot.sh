@@ -11,6 +11,6 @@ FIND="const ko0=((document.querySelector('.eq-ko')||{}).textContent||'').trim();
 KEYS="document.body.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}));for(const c of ans){window.dispatchEvent(new KeyboardEvent('keydown',{key:c,bubbles:true}));${W}70));}"
 export PRE="${W}1500));$(one $D/dbsnap.js)${FIND}${KEYS}${W}${HOLD:-3200}));${SET:-}${W}600));"
 N="${1:-o_expr_answer}"
-ROUTE="${ROUTE:-/expr/quiz}" H=833 WAIT=2500 AFTER=400 bash $D/vshot.sh - "$N" 0
+ROUTE="${ROUTE:-/expr/quiz}" H="${H:-833}" WAIT=2500 AFTER=400 bash $D/vshot.sh - "$N" 0
 if [ -n "${ADB_SHOT:-}" ]; then echo "restore(phone) -> $(DEVTOOLS_PORT="${PHONE_CDP_PORT:-9225}" node $D/remote.mjs "$(one $D/dbrestore.js)" | tail -1)"
 else echo "restore -> $(node $D/ev.mjs "$(one $D/dbrestore.js)")"; fi
