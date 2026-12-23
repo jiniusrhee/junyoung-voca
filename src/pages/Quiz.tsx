@@ -1564,9 +1564,8 @@ export default function Quiz({ mode }: { mode: 'study' | 'test' }) {
                           {hf.pill === 'next' ? (
                             '자동으로 다음 화면으로 넘어가요.'
                           ) : (
-                            <>
-                              힌트를 보고 싶다면 <span lang="en">yes</span>라고 말해보세요.
-                            </>
+                            // 실제 앱은 이 줄의 'yes' 도 한글 UI 글꼴로 그린다(lang="en" 을 붙이면 Roboto 가 되어 뒤의 글자가 2px 왼쪽으로 당겨진다)
+                            '힌트를 보고 싶다면 yes라고 말해보세요.'
                           )}
                         </span>
                       </>
