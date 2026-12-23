@@ -2,15 +2,14 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { Fragment, type ReactNode, useCallback, useEffect, useRef, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import AfterPanel, { BigBook, type MoreAction, type PanelTool } from '../components/AfterPanel';
-import { enRuns, enTextItems, useEnWords, useSegCeil, type EnItem } from '../components/EnWords';
-import Icon from '../components/Icon';
+import { EnPlate, enPlainItems, enRuns, enTextItems, useEnWords, useExWords, useSegCeil, type EnItem } from '../components/EnWords';
 import InfoCard from '../components/InfoCard';
 import Keyboard from '../components/Keyboard';
 import KoText from '../components/KoText';
 import Mascot from '../components/Mascot';
 import Pterodactyls from '../components/Pterodactyls';
 import { KoSentence } from '../components/QuizCard';
-import { CheckStamp, QBookOutline, QHint, QKeyboard, QMic, QReveal, QSpeak } from '../components/QuizIcons';
+import { CheckStamp, QBookOutline, QHeartEx, QHint, QKeyboard, QMic, QReveal, QSpeak, QTurtleSm } from '../components/QuizIcons';
 import { VOICE_BAR_D } from '../components/voiceBarArt';
 import VoiceMic from '../components/VoiceMic';
 import { QuizScene, QuizTop } from '../components/QuizShell';
@@ -105,6 +104,8 @@ export default function ExprQuiz() {
   const goal = listIds ? listIds.length : Math.max(settings?.exprGoal ?? 15, extraTarget);
   const pattern = useLiveQuery(async () => (q ? db.epatterns.get(q.item.pkey) : undefined), [q?.item.pkey]);
   const siblings = useLiveQuery(async () => (q ? (await db.eitems.where('pkey').equals(q.item.pkey).toArray()).filter((x) => x.id !== q.item.id) : []), [q?.item.id]);
+  /** 좋아하는 문장(예문 카드의 ♥): 표현의 문장은 `expr:<문장 id>` 로 담는다 — '내가 좋아하는 문장' 목록에 같이 나온다 */
+  const exFavs = useLiveQuery(async () => new Set((await db.favorites.where('key').startsWith('expr:').primaryKeys()) as string[]), []);
   const bookmarked = useLiveQuery(async () => (q ? !!(await db.bookmarks.get(cardId('expr', q.item.id))) : false), [q?.item.id]);
 
   useStatusBarColor(settings?.studyTheme === 'sky' ? '#96cbf5' : '#bce4e0', false);
@@ -432,18 +433,27 @@ export default function ExprQuiz() {
         {(siblings ?? []).length === 0 && <p className="overlay-empty">예문을 준비중입니다.</p>}
         {(siblings ?? []).slice(0, 2).map((s) => (
           <div key={s.id} className="ex-item big eq-ex">
-            <p className="ex-en" lang="en">
-              <FilledExpr item={s} />
-            </p>
+            <ExprExSentence item={s} />
             <p className="eq-ex-ko">
               <KoText text={s.ko.split('**').join('')} />
             </p>
             <div className="eq-ex-btns">
               <button onClick={() => say(fillBlank(s.en, s.answer), true)} aria-label="천천히 듣기">
-                <Icon name="turtleBig" size={22} />
+                <QTurtleSm />
               </button>
               <button onClick={() => say(fillBlank(s.en, s.answer))} aria-label="듣기">
                 <QSpeak />
+              </button>
+              <button
+                className={`eq-ex-heart ${exFavs?.has(`expr:${s.id}`) ? 'on' : ''}`}
+                onClick={() => {
+                  const key = `expr:${s.id}`;
+                  void (exFavs?.has(key) ? db.favorites.delete(key) : db.favorites.put({ key, wordId: key, sentenceIdx: 0, ts: Date.now() }));
+                }}
+                aria-label="좋아하는 문장"
+                aria-pressed={exFavs?.has(`expr:${s.id}`) ?? false}
+              >
+                <QHeartEx />
               </button>
             </div>
           </div>
@@ -470,6 +480,8 @@ export default function ExprQuiz() {
   return (
     <div className={`quiz-screen vocab-quiz expr-quiz theme-${settings.studyTheme}${answered ? ' answered' : ''}${notePanel ? ' notes-open' : ''}${infoCard ? ' examples-open' : ''}`}>
       <QuizScene theme={settings.studyTheme} />
+      {/* '다른 예문' 이 열린 동안 카드 둘레가 어두워진다 (styles/quiz.css 의 .ex-dim — 어휘와 같은 값) */}
+      {infoCard && <div className="ex-dim" aria-hidden="true" />}
       <QuizTop count={count} total={goal} title={listIds ? '히스토리 학습' : undefined} onLeave={leave} onSettings={() => nav('/settings/mode/expr')} />
       {toast && <div className="toast">{toast}</div>}
 
@@ -685,15 +697,27 @@ function EqFade() {
   );
 }
 
-/** 빈칸이 채워진 문장 (패턴 부분은 초록) — '다른 예문' */
-function FilledExpr({ item }: { item: ExprItem }) {
+/**
+ * 빈칸이 채워진 문장 (패턴 부분은 초록) — '다른 예문'.
+ * 실제 앱처럼 낱말마다 따로 놓이는 판이다(글자 56/1080 · 판 사이 14.363 — lib/enLayout.ts 의 EX_GAP, 어휘의 예문 카드와 같은 규칙)
+ */
+function ExprExSentence({ item }: { item: ExprItem }) {
+  const ref = useRef<HTMLParagraphElement>(null);
+  useExWords(ref);
   const [before, after] = item.en.split('___');
+  const items: EnItem[] = [...enPlainItems(before ?? '', 'b')];
+  item.answer
+    .trim()
+    .split(/\s+/)
+    .forEach((w, i) => {
+      if (i) items.push({ space: true });
+      items.push({ node: <EnPlate key={`w${i}`} word={w} cls="ex-ans" /> });
+    });
+  items.push(...enPlainItems(after ?? '', 'a'));
   return (
-    <>
-      {before && <span>{before}</span>}
-      <span className="blank filled">{item.answer}</span>
-      {after && <span>{after}</span>}
-    </>
+    <p className="ex-en enw" lang="en" ref={ref}>
+      {enRuns(items)}
+    </p>
   );
 }
 
@@ -817,8 +841,10 @@ function ECard({ view, body, onToggleKo, onSpeak }: { view: CardView; /** 카드
         </div>
         <div className="qcard-badges">{view.badge && <span className={view.badge.cls}>{view.badge.text}</span>}</div>
       </div>
+      {/* '다른 예문'(실제 앱): 보통 카드는 그대로 있고 예문 카드가 8 아래에 겹쳐 놓인다. 띠 · 배지 · 카드의 윗부분은 어둠(.eq-exdim)에 덮인다 */}
+      {body && <div className="eq-exdim" aria-hidden="true" />}
       {body}
-      <div className={`qcard eq-card ${flashCls}`} key={flash?.key ?? 0} hidden={!!body}>
+      <div className={`qcard eq-card ${flashCls}`} key={flash?.key ?? 0} aria-hidden={body ? true : undefined}>
         {flash?.kind === 'correct' && (
           <span className="mark-check" aria-hidden="true">
             <CheckStamp />

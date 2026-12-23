@@ -283,7 +283,7 @@ export interface KvRow {
 }
 
 export interface FavoriteRow {
-  /** `${wordId}#${sentenceIdx}` */
+  /** 어휘 예문은 `${wordId}#${sentenceIdx}`, 표현의 문장은 `expr:${문장 id}`(wordId 도 같은 값, sentenceIdx 0) */
   key: string;
   wordId: string;
   sentenceIdx: number;

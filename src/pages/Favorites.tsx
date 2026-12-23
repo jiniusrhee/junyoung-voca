@@ -7,6 +7,7 @@ import SubHeader from '../components/SubHeader';
 import { db } from '../db';
 import { speak } from '../lib/speech';
 import { fullSentence } from '../lib/text';
+import type { WordSentence } from '../types';
 
 /** 내가 좋아하는 문장 (말해보카: 영어/한글 먼저 보기, 최신순, 편집, N/500) */
 export default function Favorites() {
@@ -15,11 +16,17 @@ export default function Favorites() {
   const [editing, setEditing] = useState(false);
   const rows = useLiveQuery(async () => {
     const favs = await db.favorites.orderBy('ts').reverse().toArray();
-    const words = await db.words.bulkGet(favs.map((f) => f.wordId));
+    const isExpr = (k: string) => k.startsWith('expr:');
+    const words = await db.words.bulkGet(favs.map((f) => (isExpr(f.key) ? '' : f.wordId)));
+    // 표현의 예문 카드에서 담은 문장(`expr:<문장 id>`)은 표현 문장 표에서 찾는다 — 꼴(en · ko · answer)이 어휘 예문과 같다
+    const exprs = await db.eitems.bulkGet(favs.map((f) => (isExpr(f.key) ? f.key.slice(5) : '')));
     return favs
-      .map((f, i) => ({ f, w: words[i] }))
-      .filter((x) => x.w && x.w.sentences[x.f.sentenceIdx])
-      .map((x) => ({ key: x.f.key, s: x.w!.sentences[x.f.sentenceIdx] }));
+      .map((f, i): { key: string; s: WordSentence | undefined } => {
+        const e = exprs[i];
+        if (isExpr(f.key)) return { key: f.key, s: e && { en: e.en, ko: e.ko, answer: e.answer } };
+        return { key: f.key, s: words[i]?.sentences[f.sentenceIdx] };
+      })
+      .filter((x): x is { key: string; s: WordSentence } => !!x.s);
   }, []);
   const list = newest ? (rows ?? []) : [...(rows ?? [])].reverse();
 

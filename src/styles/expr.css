@@ -405,67 +405,111 @@
   margin: 1.667px 0;
 }
 
-/* '다른 예문' (플립 실측): 띠와 배지는 그대로 있고 카드 몸통만 예문 카드로 바뀐다(크기는 카드와 같다 — 342.33).
-   예문마다 영어(패턴 부분 초록) · 뜻(왼쪽, 작게) · 가는 선 · 거북과 스피커 줄 */
-#root .expr-quiz .eq-card[hidden] {
-  display: none;
-}
+/* '다른 예문' (2026-12-23, 예전 실제 캡처 e_q_examples 를 다시 잼 — docs/SPEC.md 맨 끝 "다른 예문 카드" 절):
+   보통 카드 · 띠 · 배지는 그대로 있고(어둠에 덮인다) 예문 카드가 카드의 위 끝에서 24/1080 아래에 겹쳐 놓인다 — 어휘의 예문 카드와 같은 자리(y 563 ~ 1569) · 같은 모양.
+   머리줄만 18/1080 높고(제목이 20 아래), 예문마다 영어(패턴 부분 초록 — 낱말 판) · 뜻(왼쪽) · 가는 선 · 거북 / 스피커 줄(실제는 오른쪽에 ♥ 가 더 있다) */
 #root .expr-quiz .eq-wrap > .info-card {
-  height: 342.667px;
+  position: absolute;
+  left: -0.333px;
+  right: -0.333px;
+  top: 31.333px;
+  height: 335.667px;
   margin: 0;
-  border-radius: 0 0 12px 12px;
+  border-radius: 12px;
+  z-index: 6;
+}
+/* 띠 · 배지 · 카드의 윗부분을 덮는 어둠: 화면의 어둠(quiz.css 의 .ex-dim)이 그 높이에서 갖는 값을 이은 것(y 470 → 0.198, y 605 → 0.307) */
+#root .expr-quiz .eq-wrap > .eq-exdim {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 45px;
+  border-radius: 13.5px 13.5px 0 0;
+  background: linear-gradient(to bottom, rgba(16, 42, 26, 0.198), rgba(16, 42, 26, 0.307));
+  z-index: 5;
+  pointer-events: none;
+}
+/* 머리줄: 책 그림 y 642 ~ 675(어휘보다 18 아래), 제목 y 639 ~ 679(20 아래) */
+#root .expr-quiz .info-card .info-card-head {
+  height: 57.333px;
+  padding-top: 9.8px;
+}
+#root .expr-quiz .info-card .info-card-title {
+  top: 1.333px;
+}
+#root .expr-quiz .info-card .info-card-title svg {
+  top: -0.667px;
 }
 #root .expr-quiz .info-card .ex-item.big.eq-ex {
   position: relative;
-  padding: 13px 17px 0;
+  padding: 9.667px 19px 0;
   min-height: 0;
+}
+#root .expr-quiz .info-card .ex-item.big.eq-ex ~ .eq-ex {
+  padding-top: 14.667px;
+}
+/* 마지막 예문 아래에는 띠가 없다(e_q_examples: 둘째 예문 아래는 카드 끝까지 바탕색) */
+#root .expr-quiz .info-card .ex-item.big.eq-ex:last-of-type::after {
+  display: none;
 }
 #root .expr-quiz .info-card .eq-ex .ex-en {
   margin: 0;
   padding: 0;
-  font-size: 17.333px;
-  line-height: 22px;
-  color: #dfdfdf;
-}
-#root .expr-quiz .info-card .eq-ex .ex-en .blank.filled {
-  padding: 0;
-  background: none;
-  color: #3bba74;
-  min-height: 0;
-  line-height: inherit;
-  display: inline;
+  font-size: 18.667px;
+  line-height: 21.333px;
+  color: #d6d6d6;
 }
 #root .expr-quiz .info-card .eq-ex-ko {
-  margin: 6px 0 0;
-  font-size: 12.333px;
-  line-height: 17px;
-  color: #a9abad;
+  margin: 7.333px 0 0;
+  font-size: 13.977px;
+  line-height: 19px;
+  color: #a4a6ad;
+  word-break: keep-all;
 }
+/* 단추 줄: 선 x 86 ~ 993 · 높이 136/1080(선 포함), 거북의 가운데 x 215.5 · 스피커 539.5 */
 #root .expr-quiz .info-card .eq-ex-btns {
   display: flex;
-  justify-content: space-around;
-  margin-top: 10.667px;
-  padding: 0 14px;
-  border-top: 0.667px solid #313336;
+  justify-content: flex-start;
+  gap: 44px;
+  box-sizing: border-box;
+  height: 45.333px;
+  margin: 11px -3.333px 0;
+  padding: 0 0 0 11.167px;
+  border-top: 0.667px solid #34393d;
 }
 #root .expr-quiz .info-card .eq-ex-btns button {
   display: flex;
   align-items: center;
   justify-content: center;
   width: 64px;
-  height: 41.333px;
+  height: 100%;
   padding: 0;
   border: 0;
   background: none;
-  color: #4d5257;
+  color: #70777c;
 }
 #root .expr-quiz .info-card .eq-ex-btns svg {
-  width: 22px;
-  height: 22px;
   overflow: visible;
 }
 #root .expr-quiz .info-card .eq-ex-btns button:active {
   color: #8a8f95;
+}
+/* ♥: x 821 ~ 877 · y 986 ~ 1034(거북 · 스피커보다 4 길어 가운데가 2 아래), 담기 전에는 바탕보다 조금 밝은 #303436 */
+#root .expr-quiz .info-card .eq-ex-btns .eq-ex-heart {
+  margin-left: -4.833px;
+  color: #303436;
+}
+#root .expr-quiz .info-card .eq-ex-btns .eq-ex-heart svg {
+  position: relative;
+  top: 0.667px;
+}
+#root .expr-quiz .info-card .eq-ex-btns .eq-ex-heart.on,
+#root .expr-quiz .info-card .eq-ex-btns .eq-ex-heart.on:active {
+  color: var(--q-heart-on);
+}
+#root .expr-quiz .info-card .eq-ex-btns .eq-ex-heart:not(.on):active {
+  color: #3c4144;
 }
 
 /* 오답 노트: 카드 아래쪽에 겹쳐 뜬다 (카드가 어휘보다 커서 카드 안쪽 아래에 맞춘다) */

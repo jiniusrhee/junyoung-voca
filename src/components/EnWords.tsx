@@ -18,6 +18,29 @@ export function EnWord({ word }: { word: string }) {
 
 export type EnItem = { space: true } | { space?: false; node: ReactNode };
 
+/**
+ * 통째로 그리는 낱말 판 — '다른 예문' 카드. 그 카드에서는 문장부호 · 줄임말이 낱말에 붙은 채 한 라벨이다
+ * (예전 실제 캡처 p_other · e_q_examples: 'like,' 의 쉼표 · 'York?' 의 물음표가 커닝까지 제자리).
+ */
+export function EnPlate({ word, cls }: { word: string; cls?: string }) {
+  return (
+    <span className={cls ? `ew ${cls}` : 'ew'}>
+      <span className="ew-a">{word}</span>
+    </span>
+  );
+}
+
+/** 글 한 토막(띄어쓰기 포함)을 통째 판 · 띄어쓰기로 푼다 */
+export function enPlainItems(text: string, keyBase: string, cls?: string): EnItem[] {
+  const out: EnItem[] = [];
+  text.split(/(\s+)/).forEach((part, k) => {
+    if (!part) return;
+    if (/^\s+$/.test(part)) out.push({ space: true });
+    else out.push({ node: <EnPlate key={`${keyBase}.${k}`} word={part} cls={cls} /> });
+  });
+  return out;
+}
+
 /** 글 한 토막(띄어쓰기 포함)을 낱말 판 · 띄어쓰기로 푼다 */
 export function enTextItems(text: string, keyBase: string): EnItem[] {
   const out: EnItem[] = [];

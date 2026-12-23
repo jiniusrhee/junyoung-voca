@@ -154,9 +154,10 @@ export function applyEnWords(root: HTMLElement, gap?: number): ((s: string) => n
 
 /**
  * '다른 예문' 카드(글자 56 단위)의 판 사이. 예전 실제 캡처(ref/flip/p_other.png)의 낱말 15곳에서
- * '다음 낱말의 원점 − 올림한 폭' 이 14.25 ~ 14.5(평균 14.37)였다 — Roboto 의 띄어쓰기(13.86) + 0.5 와 같은 값.
+ * '다음 낱말의 원점 − 올림한 폭' 이 14.25 ~ 14.5(평균 14.37)였다 — Roboto 의 띄어쓰기(13.863) + 0.5 와 같은 값.
+ * 표현의 예문 카드(e_q_examples)는 원점이 정수로 그려져 있어 범위가 더 좁게 나온다: 일곱 낱말의 자리가 모두 맞으려면 14.357 이상 14.375 미만.
  */
-export const EX_GAP = 14.37;
+export const EX_GAP = 14.363;
 
 /** 낱말 판 + 빈칸(.blank)의 폭(정답 폭의 올림 + 32) — 어휘 카드. 빈칸의 폭을 스스로 정하는 화면(표현)은 `applyEnWords` 만 쓴다 */
 export function applyEnLayout(root: HTMLElement): void {
