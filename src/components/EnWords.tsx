@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, type ReactNode, type RefObject } from 'react';
-import { applyEnLayout, resetEnMeasure, splitEnWord } from '../lib/enLayout';
+import { applyEnLayout, applyLabelCeil, applySegCeil, resetEnMeasure, splitEnWord } from '../lib/enLayout';
 
 /**
  * 영어 학습 문장의 낱말 하나 — 실제 앱처럼 낱말마다 따로 놓이는 판(.ew).
@@ -56,20 +56,35 @@ export function enRuns(items: EnItem[]): ReactNode[] {
   return out;
 }
 
-/** 그릴 때마다 낱말 판의 폭 · 자리를 다시 입힌다. 글꼴이 늦게 실리면 그때 한 번 더 */
-export function useEnLayout(ref: RefObject<HTMLElement | null>): void {
+/** 그릴 때마다 `apply` 로 폭 · 자리를 다시 입힌다. 글꼴이 늦게 실리면 그때 한 번 더 */
+function useFit(ref: RefObject<HTMLElement | null>, apply: (el: HTMLElement) => void): void {
   useLayoutEffect(() => {
-    if (ref.current) applyEnLayout(ref.current);
+    if (ref.current) apply(ref.current);
   });
   useEffect(() => {
     const fonts = typeof document !== 'undefined' ? document.fonts : undefined;
     if (!fonts) return;
     const again = () => {
       resetEnMeasure();
-      if (ref.current) applyEnLayout(ref.current);
+      if (ref.current) apply(ref.current);
     };
     fonts.ready.then(again).catch(() => {});
     fonts.addEventListener?.('loadingdone', again);
     return () => fonts.removeEventListener?.('loadingdone', again);
-  }, [ref]);
+  }, [ref, apply]);
+}
+
+/** 영어 문장(<p class="en enw">): 낱말 판의 폭 · 자리 */
+export function useEnLayout(ref: RefObject<HTMLElement | null>): void {
+  useFit(ref, applyEnLayout);
+}
+
+/** 색이 다른 조각이 이어진 문장(한국어 문장): 조각마다 폭을 올림 */
+export function useSegCeil(ref: RefObject<HTMLElement | null>): void {
+  useFit(ref, applySegCeil);
+}
+
+/** 오른쪽 맞춤 라벨 하나(출처 줄): 글의 끝을 올림하고 남는 몫만큼 앞에 */
+export function useLabelCeil(ref: RefObject<HTMLElement | null>): void {
+  useFit(ref, applyLabelCeil);
 }

@@ -89,9 +89,12 @@ export function enBlankWidth(answer: string, measure: (s: string) => number): nu
 let ctx: CanvasRenderingContext2D | null | undefined;
 const widths = new Map<string, number>();
 
+let gen = 0;
+
 /** 글꼴이 늦게 실리면 그 전에 잰 폭은 버린다 */
 export function resetEnMeasure(): void {
   widths.clear();
+  gen++;
 }
 
 function measurer(font: string): ((s: string) => number) | null {
@@ -146,4 +149,76 @@ export function applyEnLayout(root: HTMLElement): void {
     const text = (sizer ? sizer.textContent : el.textContent) ?? '';
     if (text) el.style.minWidth = px(enBlankWidth(text, W));
   });
+}
+
+// ── 다른 라벨: 폭의 올림 ────────────────────────────────────────────────────
+// 실제 앱의 글은 라벨마다 그림으로 구워지고 그 폭은 정수(올림)다. 그래서
+//   - 색이 다른 조각이 이어진 문장(한국어 문장의 강조 낱말)은 조각마다 올림한 폭만큼 뒤가 밀리고(조각마다 0 ~ 1 단위),
+//   - 오른쪽 맞춤 라벨(출처 줄)은 글의 끝이 라벨의 끝보다 '올림한 몫'만큼 앞에 있다.
+
+/** 요소의 글꼴 · 크기로 글자 폭(단위)을 재는 함수. 자간이 0 인 라벨에만 쓴다 */
+function measurerOf(el: Element): ((s: string) => number) | null {
+  const cs = getComputedStyle(el);
+  const size = parseFloat(cs.fontSize) * EN_UNIT;
+  if (!size) return null;
+  return measurer(`${cs.fontStyle} ${cs.fontWeight} ${+size.toFixed(3)}px ${cs.fontFamily}`);
+}
+
+/** 올림한 폭에서 남는 몫(0 이상 1 미만) */
+export function ceilGap(width: number): number {
+  const gap = Math.ceil(width - EPS) - width;
+  return gap > EPS ? gap : 0;
+}
+
+/** 조각의 글 가운데 마지막 줄에 놓인 부분(줄이 넘어간 조각은 줄마다 따로 그린 라벨이다) */
+function lastLineText(el: HTMLElement): string {
+  const text = el.textContent ?? '';
+  const rects = el.getClientRects();
+  if (rects.length <= 1) return text;
+  const node = el.firstChild;
+  if (!node || node.nodeType !== 3 || node !== el.lastChild) return text;
+  const top = rects[rects.length - 1].top;
+  const r = document.createRange();
+  let i = text.length;
+  while (i > 0) {
+    r.setStart(node, i - 1);
+    r.setEnd(node, i);
+    const b = r.getClientRects()[0];
+    // 줄 끝에서 접힌 띄어쓰기는 상자가 없다 — 거기서부터는 앞 줄이다
+    if (!b || Math.abs(b.top - top) > 2) break;
+    i--;
+  }
+  return text.slice(i);
+}
+
+/**
+ * `root` 바로 아래의 조각(span · em)마다 폭을 올림한다: 뒤에 다른 조각이 이어지는 조각에 남는 몫만큼 오른쪽 여백을 준다.
+ * (실제 어휘 카드의 한국어 문장: '내일 ' 101.75 → 102, '공판' 89.2 → 90 이라 그 뒤의 글이 1.05 오른쪽에 있다)
+ */
+export function applySegCeil(root: HTMLElement): void {
+  const els = Array.from(root.children) as HTMLElement[];
+  const key = `${gen}|${root.clientWidth}|${getComputedStyle(root).fontSize}|${els.map((e) => e.textContent).join('\u0001')}`;
+  if (root.dataset.segCeil === key) return;
+  els.forEach((el) => {
+    el.style.marginRight = '';
+  });
+  const gaps = els.map((el, i) => {
+    if (i === els.length - 1) return 0;
+    const W = measurerOf(el);
+    const t = lastLineText(el);
+    return W && t ? ceilGap(W(t)) : 0;
+  });
+  els.forEach((el, i) => {
+    if (gaps[i]) el.style.marginRight = px(gaps[i]);
+  });
+  root.dataset.segCeil = key;
+}
+
+/** 오른쪽 맞춤 라벨 하나: 글의 끝을 라벨의 끝에서 '올림하고 남는 몫'만큼 앞에 둔다 */
+export function applyLabelCeil(el: HTMLElement): void {
+  const W = measurerOf(el);
+  const text = el.textContent ?? '';
+  if (!W || !text) return;
+  const gap = ceilGap(W(text));
+  el.style.paddingRight = gap ? px(gap) : '';
 }

@@ -335,3 +335,6 @@ Vite + React + TypeScript, Dexie(IndexedDB), ts-fsrs(복습 스케줄), vite-plu
   요즘 Roboto 는 글자 폭이 1/2048em 씩 달라 올림한 자리가 1px 갈린다. 테스트(`enLayout.test.ts`)의 기대값은 실제 화면에서 읽은 자리다 — 규칙을 바꿀 때는 `sentfit.py` 로 실제 캡처에 먼저 돌려 본다.
 - `<p>` 바로 아래에 글(띄어쓰기 포함)을 두면 styles.css 의 옛 `.en { letter-spacing: -0.005em }` 가 걸린다(span 안의 글에는 전역 `*` 규칙이 0 으로 되돌려서 드러나지 않았다).
 - 실제 캡처와 같은 문장으로 찍을 때는 낱말 판 마크업으로 넣고 `applyEnLayout` 을 부른다(스크래치의 `qw1.js` 방식: `await import('/junyoung-voca/src/lib/enLayout.ts')`).
+- 같은 원리(라벨의 폭 = 올림)의 다른 도우미: `applySegCeil`(색이 다른 조각이 이어진 문장 — 어휘 카드의 한국어 문장, `useSegCeil`) · `applyLabelCeil`(오른쪽 맞춤 라벨 — 출처 줄, `useLabelCeil`). 자간이 0 인 라벨에만 쓴다.
+- **실제 앱의 글에는 자간이 없다.** 글줄의 폭이 안 맞을 때 `letter-spacing` · `--ls` 로 맞추면 글이 달라질 때 틀린다(출처 줄 · 레벨 탭 · New 배지가 그랬다) — `glyphx.py` 로 낱자 덩이마다 보고 원인(라벨 폭의 올림 · 커닝 · 띄어쓰기 · 글꼴)을 찾는다.
+  예전에 `--ls` 를 준 라벨이 아직 여럿 남아 있다(머리줄 '20/30' · 자판 등) — 다른 글로 다시 맞댈 때 의심할 것.

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { enBlankWidth, enSlot, splitEnWord } from './enLayout';
+import { ceilGap, enBlankWidth, enSlot, splitEnWord } from './enLayout';
 
 /**
  * 글자 폭(단위 = 1/1080 화면 폭, Roboto 2014년판 64 단위) — 폰의 canvas 로 잰 값.
@@ -96,5 +96,18 @@ describe('enBlankWidth', () => {
   it('정답 폭(올림) + 32', () => {
     expect(enBlankWidth('hearing', W)).toBe(245);
     expect(enBlankWidth('doctoral', W)).toBe(266);
+  });
+});
+
+describe('ceilGap — 라벨 폭을 올림하고 남는 몫', () => {
+  it('실제 어휘 카드의 한국어 문장: 강조 낱말 뒤가 1.05 밀린다', () => {
+    // '내일 ' = 한글 2자(44.6 x 2) + 띄어쓰기 12.55 = 101.75 → 102, '공판' 89.2 → 90
+    expect(ceilGap(101.75)).toBeCloseTo(0.25, 5);
+    expect(ceilGap(89.2)).toBeCloseTo(0.8, 5);
+  });
+  it('정수 폭은 남는 몫이 없다', () => {
+    expect(ceilGap(483)).toBe(0);
+    expect(ceilGap(483.00000001)).toBe(0);
+    expect(ceilGap(482.6)).toBeCloseTo(0.4, 5);
   });
 });

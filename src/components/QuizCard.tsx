@@ -2,7 +2,7 @@ import { useRef, type ReactNode } from 'react';
 import { answerWords, layoutSentence, splitBold, splitInput } from '../lib/text';
 import type { StoredWord, Tone, WordSentence } from '../types';
 import Icon from './Icon';
-import { enRuns, enTextItems, useEnLayout, type EnItem } from './EnWords';
+import { enRuns, enTextItems, useEnLayout, useLabelCeil, useSegCeil, type EnItem } from './EnWords';
 import KoText from './KoText';
 import { CheckStamp, QHeart } from './QuizIcons';
 
@@ -90,6 +90,11 @@ export default function QuizCard(p: Props) {
   const ghostFull = showedAnswer && input === '';
   const enRef = useRef<HTMLParagraphElement>(null);
   useEnLayout(enRef);
+  // 실제 앱의 글은 라벨마다 폭이 정수(올림)다 — 강조 낱말 뒤의 한국어 · 출처 줄의 끝 자리가 그만큼 다르다(lib/enLayout.ts)
+  const koRef = useRef<HTMLParagraphElement>(null);
+  useSegCeil(koRef);
+  const srcRef = useRef<HTMLParagraphElement>(null);
+  useLabelCeil(srcRef);
 
   const blankNode = (idx: number, key: number): ReactNode => {
     const target = words[idx];
@@ -194,7 +199,7 @@ export default function QuizCard(p: Props) {
               <KoText text={sentence.ctx} />
             </p>
           )}
-          <p className="ko">
+          <p className="ko" ref={koRef}>
             <KoSentence ko={sentence.ko} />
           </p>
           {sentence.note && (
@@ -232,7 +237,9 @@ export default function QuizCard(p: Props) {
           <p className="en enw" lang="en" ref={enRef}>
             {enRuns(enItems)}
           </p>
-          <p className="source">[어휘 출처] {p.source ?? `준영보카 레벨 ${word.level} 단어장`}</p>
+          <p className="source" ref={srcRef}>
+            [어휘 출처] {p.source ?? `준영보카 레벨 ${word.level} 단어장`}
+          </p>
         </div>
         {p.overlay}
       </div>
