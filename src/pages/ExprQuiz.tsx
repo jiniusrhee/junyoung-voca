@@ -21,7 +21,7 @@ import { saveSettings, useSettings } from '../lib/settings';
 import { sfx } from '../lib/sfx';
 import { canRecognize, heardNothing, recognizeOnce, speak, stopListeningByTap, stopSpeaking, voiceErrorMessage } from '../lib/speech';
 import { finishWithStreakPop } from '../lib/streakPop';
-import { useNavBarColor, useStatusBarColor } from '../lib/statusBar';
+import { shareText, useNavBarColor, useStatusBarColor } from '../lib/statusBar';
 import { speechMatchRate } from '../lib/text';
 import { formatAgo } from '../lib/time';
 import type { ExprItem, ExprPattern, Tone, WrongNote } from '../types';
@@ -432,9 +432,17 @@ export default function ExprQuiz() {
     },
   ];
   const female = settings.voiceGender === 'female';
-  const moreRows: MoreAction[][] = [
+  // '^' 시트(실제 1.2.445 r24_eq_q1_more): 공유하기 · 복습 주기 · 오류 제보 · 듣기평가 속도 · 빈칸 / 북마크 · 다른 성별 음성 · x0.5 · x0.8 · AI 질문 답변.
+  // 칸의 자리를 그대로 지키고, 우리에게 없는 것(복습 주기 · 오류 제보 · AI)은 비워 둔다. 북마크는 도구줄 다섯째(실제는 문장 발음 진단) 자리에 있다
+  const moreRows: (MoreAction | null)[][] = [
     [
-      { key: 'slow', icon: 'turtle', label: '듣기평가 속도', onClick: () => say(full, true) },
+      { key: 'share', icon: 'share', label: '공유하기', onClick: () => void shareText(`${full}\n${q.item.ko.split('**').join('')}`).then((r) => r === 'copied' && showToast('문장을 복사했어요.')) },
+      null,
+      null,
+      { key: 'slow', icon: 'turtleBig', label: '듣기평가 속도', onClick: () => say(full, true) },
+    ],
+    [
+      null,
       { key: 'voice', icon: 'voices', label: '다른 성별 음성', onClick: () => void saveSettings({ voiceGender: female ? 'male' : 'female' }).then(() => say(full)) },
       { key: 'x05', icon: 'slowplay', label: 'x0.5 듣기', onClick: () => say(full, false, 0.5) },
       { key: 'x08', icon: 'slowplay', label: 'x0.8 듣기', onClick: () => say(full, false, 0.8) },

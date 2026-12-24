@@ -56,6 +56,25 @@ public class SystemUiPlugin extends Plugin {
         });
     }
 
+    /**
+     * 학습 화면 '^' 시트의 '공유하기': 문장을 다른 앱(메시지 · 메모 …)으로 보낸다. 시스템의 공유 창(ACTION_SEND)을 연다.
+     */
+    @PluginMethod
+    public void share(PluginCall call) {
+        final String text = call.getString("text", "");
+        getActivity().runOnUiThread(() -> {
+            try {
+                android.content.Intent i = new android.content.Intent(android.content.Intent.ACTION_SEND);
+                i.setType("text/plain");
+                i.putExtra(android.content.Intent.EXTRA_TEXT, text);
+                getActivity().startActivity(android.content.Intent.createChooser(i, null));
+                call.resolve();
+            } catch (Exception e) {
+                call.reject(e.getMessage());
+            }
+        });
+    }
+
     @PluginMethod
     public void setNavigationBarColor(PluginCall call) {
         final String color = call.getString("color", "#000000");

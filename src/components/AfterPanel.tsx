@@ -50,7 +50,8 @@ export interface AfterPanelProps {
    * '^' 버튼은 시트 위 끝을 따라 올라가 '×' 가 되고, 위쪽 화면은 어두워진다. 닫힐 때는 전환 없이 바로 사라진다.
    */
   moreOpen?: boolean;
-  moreRows?: MoreAction[][];
+  /** 줄마다 다섯 칸. null(또는 빈 자리)은 빈 칸 — 실제 앱의 자리를 지키려고 우리에게 없는 기능의 칸은 비워 둔다 */
+  moreRows?: (MoreAction | null)[][];
   /** enter / leave 슬라이드 애니메이션용 */
   className?: string;
   /** 다른 학습 모드(문법 등): 도구 줄을 통째로 바꾼다 (최대 5칸) */
@@ -84,6 +85,11 @@ const TOOL_ART: Partial<Record<IconName, { key: string; dx: number; dy: number }
   book: { key: 'book', dx: -0.037, dy: 2.333 },
   // 표현의 '사전 검색'(2026-12-24, r24_eq_q1_ex_closed): 잉크 x 707 ~ 787 · y 1994 ~ 2073 — 아이콘 칸의 왼쪽 위에서 (1, 1)/3
   search: { key: 'search', dx: 0.333, dy: 0.333 },
+  // '^' 시트(2026-12-24, r24_eq_q1_more): 줄의 위 끝(가는 선 아래)에서 아이콘 칸까지 37/1080 — 공유하기 잉크 (85, 1578) · 칸 (82, 1576), 다른 성별 음성 (280, 1788) · 칸 (290, 1784)
+  share: { key: 'share', dx: 1, dy: 0.667 },
+  voices: { key: 'voices', dx: -3.333, dy: 1.333 },
+  // x0.5 · x0.8 듣기: 잉크 (496, 1782) · 칸 (498, 1784)
+  slowplay: { key: 'slowplay', dx: -0.667, dy: -0.667 },
 };
 function ToolIcon({ icon }: { icon: IconName }) {
   const t = TOOL_ART[icon];
@@ -181,7 +187,7 @@ export default function AfterPanel(p: AfterPanelProps) {
                 return a ? (
                   <button key={a.key} className={`after-tool ${a.active ? 'active' : ''}`} onClick={a.onClick}>
                     <span className="after-tool-icon">
-                      <Icon name={a.icon} size={24} />
+                      <ToolIcon icon={a.icon} />
                     </span>
                     <span>{a.label}</span>
                   </button>
@@ -210,7 +216,8 @@ export default function AfterPanel(p: AfterPanelProps) {
         <button className="more-btn" onClick={p.onMore} aria-label={p.moreOpen ? '닫기' : '더 보기'}>
           <svg viewBox="0 0 18 18" aria-hidden="true">
             {p.moreOpen ? (
-              <path d="M4.500 4.500l9 9M13.500 4.500l-9 9" fill="none" stroke="currentColor" strokeWidth="1.600" strokeLinecap="round" />
+              /* 실제 1.2.445(r24_lq_more): 잉크 22 x 23/1080 · 굵기 3/1080 (예전 것은 28 · 4) */
+              <path d="M5.280 5.280l7.440 7.440M12.720 5.280l-7.440 7.440" fill="none" stroke="currentColor" strokeWidth="1.174" strokeLinecap="round" />
             ) : (
               /* 실제 1.2.441(u7_a_panel): 꼭지 (1017.0, 1884.7) · 끝 (±13.8, 1898.5) · 굵기 3.32/1080, 끝은 잘려 있고 꼭지는 뾰족하다 (상자 46 x 46 기기 px) */
               <polyline points="3.6,11.152 9,5.752 14.4,11.152" fill="none" stroke="currentColor" strokeWidth="1.299" strokeLinecap="butt" strokeLinejoin="miter" />

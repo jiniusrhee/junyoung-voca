@@ -12,6 +12,7 @@ interface SystemUiPlugin {
   setNavigationBarColor(o: { color: string; lightBackground?: boolean }): Promise<void>;
   haptic(o: { type?: number }): Promise<{ performed: boolean }>;
   keepScreenOn(o: { on: boolean }): Promise<void>;
+  share(o: { text: string }): Promise<void>;
 }
 const SystemUi = registerPlugin<SystemUiPlugin>('SystemUi');
 
@@ -20,6 +21,36 @@ const SystemUi = registerPlugin<SystemUiPlugin>('SystemUi');
  * 말해보카가 키마다 내는 것과 같은 종류(플립에서 SemHaptic 50025)다. 임의 길이 진동(Haptics.impact)은 느낌이 다르다.
  * 네이티브가 아니면 false 를 돌려준다.
  */
+/**
+ * 글을 다른 앱으로 보낸다('^' 시트의 공유하기). 앱: 시스템 공유 창, 웹: Web Share, 둘 다 없으면 클립보드에 복사.
+ * 돌려주는 값: 'shared'(공유 창을 열었음) · 'copied'(복사함) · 'failed'.
+ */
+export async function shareText(text: string): Promise<'shared' | 'copied' | 'failed'> {
+  if (Capacitor.isNativePlatform()) {
+    try {
+      await SystemUi.share({ text });
+      return 'shared';
+    } catch {
+      /* 예전 앱(공유 기능이 없는 설치본)이면 아래로 */
+    }
+  }
+  const nav = navigator as Navigator & { share?: (d: { text: string }) => Promise<void> };
+  if (nav.share) {
+    try {
+      await nav.share({ text });
+      return 'shared';
+    } catch (e) {
+      if ((e as Error)?.name === 'AbortError') return 'shared';
+    }
+  }
+  try {
+    await navigator.clipboard.writeText(text);
+    return 'copied';
+  } catch {
+    return 'failed';
+  }
+}
+
 export function keyHaptic(): boolean {
   if (!Capacitor.isNativePlatform()) return false;
   void SystemUi.haptic({ type: 3 }).catch(() => undefined);

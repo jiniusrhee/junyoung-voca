@@ -63,7 +63,8 @@ export type IconName =
   | 'retry'
   | 'lock'
   | 'sliders'
-  | 'voices';
+  | 'voices'
+  | 'share';
 
 interface Props {
   name: IconName;
@@ -390,6 +391,17 @@ const PATHS: Record<IconName, ReactElement> = {
       <circle cx="14.500" cy="6" r="2.300" fill="none" />
       <circle cx="8.500" cy="12" r="2.300" fill="none" />
       <circle cx="15.500" cy="18" r="2.300" fill="none" />
+    </g>
+  ),
+  /* 공유하기: 세 점을 잇는 두 선(흔히 쓰는 공유 기호 — 직접 그림) */
+  share: (
+    <g>
+      <path d="M17.200 6.300L7.200 11.300M7.200 12.700l10 5" strokeWidth={2.4} />
+      <g fill="currentColor" stroke="none">
+        <circle cx="17.800" cy="5.600" r="3.100" />
+        <circle cx="6.300" cy="12" r="3.100" />
+        <circle cx="17.800" cy="18.400" r="3.100" />
+      </g>
     </g>
   ),
   /* 다른 성별 음성: 사람 둘 */

@@ -36,7 +36,7 @@ import { saveSettings, useSettings } from '../lib/settings';
 import { sfx } from '../lib/sfx';
 import { canRecognize, heardNothing, recognizeOnce, speak, stopListeningByTap, stopSpeaking, voiceErrorMessage } from '../lib/speech';
 import { finishWithStreakPop } from '../lib/streakPop';
-import { useNavBarColor, useStatusBarColor } from '../lib/statusBar';
+import { shareText, useNavBarColor, useStatusBarColor } from '../lib/statusBar';
 import { speechMatchRate } from '../lib/text';
 import { POS_KO, type StoredWord } from '../types';
 
@@ -653,7 +653,14 @@ export default function ListeningQuiz() {
     { key: 'dict', icon: 'search', label: '사전 검색', onClick: () => nav('/dict') },
   ];
   const female = settings.voiceGender === 'female';
-  const moreRows: MoreAction[][] = [[{ key: 'voice', icon: 'voices', label: '다른 성별 음성', onClick: () => void saveSettings({ voiceGender: female ? 'male' : 'female' }).then(() => play(en)) }]];
+  // '^' 시트(실제 1.2.445 r24_lq_more): 오류 제보 · 공유하기 · 사전 검색 · 빈칸 · 빈칸. 오류 제보 자리에는 우리 것(다른 성별 음성)을 두고,
+  // 사전 검색은 도구줄의 다섯째(실제는 문장 발음 진단 — 만들지 않는 기능) 자리에 있다
+  const moreRows: (MoreAction | null)[][] = [
+    [
+      { key: 'voice', icon: 'voices', label: '다른 성별 음성', onClick: () => void saveSettings({ voiceGender: female ? 'male' : 'female' }).then(() => play(en)) },
+      { key: 'share', icon: 'share', label: '공유하기', onClick: () => void shareText(`${en}\n${q.item.ko.split('**').join('')}`).then((r) => r === 'copied' && showToast('문장을 복사했어요.')) },
+    ],
+  ];
   const noop = () => undefined;
 
   const replayIcon = (

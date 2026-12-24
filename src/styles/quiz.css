@@ -2973,8 +2973,9 @@
 /* ============ '편집' 시트 (말해보카 60fps 녹화 실측 2026-11-11) ============
    패널(도구줄 + 큰 버튼)은 그대로 있고, 시트가 패널 뒤에서 위로 0.27초 동안 올라온다. 머리 42 + 줄마다 69.33.
    '^' 버튼은 시트 위 끝을 따라 올라가 '×' 가 된다. 위쪽 화면은 어두워진다(0.25초). 닫을 때는 전환 없이 바로. */
+/* 1.2.445(r24_lq_more · r24_eq_q1_more): 머리는 40.6(시트 위 끝 → 줄의 위 끝 121.8/1080), 줄마다 69.333 — 줄이 하나든 둘이든 같다 */
 #root .vocab-quiz .after {
-  --more-h: calc(42px + var(--more-rows, 0) * 69.333px);
+  --more-h: calc(40.6px + var(--more-rows, 0) * 69.333px);
 }
 #root .vocab-quiz .after .after-body {
   background: var(--q-panel);
@@ -2993,7 +2994,7 @@
   bottom: 100%;
   height: var(--more-h);
   z-index: -1;
-  padding: 0 7px;
+  padding: 0 6.667px;
   border-radius: 10px 10px 0 0;
   background: var(--q-panel);
   animation: moreUp 0.27s cubic-bezier(0.215, 0.61, 0.355, 1) both;
@@ -3006,31 +3007,30 @@
     transform: translateY(0);
   }
 }
+/* '편집': 36/1080(선언 13.241), 잉크 x 70 ~ 129 · 시트 위 끝에서 46.8 ~ 78.8/1080. 밑줄은 2/1080(#18191a)로 줄의 바로 위에 붙는다 */
 #root .vocab-quiz .after .more-head {
   position: relative;
-  height: 42px;
-  padding: 14px 16px 0;
-  font-size: 12.667px;
+  height: 40.6px;
+  padding: 14.333px 16.333px 0;
+  font-size: 13.241px;
   line-height: 14px;
-  color: #6a737a;
+  color: #73777e;
 }
 #root .vocab-quiz .after .more-head::after {
   content: '';
   position: absolute;
-  left: 8px;
-  right: 8px;
-  bottom: 2px;
-  height: 1px;
-  background: #191a1c;
+  left: 8.333px;
+  right: 8.333px;
+  bottom: 0;
+  height: 0.667px;
+  background: #18191a;
 }
 #root .vocab-quiz .after .more-row {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
   height: 69.333px;
 }
-#root .vocab-quiz .after .more-row .after-tool.empty::before {
-  display: none;
-}
+/* 빈 칸 옆에도 세로줄이 있다(실제 1.2.445 — 다섯 칸 사이 넷 모두) */
 /* 시트가 열려 있으면 정답 말풍선은 가려지고, '^' 는 시트 위 끝으로 올라가 '×' 가 된다 */
 /* 시트가 열려 있는 동안에는 도구 이름이 밝아진다 (플립 실측 2026-11-14: 닫힘 #70777c → 열림 #bcc2d0, 그림은 그대로) */
 #root .quiz-screen.vocab-quiz .after.more-open .after-tool > span:last-child,
@@ -3049,7 +3049,8 @@
     transform: translateY(0);
   }
   to {
-    transform: translateY(calc(-1 * var(--more-h)));
+    /* '×' 상자의 위 끝은 시트 위 끝에서 84.2/1080 위(리스닝 · 표현 같음) — 시트 높이만큼 오르면 9.8/1080 더 높다 */
+    transform: translateY(calc(3.267px - var(--more-h)));
   }
 }
 
