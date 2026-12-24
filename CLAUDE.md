@@ -364,3 +364,8 @@ Vite + React + TypeScript, Dexie(IndexedDB), ts-fsrs(복습 스케줄), vite-plu
 - 테스트에서 화면을 옮길 때 `location.hash` 를 직접 바꾸면 history.state 의 idx 가 비어 0 이 된다 — `history.pushState({usr:null,key:'k1',idx:1},'',hash)` 뒤 `popstate` 를 보낸다.
 - 리스닝 객관식의 보기는 `mcStart` · `mcPick`(lib/listening.ts): 같은 낱말은 단추 하나, 다음에 필요한 낱말은 늘 네 칸 안에 있다.
 - 학습별 설정의 '학습 관리' 는 `resetModeProgress`(lib/modeStudy.ts) — 실제 앱에서 그 줄은 절대 누르지 않는다.
+- (12-24 밤) '^' 시트의 칸은 실제 기본 배치를 따른다 — `moreRows` 의 `null` 은 만들지 않은 기능(오류 제보 · 복습 주기 · AI)이나 도구줄로 올린 것의 빈 칸이다. 공유하기는 `shareText`(lib/statusBar.ts, 앱은 `SystemUi.share`).
+- 1.2.445 의 '주 단추' 보라는 #8661eb 인 곳이 많다(문법 확인 · 회화 카드 · 에피소드 판) — 다른 화면의 단추 색이 #735cf4 로 남아 있으면 실제 캡처로 확인할 것.
+  11월 캡처로 맞춘 라벨의 `--ls`(자간)가 새단장 뒤에는 틀린 경우가 또 있었다(문법 정답 뒤의 레벨 상자).
+- 실전 회화 홈의 '복습하기' 꼬리표 · 시작 화면의 '시작하기' 흐르는 띠는 SPEC 맨 끝 절. 회화 화면을 찍을 때 진행 · 복습 표시는 kv `talkProgress` · `talkReviewMarks` 를 잠깐 넣고 찍은 뒤 지운다(헤드리스 프로필에는 원래 없다).
+
