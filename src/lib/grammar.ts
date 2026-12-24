@@ -168,7 +168,14 @@ export interface GrammarQuestion {
   card: MCardRow | null;
 }
 
-/** 문법 출제: 복습 기한이 된 문장 먼저(2:1), 새 문장은 내 문법 레벨 주변 주제 순서대로 */
+/**
+ * 문법 출제: 복습 기한이 된 문장 먼저, 새 문장은 내 문법 레벨 주변 주제 순서대로.
+ * 둘 다 있을 때 — 기본: 복습 넷에 새 문장 하나(새 문장이 적어도 20%), 복습 위주(reviewFirst): 복습할 문장이 다 떨어져야 새 문장
+ * (말해보카 설정 '복습 문장 비율' 의 두 값, 2026-12-24 — 설명글은 직접 썼다).
+ */
+/** 기본 비율에서 새 문장 앞에 이어 내는 복습 문장의 수 (4 → 새 문장이 적어도 1/5) */
+export const GRAMMAR_REVIEW_RUN = 4;
+
 export class GrammarPicker {
   private seen = new Set<string>();
   private recent: string[] = [];
@@ -177,6 +184,7 @@ export class GrammarPicker {
   constructor(
     private level: number,
     private list: string[] | null = null,
+    private reviewFirst = false,
   ) {}
 
   async init() {
@@ -208,7 +216,7 @@ export class GrammarPicker {
       (c) => !this.recent.includes(c.itemId),
     );
     const fresh = await this.pickNew();
-    if (due.length && (this.streak < 2 || !fresh)) {
+    if (due.length && (this.reviewFirst || this.streak < GRAMMAR_REVIEW_RUN || !fresh)) {
       this.streak++;
       const c = due[0];
       const s = await db.gsentences.get(c.itemId);

@@ -4,7 +4,11 @@ import { useNavigate, useParams } from 'react-router-dom';
 import GoalModal, { MODE_PRESETS } from '../components/GoalModal';
 import { HTabExpr, HTabGrammar, HTabListen, HTabTalk } from '../components/HomeIcons';
 import Icon from '../components/Icon';
+import { resetModeProgress } from '../lib/modeStudy';
+import { useStudyBelow } from '../lib/screenActive';
 import { saveSettings, useSettings } from '../lib/settings';
+import RadioDialog from '../components/RadioDialog';
+import { HF_WAIT } from '../components/VocabSettings';
 import { speak } from '../lib/speech';
 import { UPDATES } from '../updates';
 import type { Settings, StudyMode } from '../types';
@@ -46,9 +50,14 @@ const LISTEN_MODE_OPTS: Option<Settings['listeningMode']>[] = [
   ['mc', '객관식 모드'],
   ['subjective', '주관식 모드'],
 ];
-const LISTEN_INPUT_OPTS: Option<Settings['listeningInput']>[] = [
-  ['voice', '음성'],
-  ['keyboard', '키보드'],
+const GRAMMAR_REVIEW_OPTS: Option<Settings['grammarReview']>[] = [
+  ['base', '기본'],
+  ['review', '복습 위주로 하기'],
+];
+/** 설명글은 직접 썼다 (실제 앱의 글을 옮기지 않는다) */
+const GRAMMAR_REVIEW_DLG: { value: Settings['grammarReview']; label: string; desc: string; tag?: string }[] = [
+  { value: 'base', label: '기본', tag: '권장', desc: '복습할 문장이 많은 날에도 다섯 문제에 한 번은 새 문장이 나와요.' },
+  { value: 'review', label: '복습 위주로 하기', desc: '복습할 문장을 모두 푼 다음에야 새 문장이 나와요.' },
 ];
 const MODE_LABEL: Record<'vocab' | 'grammar' | 'expr' | 'talk' | 'listening', string> = { vocab: '어휘 학습', grammar: '문법 학습', expr: '표현 학습', talk: '실전 회화 학습', listening: '리스닝 학습' };
 const TITLES: Record<string, string> = {
@@ -76,19 +85,21 @@ const HOME_TABS: { mode: StudyMode; label: string; color: string; icon: ReactNod
 const label = <T extends string>(opts: Option<T>[], v: T) => opts.find((o) => o[0] === v)?.[1] ?? v;
 
 /* ---- 줄 (말해보카 설정 화면 공통: 46 간격, 이름 15px · 값 13px · '>' — 치수는 styles/subhead.css 의 .vs-row) ---- */
-function Row({ title, value, onClick, children }: { title: string; value?: string; onClick?: () => void; children?: ReactNode }) {
+/** off: 지금은 바꿀 수 없는 줄(이름 · 값이 흐리고 눌리지 않는다). dim: 값만 흐리다 */
+function Row({ title, value, onClick, children, off, dim }: { title: string; value?: string; onClick?: () => void; children?: ReactNode; off?: boolean; dim?: boolean }) {
   const body = (
     <>
       <span>{title}</span>
       {children}
-      {onClick && (
-        <span className="vs-value">
+      {(onClick || off) && (
+        <span className={`vs-value${dim ? ' dim' : ''}`}>
           {value}
           <Icon name="chevron" size={16} />
         </span>
       )}
     </>
   );
+  if (off) return <div className="vs-row off">{body}</div>;
   return onClick ? (
     <button className="vs-row" onClick={onClick}>
       {body}
@@ -141,6 +152,10 @@ export default function ModeSettings() {
   const [perm, setPerm] = useState<NotificationPermission | 'unsupported' | 'prompt'>(isNativeApp() ? 'prompt' : typeof Notification === 'undefined' ? 'unsupported' : Notification.permission);
   const [picker, setPicker] = useState<null | { title: string; value: string; options: Option<string>[]; onPick: (v: string) => void }>(null);
   const [goalKey, setGoalKey] = useState<null | 'grammarGoal' | 'exprGoal' | 'talkGoal' | 'listeningGoal'>(null);
+  const [waitDlg, setWaitDlg] = useState(false);
+  const [ratioDlg, setRatioDlg] = useState(false);
+  /** 학습 화면의 톱니로 열었는가 (그 학습 화면이 밑에 숨어 있다) */
+  const studyBelow = useStudyBelow();
   // 즐겨찾기: '확인'을 눌러야 적용된다 (그 전까지는 여기 든 값만 바뀐다)
   const [favDraft, setFavDraft] = useState<null | { tabs: StudyMode[]; left: boolean }>(null);
   useEffect(() => {
@@ -165,13 +180,15 @@ export default function ModeSettings() {
       <Row title="학습테마" value={label(STUDY_THEME_OPTS, s.studyTheme)} onClick={() => open('학습테마', s.studyTheme, STUDY_THEME_OPTS, (v) => set({ studyTheme: v }))} />
     </section>
   );
-  const goalRow = (key: 'grammarGoal' | 'exprGoal' | 'talkGoal' | 'listeningGoal') => <Row title="1일 학습 목표" value={`${s[key]}개`} onClick={() => setGoalKey(key)} />;
+  const goalRow = (key: 'grammarGoal' | 'exprGoal' | 'talkGoal' | 'listeningGoal', off = false) => <Row title="1일 학습 목표" value={`${s[key]}개`} off={off} onClick={() => setGoalKey(key)} />;
   const speechRow = <Row title="발음인식 기준" value={label(SPEECH_OPTS, s.speechLevel)} onClick={() => open('발음인식 기준', s.speechLevel, SPEECH_OPTS, (v) => set({ speechLevel: v }))} />;
   const accentRow = <Row title="원어민 발음" value={label(ACCENT_OPTS, s.voiceAccent)} onClick={() => open('원어민 발음', s.voiceAccent, ACCENT_OPTS, (v) => set({ voiceAccent: v }))} />;
   const genderRow = <Row title="원어민 음성 성별" value={label(GENDER_OPTS, s.voiceGender)} onClick={() => open('원어민 음성 성별', s.voiceGender, GENDER_OPTS, (v) => set({ voiceGender: v }))} />;
+  // 리스닝 학습 중에 연 설정: 목표 · 학습 모드 · 원어민 음성은 그 학습이 끝나야 바꿀 수 있다 (실제 앱 2026-12-24)
+  const listenLocked = studyBelow === '/listening';
   const speedRow = <Row title="원어민 음성 속도" value={label(SPEED_OPTS, s.speechRate)} onClick={() => open('원어민 음성 속도', s.speechRate, SPEED_OPTS, (v) => set({ speechRate: v }))} />;
   const listenSpeedRow = (
-    <Row title="원어민 음성 속도" value={label(SPEED_OPTS, s.listeningSpeed)} onClick={() => open('원어민 음성 속도', s.listeningSpeed, SPEED_OPTS, (v) => set({ listeningSpeed: v }))} />
+    <Row title="원어민 음성 속도" value={label(SPEED_OPTS, s.listeningSpeed)} off={listenLocked} onClick={() => open('원어민 음성 속도', s.listeningSpeed, SPEED_OPTS, (v) => set({ listeningSpeed: v }))} />
   );
   const soundCommon = (
     <>
@@ -183,10 +200,25 @@ export default function ModeSettings() {
       <ToggleRow title="앱 무음 모드로 시작하기" checked={s.muteStart} onChange={(v) => set({ muteStart: v })} help="앱을 열 때 소리를 끈 상태로 시작해요." />
     </>
   );
-  const manage = (
+  /** 학습 관리: 'OO 학습 초기화' (실제 앱의 줄 — 꺾쇠가 없다). 묻고 나서 그 학습의 복습 카드 · 레벨만 지운다 */
+  const resetRow = (m: 'grammar' | 'expr' | 'listening' | 'talk' | 'pairs', name: string) => (
+    <button
+      className="vs-row plain-row"
+      onClick={() => {
+        if (!confirm(`${name}을 초기화할까요?\n익힌 문장과 레벨이 처음으로 돌아가요. 학습 통계의 지난 기록은 그대로 남아요.`)) return;
+        void resetModeProgress(m).then(() => {
+          if (m === 'listening') set({ listeningLevel: null });
+          if (m === 'grammar') set({ grammarLevel: null });
+        });
+      }}
+    >
+      <span>{name} 초기화</span>
+    </button>
+  );
+  const manage = (m: 'grammar' | 'expr' | 'listening' | 'talk') => (
     <section className="vs-sec">
       <h3>학습 관리</h3>
-      <Row title="학습 기록 관리" onClick={() => nav('/settings/data')} />
+      {resetRow(m, MODE_LABEL[m])}
     </section>
   );
 
@@ -307,15 +339,33 @@ export default function ModeSettings() {
           <section className="vs-sec">
             <h3>기본 설정</h3>
             {goalRow('grammarGoal')}
+            <Row title="복습 문장 비율" value={label(GRAMMAR_REVIEW_OPTS, s.grammarReview ?? 'base')} onClick={() => setRatioDlg(true)} />
+            {/* 실제 앱에는 '학습 중 응원창 보기' 도 있다 — 응원(친구 · 캐릭터)은 만들지 않으므로 뺐다 */}
+            <Row title="학습 기능 버튼 편집" off />
           </section>
           <section className="vs-sec">
             <h3>음성 속도 및 크기</h3>
             {accentRow}
             {genderRow}
             {speedRow}
+            <ToggleRow title="단어 선택 시 진동" checked={s.grammarHaptic !== false} onChange={(v) => set({ grammarHaptic: v })} />
+            <ToggleRow title="단어 올릴 때 음성 재생" checked={s.grammarSpeakUp !== false} onChange={(v) => set({ grammarSpeakUp: v })} />
+            <ToggleRow title="단어 내릴 때 음성 재생" checked={s.grammarSpeakDown !== false} onChange={(v) => set({ grammarSpeakDown: v })} />
             {soundCommon}
           </section>
-          {manage}
+          {manage('grammar')}
+          {ratioDlg && (
+            <RadioDialog
+              title={'문법 학습 시\n복습 문장 비율을 선택하세요.'}
+              value={s.grammarReview ?? 'base'}
+              options={GRAMMAR_REVIEW_DLG}
+              onCancel={() => setRatioDlg(false)}
+              onConfirm={(v) => {
+                set({ grammarReview: v });
+                setRatioDlg(false);
+              }}
+            />
+          )}
         </>
       )}
       {mode === 'expr' && (
@@ -324,15 +374,13 @@ export default function ModeSettings() {
           <section className="vs-sec">
             <h3>학습 설정</h3>
             {speechRow}
-            {goalRow('exprGoal')}
-            <Row title="학습 코스" onClick={() => nav('/expr/courses')} />
           </section>
+          {/* 실제 앱(2026-12-24): 표현 학습의 설정에는 목표 · 코스 · 원어민 음성 줄이 없다 — 목표는 홈의 연필, 코스는 코스 지도에서 바꾼다 */}
           <section className="vs-sec">
             <h3>음성 속도 및 크기</h3>
-            {speedRow}
             {soundCommon}
           </section>
-          {manage}
+          {manage('expr')}
         </>
       )}
       {mode === 'talk' && (
@@ -347,7 +395,7 @@ export default function ModeSettings() {
             <h3>음성 및 효과음 크기</h3>
             {soundCommon}
           </section>
-          {manage}
+          {manage('talk')}
         </>
       )}
       {mode === 'listening' && (
@@ -356,18 +404,39 @@ export default function ModeSettings() {
           <section className="vs-sec">
             <h3>기본 설정</h3>
             {speechRow}
-            {goalRow('listeningGoal')}
-            <Row title="학습 모드" value={label(LISTEN_MODE_OPTS, s.listeningMode)} onClick={() => open('학습 모드', s.listeningMode, LISTEN_MODE_OPTS, (v) => set({ listeningMode: v }))} />
-            <Row title="주관식 입력 방식" value={label(LISTEN_INPUT_OPTS, s.listeningInput)} onClick={() => open('주관식 입력 방식', s.listeningInput, LISTEN_INPUT_OPTS, (v) => set({ listeningInput: v }))} />
-            <Row title="발음 구분 연습" onClick={() => nav('/pairs')} />
+            {goalRow('listeningGoal', listenLocked)}
+            <Row title="학습 모드" value={label(LISTEN_MODE_OPTS, s.listeningMode)} off={listenLocked} onClick={() => open('학습 모드', s.listeningMode, LISTEN_MODE_OPTS, (v) => set({ listeningMode: v }))} />
+            {/* 객관식에서는 듣지 않으므로 값이 흐리다 (실제 앱 — 줄은 눌린다) */}
+            <Row title="음성 인식 대기시간" value={HF_WAIT.find((o) => o.value === s.listeningWait)?.label} dim={s.listeningMode === 'mc'} onClick={() => setWaitDlg(true)} />
+            <ToggleRow title="키보드 단축키 표시" checked={s.listeningKeyHints !== false} onChange={(v) => set({ listeningKeyHints: v })} />
+            {/* 정답 패널의 도구 순서를 바꾸는 줄 — 실제 앱은 정답을 본 뒤에만 켜진다. 우리는 패널의 '편집'으로 대신하므로 늘 흐리다 */}
+            <Row title="학습 기능 버튼 편집" off />
           </section>
           <section className="vs-sec">
             <h3>음성 속도 및 크기</h3>
-            {genderRow}
+            {listenLocked ? <Row title="원어민 음성 성별" value={label(GENDER_OPTS, s.voiceGender)} off /> : genderRow}
             {listenSpeedRow}
             {soundCommon}
           </section>
-          {manage}
+          {manage('listening')}
+          {/* 실제 앱의 이 구역에는 초기화 줄만 있다. 연습 화면으로 들어가는 줄은 우리 것(다른 길이 없다) */}
+          <section className="vs-sec">
+            <h3>발음 구분 연습</h3>
+            <Row title="발음 구분 연습" onClick={() => nav('/pairs')} />
+            {resetRow('pairs', '발음 구분 연습 학습')}
+          </section>
+          {waitDlg && (
+            <RadioDialog
+              title="음성 인식 대기시간을 선택해 주세요."
+              value={s.listeningWait ?? 'short'}
+              options={HF_WAIT}
+              onCancel={() => setWaitDlg(false)}
+              onConfirm={(v) => {
+                set({ listeningWait: v });
+                setWaitDlg(false);
+              }}
+            />
+          )}
         </>
       )}
       {mode === 'voice' && (

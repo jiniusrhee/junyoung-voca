@@ -107,3 +107,24 @@
 .vs-page.vs-hf > .vs-sec {
   padding-top: 20.667px;
 }
+
+/* 제목은 두 줄일 수 있다 (문법 '복습 문장 비율' 창) */
+.rdlg .rdlg-title {
+  white-space: pre-line;
+}
+/* 이름 옆 꼬리표 '권장': 20.33 x 12.67 초록 테(0.67) · 초록 글자 22/1080 (실제 r24c_gratio2, 2026-12-24) */
+.rdlg .rdlg-opt b .rdlg-tag {
+  display: inline-block;
+  box-sizing: border-box;
+  height: 12.667px;
+  margin-left: 4.667px;
+  padding: 0 2.667px;
+  border: 0.667px solid #4fbd2d;
+  border-radius: 1.667px;
+  vertical-align: 1.333px;
+  font-style: normal;
+  font-weight: 400;
+  font-size: 8.092px;
+  line-height: 11.333px;
+  color: #4fbd2d;
+}

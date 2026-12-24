@@ -124,3 +124,19 @@ export async function toggleBookmark(mode: StudyMode, itemId: string): Promise<b
   await db.bookmarks.put({ key, mode, itemId, ts: Date.now() });
   return true;
 }
+
+/**
+ * 설정 > 학습 관리 > 'OO 학습 초기화' (말해보카의 줄 이름 그대로): 그 학습에서 익힌 것(복습 카드 · 레벨)을 처음으로 되돌린다.
+ * 학습 통계의 하루 기록(daily) · 북마크는 남긴다 — 지나간 날의 기록까지 지우면 연속 학습 · 그래프가 달라진다.
+ * pairs 는 발음 구분 연습의 점수.
+ */
+export async function resetModeProgress(mode: 'grammar' | 'expr' | 'listening' | 'talk' | 'pairs'): Promise<void> {
+  if (mode === 'pairs') {
+    await db.kv.delete('pairsScores');
+    return;
+  }
+  await db.mcards.where('mode').equals(mode).delete();
+  if (mode === 'listening') await db.kv.delete('listeningBest');
+  // 실전 회화의 에피소드 진행은 kv 에 있다
+  if (mode === 'talk') await db.kv.delete('talkProgress');
+}

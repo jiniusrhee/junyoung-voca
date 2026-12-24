@@ -327,6 +327,16 @@ export interface Settings {
   listeningMode: 'mc' | 'subjective';
   listeningInput: 'voice' | 'keyboard';
   listeningSpeed: 'real' | 'slow';
+  /** 문법 '복습 문장 비율': 기본(새 문장이 적어도 5문제에 하나) / 복습 위주(복습할 문장이 남아 있으면 새 문장을 내지 않음) */
+  grammarReview: 'base' | 'review';
+  /** 문법: 보기 칩을 누를 때 진동 · 올릴 때 · 내릴 때 그 낱말 읽기 (실제 앱의 설정 줄 그대로, 기본은 모두 켬) */
+  grammarHaptic: boolean;
+  grammarSpeakUp: boolean;
+  grammarSpeakDown: boolean;
+  /** 리스닝 주관식 음성: 말을 멈춘 뒤 듣기를 마치기까지 (설정 > 리스닝 학습 > 음성 인식 대기시간) */
+  listeningWait: 'short' | 'long';
+  /** 리스닝: 첫 문제의 보기 · 단추 옆 키캡(U I J K · 1 · 0) 보이기 (설정 > 리스닝 학습 > 키보드 단축키 표시) */
+  listeningKeyHints: boolean;
   /** 학습 화면 배경 테마 */
   studyTheme: 'sky' | 'dino';
   /** 원어민 발음(미국식/영국식)·음성 성별: 폰에 설치된 영어 음성 중에서 고른다 */

@@ -11,7 +11,7 @@ import StudyReminder from './components/StudyReminder';
 import { setNavBarColor } from './lib/statusBar';
 import { useApplyTheme } from './lib/theme';
 import { isRoot, isStudy } from './lib/pageTransition';
-import { ScreenActive } from './lib/screenActive';
+import { ScreenActive, StudyBelow } from './lib/screenActive';
 import { cancelListening, stopSpeaking } from './lib/speech';
 import AllLearning from './pages/AllLearning';
 import ExprHome, { ExprCourses, ExprDict, ExprNotebook } from './pages/ExprHome';
@@ -165,7 +165,11 @@ function Shell() {
     <div className={`app ${showNav ? 'with-nav' : ''}`}>
       <StudyReminder />
       <PageHost>
-        {!studyNow && <Routes>{routes}</Routes>}
+        {!studyNow && (
+          <StudyBelow.Provider value={kept ? kept.loc.pathname : null}>
+            <Routes>{routes}</Routes>
+          </StudyBelow.Provider>
+        )}
         {kept && (
           <StudyKeep key={kept.id} active={studyNow}>
             <Routes location={kept.loc}>{routes}</Routes>

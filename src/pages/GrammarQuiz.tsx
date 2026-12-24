@@ -13,7 +13,7 @@ import { saveSettings, useSettings } from '../lib/settings';
 import { sfx } from '../lib/sfx';
 import { canRecognize, recognizeOnce, speak, stopSpeaking, voiceErrorMessage } from '../lib/speech';
 import { finishWithStreakPop } from '../lib/streakPop';
-import { useNavBarColor, useStatusBarColor } from '../lib/statusBar';
+import { keyHaptic, useNavBarColor, useStatusBarColor } from '../lib/statusBar';
 import { speechMatchRate } from '../lib/text';
 import { formatAgo } from '../lib/time';
 import type { GrammarTopic } from '../types';
@@ -236,7 +236,7 @@ export default function GrammarQuiz() {
       const solved = listIds ? 0 : modeSolved(await modeToday('grammar'));
       setCount(solved);
       setStartCount(solved);
-      const p = new GrammarPicker(settings.grammarLevel ?? Math.min(30, settings.level ?? 10), listIds ? [...listIds] : null);
+      const p = new GrammarPicker(settings.grammarLevel ?? Math.min(30, settings.level ?? 10), listIds ? [...listIds] : null, settings.grammarReview === 'review');
       await p.init();
       pickerRef.current = p;
       await load();
@@ -356,6 +356,13 @@ export default function GrammarQuiz() {
     beforeChange(next);
     setPicked(next);
     if (check && q) setCheck(checkGrammar(q.s, next, cards));
+    chipFeedback(c, 'up');
+  };
+
+  /** 칩을 누를 때: 진동 · 그 낱말 읽기 (설정 > 문법 학습 > 단어 선택 시 진동 · 단어 올릴 때/내릴 때 음성 재생) */
+  const chipFeedback = (c: WordCard, dir: 'up' | 'down') => {
+    if (settings?.grammarHaptic !== false) keyHaptic();
+    if (dir === 'up' ? settings?.grammarSpeakUp !== false : settings?.grammarSpeakDown !== false) speak(c.text, settings?.speechRate === 'slow');
   };
 
   const untap = (c: WordCard) => {
@@ -364,6 +371,7 @@ export default function GrammarQuiz() {
     beforeChange(next);
     setPicked(next);
     if (check && q) setCheck(next.length ? checkGrammar(q.s, next, cards) : null);
+    chipFeedback(c, 'down');
   };
 
   /** 정답 처리. clean = 한 번에 맞힘 (이때만 진행 수가 오른다) */

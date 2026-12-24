@@ -167,12 +167,12 @@ export function heardNothing(e: unknown): boolean {
  * 한 번 듣고 인식 후보 문장들을 돌려준다. 실패 시 Error(message=에러 코드: 'no-speech' · 'aborted' · 'not-allowed' · 'unsupported' · 'network' …)
  * 어휘 퀴즈의 문제 단계는 이 함수 대신 핸즈프리 컨트롤러(lib/handsFree.ts)가 엔진을 직접 쓴다.
  */
-export async function recognizeOnce(lang = 'en-US', maxMs = LISTEN_TIMEOUT_MS): Promise<string[]> {
+export async function recognizeOnce(lang = 'en-US', maxMs = LISTEN_TIMEOUT_MS, silence: ListenOptions['silence'] = null): Promise<string[]> {
   tapStopped = false;
   const eng = getSpeechEngine();
   if (!eng.canListen()) throw new Error('unsupported');
   if (!(await eng.ensurePermission())) throw new Error('not-allowed');
-  const h = eng.listen({ lang });
+  const h = eng.listen({ lang, silence });
   once = h;
   let timedOut = false;
   let hard: ReturnType<typeof setTimeout> | undefined;

@@ -42,7 +42,7 @@ const SPEED_OPTS: Option<Settings['speechRate']>[] = [
   ['slow', '듣기평가 속도'],
 ];
 /** 핸즈프리 모드 옵션 (실제 앱 2026-12-07: 이름은 그대로, 설명글은 직접 썼다) */
-const HF_WAIT: { value: Settings['handsFreeWait']; label: string; desc: string }[] = [
+export const HF_WAIT: { value: Settings['handsFreeWait']; label: string; desc: string }[] = [
   { value: 'short', label: '짧은 대기시간', desc: '말이 끝나면 곧바로 듣기를 마쳐요.' },
   { value: 'long', label: '긴 대기시간', desc: '말이 끝난 뒤에도 조금 더 기다렸다가 듣기를 마쳐요.' },
 ];

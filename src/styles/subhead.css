@@ -241,3 +241,16 @@
 .inbox-page .vs-head .icon-btn > svg.inbox-gear {
   flex: none;
 }
+
+/* 지금은 바꿀 수 없는 줄 (학습 중에 연 설정 등): 이름 · 값이 #36393b (실제 r24b_set · r24c_gafter, 2026-12-24).
+   값만 흐린 줄(객관식일 때의 '음성 인식 대기시간')은 꺾쇠와 같은 #50575d */
+:root[data-theme='dark'] .vs-page .vs-row.off,
+:root[data-theme='dark'] .vs-page .vs-row.off .vs-value {
+  color: #36393b;
+}
+:root[data-theme='dark'] .vs-page .vs-value.dim {
+  color: #50575d;
+}
+.vs-page .vs-row.off {
+  cursor: default;
+}

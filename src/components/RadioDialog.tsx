@@ -14,7 +14,8 @@ export default function RadioDialog<T extends string>({
 }: {
   title: string;
   value: T;
-  options: { value: T; label: string; desc: string }[];
+  /** tag: 이름 옆의 작은 초록 꼬리표 (예: '권장') */
+  options: { value: T; label: string; desc: string; tag?: string }[];
   onCancel: () => void;
   onConfirm: (v: T) => void;
 }) {
@@ -26,7 +27,10 @@ export default function RadioDialog<T extends string>({
         {options.map((o) => (
           <button key={o.value} className={`rdlg-opt${o.value === draft ? ' sel' : ''}`} role="radio" aria-checked={o.value === draft} onClick={() => setDraft(o.value)}>
             <i className="rdlg-dot" />
-            <b>{o.label}</b>
+            <b>
+              {o.label}
+              {o.tag && <em className="rdlg-tag">{o.tag}</em>}
+            </b>
             <span>{o.desc}</span>
           </button>
         ))}

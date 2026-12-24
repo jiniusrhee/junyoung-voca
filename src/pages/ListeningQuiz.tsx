@@ -512,7 +512,7 @@ export default function ListeningQuiz() {
     stopSpeaking();
     setListening(true);
     try {
-      const alts = await recognizeOnce();
+      const alts = await recognizeOnce('en-US', undefined, settings?.listeningWait ?? 'short');
       const take = Math.max(0, ...alts.map((a) => spokenMatch(words, done, a)));
       if (take > 0) accept(take, document.querySelector('.listen-quiz .vz-mic')?.getBoundingClientRect() ?? null);
       if (done + take < words.length) {
@@ -635,7 +635,8 @@ export default function ListeningQuiz() {
     pop: showPanel ? pop : null,
   };
   const tones = dotTones(listens);
-  const firstCard = cardKey === 1;
+  /** 키캡: 첫 문제에서 화면을 누르기 전까지 (설정에서 끌 수 있다) */
+  const firstCard = cardKey === 1 && settings.listeningKeyHints !== false;
   const en = q.item.en;
 
   const tools: PanelTool[] = [
