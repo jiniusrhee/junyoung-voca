@@ -731,7 +731,7 @@ function ECard({ view, body, onToggleKo, onSpeak }: { view: CardView; /** 카드
   const prefix = exprPrefix(item.answer);
   const flashCls = flash ? `is-${flash.kind}` : '';
   const enRef = useRef<HTMLParagraphElement>(null);
-  // 낱말 판 + 낱말 칩의 폭(낱말 폭의 올림 + 32 — 새단장 뒤 어휘 카드의 빈칸과 같은 규칙. lib/enLayout.ts 의 applyEqChips)
+  // 낱말 판 + 낱말 칩의 폭(낱말 폭의 올림 + 36 — 2026-12-24 실제 화면에서 잰 규칙. lib/enLayout.ts 의 applyEqChips)
   useEqWords(enRef);
   // 상대의 말(말풍선)도 낱말 판이다(52/1080 · 판 사이 14), 뜻은 색이 다른 조각마다 폭이 올림된다
   const bubRef = useRef<HTMLParagraphElement>(null);
@@ -768,7 +768,8 @@ function ECard({ view, body, onToggleKo, onSpeak }: { view: CardView; /** 카드
       )
     : step === 0
       ? [
-        <span key="long" className="blank active eq-long">
+        // 뒤가 띄어쓰기로 시작하면(낱말이 이어짐) 그 띄어쓰기(18)만큼 오른쪽 여백을 줄인다 — 실제는 덩어리의 왼쪽 끝 + 464 에 다음 것이 온다(마침표든 낱말이든)
+        <span key="long" className={`blank active eq-long${/^\s/.test(after ?? '') ? ' eq-sp' : ''}`}>
           <span className="blank-text">
             <span className="typed">{shownInput(input, item.answer)}</span>
             {view.caret && input !== '' && <span className="caret" />}

@@ -331,12 +331,17 @@ export function applyInkPlates(root: HTMLElement): void {
 
 // ── 표현 퀴즈의 낱말 칩 ─────────────────────────────────────────────────────
 // 표현 카드의 빈칸(길이 보기 뒤) · 맞힌 뒤의 초록 낱말은 낱말마다 칩 하나다(칩 사이 18 · 글자의 원점은 칩의 왼쪽 끝 + 16).
-// 새단장(1.2.441) 뒤의 칩을 찍은 캡처는 없다. 같은 버전의 어휘 카드에서 빈칸의 폭이 '정답 폭의 올림 + 32' 이므로 칩도 그 규칙으로 둔다(`applyEqChips`).
+// 새 버전(1.2.445, 2026-12-24 실제 화면 r24_eq_q1_len · _done): 칩의 폭 = **낱말 폭의 올림 + 36**(왼쪽 16 + 오른쪽 20 — `EQ_CHIP_PAD`).
+//   you 138 · should 228 · bring 181 (낱말 폭 101.594 · 191.656 · 144.313). 길이 보기 · 입력 중 · 맞힌 뒤 모두 같은 폭이다.
+//   같은 버전의 어휘 카드의 빈칸은 '올림 + 32' 다(horrors 238) — 표현의 칩이 4 넓다.
 //
 // 11월 버전의 칩은 달랐다 — 예전 캡처(e_q_answered · e_q_clean14)의 칩 아홉:
 //   Is 83 · this 138 · the 124 · bus 137 · to 91 · That 163 · s 66 · great 182 · news 183
-// '폭의 올림 + 32' 로는 다섯이 1 ~ 3 좁다. 그때는 글자마다 따로 놓이는 라벨이었다: 앞 글자들은 저마다 **반올림한 폭**만큼 나아가고(커닝 없음),
-// 칩은 **마지막 글자의 잉크가 끝나는 곳에서 20 뒤**에 끝난다 — 아홉이 모두 맞는다(`eqChipWidthNov`). 새 버전이 아직 이 방식이면 `applyEqChips` 를 이것으로 돌린다.
+// 그때는 글자마다 따로 놓이는 라벨이었다: 앞 글자들은 저마다 **반올림한 폭**만큼 나아가고(커닝 없음),
+// 칩은 **마지막 글자의 잉크가 끝나는 곳에서 20 뒤**에 끝난다 — 아홉이 모두 맞는다(`eqChipWidthNov`, 지금은 쓰지 않는다).
+
+/** 낱말 칩의 폭 = 낱말 폭의 올림 + 이 값(단위, 글자 64 기준 — 왼쪽 16 + 오른쪽 20) */
+export const EQ_CHIP_PAD = 36;
 
 /** 11월 버전의 칩: 폭 = 글자 줄의 잉크 끝 + 이 값(단위, 글자 64 기준 — 왼쪽 16 + 오른쪽 20) */
 export const EQ_CHIP_PAD_NOV = 36;
@@ -350,14 +355,14 @@ export function eqChipWidthNov(word: string, measure: (s: string) => number, ink
   return Math.floor(w + ink(ch[ch.length - 1]) + EQ_CHIP_PAD_NOV * k + 0.5 + EPS);
 }
 
-/** `root`(표현 카드의 영어 문장) 안의 칩(`data-eqw` = 그 칸의 낱말)에 폭을 입힌다: 낱말 폭의 올림 + 32(친 글이 더 길면 칩이 늘어나도록 최소 폭으로) */
+/** `root`(표현 카드의 영어 문장) 안의 칩(`data-eqw` = 그 칸의 낱말)에 폭을 입힌다: 낱말 폭의 올림 + 36(친 글이 더 길면 칩이 늘어나도록 최소 폭으로) */
 export function applyEqChips(root: HTMLElement): void {
   const cs = getComputedStyle(root);
   const size = Math.round(parseFloat(cs.fontSize) * EN_UNIT);
   if (!size) return;
   const W = measurer(`${cs.fontStyle} ${cs.fontWeight} ${size}px ${cs.fontFamily}`);
   if (!W) return;
-  const pad = (EN_BLANK_PAD * size) / EN_SIZE;
+  const pad = (EQ_CHIP_PAD * size) / EN_SIZE;
   root.querySelectorAll<HTMLElement>('[data-eqw]').forEach((el) => {
     const t = el.dataset.eqw ?? '';
     el.style.minWidth = t ? px(Math.ceil(W(t) - EPS) + pad) : '';
