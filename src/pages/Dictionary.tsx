@@ -1,12 +1,11 @@
 import { useLiveQuery } from 'dexie-react-hooks';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { Link, useNavigate, useNavigationType } from 'react-router-dom';
 import Icon from '../components/Icon';
 import KoText from '../components/KoText';
 import { speak } from '../lib/speech';
 import { db } from '../db';
-import { POS_KO } from '../types';
 
 type Tab = 'word' | 'sentence';
 const RECENT_KEY = 'recentSearches';
@@ -21,6 +20,9 @@ async function pushRecent(term: string): Promise<void> {
 
 /** 낱말 상세를 보고 돌아왔을 때 검색어와 결과를 그대로 보여 주려고 마지막 검색어를 들고 있는다 (앱이 켜져 있는 동안만) */
 let lastQuery = '';
+
+/** 입력한 글의 폭을 재는 캔버스 (커서 막대의 자리) */
+const measureCtx = document.createElement('canvas').getContext('2d') as CanvasRenderingContext2D;
 
 /**
  * 단어 & 문장 검색 (말해보카 플립 실측 2026-11-13).
@@ -73,6 +75,25 @@ export default function Dictionary() {
 
   const inputRef = useRef<HTMLInputElement>(null);
   const [focused, setFocused] = useState(false);
+  // 실제 앱의 입력칸은 안드로이드 글 입력칸이라 커서가 2px 굵기의 청록 막대다 — 커서가 글 끝에 있을 때는 그 막대를 따로 그린다
+  // (글 중간을 누른 경우 · 글이 칸보다 길 때는 브라우저 커서를 같은 색으로)
+  const [caret, setCaret] = useState<{ x: number; n: number } | null>(null);
+  const placeCaret = () => {
+    const el = inputRef.current;
+    if (!el || document.activeElement !== el) return setCaret(null);
+    const v = el.value;
+    if (el.selectionStart !== v.length || el.selectionEnd !== v.length) return setCaret(null);
+    const cs = getComputedStyle(el);
+    measureCtx.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+    const pl = parseFloat(cs.paddingLeft);
+    const w = measureCtx.measureText(v).width;
+    if (pl + w > el.clientWidth - 2) return setCaret(null);
+    // 막대의 왼쪽 끝 = 글의 끝(다음 글자의 원점)에서 0.5/1080 오른쪽 (실제: 글 원점 31 · 'apple' 53/1080 뒤의 막대 160 ~ 165)
+    setCaret((c) => ({ x: el.offsetLeft + pl + w + 0.167, n: (c?.n ?? 0) + 1 }));
+  };
+  // 글이 바뀌거나 칸에 들어왔을 때(.typing 의 글자 크기가 입혀진 뒤) 다시 잰다 — 지우기 단추로 비운 경우에도
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  useLayoutEffect(placeCaret, [draft, focused]);
   // 폰의 뒤로 가기로 자판만 내리면 입력칸은 포커스를 쥔 채로 남는다 → 화면이 다시 길어지면(자판이 내려가면) 포커스를 놓아 검색 줄 모양을 바꾼다
   useEffect(() => {
     let last = window.innerHeight;
@@ -107,7 +128,8 @@ export default function Dictionary() {
           <Icon name="back" size={22} />
           {q && typed ? (
             <span>
-              <span lang="en">&quot;{query.trim()}&quot;</span> 의 검색 결과
+              {/* 실제 앱은 이 제목의 영어도 한글 UI 글꼴(나눔바른고딕, 따옴표는 Pretendard)로 그린다 */}
+              <span>&quot;{query.trim()}&quot;</span> 의 검색 결과
             </span>
           ) : (
             <span>단어 &amp; 문장 검색</span>
@@ -156,14 +178,14 @@ export default function Dictionary() {
               <span className="d2-means">
                 {w.meanings.map((m, i) => (
                   <span key={i} className="d2-mean">
+                    {/* 실제 1.2.445 의 검색 결과에는 품사 줄이 없다 (뜻 아래의 회색 설명 줄은 고유 명사 등에만 — 우리 자료에는 없다) */}
                     <span className="d2-mean-text">
-                      {i === 0 && <small>{POS_KO[w.pos]}</small>}
                       <b>
                         <KoText text={m} />
                       </b>
                     </span>
-                    <svg className="d2-chev" width="6" height="10.333" viewBox="0 0 6 10.333" aria-hidden="true">
-                      <polyline points="0.700,0.700 5.300,5.167 0.700,9.633" fill="none" stroke="currentColor" strokeWidth="1.200" strokeLinecap="round" strokeLinejoin="round" />
+                    <svg className="d2-chev" width="5" height="8.833" viewBox="0 0 5 8.833" aria-hidden="true">
+                      <polyline points="0.300,0.150 4.420,4.417 0.300,8.683" fill="none" stroke="currentColor" strokeWidth="0.850" strokeLinejoin="miter" />
                     </svg>
                   </span>
                 ))}
@@ -209,8 +231,9 @@ export default function Dictionary() {
       {/* 검색 줄: 치는 대로 결과가 바뀐다. 자판이 떠 있을 때는 낮은 줄(지우기 + 확인), 자판이 내려가면 돋보기와 검색어만 보이는 높은 줄 + 떠 있는 × */}
       {!focused && (
         <button className="d2-float-x" onClick={() => nav(-1)} aria-label="검색 닫기">
-          <svg width="9.667" height="9.667" viewBox="0 0 11 11" aria-hidden="true">
-            <path d="M1.200 1.200l8.600 8.600M9.800 1.200l-8.600 8.600" fill="none" stroke="currentColor" strokeWidth="2.200" strokeLinecap="round" />
+          {/* 실제: 끝이 둥근 X, 획 끝 사이 18/1080 · 굵기 4.8/1080 */}
+          <svg width="8" height="8" viewBox="0 0 8 8" aria-hidden="true">
+            <path d="M0.900 0.900L7.100 7.100M7.100 0.900L0.900 7.100" fill="none" stroke="currentColor" strokeWidth="1.650" strokeLinecap="round" />
           </svg>
         </button>
       )}
@@ -228,6 +251,7 @@ export default function Dictionary() {
         </svg>
         <input
           ref={inputRef}
+          className={caret ? 'own-caret' : undefined}
           autoFocus={!returned}
           lang="en"
           placeholder={tab === 'word' ? '검색할 단어를 입력하세요' : '검색할 단어들을 입력하세요'}
@@ -238,17 +262,23 @@ export default function Dictionary() {
             setTyped(true);
             lastQuery = e.target.value;
           }}
+          onSelect={placeCaret}
           onFocus={() => setFocused(true)}
-          onBlur={() => setFocused(false)}
+          onBlur={() => {
+            setFocused(false);
+            setCaret(null);
+          }}
           enterKeyHint="done"
           autoCapitalize="off"
           autoCorrect="off"
           spellCheck={false}
         />
+        {caret && <i key={caret.n} className="d2-caret" style={{ left: caret.x }} aria-hidden="true" />}
         {/* 누르는 동안 입력칸이 포커스를 잃지 않게 (잃으면 줄 모양이 바뀌어 버튼이 사라진다) */}
         <button type="button" className="d2-clear" onMouseDown={(e) => e.preventDefault()} onTouchStart={(e) => e.preventDefault()} onTouchEnd={clear} onClick={clear} aria-label="지우기">
-          <svg width="7" height="7" viewBox="0 0 7 7" aria-hidden="true">
-            <path d="M0.700 0.700l5.600 5.600M6.300 0.700L0.700 6.300" fill="none" stroke="currentColor" strokeWidth="1.300" strokeLinecap="round" />
+          {/* 실제: 22 x 22/1080, 끝이 칸에 잘린 굵은 X */}
+          <svg width="7.333" height="7.333" viewBox="0 0 7.333 7.333" aria-hidden="true">
+            <path d="M0 0L7.333 7.333M7.333 0L0 7.333" fill="none" stroke="currentColor" strokeWidth="1.150" />
           </svg>
         </button>
         <button type="submit" className="d2-ok" onMouseDown={(e) => e.preventDefault()}>
