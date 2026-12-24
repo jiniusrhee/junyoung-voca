@@ -816,8 +816,10 @@
   top: -0.667px;
   color: var(--text);
 }
+/* 월 · 년 · 전체의 날짜 줄: 카드의 높이는 '주' 와 같다(1.2.445 r24_st_w · m · y · a — 카드 아래 끝 2274 로 같음). 날짜 줄 아래가 1 더 길다 */
 .screen.stats .am-range {
-  margin-top: 3.67px;
+  margin-top: 3.336px;
+  margin-bottom: 1.334px;
 }
 :root[data-theme='dark'] .screen.stats .am-x {
   color: #56595e;
