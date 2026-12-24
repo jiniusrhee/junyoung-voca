@@ -52,7 +52,8 @@
 #root .talk2 .tk-iback {
   position: absolute;
   left: 5.333px;
-  top: 0;
+  /* 2026-12-24 실제 1.2.445(r24e_ep3): 제목은 1/1080 아래, '<' 는 그 자리에서 2/1080 왼쪽 */
+  top: 0.333px;
   display: flex;
   align-items: center;
   gap: 12.667px;
@@ -66,6 +67,9 @@
   white-space: nowrap;
 }
 #root .talk2 .tk-iback svg {
+  position: relative;
+  left: -0.667px;
+  top: -0.333px;
   width: 9px;
   height: 15.333px;
 }
@@ -144,10 +148,11 @@
   position: absolute;
   left: 20px;
   right: 20px;
-  bottom: 179.667px;
+  bottom: 181.667px;
   margin: 0;
-  font-size: 22.667px;
-  line-height: 37.333px;
+  /* 2026-12-24 실제 1.2.445(r24e_ep3): 글자 72/1080, 줄 사이 110/1080 */
+  font-size: 26.483px;
+  line-height: 36.667px;
   font-weight: 700;
   text-align: center;
   color: #fbfbfb;
@@ -173,6 +178,38 @@
   font-size: 16.667px;
   font-weight: 500;
   color: #fcfbfe;
+}
+/* 시작 화면의 '시작하기' (2026-12-24 실제 1.2.445, 10fps 녹화 r24e_btn.mp4): 바탕 #735cf4 위로 분홍빛 띠(가장 진한 곳 rgb(146,88,215))가
+   3초마다 왼쪽에서 오른쪽으로 지나간다 — 띠는 반폭 533 의 삼각형, 2.7초 동안 1375 를 가고 0.3초 쉰다. 글자 48/1080 */
+#root .talk2 .tk-istart .tk-btn:not(.gray) {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  padding-top: 0.667px;
+  background: #735cf4;
+  font-size: 17.655px;
+}
+#root .talk2 .tk-istart .tk-btn:not(.gray)::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 1066px;
+  background: linear-gradient(90deg, rgba(146, 88, 215, 0), rgb(146, 88, 215) 50%, rgba(146, 88, 215, 0));
+  z-index: -1;
+  transform: translateX(-1066px);
+  animation: tkBtnSweep 3s linear infinite;
+  pointer-events: none;
+}
+@keyframes tkBtnSweep {
+  0% {
+    transform: translateX(-1066px);
+  }
+  90%,
+  100% {
+    transform: translateX(310px);
+  }
 }
 #root .talk2 .tk-btn.gray {
   background: #404446;
