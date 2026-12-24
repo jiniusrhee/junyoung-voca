@@ -945,7 +945,7 @@ function LCard({
           <p className={`lq-banner ${r}`}>
             <span className="lq-ban">
               <b lang="en">{RESULT_TEXT[r].title}</b>
-              <i>{RESULT_TEXT[r].sub}</i>
+              <i data-t={RESULT_TEXT[r].sub}>{RESULT_TEXT[r].sub}</i>
             </span>
           </p>
         )}

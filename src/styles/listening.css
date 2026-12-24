@@ -108,6 +108,10 @@
 #root .listen-quiz .qcard-bottom .lq-en .lq-w {
   display: inline-block;
   position: relative;
+  /* 2026-12-24 실제 1.2.445(두 줄 문장 둘): 글자가 밑줄 · 회색 줄에 견주어 1px(기기) 위다 — 칸을 1px 올리고 줄은 그만큼 내려 제자리에 둔다(--lq-up).
+     한 줄 문장은 실제 캡처가 없어 확인하지 못했다 */
+  --lq-up: 0.334px;
+  top: calc(var(--lq-up) * -1);
   white-space: nowrap;
   vertical-align: baseline;
   line-height: normal;
@@ -135,12 +139,13 @@
 }
 #root .listen-quiz .lq-w.lq-b {
   color: transparent;
-  background: linear-gradient(#474c50, #474c50) no-repeat 0 var(--lq-base, 0.912em) / 100% 1.333px;
+  background: linear-gradient(#474c50, #474c50) no-repeat 0 calc(var(--lq-base, 0.912em) + var(--lq-up, 0px)) / 100% 1.333px;
 }
 #root .listen-quiz .lq-w.lq-sung {
-  background: linear-gradient(#007345, #007345) no-repeat 0 calc(var(--lq-base, 0.912em) + 3.333px) / 100% 1.333px;
+  background: linear-gradient(#007345, #007345) no-repeat 0 calc(var(--lq-base, 0.912em) + 3.333px + var(--lq-up, 0px)) / 100% 1.333px;
 }
-/* 낱말 사이(18/1080)의 줄: 앞 낱말의 칸에서 이어 긋는다 — 줄 끝에서도 남는다(실제: 줄의 마지막 낱말 뒤로 밑줄이 18 더 나간다) */
+/* 낱말 사이(18/1080)의 줄: 앞 낱말의 칸에서 이어 긋는다. 줄의 마지막 낱말(.lq-eol — lib/enLayout.ts 의 applyWordSlots 가 붙인다)에서는 긋지 않는다
+   (실제 1.2.445: 줄 끝의 밑줄은 낱말 칸에서 끝난다. 11월 버전은 18 더 나갔다) */
 #root .listen-quiz .lq-w.lq-gb::after,
 #root .listen-quiz .lq-w.lq-gs::after {
   content: '';
@@ -151,11 +156,14 @@
   height: 100%;
   pointer-events: none;
 }
+#root .listen-quiz .lq-w.lq-eol::after {
+  display: none;
+}
 #root .listen-quiz .lq-w.lq-gb::after {
-  background: linear-gradient(#474c50, #474c50) no-repeat 0 var(--lq-base, 0.912em) / 100% 1.333px;
+  background: linear-gradient(#474c50, #474c50) no-repeat 0 calc(var(--lq-base, 0.912em) + var(--lq-up, 0px)) / 100% 1.333px;
 }
 #root .listen-quiz .lq-w.lq-gs::after {
-  background: linear-gradient(#007345, #007345) no-repeat 0 calc(var(--lq-base, 0.912em) + 3.333px) / 100% 1.333px;
+  background: linear-gradient(#007345, #007345) no-repeat 0 calc(var(--lq-base, 0.912em) + 3.333px + var(--lq-up, 0px)) / 100% 1.333px;
 }
 /* 정답 보기: 낱말이 67ms 간격으로 하나씩 나타난다 */
 #root .listen-quiz .lq-w.lq-rv {
@@ -179,14 +187,18 @@
   color: #dfdfdf;
 }
 
-/* ---------- 결과 글자 (카드 위 끝에 걸쳐 있다 — 카드 뒤) ----------
-   직접 그린 글자: 굵은 기울임 글자 + 어두운 테두리. Perfect 노랑 #ecde00 / #35373a · Great 분홍 #f361e6 / #512453 · Good 하늘 · Nice Try 초록 #5cbd5e / #2a3d2a(기울이지 않음) */
+/* ---------- 결과 글자 (카드 위 끝에 걸쳐 있다 — 카드 앞) ----------
+   직접 그린 글자: 굵은 기울임 글자 + 어두운 테두리 + 옅은 그림자. Perfect 노랑 #ecde00 / #35373a · Great 분홍 #f361e6 / #512453 · Good 하늘 · Nice Try 초록 #5cbd5e / #2a3d2a(기울이지 않음)
+   2026-12-24 폰에서 실제(1.2.445 — 11월 캡처와 같은 그림)와 다시 맞댐. 실제 글자는 그 앱의 전용 글꼴(폭이 좁은 굵은 글꼴)이라 쓰지 않고,
+   Roboto Bold 를 가로로 0.889 줄여 낱자 사이를 벌린 모양으로 흉내 낸다 — 노란 면의 상자 340 x 74(x 230 ~ 569 · y 572 ~ 645)와 잉크 양(9634 | 10008)이 맞는다.
+   테 4.5(실제 4 ~ 4.5), 그림자 = 테의 색 58% 를 오른쪽 아래 4 */
 #root .listen-quiz .lq-banner {
   position: absolute;
-  /* 큰 글자의 가운데가 화면 x 133.5 (카드 왼쪽에서 120.17) */
-  left: 120.167px;
+  /* 큰 글자의 가운데가 화면 x 133.17 (카드 왼쪽에서 119.83) */
+  left: 119.833px;
   bottom: -7px;
-  z-index: 0;
+  /* 카드(z 1)보다 앞, TIP · 뜻 팝업(z 6)보다 뒤 — 실제: Nice Try 의 y 꼬리 · 글자의 테가 카드 위 끝을 덮는다 */
+  z-index: 2;
   width: 0;
   height: 36px;
   margin: 0;
@@ -194,6 +206,7 @@
   --fill: #ecde00;
   --edge: #35373a;
   --sub: #eee9ce;
+  --sx: 0.889;
 }
 #root .listen-quiz .lq-ban {
   position: absolute;
@@ -206,58 +219,87 @@
 #root .listen-quiz .lq-banner b {
   display: block;
   padding: 0 2px;
-  font-size: 31px;
+  font-size: 32px;
   line-height: 36px;
-  font-weight: 800;
+  font-weight: 700;
   font-style: italic;
-  letter-spacing: -1.4px;
+  letter-spacing: 0;
   color: var(--fill);
-  -webkit-text-stroke: 2.5px var(--edge);
+  -webkit-text-stroke: 3px var(--edge);
   paint-order: stroke fill;
-  text-shadow: 1.333px 1.667px 0 var(--edge);
+  text-shadow: 1.5px 1.333px 0 color-mix(in srgb, var(--edge) 58%, transparent);
+  transform: scaleX(var(--sx));
+  transform-origin: 50% 100%;
   --ls: 0;
   font-family: var(--font-en);
 }
+/* 부제: 실제는 낱자가 네모반듯한 전용 글꼴 — 나눔바른고딕 보통 굵기에 같은 색 테 0.167px 을 둘러 잉크 양을 맞춘다(2557 | 2671).
+   어두운 테 · 그림자는 뒤에 깐 같은 글(::before, data-t)이 그린다. 글의 상자 x 586 ~ 885 · '한' y 615 ~ 647 */
 #root .listen-quiz .lq-banner i {
   position: absolute;
-  left: 100%;
-  bottom: 4px;
-  margin-left: 4px;
-  font-size: 12.5px;
+  /* 큰 글자의 보이는 오른쪽 끝(가운데 + 폭의 절반 x 0.889) 뒤 3 */
+  left: calc(50% + 50% * var(--sx));
+  bottom: 4.5px;
+  margin-left: 3px;
+  font-size: 13.609px;
   line-height: 16px;
-  font-weight: 800;
+  font-weight: 400;
   font-style: normal;
   color: var(--sub);
-  -webkit-text-stroke: 2.667px var(--edge);
-  paint-order: stroke fill;
+  -webkit-text-stroke: 0.167px var(--sub);
   --ls: 0;
   font-family: var(--font-en);
 }
+#root .listen-quiz .lq-banner i::before {
+  content: attr(data-t);
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: -1;
+  color: var(--edge);
+  -webkit-text-stroke: 2.5px var(--edge);
+  text-shadow: 1px 1px 0 color-mix(in srgb, var(--edge) 58%, transparent);
+}
+/* 띠마다의 크기: 실제 글꼴은 대문자와 소문자 올림꼴(f · d)의 높이가 같다 — Roboto 는 올림꼴이 더 높아서 글마다 실제 상자에 맞춰 크기를 정한다.
+   Great!! 면 x 270 ~ 530 · y 573 ~ 646(l_mc_done), Nice Try 면 x 266 ~ 555 · 'N' 53 x 72 · y 의 꼬리가 카드 위로 나온다(l_nicetry). Good! 은 실제 캡처가 없어 어림값 */
 #root .listen-quiz .lq-banner.great {
   --fill: #f361e6;
   --edge: #512453;
   --sub: #f3e9f5;
+  left: 119.167px;
+  bottom: -6.667px;
 }
 #root .listen-quiz .lq-banner.great b {
-  font-size: 30px;
-  letter-spacing: 0;
+  font-size: 34.2px;
 }
 #root .listen-quiz .lq-banner.great i {
-  margin-left: 1.167px;
+  margin-left: 1.5px;
+  bottom: 4.167px;
 }
 #root .listen-quiz .lq-banner.good {
   --fill: #5fc4f2;
   --edge: #24405a;
   --sub: #e4eff6;
 }
+#root .listen-quiz .lq-banner.good b {
+  font-size: 33px;
+}
 #root .listen-quiz .lq-banner.nice {
   --fill: #5cbd5e;
   --edge: #2a3d2a;
   --sub: #c8d1ad;
+  --sx: 0.923;
+  left: 121.833px;
+  bottom: -6.667px;
 }
 #root .listen-quiz .lq-banner.nice b {
+  font-size: 33.3px;
   font-style: normal;
-  letter-spacing: -2px;
+  letter-spacing: -2.4px;
+}
+#root .listen-quiz .lq-banner.nice i {
+  margin-left: 5px;
+  bottom: 4.167px;
 }
 /* 도구 줄의 거북은 상자(24)보다 넓다 */
 #root .listen-quiz .after-tool-icon svg {
@@ -279,12 +321,17 @@
   color: #fff;
   animation: lqFade 0.12s linear both;
 }
+/* 글자: Roboto Medium 40/1080(실제 앱이 싣고 있는 굵기 — 2026-12-24 폰에서 후보 여섯을 실제와 겹쳐 보아 가장 가까운 것. 굵게 13px 은 획이 1px 굵었다).
+   글자 상자 x 918 ~ 976 · y 982 ~ 1009 */
 #root .listen-quiz .lq-tipbtn b {
-  font-size: 13px;
+  position: relative;
+  top: 0.334px;
+  font-size: 13.333px;
   line-height: 40px;
-  font-weight: 700;
+  font-weight: 500;
   --ls: 0;
-  font-family: var(--font-en);
+  --font-en: var(--font-sent);
+  font-family: var(--font-sent);
 }
 #root .listen-quiz .lq-tipbtn .vz-key {
   left: 50%;
@@ -394,7 +441,8 @@
   border-radius: inherit;
   background: rgba(0, 0, 0, 0.45);
 }
-#root .listen-quiz .lq-wrap.popping .qcard-tab {
+#root .listen-quiz .lq-wrap.popping .qcard-tab,
+#root .listen-quiz .lq-wrap.popping .lq-banner {
   filter: brightness(0.5);
 }
 #root .listen-quiz .lq-pop {
@@ -733,10 +781,19 @@
   --ls: 0;
   font-family: var(--font-en);
 }
+/* 보기 글자(2026-12-24, 실제 1.2.445 를 폰에서 맞댐): Roboto Regular 64/1080 을 1px(기기) 굵게 덧칠한 것이다 —
+   낱자 사이는 Regular 그대로인데 획 · 폭 · 높이가 1px 씩 크다(획 6.96 | Regular 5.9, Medium 은 낱자 사이가 넓어 맞지 않는다).
+   글자 테 0.333px(= 양쪽으로 0.5px 씩)로 폭 · 획 · 잉크 양이 0.2px 안으로 맞는다 */
 #root .listen-quiz .lq-slot > span:last-child {
   max-width: 100%;
   overflow: hidden;
   white-space: nowrap;
+  font-size: 21.333px;
+  --font-en: var(--font-sent);
+  font-family: var(--font-sent);
+  -webkit-text-stroke: 0.333px currentColor;
+  position: relative;
+  top: -0.334px;
 }
 #root .listen-quiz .lq-slot:disabled {
   opacity: 1;

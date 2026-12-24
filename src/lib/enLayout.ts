@@ -304,6 +304,13 @@ export function applyWordSlots(root: HTMLElement): void {
   root.querySelectorAll<HTMLElement>('.lq-sp').forEach((el) => {
     el.style.wordSpacing = gap;
   });
+  // 줄의 마지막 낱말(.lq-eol): 낱말 사이의 줄(::after)을 긋지 않는다 — 실제 1.2.445 에서 줄 끝의 밑줄은 낱말 칸에서 끝난다
+  // (r24_lq_q1: 첫 줄의 회색 줄 x 90 ~ 981 = 마지막 낱말 'mistakes' 의 칸 끝. 11월 버전은 18 더 나갔다)
+  const ws = Array.from(root.querySelectorAll<HTMLElement>('.lq-w'));
+  const tops = ws.map((el) => el.getBoundingClientRect().top);
+  ws.forEach((el, i) => {
+    el.classList.toggle('lq-eol', i + 1 < ws.length && tops[i + 1] > tops[i] + 2);
+  });
 }
 
 // ── 11월 버전의 리스닝 문장: 낱말 칸 = 글자의 오른쪽 잉크 끝 ─────────────────
