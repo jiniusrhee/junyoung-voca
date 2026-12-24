@@ -82,6 +82,8 @@ const TOOL_ART: Partial<Record<IconName, { key: string; dx: number; dy: number }
   notew: { key: 'note', dx: 1.037, dy: 0 },
   micFill: { key: 'mic', dx: 3.513, dy: 0 },
   book: { key: 'book', dx: -0.037, dy: 2.333 },
+  // 표현의 '사전 검색'(2026-12-24, r24_eq_q1_ex_closed): 잉크 x 707 ~ 787 · y 1994 ~ 2073 — 아이콘 칸의 왼쪽 위에서 (1, 1)/3
+  search: { key: 'search', dx: 0.333, dy: 0.333 },
 };
 function ToolIcon({ icon }: { icon: IconName }) {
   const t = TOOL_ART[icon];
@@ -229,7 +231,8 @@ export default function AfterPanel(p: AfterPanelProps) {
             p.tools.map((t) => <Tool key={t.key} icon={t.icon} label={t.label} onClick={t.onClick} badge={t.badge} active={t.active} />)
           ) : (
             <>
-          <Tool icon="quote" label="다른 예문" onClick={p.onExamples} active={p.examplesOpen} />
+          {/* 실제 앱은 예문 카드가 열려 있어도 이 도구를 켜진 색으로 바꾸지 않는다(2026-12-24 r24_vq_q1_ex · 11월 p_other) */}
+          <Tool icon="quote" label="다른 예문" onClick={p.onExamples} />
           <Tool icon="notew" label="오답 노트" onClick={p.onWrongs} badge={p.wrongCount} active={p.wrongsOpen} />
           <Tool icon="micFill" label="말해보기" onClick={p.onSay} />
           <Tool icon="book" label="단어 정보" onClick={p.onInfo} />

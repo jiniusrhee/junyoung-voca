@@ -74,6 +74,8 @@ export default function ExprQuiz() {
   const [startCount, setStartCount] = useState<number | null>(null);
   const [due, setDue] = useState<Date | null>(null);
   const [overlay, setOverlay] = useState<Overlay>(null);
+  // 예문 카드를 한 번 열면 정답 말풍선은 그 카드에서 다시 나오지 않는다 (실제 앱 2026-12-24 r24_eq_q1_ex_closed)
+  const [exSeen, setExSeen] = useState(false);
   const [voice, setVoiceRaw] = useState(false);
   const [modeSwitched, setModeSwitched] = useState(false);
   const [listening, setListening] = useState(false);
@@ -153,6 +155,7 @@ export default function ExprQuiz() {
     setShowKo(false);
     setDue(null);
     setOverlay(null);
+    setExSeen(false);
     setFlash(null);
     setPanelReady(false);
     setRevealDue(false);
@@ -396,7 +399,16 @@ export default function ExprQuiz() {
   const bubbleText = q.item.answer.charAt(0).toLowerCase() + q.item.answer.slice(1);
 
   const tools: PanelTool[] = [
-    { key: 'ex', icon: 'quote', label: '다른 예문', onClick: () => setOverlay((o) => (o === 'examples' ? null : 'examples')), active: overlay === 'examples' },
+    // 실제 앱은 예문 카드가 열려 있어도 도구를 켜진 색으로 바꾸지 않는다(2026-12-24 r24_eq_q1_ex · 11월 e_q_examples)
+    {
+      key: 'ex',
+      icon: 'quote',
+      label: '다른 예문',
+      onClick: () => {
+        setExSeen(true);
+        setOverlay((o) => (o === 'examples' ? null : 'examples'));
+      },
+    },
     {
       key: 'note',
       icon: 'notew',
@@ -521,6 +533,7 @@ export default function ExprQuiz() {
             onBubble={noop}
             wrongCount={alts.length}
             listening={listening && showPanel}
+            hideBubble={exSeen}
             onStopListening={() => window.dispatchEvent(new Event('voca:stop-listening'))}
             examplesOpen={overlay === 'examples'}
             wrongsOpen={overlay === 'wrongs'}

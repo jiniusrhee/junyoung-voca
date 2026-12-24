@@ -129,6 +129,8 @@ export default function Quiz({ mode }: { mode: 'study' | 'test' }) {
   const [sayResult, setSayResult] = useState<{ tone: Tone; msg: string } | null>(null);
   // 말해보기에서 아무 말도 못 들었으면 정답 말풍선을 감춘다 (다음 카드에서 되돌림)
   const [saidNothing, setSaidNothing] = useState(false);
+  // 예문 카드를 한 번 열면 정답 말풍선은 그 카드에서 다시 나오지 않는다 (실제 앱 2026-12-24: 열기 전에는 12초가 지나도 떠 있고, 열었다 닫으면 없다)
+  const [exSeen, setExSeen] = useState(false);
   /** 말해보기(정답 뒤)로 듣는 중 */
   const [saying, setSaying] = useState(false);
   /**
@@ -325,6 +327,7 @@ export default function Quiz({ mode }: { mode: 'study' | 'test' }) {
     setOverlay(null);
     setSayResult(null);
     setSaidNothing(false);
+    setExSeen(false);
     setHeard(null);
     setFlash(null);
     setLevelHelp(false);
@@ -1617,7 +1620,7 @@ export default function Quiz({ mode }: { mode: 'study' | 'test' }) {
             }
             wrongCount={(sentenceOf(panelItem.q).alts ?? []).length}
             listening={saying && showPanel}
-            hideBubble={saidNothing}
+            hideBubble={saidNothing || exSeen}
             onStopListening={() => {
               sayTok.current += 1;
               cancelListening('tap');
@@ -1626,6 +1629,7 @@ export default function Quiz({ mode }: { mode: 'study' | 'test' }) {
             wrongsOpen={overlay === 'wrongs'}
             onExamples={() => {
               setMoreOpen(false);
+              setExSeen(true);
               setOverlay((o) => (o === 'examples' ? null : 'examples'));
             }}
             onWrongs={() => {

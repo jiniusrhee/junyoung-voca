@@ -23,7 +23,8 @@ def _f(v):
 def trace(name, box, fg, tol=60, eps=0.5, bg=None, K=4):
     x, y, w, h = [round(float(v) * 3) for v in box]
     fg = _hex(fg) if isinstance(fg, str) else fg
-    im = np.asarray(Image.open(S + name + '.png').convert('RGB')).astype(float)
+    # 이름이 .png 로 끝나면 그 경로(저장소 기준 · 절대)를 그대로 연다
+    im = np.asarray(Image.open(name if name.endswith('.png') else S + name + '.png').convert('RGB')).astype(float)
     reg = im[y:y + h, x:x + w]
     bg = _hex(bg) if isinstance(bg, str) else np.median(np.concatenate([reg[0], reg[-1], reg[:, 0], reg[:, -1]]), axis=0)
     d = fg - bg
