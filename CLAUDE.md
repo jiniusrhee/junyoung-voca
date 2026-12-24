@@ -353,3 +353,14 @@ Vite + React + TypeScript, Dexie(IndexedDB), ts-fsrs(복습 스케줄), vite-plu
 - 카드가 열려 있는 동안 화면 뿌리의 `.ex-dim`(rgb(16,42,26) 의 세로 그라디언트)이 풍경 · 카드를 어둡게 덮는다. 화면 뿌리에 새 층을 넣을 때는 quiz.css 97줄 근처의 `:not(…)` 목록(뿌리 자식의 z-index 규칙)에 이름을 넣을 것.
 - 표현 예문의 ♥ 는 `db.favorites` 에 `expr:<문장 id>` 로 담긴다(어휘는 `단어 id#문장 번호`). 좋아하는 문장을 읽는 코드는 두 꼴을 다 다뤄야 한다(`Favorites.tsx`).
 - 머리줄 제목(16.184px)은 폰에서 글줄이 1px 올라가는 크기다 — 제목 · 책 그림의 `top` 이 그 몫이다. 표현의 답한 상태는 `scripts/devtools/expr-answer-shot.sh`(기록을 되돌린다)로 찍는다.
+
+## 2026-12-24 실제 1.2.445 와 다시 맞댐 · 학습 화면 남기기 (수치는 docs/SPEC.md 맨 끝 절, 폰)
+
+- 새 캡처는 `ref/flip/u1224/`(실제 `r24_*` · `r24b_*` · `r24c_*`, 녹화 `rec/lqb_*.mp4`). 실제 앱은 1.2.445.
+- **학습 화면은 하위 화면(설정 · 사전 · 낱말 정보 …)에 다녀와도 다시 만들지 않는다**: `App.tsx` 의 `useKeptStudy` · `StudyKeep` 이 학습 화면을 `display: none` 으로 남겨 두고,
+  뒤로 오면 그대로 보인다(실제 앱은 같은 문제 · 같은 진행). 탭 화면(루트)으로 가거나 히스토리에서 그 학습보다 앞으로 돌아가면 버린다.
+  숨어 있는 동안 학습 화면은 `useScreenActive()`(lib/screenActive.ts)가 거짓이다 — **새 학습 화면에서 자판 · 핸즈프리 · 타이머처럼 화면 밖에서 돌면 안 되는 것은 이 값으로 막을 것**.
+  막대 색 훅(`useStatusBarColor` · `useNavBarColor`)은 이미 따른다. 설정 화면은 `useStudyBelow()` 로 아래에 깔린 학습의 경로를 안다(학습 중에 못 바꾸는 줄을 흐리게).
+- 테스트에서 화면을 옮길 때 `location.hash` 를 직접 바꾸면 history.state 의 idx 가 비어 0 이 된다 — `history.pushState({usr:null,key:'k1',idx:1},'',hash)` 뒤 `popstate` 를 보낸다.
+- 리스닝 객관식의 보기는 `mcStart` · `mcPick`(lib/listening.ts): 같은 낱말은 단추 하나, 다음에 필요한 낱말은 늘 네 칸 안에 있다.
+- 학습별 설정의 '학습 관리' 는 `resetModeProgress`(lib/modeStudy.ts) — 실제 앱에서 그 줄은 절대 누르지 않는다.
