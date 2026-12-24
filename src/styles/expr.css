@@ -446,11 +446,12 @@
   height: 57.333px;
   padding-top: 9.8px;
 }
+/* 제목 글자는 1.2.445(r24_eq_q1_ex)에서 y 639 ~ 679 — 0.334 내림. 책 그림(642 ~ 675)은 그대로 */
 #root .expr-quiz .info-card .info-card-title {
-  top: 1.333px;
+  top: 1.667px;
 }
 #root .expr-quiz .info-card .info-card-title svg {
-  top: -0.667px;
+  top: -1px;
 }
 #root .expr-quiz .info-card .ex-item.big.eq-ex {
   position: relative;

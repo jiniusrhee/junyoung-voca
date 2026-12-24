@@ -218,10 +218,10 @@ export function QBookOutline() {
   return (
     <svg className="qi qi-bookline" viewBox="0 0 42 34" width="14" height="11.333" aria-hidden="true">
       <path
-        d="M21 5.2C19.4 3 17 1.6 14.2 1.6H5A3.35 3.35 0 0 0 1.65 4.95V25.3A3.35 3.35 0 0 0 5 28.65H13.6C16.6 28.65 19.2 29.9 21 32.2C22.8 29.9 25.4 28.65 28.4 28.65H37A3.35 3.35 0 0 0 40.35 25.3V4.95A3.35 3.35 0 0 0 37 1.6H27.8C25 1.6 22.6 3 21 5.2ZM21 5.2V32.2"
+        d="M21 5.3C19.4 3.1 17 1.8 14.2 1.8H5.6A3.8 3.8 0 0 0 1.8 5.6V24.7A3.8 3.8 0 0 0 5.6 28.5H13.6C16.6 28.5 19.2 29.8 21 32.1C22.8 29.8 25.4 28.5 28.4 28.5H36.4A3.8 3.8 0 0 0 40.2 24.7V5.6A3.8 3.8 0 0 0 36.4 1.8H27.8C25 1.8 22.6 3.1 21 5.3ZM21 5.3V32.1"
         fill="none"
         stroke="currentColor"
-        strokeWidth="3"
+        strokeWidth="3.6"
         strokeLinejoin="round"
         strokeLinecap="round"
       />

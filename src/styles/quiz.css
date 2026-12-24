@@ -1837,9 +1837,12 @@
   position: relative;
   top: -0.333px;
 }
+/* 예문 목록은 카드의 아래 끝에서 12(둥근 모서리 반지름) 위에서 잘린다 — 1.2.445(r24_vq_q1_ex)에서 둘째 예문의 가는 선(1547 쯤)이 카드(~1570) 안인데도 보이지 않았다.
+   정확한 자리는 1497 ~ 1547 사이라는 것만 안다 */
 #root .vocab-quiz .info-card-body {
   flex: 1;
   min-height: 0;
+  margin-bottom: 12px;
   padding: 0;
   overflow-y: auto;
   scrollbar-width: none;
@@ -1855,13 +1858,17 @@
   border-radius: 0;
   background: none;
 }
-/* 예문 아래의 어두운 띠(24/1080, #202122 — 맨 윗줄 1/1080 은 더 어둡다). 예문이 하나뿐이어도 그 아래에 있다(p_other) */
+/* 예문 아래의 어두운 띠(24/1080, #202122 — 맨 윗줄 2/1080 은 #1e1f20, 1.2.445 의 r24_vq_q1_ex · r24_eq_q1_ex). 예문이 하나뿐이어도 그 아래에 있다(p_other) */
 #root .vocab-quiz .info-card .ex-item.big::after {
   content: '';
   display: block;
   height: 8px;
   margin: 0 -19px;
-  background: linear-gradient(#1b1e1d 0.334px, #202122 0.334px);
+  background: linear-gradient(#1e1f20 0.667px, #202122 0.667px);
+}
+/* 둘째 예문부터는 띠에서 글자까지 3/1080 좁다(r24_vq_q1_ex: 띠 끝 1211 → 글자 위 1267 — 표현의 예문과 같은 값) */
+#root .vocab-quiz .info-card .ex-item.big + .ex-item.big {
+  padding-top: 14.667px;
 }
 #root .vocab-quiz .info-card .ex-en {
   margin: 0;
