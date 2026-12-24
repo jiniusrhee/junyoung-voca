@@ -5,7 +5,7 @@
 #root .word-page {
   min-height: 100dvh;
   padding: 0 0 80px;
-  background: linear-gradient(#202122 0 200.667px, #0e0e0f 200.667px) #0e0e0f;
+  background: linear-gradient(#202122 0 200px, #0e0e0f 200px) #0e0e0f;
   color: #d6d6d6;
 }
 
@@ -32,7 +32,11 @@
   width: 21px;
   height: 21px;
   margin-left: -5.1px;
-  stroke-width: 1.54;
+  /* 실제(r24h_12u): 꼭짓점 (44.5, 161.5)/1080, 획 굵기 4.7/1080 — 원래 자리보다 0.8 왼쪽 · 2 위 */
+  transform: translate(-0.277px, -0.667px);
+}
+#root .word-page .wd-head .icon-btn svg polyline {
+  stroke-width: 1.75;
 }
 #root .word-page .def-toggle {
   display: flex;
@@ -71,19 +75,20 @@
   text-align: center;
   background: none;
 }
+/* 실제 1.2.445 (r24h_12u, 2026-12-25): 낱말 Roboto Medium 69/1080, 발음 기호 Roboto 40/1080 · 자간 없음 */
 #root .word-page .word-big {
-  margin: -5.333px 0 0;
-  font-size: 23.333px;
+  margin: -6px 0 0;
+  font-size: 23px;
   line-height: 28px;
-  font-weight: 600;
+  font-weight: 500;
   color: #d6d6d6;
 }
 #root .word-page .word-ipa {
-  margin: 0.667px 0 0;
-  font-size: 14.667px;
+  margin: 0.167px 0 0;
+  font-size: 13.333px;
   line-height: 18px;
   color: #70777c;
-  --ls: 0.0514;
+  --ls: 0;
 }
 #root .word-page .listen-row {
   position: relative;
@@ -92,25 +97,29 @@
   box-sizing: border-box;
   width: 135.333px;
   height: 30px;
-  margin: 5.333px auto 0;
+  margin: 6.667px auto 0;
   padding: 0;
-  border: 0.667px solid #55546f;
+  /* 실제(1.2.445) 테두리는 흐린 선: 바깥부터 #3e4254 · #4b5069 x 2 · #2a2c33 (한 칸 = 1/1080) */
+  border: 0.334px solid #3e4254;
   border-radius: 15px;
   background: none;
+  box-shadow:
+    inset 0 0 0 0.667px #4b5069,
+    inset 0 0 0 1px #2a2c33;
 }
 #root .word-page .listen-row .listen-pill {
   display: flex;
   align-items: center;
   justify-content: center;
   flex: 1;
-  gap: 4.667px;
+  gap: 4px;
   height: 100%;
   margin: 0;
   padding: 0 0 0 4px;
   border: 0;
   border-radius: 0;
   background: none;
-  font-size: 13px;
+  font-size: 13.241px;
   font-weight: 700;
   color: #9e92e2;
 }
@@ -124,11 +133,16 @@
   height: 100%;
   padding: 0;
   border: 0;
-  border-left: 0.667px solid #3a3b47;
+  border-left: 0.667px solid #35383c;
   border-radius: 0;
   background: none;
   font-size: 12px;
   color: #70777c;
+}
+/* 점 셋: 지름 6/1080, 사이 12/1080 */
+#root .word-page .listen-more svg {
+  display: block;
+  margin: 0 auto;
 }
 
 /* ---- 탭 넷: 글자 14.67px, 사이에 가는 세로줄(16 높이) ---- */
@@ -164,43 +178,72 @@
 #root .word-page .mean-card {
   position: relative;
   margin: 24.667px 10px 0;
-  padding: 17px 0 0 19px;
-  border: 1.334px solid #8379c0;
+  padding: 18px 1px 1px 20px;
+  /* 실제 테두리는 흐린 선(4/1080 칸에 103 · 150 · 116 · 57 — 가운데가 #968bd7). 바깥 한 칸은 border, 안쪽 세 칸은 inset 그림자로 칠한다 */
+  border: 0.334px solid #675e8f;
   border-radius: 9px;
   background: #202122;
-  box-shadow: none;
+  box-shadow:
+    inset 0 0 0 0.334px #968bd7,
+    inset 0 0 0 0.667px #746da2,
+    inset 0 0 0 1px #393848;
 }
 /* 품사·레벨 칩과 '+' : 카드 오른쪽 위 (높이 14, 글자 10.67px) */
+/* 펼치지 않은 뜻 카드(실제 r24h_12u 의 둘째 카드): 테두리 없음, 상자는 테두리 카드의 상자와 같고(테두리가 1.85/1080 바깥으로 걸친다)
+   카드 사이 8.6/1080, 모서리 23.5/1080, 칩은 있지만 '+' 칸은 없다, 접기 단추의 가운데가 카드 아래 끝에서 49.8/1080 위 */
+#root .word-page .mean-card.wd-mini {
+  margin: 2.857px 10.617px 0;
+  padding: 17.717px 0.717px 6px 19.717px;
+  border: 0;
+  border-radius: 7.833px;
+  box-shadow: none;
+}
+#root .word-page .dict-tabs + .mean-card.wd-mini {
+  margin-top: 25.284px;
+}
+#root .word-page .wd-mini .mean-tags {
+  top: 5.504px;
+  right: 5.837px;
+}
+#root .word-page .wd-mini .mean-fold {
+  margin-top: -8.833px;
+}
+/* 실제 1.2.445: 칸 셋 모두 바탕 #2a2d2f · 높이 44.2/1080 · 사이 13/1080, 글자 굵은 26/1080(품사 #8e8ed1 · 레벨 #b2937e), '+' 칸은 44/1080 정사각 */
 #root .word-page .mean-tags {
   position: absolute;
-  top: 5.333px;
-  right: 6px;
+  top: 5.853px;
+  right: 6.12px;
   display: flex;
-  gap: 4px;
+  gap: 4.24px;
   margin: 0;
 }
 #root .word-page .mean-tags .chip {
-  height: 14px;
-  padding: 0 4px;
+  box-sizing: border-box;
+  height: 14.427px;
+  padding: 0 2.613px;
   border: 0;
-  border-radius: 3px;
-  background: #2a2b3d;
-  font-size: 10.667px;
-  line-height: 14.667px;
+  border-radius: 1.5px;
+  background: #2a2d2f;
+  font-size: 9.563px;
+  line-height: 15.1px;
   font-weight: 700;
-  color: #a79ce6;
+  color: #8e8ed1;
+  --ls: 0;
 }
 #root .word-page .mean-tags .chip.level {
-  background: #33302e;
-  color: #d9a680;
+  background: #2a2d2f;
+  color: #b2937e;
 }
 #root .word-page .mean-plus {
-  width: 14px;
-  height: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 14.427px;
+  height: 14.427px;
   padding: 0;
   border: 0;
-  border-radius: 3px;
-  background: #2b2d30;
+  border-radius: 1.5px;
+  background: #2a2d2f;
   font-size: 13px;
   line-height: 13px;
   font-weight: 400;
@@ -213,7 +256,7 @@
 #root .word-page .mean-text {
   margin: 0;
   padding-right: 40px;
-  font-size: 16px;
+  font-size: 16.184px;
   line-height: 20px;
   font-weight: 700;
   color: #d6d6d6;
@@ -226,7 +269,7 @@
 }
 #root .word-page .mean-def {
   margin: 6px 40px 0 1.333px;
-  font-size: 13.667px;
+  font-size: 12.667px;
   line-height: 17.333px;
   font-style: italic;
   color: #d6d6d6;
@@ -263,8 +306,9 @@
 /* 예문 칸: 위아래 가는 선 사이. '예문' 꼬리표 24 x 16, 문장 15px, 상황 11.67px, 번역 13.33px */
 #root .word-page .ex-box {
   position: relative;
-  margin: 6px 0 0;
-  padding: 13.667px 20px 12.333px 8.667px;
+  /* 위아래 선은 왼쪽이 89/1080 에서 시작해 테두리 바로 안까지 */
+  margin: 6px 0 0 -0.667px;
+  padding: 10.667px 20px 12.333px 9.333px;
   border: 0;
   border-top: 0.667px solid #34383c;
   border-bottom: 0.667px solid #34383c;
@@ -273,18 +317,23 @@
 }
 #root .word-page .ex-box .box-tag {
   display: inline-block;
+  margin-left: -1.333px;
   height: 16px;
   padding: 0 4px;
   border-radius: 3px;
   background: #323441;
-  font-size: 10.667px;
+  font-size: 10.299px;
   line-height: 16.667px;
   font-weight: 400;
   color: #b4b4b4;
 }
+/* 실제 '>' 는 18 x 32/1080, 가운데가 위 선에서 77.5/1080 아래 */
 #root .word-page .ex-next {
   position: absolute;
-  top: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  top: 13.167px;
   right: 14px;
   width: 24px;
   height: 24px;
@@ -292,13 +341,14 @@
   color: #5a6062;
 }
 #root .word-page .ex-next svg {
-  width: 13px;
-  height: 13px;
+  width: 16px;
+  height: 16px;
 }
 #root .word-page .ex-box .ex-en {
-  margin: 3.667px 0 0;
-  font-size: 15px;
-  line-height: 16.333px;
+  cursor: pointer;
+  margin: 6.667px 0 0;
+  font-size: 14.667px;
+  line-height: 15.667px;
   font-weight: 400;
   color: #d6d6d6;
 }
@@ -315,13 +365,13 @@
 }
 #root .word-page .ex-box .ctx {
   margin: 8.667px 0 0;
-  font-size: 11.667px;
+  font-size: 11.77px;
   line-height: 14px;
   color: #a9a9a9;
 }
 #root .word-page .ex-box .ex-ko {
   margin: 1.333px 0 0;
-  font-size: 13.333px;
+  font-size: 13.241px;
   line-height: 17.333px;
   color: #a4a4ac;
 }
@@ -331,28 +381,15 @@
   line-height: 15px;
   color: #70777c;
 }
-#root .word-page .ex-listen {
-  position: absolute;
-  right: 12px;
-  bottom: 10px;
-  width: 26px;
-  height: 26px;
-  padding: 0;
-  color: #9e92e2;
-}
-#root .word-page .ex-listen svg {
-  width: 16px;
-  height: 16px;
-}
 /* 카드 바닥: 학습 기록(우리 앱) 왼쪽, '+ 학습에 추가' 13px 오른쪽 */
 #root .word-page .mean-foot {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  min-height: 54.667px;
+  min-height: 54px;
   margin: 0;
-  padding: 0 20.667px 0 0;
+  padding: 0 20.667px 2.333px 0;
   border: 0;
 }
 #root .word-page .mean-record {
@@ -361,13 +398,21 @@
   color: #5a6062;
 }
 #root .word-page .mean-foot .wb-add {
+  display: flex;
+  align-items: center;
+  gap: 4.667px;
   flex: none;
   padding: 0;
   border: 0;
   background: none;
-  font-size: 13px;
+  font-size: 13.241px;
   font-weight: 400;
   color: #5a6062;
+}
+/* 글자는 '+' 보다 2/1080 아래(폰 · 실제 모두 '+' 의 가운데가 선 아래 77.5/1080, 글자의 아래 끝이 94/1080) */
+#root .word-page .mean-foot .wb-add > span {
+  position: relative;
+  top: 0.667px;
 }
 #root .word-page .mean-foot .wb-add.on {
   color: #9e92e2;

@@ -105,7 +105,7 @@ export default function Dictionary() {
     window.addEventListener('resize', onResize);
     return () => window.removeEventListener('resize', onResize);
   }, []);
-  // 최근 검색에 남기기: 확인(완료)을 누르거나 결과를 열 때
+  // 최근 검색에 남기기: 확인(완료)을 누르거나 결과를 열 때, 그리고 자판이 내려가 입력이 끝날 때(onBlur — 실제 1.2.445 도 치는 동안이 아니라 자판을 내릴 때 남긴다)
   const submit = (term = draft) => {
     const t = term.trim();
     if (!t) return;
@@ -171,13 +171,19 @@ export default function Dictionary() {
         <div className="d2-results">
           {words && words.length === 0 && <p className="empty-note">검색 결과가 없습니다.</p>}
           {(words ?? []).map((w) => (
-            <Link key={w.id} to={`/words/${encodeURIComponent(w.id)}`} className="d2-card" onClick={() => void pushRecent(query.trim())}>
-              <span className="d2-word" lang="en">
+            <div key={w.id} className="d2-card">
+              {/* 뜻 줄마다 따로 눌린다 — 누른 뜻의 카드가 상세 화면에서 펼쳐진다(?m=) */}
+              <Link to={`/words/${encodeURIComponent(w.id)}`} className="d2-word" lang="en" onClick={() => void pushRecent(query.trim())}>
                 {w.word}
-              </span>
+              </Link>
               <span className="d2-means">
                 {w.meanings.map((m, i) => (
-                  <span key={i} className="d2-mean">
+                  <Link
+                    key={i}
+                    to={`/words/${encodeURIComponent(w.id)}${i ? `?m=${i}` : ''}`}
+                    className="d2-mean"
+                    onClick={() => void pushRecent(query.trim())}
+                  >
                     {/* 실제 1.2.445 의 검색 결과에는 품사 줄이 없다 (뜻 아래의 회색 설명 줄은 고유 명사 등에만 — 우리 자료에는 없다) */}
                     <span className="d2-mean-text">
                       <b>
@@ -187,10 +193,10 @@ export default function Dictionary() {
                     <svg className="d2-chev" width="5" height="8.833" viewBox="0 0 5 8.833" aria-hidden="true">
                       <polyline points="0.300,0.150 4.420,4.417 0.300,8.683" fill="none" stroke="currentColor" strokeWidth="0.850" strokeLinejoin="miter" />
                     </svg>
-                  </span>
+                  </Link>
                 ))}
               </span>
-            </Link>
+            </div>
           ))}
         </div>
       )}
@@ -264,9 +270,11 @@ export default function Dictionary() {
           }}
           onSelect={placeCaret}
           onFocus={() => setFocused(true)}
-          onBlur={() => {
+          onBlur={(e) => {
             setFocused(false);
             setCaret(null);
+            const t = e.target.value.trim();
+            if (t) void pushRecent(t);
           }}
           enterKeyHint="done"
           autoCapitalize="off"

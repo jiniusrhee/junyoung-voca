@@ -1,13 +1,14 @@
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useRef, useState } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import Icon from '../components/Icon';
-import { FilledSentence, KoSentence } from '../components/QuizCard';
+import KoText from '../components/KoText';
+import { FilledSentence } from '../components/QuizCard';
 import WrongItem from '../components/WrongItem';
 import { db } from '../db';
 import { MASTERY_KO, masteryOf } from '../lib/scheduler';
 import { speak } from '../lib/speech';
-import { fullSentence } from '../lib/text';
+import { fullSentence, splitBold } from '../lib/text';
 import { formatAfter } from '../lib/time';
 import { toggleWordbook, useWordbook } from '../lib/wordbook';
 import { POS_KO, type Tone } from '../types';
@@ -23,7 +24,10 @@ export default function WordDetail() {
   const word = useLiveQuery(() => db.words.get(wordId), [wordId]);
   const card = useLiveQuery(() => db.cards.get(wordId), [wordId]);
   const logs = useLiveQuery(() => db.reviews.where('wordId').equals(wordId).reverse().sortBy('ts'), [wordId]);
+  const [params] = useSearchParams();
   const [exIdx, setExIdx] = useState(0);
+  /** 펼친 뜻: 실제 앱은 뜻마다 카드가 따로이고, 사전에서 누른 뜻의 카드만 보라 테두리로 펼쳐진다 */
+  const [sel, setSel] = useState(() => Math.max(0, Number(params.get('m')) || 0));
   const [engDef, setEngDef] = useState(() => localStorage.getItem('engDef') !== '0');
   const [open, setOpen] = useState(true);
   const [more, setMore] = useState(false);
@@ -79,7 +83,11 @@ export default function WordDetail() {
             <Icon name="speaker" size={16} /> 발음 듣기
           </button>
           <button className="listen-more" onClick={() => setMore((v) => !v)} aria-label="더 보기">
-            ⋮
+            <svg width="2" height="10" viewBox="0 0 2 10" aria-hidden="true">
+              <circle cx="1" cy="1" r="1" fill="currentColor" />
+              <circle cx="1" cy="5" r="1" fill="currentColor" />
+              <circle cx="1" cy="9" r="1" fill="currentColor" />
+            </svg>
           </button>
           {more && (
             <div className="lw-pop">
@@ -108,56 +116,98 @@ export default function WordDetail() {
         </button>
       </nav>
 
-      <section className="mean-card" ref={refs.mean}>
-        <div className="mean-tags">
-          <span className="chip">{POS_KO[word.pos]}</span>
-          <span className="chip level">레벨 {word.level}</span>
-          <button className={`mean-plus ${inBook ? 'on' : ''}`} onClick={() => void toggleWordbook(word.id)} aria-label="단어장">
-            {inBook ? '✓' : '+'}
-          </button>
-        </div>
-        <p className="mean-text">{word.meanings.join(', ')}</p>
-        {word.nuance && <p className="mean-nuance">{word.nuance}</p>}
-        {engDef && word.def && <p className="mean-def">{word.def}</p>}
-        <button className="mean-fold" onClick={() => setOpen((v) => !v)} aria-label={open ? '접기' : '펼치기'}>
-          <Icon name="chevron" size={18} className={open ? 'up' : ''} />
-        </button>
-        {open && (
-          <div className="ex-box">
-            <span className="box-tag">예문</span>
-            {word.sentences.length > 1 && (
-              <button className="ex-next" onClick={() => setExIdx((i) => i + 1)} aria-label="다음 예문">
-                <Icon name="chevron" size={18} />
-              </button>
-            )}
-            <p className="ex-en">
-              <FilledSentence sentence={ex} />
-            </p>
-            {ex.ctx && <p className="ctx">{ex.ctx}</p>}
-            <p className="ex-ko">
-              <KoSentence ko={ex.ko} />
-            </p>
-            {ex.note && <p className="note left">※ {ex.note}</p>}
-            <button className="ex-listen" onClick={() => speak(fullSentence(ex.en, ex.answer))} aria-label="예문 듣기">
-              <Icon name="speaker" size={18} />
+      {word.meanings.map((meaning, mi) =>
+        mi !== sel ? (
+          <section key={mi} className="mean-card wd-mini">
+            <div className="mean-tags">
+              <span className="chip">{POS_KO[word.pos]}</span>
+              <span className="chip level">레벨 {word.level}</span>
+            </div>
+            <p className="mean-text">{meaning}</p>
+            <button
+              className="mean-fold"
+              onClick={() => {
+                setSel(mi);
+                setOpen(true);
+              }}
+              aria-label="펼치기"
+            >
+              <Icon name="chevron" size={18} />
             </button>
-          </div>
-        )}
-        <div className="mean-foot">
-          <span className="mean-record">
-            {card ? (
-              <>
-                총 {card.reps}회 학습, {formatAfter(card.due)} 복습{mastery ? ` · ${MASTERY_KO[mastery]}` : ''}
-              </>
-            ) : (
-              '아직 학습하지 않은 단어예요'
+          </section>
+        ) : (
+          <section key={mi} className="mean-card" ref={refs.mean}>
+            <div className="mean-tags">
+              <span className="chip">{POS_KO[word.pos]}</span>
+              <span className="chip level">레벨 {word.level}</span>
+              <button className={`mean-plus ${inBook ? 'on' : ''}`} onClick={() => void toggleWordbook(word.id)} aria-label="단어장">
+                {inBook ? (
+                  '✓'
+                ) : (
+                  <svg width="7.667" height="7.667" viewBox="0 0 7.667 7.667" aria-hidden="true">
+                    <path d="M3.833 0V7.667M0 3.833H7.667" fill="none" stroke="currentColor" strokeWidth="1.067" />
+                  </svg>
+                )}
+              </button>
+            </div>
+            <p className="mean-text">{meaning}</p>
+            {word.nuance && <p className="mean-nuance">{word.nuance}</p>}
+            {engDef && word.def && <p className="mean-def">{word.def}</p>}
+            <button className="mean-fold" onClick={() => setOpen((v) => !v)} aria-label={open ? '접기' : '펼치기'}>
+              <Icon name="chevron" size={18} className={open ? 'up' : ''} />
+            </button>
+            {open && (
+              <div className="ex-box">
+                <span className="box-tag">예문</span>
+                {word.sentences.length > 1 && (
+                  <button className="ex-next" onClick={() => setExIdx((i) => i + 1)} aria-label="다음 예문">
+                    <Icon name="chevron" size={18} />
+                  </button>
+                )}
+                {/* 실제 앱처럼 스피커 단추 없이 문장을 누르면 읽는다 */}
+                <p className="ex-en" onClick={() => speak(fullSentence(ex.en, ex.answer))}>
+                  <FilledSentence sentence={ex} />
+                </p>
+                {ex.ctx && <p className="ctx">{ex.ctx}</p>}
+                <p className="ex-ko">
+                  {/* 상세 화면의 번역에는 초록 강조가 없다 */}
+                  <KoText
+                    text={splitBold(ex.ko)
+                      .map((g) => g.text)
+                      .join('')}
+                  />
+                </p>
+                {ex.note && <p className="note left">※ {ex.note}</p>}
+              </div>
             )}
-          </span>
-          <button className={`wb-add ${inBook ? 'on' : ''}`} onClick={() => void toggleWordbook(word.id)}>
-            {inBook ? '✓ 학습에 추가됨' : '+ 학습에 추가'}
-          </button>
-        </div>
-      </section>
+            <div className="mean-foot">
+              <span className="mean-record">
+                {card ? (
+                  <>
+                    총 {card.reps}회 학습, {formatAfter(card.due)} 복습
+                    {mastery ? ` · ${MASTERY_KO[mastery]}` : ''}
+                  </>
+                ) : (
+                  '아직 학습하지 않은 단어예요'
+                )}
+              </span>
+              <button className={`wb-add ${inBook ? 'on' : ''}`} onClick={() => void toggleWordbook(word.id)}>
+                {inBook ? (
+                  '✓ 학습에 추가됨'
+                ) : (
+                  <>
+                    {/* 실제 '+' 는 24 x 24/1080, 획 3.3/1080 */}
+                    <svg width="8" height="8" viewBox="0 0 8 8" aria-hidden="true">
+                      <path d="M4 0V8M0 4H8" fill="none" stroke="currentColor" strokeWidth="1.11" />
+                    </svg>
+                    <span>학습에 추가</span>
+                  </>
+                )}
+              </button>
+            </div>
+          </section>
+        ),
+      )}
 
       {word.forms && word.forms.length > 0 && (
         <>
