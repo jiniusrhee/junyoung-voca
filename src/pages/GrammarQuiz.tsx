@@ -9,11 +9,11 @@ import { QuizScene, QuizTop } from '../components/QuizShell';
 import { db } from '../db';
 import { GrammarPicker, buildCards, checkGrammar, diffWords, displayAnswer, tokenize, type GrammarCheck, type GrammarQuestion, type WordCard } from '../lib/grammar';
 import { cardId, dueBadge, modeSolved, modeToday, recordModeAnswer, toggleBookmark } from '../lib/modeStudy';
-import { saveSettings, useSettings } from '../lib/settings';
+import { useSettings } from '../lib/settings';
 import { sfx } from '../lib/sfx';
 import { canRecognize, recognizeOnce, speak, stopSpeaking, voiceErrorMessage } from '../lib/speech';
 import { finishWithStreakPop } from '../lib/streakPop';
-import { keyHaptic, useNavBarColor, useStatusBarColor } from '../lib/statusBar';
+import { keyHaptic, shareText, useNavBarColor, useStatusBarColor } from '../lib/statusBar';
 import { speechMatchRate } from '../lib/text';
 import { formatAgo } from '../lib/time';
 import type { GrammarTopic } from '../types';
@@ -553,12 +553,18 @@ export default function GrammarQuiz() {
       onClick: () => void toggleBookmark('grammar', q.s.id).then((on) => showToast(on ? '북마크에 담았어요.' : '북마크에서 뺐어요.')),
     },
   ];
-  const female = settings.voiceGender === 'female';
-  const moreRows: MoreAction[][] = [
+  // '^' 시트: 실제 1.2.445(r24d_gq1_more)의 칸 자리 그대로 — 첫 줄 오류 제보 · 공유하기, 둘째 줄 듣기평가 속도 · 복습 주기 · x0.5 · x0.8 · 북마크.
+  // 만들지 않는 것(오류 제보 · 복습 주기)과 도구줄로 올린 것(듣기평가 속도 · 북마크)은 빈 칸. 문법에는 '다른 성별 음성' 이 없다.
+  const moreRows: (MoreAction | null)[][] = [
     [
-      { key: 'x05', icon: 'play', label: 'x0.5 듣기', onClick: () => say(matched ?? q.s.en, false, 0.5) },
-      { key: 'x08', icon: 'play', label: 'x0.8 듣기', onClick: () => say(matched ?? q.s.en, false, 0.8) },
-      { key: 'voice', icon: 'voices', label: '다른 성별 음성', onClick: () => void saveSettings({ voiceGender: female ? 'male' : 'female' }).then(() => say(matched ?? q.s.en)) },
+      null,
+      { key: 'share', icon: 'share', label: '공유하기', onClick: () => void shareText(`${matched ?? q.s.en}\n${q.s.ko}`).then((r) => r === 'copied' && showToast('문장을 복사했어요.')) },
+    ],
+    [
+      null,
+      null,
+      { key: 'x05', icon: 'slowplay', label: 'x0.5 듣기', onClick: () => say(matched ?? q.s.en, false, 0.5) },
+      { key: 'x08', icon: 'slowplay', label: 'x0.8 듣기', onClick: () => say(matched ?? q.s.en, false, 0.8) },
     ],
   ];
   const noop = () => undefined;
