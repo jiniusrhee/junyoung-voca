@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ceilGap, enBlankWidth, enSlot, eqChipWidthNov, splitEnWord } from './enLayout';
+import { ceilGap, enBlankWidth, enSlot, eqChipWidthNov, segGap, splitEnWord } from './enLayout';
 
 /**
  * 글자 폭(단위 = 1/1080 화면 폭, Roboto 2014년판 64 단위) — 폰의 canvas 로 잰 값.
@@ -109,6 +109,26 @@ describe('ceilGap — 라벨 폭을 올림하고 남는 몫', () => {
     expect(ceilGap(483)).toBe(0);
     expect(ceilGap(483.00000001)).toBe(0);
     expect(ceilGap(482.6)).toBeCloseTo(0.4, 5);
+  });
+});
+
+describe('segGap — 조각 끝의 띄어쓰기는 따로 센다(글의 올림 + 띄어쓰기의 내림)', () => {
+  const of = (widths: Record<string, number>) => (s: string) => {
+    const w = widths[s];
+    if (w === undefined) throw new Error(`폭을 모르는 글: ${s}`);
+    return w;
+  };
+  it('표현 카드의 뜻 줄(2026-12-24 실제 캡처): 342.16 → 342', () => {
+    const W = of({ '그럼, 적어도 우비는 ': 342.163, '그럼, 적어도 우비는': 331.622, ' ': 10.541 });
+    expect(segGap('그럼, 적어도 우비는 ', W)).toBeCloseTo(-0.163, 3);
+  });
+  it('통째로 올림한 것과 같은 곳: 181.60 → 182, 101.75 → 102', () => {
+    expect(segGap('나도 그래. ', of({ '나도 그래. ': 181.602, '나도 그래.': 171.061, ' ': 10.541 }))).toBeCloseTo(0.398, 3);
+    expect(segGap('내일 ', of({ '내일 ': 101.75, 내일: 89.2, ' ': 12.55 }))).toBeCloseTo(0.25, 3);
+  });
+  it('띄어쓰기로 끝나지 않으면 올림', () => {
+    expect(segGap('공판', of({ 공판: 89.2 }))).toBeCloseTo(0.8, 5);
+    expect(segGap('가져가는 게 좋을 거야', of({ '가져가는 게 좋을 거야': 368.799 }))).toBeCloseTo(0.201, 3);
   });
 });
 

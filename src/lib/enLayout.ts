@@ -149,7 +149,30 @@ export function applyEnWords(root: HTMLElement, gap?: number): ((s: string) => n
     if (b && slot.b !== undefined) b.style.left = px(slot.b);
     if (p && slot.p !== undefined) p.style.left = px(slot.p);
   });
+  markHalf(root);
   return W;
+}
+
+/**
+ * 카드의 문장(<p class="en enw">)에 빈칸이 '반 px 자리'인지 표시한다(.enw-half — 규칙은 quiz.css).
+ * 실제 앱은 상자를 기기 px 에 맞추지 않는다: 문장 덩어리가 반 px 자리에 놓이면 빈칸은 위아래 끝 줄이 반쯤 덮인 채 그려지고 칸 안의 글자는 1 위에 놓인다.
+ * 우리 화면에서는 그때 빈칸의 위 끝이 N.75 쯤으로 계산된다(실제와 맞춘 자리 — 어휘 r24_vq_q1 .77, 표현의 두 줄 문장 .77 | 맞춰지는 카드는 .25).
+ * 카드의 아래 끝은 정수 자리라 거기서 잰 거리로 본다(카드가 옆으로 밀려 들어오는 동안에도 같다). 화면 폭 360 = 1080 px 인 기기에서만.
+ */
+export function markHalf(root: HTMLElement): void {
+  const box = root.closest<HTMLElement>('.qcard-bottom');
+  if (!box) return;
+  // 표현의 아포스트로피 낱말(.eq-split)은 상자 없는 묶음이라 그 안의 칸으로 잰다
+  const blank = root.querySelector<HTMLElement>('.blank:not(.eq-split), .eq-cell');
+  let half = false;
+  if (blank && typeof window !== 'undefined' && Math.abs((window.devicePixelRatio || 1) - EN_UNIT) < 0.01) {
+    const was = root.classList.contains('enw-half');
+    // 표시가 붙어 있으면 칸이 이미 1 올라가 있다 — 그 몫을 되돌려서 본다
+    const top = blank.getBoundingClientRect().top * EN_UNIT + (was ? 1 : 0);
+    const f = (((top - box.getBoundingClientRect().bottom * EN_UNIT) % 1) + 1) % 1;
+    half = f > 0.55 && f < 0.95;
+  }
+  root.classList.toggle('enw-half', half);
 }
 
 /**
@@ -189,6 +212,20 @@ export function ceilGap(width: number): number {
   return gap > EPS ? gap : 0;
 }
 
+/**
+ * 뒤에 다른 조각이 이어지는 조각에서 '실제 앱의 조각 폭 − 글의 폭'(단위, −1 초과 1 미만).
+ * 조각의 폭은 올림이지만 **끝의 띄어쓰기는 따로 센다**: 폭 = (끝 띄어쓰기를 뺀 글)의 올림 + 띄어쓰기 폭의 내림.
+ * 2026-12-24 표현 카드의 뜻 줄(글자 42 단위, 띄어쓰기 10.54): '그럼, 적어도 우비는 ' 331.62 + 10.54 = 342.16 인데 실제는 342(통째로 올림하면 343 — 초록 조각이 낱자마다 1 오른쪽이었다).
+ * 앞서 본 두 곳은 어느 쪽으로 세어도 같다: '나도 그래. ' 171.06 + 10.54 → 182, 어휘 카드(50 단위, 띄어쓰기 12.55)의 '내일 ' 89.2 + 12.55 → 102.
+ */
+export function segGap(text: string, measure: (s: string) => number): number {
+  const body = text.replace(/\s+$/, '');
+  const tail = text.slice(body.length);
+  if (!body || !tail) return ceilGap(measure(text));
+  const gap = Math.ceil(measure(body) - EPS) + Math.floor(measure(tail) + EPS) - measure(text);
+  return Math.abs(gap) > EPS ? gap : 0;
+}
+
 /** 조각의 글 가운데 마지막 줄에 놓인 부분(줄이 넘어간 조각은 줄마다 따로 그린 라벨이다) */
 function lastLineText(el: HTMLElement): string {
   const text = el.textContent ?? '';
@@ -211,7 +248,7 @@ function lastLineText(el: HTMLElement): string {
 }
 
 /**
- * `root` 바로 아래의 조각(span · em)마다 폭을 올림한다: 뒤에 다른 조각이 이어지는 조각에 남는 몫만큼 오른쪽 여백을 준다.
+ * `root` 바로 아래의 조각(span · em)마다 폭을 올림한다: 뒤에 다른 조각이 이어지는 조각에 남는 몫만큼 오른쪽 여백을 준다(`segGap` — 음수일 수도 있다).
  * (실제 어휘 카드의 한국어 문장: '내일 ' 101.75 → 102, '공판' 89.2 → 90 이라 그 뒤의 글이 1.05 오른쪽에 있다)
  */
 export function applySegCeil(root: HTMLElement): void {
@@ -225,7 +262,7 @@ export function applySegCeil(root: HTMLElement): void {
     if (i === els.length - 1) return 0;
     const W = measurerOf(el);
     const t = lastLineText(el);
-    return W && t ? ceilGap(W(t)) : 0;
+    return W && t ? segGap(t, W) : 0;
   });
   els.forEach((el, i) => {
     if (gaps[i]) el.style.marginRight = px(gaps[i]);
