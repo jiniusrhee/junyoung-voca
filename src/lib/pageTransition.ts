@@ -26,6 +26,8 @@ const SHEETS = new Set(['/streak']);
 const TALK_EP = /^\/talk\/[^/]+\/[^/]+$/;
 
 export const isStudy = (p: string) => STUDY.some((r) => r.test(p));
+/** 하단 탭 · ☰ 설정 메뉴 같은 뿌리 화면 */
+export const isRoot = (p: string) => ROOTS.has(p);
 
 export function transitionFor(from: string, to: string, nav: NavKind): Transition {
   if (from === to || nav === 'REPLACE') return 'none';

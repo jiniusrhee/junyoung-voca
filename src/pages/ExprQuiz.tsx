@@ -16,6 +16,7 @@ import { QuizScene, QuizTop } from '../components/QuizShell';
 import { db } from '../db';
 import { ExprPicker, bare, evalExpr, exprPrefix, shownWord, type ExprQuestion } from '../lib/expr';
 import { cardId, dueBadge, modeSolved, modeToday, recordModeAnswer, toggleBookmark } from '../lib/modeStudy';
+import { useScreenActive } from '../lib/screenActive';
 import { saveSettings, useSettings } from '../lib/settings';
 import { sfx } from '../lib/sfx';
 import { canRecognize, heardNothing, recognizeOnce, speak, stopListeningByTap, stopSpeaking, voiceErrorMessage } from '../lib/speech';
@@ -59,6 +60,8 @@ interface CardView {
 export default function ExprQuiz() {
   const settings = useSettings();
   const nav = useNavigate();
+  /** 하위 화면(설정 · 사전)에 가 있는 동안은 숨은 채 남아 있다 (lib/screenActive.ts) */
+  const active = useScreenActive();
   const [params] = useSearchParams();
   const [phase, setPhase] = useState<Phase>('loading');
   const [q, setQ] = useState<ExprQuestion | null>(null);
@@ -342,7 +345,7 @@ export default function ExprQuiz() {
 
   useEffect(() => {
     const h = (e: KeyboardEvent) => {
-      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.ctrlKey || e.metaKey || e.altKey || !active) return;
       if (phase === 'answered') {
         if (e.key === 'Enter' && panelReady) {
           e.preventDefault();

@@ -18,7 +18,8 @@ import {
   RESULT_TEXT,
   listenProgress,
   listenWords,
-  mcOrder,
+  mcPick,
+  mcStart,
   nextListenLevel,
   resultFor,
   spokenMatch,
@@ -30,6 +31,7 @@ import {
 } from '../lib/listening';
 import { listenTips, type ListenTip } from '../lib/listenTips';
 import { cardId, modeToday, recordModeAnswer, toggleBookmark } from '../lib/modeStudy';
+import { useScreenActive } from '../lib/screenActive';
 import { saveSettings, useSettings } from '../lib/settings';
 import { sfx } from '../lib/sfx';
 import { canRecognize, heardNothing, recognizeOnce, speak, stopListeningByTap, stopSpeaking, voiceErrorMessage } from '../lib/speech';
@@ -116,6 +118,8 @@ function lookup(dict: Map<string, StoredWord> | undefined, raw: string): StoredW
 export default function ListeningQuiz() {
   const settings = useSettings();
   const nav = useNavigate();
+  /** 하위 화면(설정 · 사전)에 가 있는 동안은 숨은 채 남아 있다 (lib/screenActive.ts) */
+  const active = useScreenActive();
   const [params] = useSearchParams();
   const [phase, setPhase] = useState<Phase>('loading');
   const [q, setQ] = useState<ListenQuestion | null>(null);
@@ -154,6 +158,13 @@ export default function ListeningQuiz() {
   const [tipOpen, setTipOpen] = useState<number | null>(null);
   const [tipSeen, setTipSeen] = useState(false);
   const [pop, setPop] = useState<number | null>(null);
+  /** 객관식 보기가 뜨는 움직임: 바뀔 때마다 네 칸을 새로 그려 lqFill 을 다시 돌린다 */
+  const [fillKey, setFillKey] = useState(0);
+  const [filling, setFilling] = useState(false);
+  /** 설정 화면에 다녀온 뒤: 풍경이 200/1080 내려간 채로 남는다 (실제 1.2.445) */
+  const [sceneDrop, setSceneDrop] = useState(false);
+  const toSettings = useRef(false);
+  const wasHidden = useRef(false);
   const pickerRef = useRef<ListenPicker | null>(null);
   const startedAt = useRef(Date.now());
   const started = useRef(false);
@@ -196,6 +207,13 @@ export default function ListeningQuiz() {
     [],
   );
 
+  /** 보기 네 칸이 빈 칸 위로 차례로 짙어진다 (칸마다 0.033초, 0.117초 — 첫 듣기가 끝날 때 · 설정에서 돌아왔을 때) */
+  const refill = () => {
+    setFillKey((k) => k + 1);
+    setFilling(true);
+    later(() => setFilling(false), 260);
+  };
+
   const showToast = (msg: string) => {
     setToast(msg);
     later(() => setToast((t) => (t === msg ? null : t)), 2650);
@@ -235,13 +253,13 @@ export default function ListeningQuiz() {
       return false;
     }
     const ws = listenWords(next.item.en);
-    const order = mcOrder(ws.length);
-    queue.current = order.slice(4);
+    const mc0 = mcStart(ws);
+    queue.current = mc0.queue;
     wrongAt.current = new Set();
     setQ(next);
     setDone(typedMatch(ws, 0, '').take);
     setWhite(new Set());
-    setSlots([0, 1, 2, 3].map((i) => ({ word: order[i] ?? null, bad: false, hit: false })));
+    setSlots(mc0.slots.map((word) => ({ word, bad: false, hit: false })));
     setListens(1);
     setResult(null);
     setBanner(false);
@@ -261,7 +279,16 @@ export default function ListeningQuiz() {
     busy.current = false;
     setPhase('question');
     // 카드가 들어온 뒤 문장을 들려준다 (객관식은 다 들릴 때까지 낱말이 가려져 있다)
-    later(() => play(next.item.en, { onEnd: () => setFirstPlay(false) }), 500);
+    later(
+      () =>
+        play(next.item.en, {
+          onEnd: () => {
+            setFirstPlay(false);
+            refill();
+          },
+        }),
+      500,
+    );
     return true;
   }, [play]);
 
@@ -285,6 +312,23 @@ export default function ListeningQuiz() {
     })().catch(console.error);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [settings, load]);
+
+  /* ---------- 하위 화면에서 돌아왔을 때 (실제 1.2.445, 2026-12-24 녹화 lqb_set) ----------
+     설정에 다녀오면 같은 문제 · 같은 진행 그대로인데, 풍경(땅 · 물속)이 200/1080 내려가 있고 보기 네 칸이 빈 칸에서 다시 차오른다.
+     풍경은 그 학습이 끝날 때까지 내려간 채다(두 번 다녀와도 200). 객관식에서만 보았다 — 주관식 · 사전에 다녀왔을 때는 확인하지 못해 그대로 둔다. */
+  useEffect(() => {
+    if (!active) {
+      wasHidden.current = true;
+      return;
+    }
+    if (!wasHidden.current) return;
+    wasHidden.current = false;
+    if (!toSettings.current) return;
+    toSettings.current = false;
+    setSceneDrop(true);
+    if (phase === 'question' && !firstPlay) refill();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [active]);
 
   /* ---------- 낱말이 카드로 날아가는 움직임 (플립 실측: 0.23초, 가는 길에 조금 커진다) ---------- */
   useLayoutEffect(() => {
@@ -422,7 +466,10 @@ export default function ListeningQuiz() {
     if (phase !== 'question' || busy.current || !q || s.word === null || s.bad || s.hit || firstPlay) return;
     setTouched(true);
     if (words[s.word].key === words[done]?.key) {
-      const fill = queue.current.shift() ?? null;
+      // 같은 낱말이 뒤에 또 나오면 칸이 그대로 남고, 아니면 다음 낱말이 들어온다 (lib/listening.ts 의 mcPick)
+      const st = mcPick(words, { slots: slots.map((x) => (x.hit ? (x.next ?? null) : x.word)), queue: queue.current }, i, done);
+      queue.current = st.queue;
+      const fill = st.slots[i];
       // 붉은 칸은 모두 풀리고, 맞힌 칸은 0.17초 동안 초록으로 번쩍인 뒤 다음 낱말로 바뀐다
       setSlots((prev) => prev.map((x, k) => (k === i ? { ...x, hit: true, next: fill } : { ...x, bad: false })));
       later(() => setSlots((prev) => prev.map((x, k) => (k === i && x.hit ? { word: x.next ?? null, bad: false, hit: false } : x))), 170);
@@ -530,7 +577,7 @@ export default function ListeningQuiz() {
   // 실제 키보드 (PC): 객관식 U/I/J/K · 1 다시 듣기 · 0 입력 방식 · Enter 다음 문제, 주관식은 글자 그대로
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.ctrlKey || e.metaKey || e.altKey || !active) return;
       if (phase === 'answered') {
         if (e.key === 'Enter' && panelReady) void next();
         else if (e.key.toLowerCase() === 't' && tips.length) setTipOpen((v) => (v == null ? 0 : null));
@@ -622,9 +669,13 @@ export default function ListeningQuiz() {
   );
 
   return (
-    <div className={`quiz-screen vocab-quiz listen-quiz lq-${zone} theme-${settings.studyTheme}${answered ? ' answered' : ''}`}>
+    <div className={`quiz-screen vocab-quiz listen-quiz lq-${zone} theme-${settings.studyTheme}${answered ? ' answered' : ''}${sceneDrop && zone === 'mc' ? ' lq-drop' : ''}`}>
       <QuizScene theme={settings.studyTheme} />
-      <QuizTop count={count} total={goal} title={listIds ? (listTitle ?? '히스토리 학습') : undefined} onLeave={() => (listIds ? nav(-1) : nav('/'))} onSettings={() => nav('/settings/mode/listening')} />
+      <QuizTop count={count} total={goal} title={listIds ? (listTitle ?? '히스토리 학습') : undefined} onLeave={() => (listIds ? nav(-1) : nav('/'))} onSettings={() => {
+          toSettings.current = true;
+          nav('/settings/mode/listening');
+        }}
+      />
       {toast && <div className="toast">{toast}</div>}
 
       <main className="quiz-stage">
@@ -767,13 +818,14 @@ export default function ListeningQuiz() {
         )}
         {(!showPanel || zoneLeaving) && zone === 'mc' && (
           <div className={`lq-mc ${zoneLeaving ? 'leave' : panelLeaving ? 'enter' : ''}`} onAnimationEnd={(e) => e.animationName === 'kbSink' && setZoneLeaving(false)}>
-            <div className="lq-slots">
+            <div className="lq-slots" key={fillKey}>
               {slots.map((s, i) => {
                 const empty = s.word === null || firstPlay;
                 return (
                   <button
                     key={i}
-                    className={`lq-slot${empty ? ' empty' : ''}${s.bad ? ' bad' : ''}${s.hit ? ' hit' : ''}`}
+                    className={`lq-slot${empty ? ' empty' : ''}${s.bad ? ' bad' : ''}${s.hit ? ' hit' : ''}${filling && !empty ? ' lq-fill' : ''}`}
+                    style={{ '--i': i } as CSSProperties}
                     lang="en"
                     onClick={(e) => tapSlot(i, e.currentTarget)}
                     disabled={empty || answered}

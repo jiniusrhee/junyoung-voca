@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { itemLevel, listenProgress, listenWords, mcOrder, nextListenLevel, resultFor, spokenMatch, typedMatch } from '../listening';
+import { itemLevel, listenProgress, listenWords, mcOrder, mcPick, mcStart, nextListenLevel, resultFor, spokenMatch, typedMatch } from '../listening';
 
 describe('listening', () => {
   it('rates results by number of listens', () => {
@@ -26,12 +26,56 @@ describe('listening', () => {
     expect(listenWords('Never regret it.').map((w) => w.btn)).toEqual(['never', 'regret', 'it']);
   });
 
-  it('keeps the next word among the four choices', () => {
+  it('shuffles the choices only inside groups of four', () => {
     for (let n = 1; n <= 13; n++) {
-      const order = mcOrder(n);
+      const ws = Array.from({ length: n }, (_, i) => ({ key: `w${i}` }));
+      const order = mcOrder(ws);
       expect([...order].sort((a, b) => a - b)).toEqual(Array.from({ length: n }, (_, i) => i));
       // 묶음(넷씩) 안에서만 섞인다
       order.forEach((w, k) => expect(Math.floor(w / 4)).toBe(Math.floor(k / 4)));
+    }
+  });
+
+  it('gives a repeated word one button that stays until its last use', () => {
+    // 실측 2026-12-24: 처음의 he 칸은 다섯째 낱말까지 그대로 남고, 그동안 나머지 세 칸에 둘째 묶음의 낱말 셋이 들어온다
+    const ws = listenWords('He got so angry, he smashed his beer bottle on the bar.');
+    const noShuffle = () => 0.999;
+    expect(mcOrder(ws, noShuffle).map((i) => ws[i].btn)).toEqual(['he', 'got', 'so', 'angry', 'smashed', 'his', 'beer', 'bottle', 'on', 'the', 'bar']);
+    let st = mcStart(ws, noShuffle);
+    const btns = () => st.slots.map((s) => (s == null ? null : ws[s].btn));
+    const pick = (done: number) => {
+      const slot = st.slots.findIndex((s) => s != null && ws[s].key === ws[done].key);
+      expect(slot).toBeGreaterThanOrEqual(0);
+      st = mcPick(ws, st, slot, done);
+    };
+    [0, 1, 2, 3].forEach(pick);
+    expect(btns()).toEqual(['he', 'smashed', 'his', 'beer']);
+    pick(4);
+    expect(btns()).toEqual(['bottle', 'smashed', 'his', 'beer']);
+    [5, 6, 7, 8, 9, 10].forEach(pick);
+    expect(btns()).toEqual([null, null, null, 'bar']);
+    pick(11);
+    expect(btns()).toEqual([null, null, null, null]);
+  });
+
+  it('always keeps the next word among the four choices', () => {
+    let seed = 7;
+    const rnd = () => ((seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648);
+    for (let t = 0; t < 300; t++) {
+      const n = 1 + Math.floor(rnd() * 14);
+      const kinds = 1 + Math.floor(rnd() * 9);
+      const ws = Array.from({ length: n }, () => ({ key: `w${Math.floor(rnd() * kinds)}` }));
+      let st = mcStart(ws, rnd);
+      for (let done = 0; done < n; done++) {
+        const slot = st.slots.findIndex((s) => s != null && ws[s].key === ws[done].key);
+        expect(slot).toBeGreaterThanOrEqual(0);
+        // 같은 낱말이 두 칸에 있지 않다
+        const shown = st.slots.filter((s) => s != null).map((s) => ws[s as number].key);
+        expect(new Set(shown).size).toBe(shown.length);
+        st = mcPick(ws, st, slot, done);
+      }
+      expect(st.slots.every((s) => s == null)).toBe(true);
+      expect(st.queue).toEqual([]);
     }
   });
 

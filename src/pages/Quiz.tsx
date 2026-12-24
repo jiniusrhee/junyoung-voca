@@ -36,6 +36,7 @@ import { markPronunciation } from '../lib/learned';
 import { canRecognize, cancelListening, recognizeOnce, speak, speakAsync, stopSpeaking, voiceErrorMessage, type SpeakEnd } from '../lib/speech';
 import { getSpeechEngine } from '../lib/speechEngine';
 import { bindLifecycle, createHandsFreeRunner, type HandsFreeRunner, type HfIo, type HfUi } from '../lib/handsFree';
+import { useScreenActive } from '../lib/screenActive';
 import { judgeVoice } from '../lib/handsFreeRules';
 import { finishWithStreakPop } from '../lib/streakPop';
 import { answerWords, evaluate, feedbackFor, fullSentence, normalize, revealPrefix, speechMatchRate, typoOf } from '../lib/text';
@@ -209,6 +210,8 @@ export default function Quiz({ mode }: { mode: 'study' | 'test' }) {
   const tipSeen = useLiveQuery(async () => !!(await db.kv.get('typedTipSeen')), []);
   const [tipOpen, setTipOpen] = useState(true);
   const guard = useLeaveGuard(() => nav('/'));
+  /** 하위 화면(사전 · 낱말 정보)에 가 있는 동안은 숨은 채 남아 있다 (lib/screenActive.ts) */
+  const active = useScreenActive();
   /** 머리줄 동그라미: 오늘의 연속 학습을 달성하기 전에는 트로피, 달성하면 불꽃 */
   const streakDone = useStreakDone();
   // 말해보카: 학습 화면에서는 상태바까지 하늘색 (다이노 테마), 하늘 테마는 연한 파랑
@@ -981,7 +984,7 @@ export default function Quiz({ mode }: { mode: 'study' | 'test' }) {
   // 음성 모드에서 문제가 나오면 바로 듣기 시작하는 일은 컨트롤러가 한다(present → CARD). 실제 앱은 음성 막대가 올라오는 동안 이미 '듣고 있어요' 상태다.
   // 덮는 창(설정 · 나가기 확인 · 이전 카드 보기 …)이 떠 있는 동안에는 듣지 않는다: 한 번 듣기는 닫힌 뒤 다시 듣고, 핸즈프리는 꺼진다
   // '편집' 시트(moreOpen)는 정답 패널이 보일 때만 뜬다 — 이전 카드에서 열어 둔 채 문제로 돌아오면 값만 남아 있으므로 보이는 때만 친다
-  const hfBlocked = showSettings || guard.asking || histIdx != null || levelHelp || infoOpen || skipAsk || favTip > 0 || (moreOpen && phase === 'answered') || overlay != null;
+  const hfBlocked = !active || showSettings || guard.asking || histIdx != null || levelHelp || infoOpen || skipAsk || favTip > 0 || (moreOpen && phase === 'answered') || overlay != null;
   useEffect(() => {
     hfr.send({ t: 'BLOCK', on: hfBlocked });
   }, [hfBlocked, hfr]);
@@ -989,7 +992,7 @@ export default function Quiz({ mode }: { mode: 'study' | 'test' }) {
   // 실제 키보드(블루투스/PC)도 지원
   useEffect(() => {
     const h = (e: KeyboardEvent) => {
-      if (e.ctrlKey || e.metaKey || e.altKey || showSettings) return;
+      if (e.ctrlKey || e.metaKey || e.altKey || showSettings || !active) return;
       if (phase === 'question' && inputMode === 'voice') {
         if (e.key === '1') voiceHint();
         else if (e.key === '0') setInputMode('keyboard');

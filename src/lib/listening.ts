@@ -77,13 +77,22 @@ export function listenWords(en: string): ListenWord[] {
 }
 
 /**
- * 객관식 보기의 순서 (말해보카 실측): 낱말을 앞에서부터 넷씩 묶어 묶음 안에서만 섞는다.
- * 처음 네 칸에는 첫 묶음이 놓이고, 맞힌 칸에는 이 순서의 다음 낱말이 들어온다 → 지금 맞혀야 할 낱말은 언제나 네 칸 안에 있다.
+ * 객관식 보기의 순서 (말해보카 실측 2026-11-14 · 12-24).
+ * 같은 낱말(He … he)은 단추 하나다: 처음 나온 자리만 남기고, 앞에서부터 넷씩 묶어 묶음 안에서만 섞는다.
+ * 처음 네 칸에는 첫 묶음이 놓이고, 맞힌 칸에는 이 순서의 다음 낱말이 들어온다(mcPick) → 지금 맞혀야 할 낱말은 언제나 네 칸 안에 있다.
+ * 돌려주는 값은 낱말의 자리(처음 나온 자리)들.
  */
-export function mcOrder(n: number, rnd: () => number = Math.random): number[] {
+export function mcOrder(words: readonly { key: string }[], rnd: () => number = Math.random): number[] {
+  const seen = new Set<string>();
+  const uniq: number[] = [];
+  words.forEach((w, i) => {
+    if (seen.has(w.key)) return;
+    seen.add(w.key);
+    uniq.push(i);
+  });
   const out: number[] = [];
-  for (let s = 0; s < n; s += 4) {
-    const chunk = Array.from({ length: Math.min(4, n - s) }, (_, i) => s + i);
+  for (let s = 0; s < uniq.length; s += 4) {
+    const chunk = uniq.slice(s, s + 4);
     for (let i = chunk.length - 1; i > 0; i--) {
       const j = Math.floor(rnd() * (i + 1));
       [chunk[i], chunk[j]] = [chunk[j], chunk[i]];
@@ -91,6 +100,40 @@ export function mcOrder(n: number, rnd: () => number = Math.random): number[] {
     out.push(...chunk);
   }
   return out;
+}
+
+/** 객관식의 네 칸(낱말의 자리, 빈 칸은 null)과 아직 나오지 않은 낱말들 */
+export interface McState {
+  slots: (number | null)[];
+  queue: number[];
+}
+
+export function mcStart(words: readonly { key: string }[], rnd: () => number = Math.random): McState {
+  const order = mcOrder(words, rnd);
+  return { slots: [0, 1, 2, 3].map((i) => order[i] ?? null), queue: order.slice(4) };
+}
+
+/**
+ * slot 칸의 낱말을 done 번째 낱말로 맞힌 뒤의 칸들 (말해보카 실측 2026-12-24 — "He got so angry, he smashed …").
+ * 그 낱말이 문장 뒤쪽에 또 나오면 칸은 그대로 남고, 아니면 다음 낱말이 들어온다(없으면 빈 칸).
+ * 그러고도 다음에 맞힐 낱말이 네 칸에 없으면(같은 낱말이 여러 번 되풀이되는 문장) 이 칸에 데려오고, 밀려난 낱말은 다음 차례로 돌린다 — 이 대목은 우리 규칙.
+ */
+export function mcPick(words: readonly { key: string }[], st: McState, slot: number, done: number): McState {
+  const slots = [...st.slots];
+  const queue = [...st.queue];
+  const cur = slots[slot];
+  if (cur == null) return { slots, queue };
+  const again = words.some((w, i) => i > done && w.key === words[cur].key);
+  if (!again) slots[slot] = queue.shift() ?? null;
+  const next = words[done + 1];
+  if (next && !slots.some((s) => s != null && words[s].key === next.key)) {
+    const qi = queue.findIndex((i) => words[i].key === next.key);
+    const bring = qi >= 0 ? queue.splice(qi, 1)[0] : words.findIndex((w) => w.key === next.key);
+    const old = slots[slot];
+    slots[slot] = bring;
+    if (old != null) queue.unshift(old);
+  }
+  return { slots, queue };
 }
 
 /**

@@ -1,5 +1,6 @@
 import { Capacitor, registerPlugin } from '@capacitor/core';
 import { useEffect } from 'react';
+import { useScreenActive } from './screenActive';
 
 /**
  * 안드로이드 앱의 시스템 막대 색.
@@ -77,11 +78,14 @@ function paintStatus(color: string, lightText: boolean): void {
 const defaultStatus = () => setStatusBar(isDark() ? '#121212' : '#f4f5f9', isDark());
 
 export function useStatusBarColor(color: string | null, lightIcons = false): void {
+  // 숨어 있는 학습 화면(하위 화면에 가 있는 동안)은 칠하지 않는다. 다시 보이면 그때 칠한다 (lib/screenActive.ts)
+  const active = useScreenActive();
   useEffect(() => {
+    if (!active) return;
     if (color) setStatusBar(color, lightIcons);
     else defaultStatus();
     return defaultStatus;
-  }, [color, lightIcons]);
+  }, [color, lightIcons, active]);
 }
 
 /** 내비게이션 바 색을 한 번 바꾼다 (같은 색이면 건너뜀) */
@@ -127,7 +131,8 @@ export function reassertBars(): void {
 
 /** 이 화면이 떠 있는 동안 내비게이션 바를 이 색으로 (null 이면 건드리지 않음) */
 export function useNavBarColor(color: string | null): void {
+  const active = useScreenActive();
   useEffect(() => {
-    if (color) setNavBarColor(color);
-  }, [color]);
+    if (color && active) setNavBarColor(color);
+  }, [color, active]);
 }
