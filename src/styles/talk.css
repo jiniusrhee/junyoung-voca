@@ -1328,18 +1328,19 @@
 #root .th2 a {
   -webkit-tap-highlight-color: transparent;
 }
+/* 2026-12-24 실제 1.2.445(r24e_talk1): 공통 하위 머리줄과 같은 높이 43.33 · 선 #25282b, 제목 · 난이도는 11월보다 2 · 1 /1080 아래 */
 #root .th2 .th2-head {
   position: sticky;
   top: 0;
   z-index: 5;
-  height: 42.667px;
-  border-bottom: 0.667px solid #232427;
+  height: 43.333px;
+  border-bottom: 0.667px solid #25282b;
   background: #121212;
 }
 #root .th2 .th2-back {
   position: absolute;
   left: 5.333px;
-  top: 0;
+  top: 0.667px;
   display: flex;
   align-items: center;
   gap: 12.667px;
@@ -1352,6 +1353,8 @@
   white-space: nowrap;
 }
 #root .th2 .th2-back svg {
+  position: relative;
+  top: -0.667px;
   width: 9px;
   height: 15.333px;
   color: #d6d6d6;
@@ -1359,7 +1362,7 @@
 #root .th2 .th2-level {
   position: absolute;
   right: 12px;
-  top: 0;
+  top: 0.333px;
   display: flex;
   align-items: center;
   gap: 3.667px;
@@ -1385,7 +1388,7 @@
 #root .th2 .th2-carousel {
   display: flex;
   gap: 13.333px;
-  margin-top: 19px;
+  margin-top: 18.333px;
   padding: 0 27.333px;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
@@ -1415,7 +1418,8 @@
   left: 19.333px;
   right: 16px;
   top: 232.333px;
-  font-size: 19.333px;
+  /* 2026-12-24 실제 1.2.445(r24e_talk1): 제목 54 · 부제 38 · 단추 글자 36 /1080, 단추 #8661eb */
+  font-size: 19.862px;
   line-height: 23px;
   font-weight: 700;
   color: #fff;
@@ -1428,7 +1432,7 @@
   left: 19px;
   right: 16px;
   top: 264.667px;
-  font-size: 12.667px;
+  font-size: 13.977px;
   line-height: 17px;
   color: #fff;
   white-space: nowrap;
@@ -1445,11 +1449,11 @@
   gap: 7px;
   width: 268.667px;
   height: 38px;
-  padding: 0;
+  padding: 0.667px 0 0;
   border: 0;
   border-radius: 8px;
-  background: #735cf4;
-  font-size: 12.667px;
+  background: #8661eb;
+  font-size: 13.241px;
   color: #fff;
 }
 #root .th2 .th2-story > button:active {
@@ -1475,7 +1479,8 @@
   box-sizing: border-box;
   width: 326.333px;
   margin: 19.667px 0 0 17px;
-  padding: 14.667px 23.667px 18.667px;
+  /* 2026-12-24 실제 1.2.445(r24e_talk1): 머리 줄의 가운데가 칸 위 끝에서 64.5/1080, 출처 줄 아래 여백 38/1080 */
+  padding: 12.833px 23.667px 12.667px;
   border: 0.667px solid #735cf4;
   border-radius: 13px;
   background: #252627;
@@ -1483,39 +1488,33 @@
   color: #d6d6d6;
   overflow: hidden;
 }
+/* '복습하기' 꼬리표 (2026-12-24 실제 1.2.445 r24e_talk1 의 경계를 소수 px 로 딴 것 — $SP/tk_tab.py):
+   왼쪽은 칸 윗변에서 S 자로 내려와 둥글게 아래 변(칸 위에서 29)으로 이어지고, 아래 변의 오른쪽 끝은 반지름 12.6 의 홈으로 칸의 오른쪽 테에 닿는다
+   (그 아래 어두운 면의 오른쪽 위가 둥글다). 글자 32/1080 */
 #root .th2 .th2-rtag {
   position: absolute;
   right: -0.667px;
   top: -0.667px;
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 5.333px;
-  width: 84px;
-  height: 28.667px;
-  border-radius: 0 0 0 4px;
+  justify-content: flex-end;
+  gap: 3.667px;
+  box-sizing: border-box;
+  width: 110px;
+  height: 41.6px;
+  padding: 0 21.9px 10.6px 0;
   background: #735cf4;
-  font-size: 11.667px;
+  clip-path: path('M2.667 0L7.291 1.167L9.958 2.167L11.624 3.167L12.834 4.167L13.813 5.167L14.584 6.167L15.167 7.167L15.646 8.167L16.107 9.167L16.563 10.167L16.979 11.167L17.416 12.167L17.834 13.167L18.250 14.167L18.689 15.167L19.146 16.167L19.584 17.167L19.979 18.167L20.418 19.167L20.855 20.167L21.312 21.167L21.855 22.167L22.522 23.167L23.291 24.167L24.229 25.167L25.312 26.167L26.875 27.167L28.958 28.167L29.917 28.500Q32.584 29 35.250 29L96.453 29A12.600 12.600 0 0 1 109.053 41.600L110 41.600L110 0Z');
+  font-size: 11.77px;
   color: #fff;
 }
-/* 꼬리표의 왼쪽은 비스듬히 휘어 칸의 윗변으로 이어진다 */
-#root .th2 .th2-rtag::before {
-  content: '';
-  position: absolute;
-  right: 100%;
-  top: 0;
-  width: 22px;
-  height: 28.667px;
-  margin-right: -0.5px;
-  background: #735cf4;
-  clip-path: path('M0 0C7 0 9.500 4 12 13.500 14.500 23 17 28.667 22 28.667V0z');
-}
+/* '문장 복습' 38/1080, '추천' 알약 37.67 x 16.67 · 글자 26/1080 · 별 8.17 (2026-12-24 실제 1.2.445) */
 #root .th2 .th2-rhead {
   display: flex;
   align-items: center;
   gap: 7.333px;
   margin: 0;
-  font-size: 12px;
+  font-size: 13.977px;
   line-height: 16px;
   font-weight: 700;
   color: #a9a9a9;
@@ -1524,17 +1523,18 @@
   display: flex;
   align-items: center;
   gap: 2.333px;
-  height: 15.333px;
-  padding: 0 5.333px 0 4.667px;
+  box-sizing: border-box;
+  height: 16.667px;
+  padding: 0 6px 0 4.667px;
   border: 0.667px solid #4fbe2d;
-  border-radius: 8px;
-  font-size: 9.333px;
+  border-radius: 8.333px;
+  font-size: 9.563px;
   font-weight: 700;
   color: #4fbe2d;
 }
 #root .th2 .th2-rko {
-  margin: 15px 0 0;
-  font-size: 17.333px;
+  margin: 15.833px 0 0;
+  font-size: 17.655px;
   line-height: 21.333px;
   font-weight: 700;
   color: #d6d6d6;
@@ -1544,17 +1544,19 @@
 #root .th2 .th2-rsrc {
   display: flex;
   align-items: center;
-  gap: 6px;
-  margin: 11.333px 0 0;
-  font-size: 11.667px;
+  gap: 6.667px;
+  margin: 11.667px 0 0;
+  font-size: 11.77px;
   line-height: 17.333px;
   color: #a0a2a3;
 }
+/* 출처 그림은 지름 23.33 (실제 1.2.445 — 11월의 17.33 보다 크다) */
 #root .th2 .th2-rsrc i {
   position: relative;
   flex: none;
-  width: 17.333px;
-  height: 17.333px;
+  width: 23.333px;
+  height: 23.333px;
+  margin-left: -0.667px;
   border-radius: 50%;
   overflow: hidden;
 }
@@ -1566,19 +1568,21 @@
   width: 326px;
   height: 46.667px;
   margin: 6.667px 0 0 17px;
-  padding: 0 20px 0 23.667px;
+  /* 글자 42/1080 · 11월보다 2/1080 아래 (실제 1.2.445) */
+  padding: 1.333px 20px 0 23px;
   border: 0.667px solid #303134;
   border-radius: 13px;
   background: #252627;
-  font-size: 15.333px;
+  font-size: 15.448px;
   font-weight: 700;
   color: #d6d6d6;
   text-decoration: none;
 }
 /* 분류: 제목(글자 위 끝이 앞 칸 아래 23) + 타일 줄(제목 아래 16) */
+/* 분류 제목 46/1080 (실제 1.2.445) */
 #root .th2 .th2-cat h3 {
   margin: 19px 0 0 17.667px;
-  font-size: 16px;
+  font-size: 16.92px;
   line-height: 22px;
   font-weight: 700;
   color: #d6d6d6;

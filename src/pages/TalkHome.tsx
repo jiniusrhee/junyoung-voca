@@ -88,7 +88,7 @@ export default function TalkHome() {
           <p className="th2-rhead">
             문장 복습
             <span className="th2-rec">
-              <svg viewBox="0 0 10 10" width="7.667" height="7.667" aria-hidden="true">
+              <svg viewBox="0 0 10 10" width="8.167" height="8.167" aria-hidden="true">
                 <path d="M5 0.400 6.350 3.500 9.700 3.800 7.150 6 7.950 9.300 5 7.500 2.050 9.300 2.850 6 0.300 3.800 3.650 3.500z" fill="#4fbe2d" />
               </svg>
               추천
