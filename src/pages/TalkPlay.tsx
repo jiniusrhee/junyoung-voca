@@ -765,7 +765,7 @@ export function EpisodeSheet({ story, prog, current, onClose, onPick }: { story:
                       onPick(i);
                     }}
                   >
-                    <svg viewBox="0 0 14 11.333" width="14" height="11.333" aria-hidden="true">
+                    <svg viewBox="0 0 14 11.333" width="10.667" height="9.333" preserveAspectRatio="none" style={{ position: 'relative', top: -1 }} aria-hidden="true">
                       <path d="M0 1.300C2.300 0.700 4.600 1.100 6.400 2.300v9C4.600 10.200 2.300 9.800 0 10.300zM14 1.300c-2.300-0.600-4.600-0.200-6.400 1v9c1.800-1.100 4.100-1.500 6.400-1z" fill="#fff" />
                     </svg>
                     학습 시작

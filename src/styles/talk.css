@@ -1320,7 +1320,8 @@
   top: 1.333px;
   height: 107.667px;
   box-sizing: border-box;
-  border: 1px solid #735cf4;
+  /* 2026-12-24 실제 1.2.445(r24e_eps): 테 4/1080 */
+  border: 1.334px solid #735cf4;
   border-radius: 10px;
   background: #27292b;
   pointer-events: none;
@@ -1340,15 +1341,17 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 7.333px;
+  /* 책 그림 32 x 25 /1080, 글자와 21/1080 (실제 1.2.445) */
+  gap: 7px;
   width: 248px;
   height: 29.667px;
-  padding: 0;
+  padding: 1.333px 0 0;
   border: 0;
   border-radius: 5px;
-  background: #735cf4;
-  font-size: 11.667px;
-  font-weight: 700;
+  /* 2026-12-24 실제 1.2.445(r24e_eps): 단추 #8661eb, 글자 32/1080 보통 굵기 */
+  background: #8661eb;
+  font-size: 11.77px;
+  font-weight: 400;
   color: #fff;
 }
 
