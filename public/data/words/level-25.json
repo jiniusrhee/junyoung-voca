@@ -58,6 +58,24 @@
       ],
       "nuance": "좋기도 하고 싫기도 해서 '마음을 정하지 못한'. indifferent는 관심이 없는 것, ambivalent는 두 감정이 동시에 강한 것. 'ambivalent about ~'. 명사 ambivalence.",
       "etymology": "라틴어 ambi(양쪽) + valere(힘이 있다) → '양쪽으로 힘이 작용하는'",
+      "etym": {
+        "parts": [
+          {
+            "t": "ambi-",
+            "m": "양쪽"
+          },
+          {
+            "t": "val",
+            "m": "힘이 있다",
+            "root": true
+          },
+          {
+            "t": "-ent",
+            "m": "~하는"
+          }
+        ],
+        "text": "20세기 초 스위스 정신의학자 블로일러가 라틴어 ambi(양쪽)와 valere(힘이 있다)를 엮어 만든 독일어 Ambivalenz 에서 왔어요. 한 마음속에서 서로 반대되는 두 감정이 함께 힘을 쓰는 상태를 가리켜 '양가적인'이라는 뜻이 됐어요."
+      },
       "ipa": "/æmˈbɪvələnt/",
       "def": "having mixed or opposing feelings about something",
       "forms": [
@@ -123,6 +141,24 @@
       ],
       "nuance": "정상이나 예상에서 '벗어난 것'. exception은 규칙에서 빠진 것, anomaly는 설명이 필요한 '이상한' 것. 형용사 anomalous.",
       "etymology": "그리스어 an(아닌) + homalos(고른, 같은) → '고르지 않은 것'",
+      "etym": {
+        "parts": [
+          {
+            "t": "an-",
+            "m": "아닌"
+          },
+          {
+            "t": "omal",
+            "m": "고른",
+            "root": true
+          },
+          {
+            "t": "-y",
+            "m": "~한 것"
+          }
+        ],
+        "text": "그리스어 anomalos 는 an-(아닌)과 homalos(고른, 평평한)가 합쳐진 말로, 높낮이가 고르지 않다는 뜻이었어요. 여기서 나온 anomalia 가 영어로 들어와, 규칙이나 보통의 흐름에서 벗어난 '이례적인 것, 변칙'을 뜻하게 됐어요."
+      },
       "ipa": "/əˈnɑːməli/",
       "def": "something that is different from what is normal or expected",
       "forms": [
@@ -188,6 +224,24 @@
       ],
       "nuance": "상대를 '적으로 만들다'. provoke는 반응을 일으키는 것, antagonize는 상대가 나를 싫어하게 만드는 것. 명사 antagonist(적대자, 작품 속 적수), antagonism.",
       "etymology": "그리스어 anti(맞서) + agonizesthai(싸우다) → '맞서 싸우게 하다'",
+      "etym": {
+        "parts": [
+          {
+            "t": "ant-",
+            "m": "맞서"
+          },
+          {
+            "t": "agon",
+            "m": "겨루다",
+            "root": true
+          },
+          {
+            "t": "-ize",
+            "m": "~하게 하다"
+          }
+        ],
+        "text": "그리스어 antagonizesthai 는 anti(맞서)와 agon(경기, 겨룸)에서 나온 agonizesthai(겨루다)가 합쳐진 말로, 상대에 맞서 싸운다는 뜻이었어요. 상대의 마음에 맞서려는 감정을 일으킨다는 데서 '반감을 사다, 적대감을 불러일으키다'라는 뜻이 됐어요."
+      },
       "ipa": "/ænˈtæɡənaɪz/",
       "def": "to make someone angry or hostile toward you",
       "forms": [
@@ -255,6 +309,24 @@
       ],
       "nuance": "감정도 관심도 '없어서 아무것도 하지 않는'. indifferent는 신경 쓰지 않는 태도, apathetic은 의욕 자체가 없는 상태. 명사 apathy.",
       "etymology": "그리스어 a(없는) + pathos(감정) → '감정이 없는'",
+      "etym": {
+        "parts": [
+          {
+            "t": "a-",
+            "m": "없는"
+          },
+          {
+            "t": "path",
+            "m": "감정",
+            "root": true
+          },
+          {
+            "t": "-etic",
+            "m": "~한"
+          }
+        ],
+        "text": "그리스어 apatheia 는 a-(없는)와 pathos(감정, 겪음)가 합쳐진 말로, 원래 어떤 일에도 흔들리지 않는 마음의 평정을 뜻했어요. 영어 apathy 에 pathetic 을 본뜬 꼬리가 붙으면서, 감정도 관심도 없는 '무관심한, 무기력한'이라는 뜻이 됐어요."
+      },
       "ipa": "/ˌæpəˈθɛtɪk/",
       "def": "showing no interest, enthusiasm or concern",
       "forms": [
@@ -320,6 +392,20 @@
       ],
       "nuance": "오랜 시간 '큰 노력과 인내가 필요한'. difficult는 어려움 일반, arduous는 체력·끈기를 소모하는 고됨. hard work보다 격식체.",
       "etymology": "라틴어 arduus(가파른, 높은) → '오르기 힘든'",
+      "etym": {
+        "parts": [
+          {
+            "t": "ardu",
+            "m": "가파른",
+            "root": true
+          },
+          {
+            "t": "-ous",
+            "m": "~한"
+          }
+        ],
+        "text": "라틴어 arduus 는 '가파른, 높이 솟은'이라는 뜻으로, 오르기 힘든 산비탈을 떠올리게 하는 말이었어요. 숨을 헐떡이며 가파른 길을 오르는 것처럼 힘이 많이 든다는 데서 '몹시 힘든, 고된'이라는 뜻이 됐어요."
+      },
       "ipa": "/ˈɑːrdʒuəs/",
       "def": "needing a lot of effort and energy; very difficult",
       "forms": [
@@ -385,6 +471,16 @@
       ],
       "nuance": "장식·쾌락 없이 '엄격하게 간소한'. simple은 중립적, austere는 차갑고 엄숙한 느낌까지. 경제 용어 austerity(긴축)도 여기서.",
       "etymology": "그리스어 austeros(떫은, 거친)",
+      "etym": {
+        "parts": [
+          {
+            "t": "austere",
+            "m": "떫은, 거친",
+            "root": true
+          }
+        ],
+        "text": "그리스어 austeros 는 혀가 오그라들 만큼 떫고 거친 맛을 뜻했고, 라틴어 austerus 를 거쳐 영어로 들어왔어요. 달콤함이나 꾸밈이 없는 그 맛처럼, 생활이나 태도가 '엄격하고 소박한, 금욕적인'이라는 뜻이 됐어요."
+      },
       "ipa": "/ɔːˈstɪr/",
       "def": "plain and simple without comfort; strict and serious",
       "forms": [
@@ -449,6 +545,24 @@
       ],
       "nuance": "싸움을 '걸고 싶어 하는' 공격적 태도. aggressive는 적극적·공격적 전반, belligerent는 적대감이 드러나 당장 싸울 듯한 것. 명사로 '교전국'.",
       "etymology": "라틴어 bellum(전쟁) + gerere(수행하다) → '전쟁을 벌이는'",
+      "etym": {
+        "parts": [
+          {
+            "t": "belli",
+            "m": "전쟁",
+            "root": true
+          },
+          {
+            "t": "ger",
+            "m": "벌이다"
+          },
+          {
+            "t": "-ent",
+            "m": "~하는"
+          }
+        ],
+        "text": "라틴어 belligerare 는 bellum(전쟁)과 gerere(벌이다, 수행하다)가 합쳐진 말로, 전쟁을 벌인다는 뜻이었어요. 그래서 처음에는 전쟁 중인 나라를 가리켰고, 툭하면 싸우려 드는 '호전적인'이라는 뜻으로 넓어졌어요."
+      },
       "ipa": "/bəˈlɪdʒərənt/",
       "def": "unfriendly and aggressive, wanting to fight or argue",
       "forms": [
@@ -513,6 +627,20 @@
       ],
       "nuance": "불편한 내용도 '숨기지 않고 말하는'. honest는 거짓이 없는 것, candid는 꾸밈없이 직설적인 것. 'candid photo'는 연출 없이 찍은 사진. 명사 candor.",
       "etymology": "라틴어 candidus(흰, 순수한) → '감춘 것 없이 깨끗한'",
+      "etym": {
+        "parts": [
+          {
+            "t": "cand",
+            "m": "희게 빛나다",
+            "root": true
+          },
+          {
+            "t": "-id",
+            "m": "~한"
+          }
+        ],
+        "text": "라틴어 candere(희게 빛나다)에서 나온 candidus 는 '새하얀, 깨끗한'이라는 뜻이었어요. 로마에서 관직에 나서는 사람이 흰 옷을 입어 candidate(후보자)라는 말도 여기서 나왔는데, 감추는 것 없이 깨끗하다는 데서 '솔직한'이라는 뜻이 됐어요."
+      },
       "ipa": "/ˈkændɪd/",
       "def": "honest and direct, even when the truth is unpleasant",
       "forms": [
@@ -578,6 +706,20 @@
       ],
       "nuance": "이유 없이 '갑자기 마음이나 상태가 바뀌는'. fickle은 애정·충성이 쉽게 변하는 것, capricious는 즉흥적 변덕 전반. 명사 caprice(변덕).",
       "etymology": "이탈리아어 capriccio(갑작스러운 충동, 염소처럼 뛰는 것) ← capra(염소)",
+      "etym": {
+        "parts": [
+          {
+            "t": "capric",
+            "m": "갑작스러운 충동",
+            "root": true
+          },
+          {
+            "t": "-ious",
+            "m": "~한"
+          }
+        ],
+        "text": "이탈리아어 capriccio(갑작스러운 충동, 변덕)가 프랑스어 caprice 를 거쳐 들어온 말이에요. capriccio 는 겁에 질려 머리카락이 고슴도치(riccio)처럼 곤두선 머리(capo)를 뜻했다고 보는데, 깡충거리는 염소(capra)가 떠오르면서 '변덕스러운'이라는 뜻이 굳어졌어요."
+      },
       "ipa": "/kəˈprɪʃəs/",
       "def": "changing mood or behavior suddenly and unpredictably",
       "forms": [
@@ -644,6 +786,20 @@
       ],
       "nuance": "살을 태우는 화학 물질처럼 '상처 주는 날카로운' 말. sarcastic은 비꼬는 것, caustic은 비꼼에 독기까지 더한 것.",
       "etymology": "그리스어 kaustikos(태우는) ← kaiein(태우다)",
+      "etym": {
+        "parts": [
+          {
+            "t": "caust",
+            "m": "태우다",
+            "root": true
+          },
+          {
+            "t": "-ic",
+            "m": "~하는"
+          }
+        ],
+        "text": "그리스어 kaiein(태우다)에서 나온 kaustikos 는 '태워 버리는'이라는 뜻으로, 살갗을 태우는 독한 약품을 가리켰어요. 그 약처럼 듣는 사람의 마음을 따갑게 태운다는 데서, 말이 '신랄한, 독설적인'이라는 뜻이 됐어요."
+      },
       "ipa": "/ˈkɔːstɪk/",
       "def": "critical in a bitter, sarcastic way; able to burn or corrode",
       "forms": [

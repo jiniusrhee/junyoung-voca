@@ -57,6 +57,24 @@
       ],
       "nuance": "남에게 '좋은 일을 하려는 마음이 담긴'. kind보다 격식체이고 윗사람의 너그러움이라는 느낌. 반대는 malevolent(악의 있는).",
       "etymology": "라틴어 bene(좋게) + volens(바라는) → '좋은 뜻을 가진'",
+      "etym": {
+        "parts": [
+          {
+            "t": "bene-",
+            "m": "좋게"
+          },
+          {
+            "t": "vol",
+            "m": "바라다",
+            "root": true
+          },
+          {
+            "t": "-ent",
+            "m": "~하는"
+          }
+        ],
+        "text": "라틴어 benevolens 는 bene(좋게)와 velle(바라다)의 현재분사 volens 가 합쳐진 말로, 남이 잘되기를 바라는 마음을 뜻했어요. 좋은 뜻을 품고 남을 대한다는 데서 '자애로운, 인자한'이라는 뜻이 됐어요."
+      },
       "ipa": "/bəˈnɛvələnt/",
       "def": "kind, generous and wanting to help others",
       "forms": [
@@ -120,6 +138,20 @@
       ],
       "nuance": "'coerce 사람 into -ing'. force는 물리적 힘 포함, coerce는 위협·압박으로 '억지로 하게 하다'. 명사 coercion.",
       "etymology": "라틴어 co(함께) + arcere(가두다) → '가두어 제한하다'",
+      "etym": {
+        "parts": [
+          {
+            "t": "co-",
+            "m": "함께"
+          },
+          {
+            "t": "erce",
+            "m": "가두다",
+            "root": true
+          }
+        ],
+        "text": "라틴어 coercere 는 co-(함께, 완전히)와 arcere(가두다, 막다)가 합쳐진 말로, 사방을 둘러싸 꼼짝 못 하게 가둔다는 뜻이었어요. 빠져나갈 틈 없이 몰아붙인다는 데서, 힘이나 위협으로 억지로 하게 만드는 '강압하다, 강요하다'라는 뜻이 됐어요."
+      },
       "ipa": "/koʊˈɝːs/",
       "def": "to force someone to do something by threats or pressure",
       "forms": [
@@ -188,6 +220,24 @@
       ],
       "nuance": "잘 되고 있다고 느껴 '더 노력하지 않는'(부정적). satisfied는 중립적 만족. complaisant(남에게 잘 맞춰 주는)와 철자 혼동 주의. 명사 complacency.",
       "etymology": "라틴어 complacere(크게 기쁘게 하다) → '스스로에 만족한'",
+      "etym": {
+        "parts": [
+          {
+            "t": "com-",
+            "m": "크게"
+          },
+          {
+            "t": "plac",
+            "m": "기쁘게 하다",
+            "root": true
+          },
+          {
+            "t": "-ent",
+            "m": "~하는"
+          }
+        ],
+        "text": "라틴어 complacere 는 com-(크게, 아주)과 placere(기쁘게 하다)가 합쳐진 말로, 아주 마음에 든다는 뜻이었어요. 지금 상태가 너무 흡족해서 더 나아지려 하지 않는다는 데서 '현실에 안주하는, 자기만족에 빠진'이라는 뜻이 됐어요."
+      },
       "ipa": "/kəmˈpleɪsənt/",
       "def": "too satisfied with yourself to see the need to improve",
       "forms": [
@@ -252,6 +302,20 @@
       ],
       "nuance": "필요한 말만 담아 '짧지만 충분한'. brief는 단순히 짧은 것, concise는 짧으면서 핵심을 다 담은 것(칭찬). 부사 concisely.",
       "etymology": "라틴어 con(완전히) + caedere(자르다) → '잘라 낸'",
+      "etym": {
+        "parts": [
+          {
+            "t": "con-",
+            "m": "완전히"
+          },
+          {
+            "t": "cise",
+            "m": "자르다",
+            "root": true
+          }
+        ],
+        "text": "라틴어 concidere 는 con(완전히)과 caedere(자르다)가 합쳐진 말로, 잘게 잘라 낸다는 뜻이었어요. 그 과거분사 concisus 가 영어로 들어와, 군더더기를 잘라 내고 꼭 필요한 것만 남긴 '간결한'이라는 뜻이 됐어요."
+      },
       "ipa": "/kənˈsaɪs/",
       "def": "giving a lot of information clearly in few words",
       "forms": [
@@ -317,6 +381,24 @@
       ],
       "nuance": "너무 잘 보여 '주목을 끄는'. noticeable은 중립적, conspicuous는 때로 '지나치게 튀는'. 반대는 inconspicuous(눈에 안 띄는).",
       "etymology": "라틴어 con(완전히) + specere(보다) → '잘 보이는'",
+      "etym": {
+        "parts": [
+          {
+            "t": "con-",
+            "m": "완전히"
+          },
+          {
+            "t": "spic",
+            "m": "보다",
+            "root": true
+          },
+          {
+            "t": "-uous",
+            "m": "~한"
+          }
+        ],
+        "text": "라틴어 conspicere 는 con(완전히, 잘)과 specere(보다)가 합쳐진 말로, 눈에 또렷이 들어온다는 뜻이었어요. 여기서 나온 conspicuus 가 영어로 들어와, 누구의 눈에나 잘 보이는 '눈에 잘 띄는, 두드러진'이라는 뜻이 됐어요."
+      },
       "ipa": "/kənˈspɪkjuəs/",
       "def": "easy to see or notice; attracting attention",
       "forms": [
@@ -382,6 +464,20 @@
       ],
       "nuance": "'culminate in ~'(~로 정점을 찍다). end는 단순히 끝나는 것, culminate는 쌓여 온 과정이 '최고점에서 마무리'되는 것. 명사 culmination.",
       "etymology": "라틴어 culmen(꼭대기) → '꼭대기에 이르다'",
+      "etym": {
+        "parts": [
+          {
+            "t": "culmin",
+            "m": "꼭대기",
+            "root": true
+          },
+          {
+            "t": "-ate",
+            "m": "~하다"
+          }
+        ],
+        "text": "라틴어 culmen(꼭대기, 지붕 마루)에서 나온 후기 라틴어 culminare 에서 온 말이에요. 영어에서는 처음에 별이 하늘의 가장 높은 곳에 이르는 것을 가리켰는데, 일이 쌓여 가장 높은 지점에 이른다는 데서 '절정에 이르다, ~로 끝나다'라는 뜻이 됐어요."
+      },
       "ipa": "/ˈkʌlmɪneɪt/",
       "def": "to reach the highest point or final result (culminate in)",
       "forms": [
@@ -449,6 +545,20 @@
       ],
       "nuance": "물건이면 '부피가 커서 불편한', 절차면 '복잡하고 비효율적인'. bulky는 크기만 말하고, cumbersome은 그로 인한 '불편함'까지.",
       "etymology": "중세 영어 cumber(방해하다) + -some → '방해가 되는'",
+      "etym": {
+        "parts": [
+          {
+            "t": "cumber",
+            "m": "방해하다",
+            "root": true
+          },
+          {
+            "t": "-some",
+            "m": "~을 일으키는"
+          }
+        ],
+        "text": "cumber 는 '길을 막다, 방해하다'라는 뜻의 중세 영어로, encumber(방해하다)와 같은 말에서 나왔어요. 여기에 '~한 성질이 있는'을 뜻하는 -some 이 붙어 거추장스럽게 걸리적거린다는 뜻이 되었고, 크고 무거워 '다루기 힘든'이라는 뜻으로 쓰여요."
+      },
       "ipa": "/ˈkʌmbɚsəm/",
       "def": "large and heavy, hard to carry or use; slow and complicated",
       "forms": []
@@ -510,6 +620,20 @@
       ],
       "nuance": "자원·에너지·돈을 '써서 거의 없게 만들다'. reduce는 줄이는 것, deplete는 바닥이 보이도록 소모하는 것. 명사 depletion.",
       "etymology": "라틴어 de(비우다) + plere(채우다) → '채운 것을 비우다'",
+      "etym": {
+        "parts": [
+          {
+            "t": "de-",
+            "m": "반대로"
+          },
+          {
+            "t": "plete",
+            "m": "채우다",
+            "root": true
+          }
+        ],
+        "text": "라틴어 deplere 는 de(반대로, 떼어 내다)와 plere(채우다)가 합쳐진 말로, 채워 둔 것을 거꾸로 비워 낸다는 뜻이었어요. 가득하던 것을 바닥이 보일 만큼 덜어 낸다는 데서, 자원이나 힘을 '고갈시키다, 크게 줄이다'라는 뜻이 됐어요."
+      },
       "ipa": "/dɪˈpliːt/",
       "def": "to reduce something greatly by using up its supply",
       "forms": [
@@ -577,6 +701,20 @@
       ],
       "nuance": "'derive A from B'(B에서 A를 얻다), 'be derived from'(~에서 유래하다). 어원 설명에 늘 나오는 단어. 명사 derivative(파생물, 파생 상품).",
       "etymology": "라틴어 de(~에서) + rivus(강) → '강에서 물을 끌어오다'",
+      "etym": {
+        "parts": [
+          {
+            "t": "de-",
+            "m": "~에서"
+          },
+          {
+            "t": "rive",
+            "m": "시내, 물줄기",
+            "root": true
+          }
+        ],
+        "text": "라틴어 derivare 는 de(~에서)와 rivus(시내, 물줄기)가 합쳐진 말로, 강에서 물길을 내어 물을 끌어온다는 뜻이었어요. 원천에서 무언가를 끌어온다는 뜻이 넓어져 '얻다, 끌어내다', 그리고 '~에서 유래하다'라는 뜻이 됐어요."
+      },
       "ipa": "/dɪˈraɪv/",
       "def": "to get something from a source; to come from (derive from)",
       "forms": [
@@ -644,6 +782,24 @@
       ],
       "nuance": "difference 중에서도 '불공평하다고 여겨지는 큰 차이'. gap과 비슷하지만 격식체. 형용사 disparate(이질적인). 'disparity between A and B'.",
       "etymology": "라틴어 dis(아닌) + par(같은) → '같지 않음'",
+      "etym": {
+        "parts": [
+          {
+            "t": "dis-",
+            "m": "아닌"
+          },
+          {
+            "t": "par",
+            "m": "같은",
+            "root": true
+          },
+          {
+            "t": "-ity",
+            "m": "~한 상태"
+          }
+        ],
+        "text": "라틴어 dispar 는 dis(아닌)와 par(같은, 대등한)가 합쳐진 말로, 서로 같지 않다는 뜻이었어요. 여기서 나온 후기 라틴어 disparitas 가 영어로 들어와, 둘 사이가 고르지 않은 '격차, 차이'를 뜻하게 됐어요."
+      },
       "ipa": "/dɪˈspærəti/",
       "def": "a large and unfair difference between things or people",
       "forms": [

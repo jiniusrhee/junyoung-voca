@@ -57,6 +57,24 @@
       ],
       "nuance": "멈추지 않아 '짜증스러운' 느낌이 담긴다. constant는 중립적, continuous는 끊김 없음에 초점. 부사 incessantly.",
       "etymology": "라틴어 in(아닌) + cessare(멈추다) → '멈추지 않는'",
+      "etym": {
+        "parts": [
+          {
+            "t": "in-",
+            "m": "아닌"
+          },
+          {
+            "t": "cess",
+            "m": "멈추다",
+            "root": true
+          },
+          {
+            "t": "-ant",
+            "m": "~하는"
+          }
+        ],
+        "text": "라틴어 cessare(멈추다, 쉬다)에 in-(아닌)이 붙은 후기 라틴어 incessans 에서 온 말로, 쉬지 않고 계속된다는 뜻이었어요. 잠시도 멈추지 않고 이어진다는 데서, 듣기 괴로울 만큼 '끊임없는, 쉴 새 없는'이라는 뜻으로 많이 쓰여요."
+      },
       "ipa": "/ɪnˈsɛsənt/",
       "def": "continuing without stopping, usually in an annoying way",
       "forms": [
@@ -123,6 +141,28 @@
       ],
       "nuance": "'indifferent to ~'(~에 관심이 없는). different(다른)와 전혀 다른 뜻이니 주의. 품질을 말할 때는 '평범하고 별로인'. 명사 indifference.",
       "etymology": "라틴어 in(아닌) + differens(차이 나는) → '어느 쪽이든 차이가 없는'",
+      "etym": {
+        "parts": [
+          {
+            "t": "in-",
+            "m": "아닌"
+          },
+          {
+            "t": "dif-",
+            "m": "따로"
+          },
+          {
+            "t": "fer",
+            "m": "나르다",
+            "root": true
+          },
+          {
+            "t": "-ent",
+            "m": "~하는"
+          }
+        ],
+        "text": "라틴어 differre 는 dis(따로)와 ferre(나르다)가 합쳐져 '따로 떼어 나르다', 곧 서로 다르다는 뜻이었어요. 여기에 in-(아닌)이 붙은 indifferens 는 '어느 쪽이든 다를 것이 없는'이라는 뜻이었고, 이것저것 가리지 않는 태도에서 '무관심한'이라는 뜻이 됐어요."
+      },
       "ipa": "/ɪnˈdɪfərənt/",
       "def": "not interested in or caring about something; not very good",
       "forms": [
@@ -187,6 +227,28 @@
       ],
       "nuance": "essential보다 강하게 '그것 없이는 안 된다'. 'indispensable to/for ~'. 반대는 dispensable(없어도 되는).",
       "etymology": "in(아닌) + dispense with(~없이 지내다) → '없이 지낼 수 없는'",
+      "etym": {
+        "parts": [
+          {
+            "t": "in-",
+            "m": "아닌"
+          },
+          {
+            "t": "dis-",
+            "m": "나누어"
+          },
+          {
+            "t": "pens",
+            "m": "달다, 매달다",
+            "root": true
+          },
+          {
+            "t": "-able",
+            "m": "~할 수 있는"
+          }
+        ],
+        "text": "dispense 는 라틴어 dispensare 에서 왔는데, dis(나누어)와 pensare(무게를 달다)가 합쳐져 저울에 달아 나누어 준다는 뜻이었어요. dispense with 가 '~없이 지내다'로 쓰이면서, in-(아닌)과 -able 이 붙어 '없이는 지낼 수 없는, 꼭 필요한'이라는 뜻이 됐어요."
+      },
       "ipa": "/ˌɪndɪˈspɛnsəbəl/",
       "def": "too important to be without; absolutely necessary",
       "forms": [
@@ -252,6 +314,20 @@
       ],
       "nuance": "해야 할 일을 '제대로 못 하는'. clumsy는 몸이 둔한 것, inept는 능력·판단이 부족한 것(비판적). 명사 ineptitude.",
       "etymology": "라틴어 in(아닌) + aptus(알맞은) → '맞지 않는'",
+      "etym": {
+        "parts": [
+          {
+            "t": "in-",
+            "m": "아닌"
+          },
+          {
+            "t": "ept",
+            "m": "알맞은",
+            "root": true
+          }
+        ],
+        "text": "라틴어 ineptus 는 in(아닌)과 aptus(알맞은, 꼭 맞는)가 합쳐진 말로, 둘이 붙으면서 a 가 e 로 바뀌었어요. 자리나 상황에 맞지 않는다는 뜻에서, 일을 제대로 해내지 못하는 '서투른, 무능한'이라는 뜻이 됐어요."
+      },
       "ipa": "/ɪnˈɛpt/",
       "def": "lacking skill; done badly",
       "forms": [
@@ -316,6 +392,20 @@
       ],
       "nuance": "주어진 정보에서 '결론을 끌어내다'. imply(암시하다)는 말하는 쪽, infer(추론하다)는 듣는 쪽. 둘을 바꿔 쓰면 틀린다. 명사 inference.",
       "etymology": "라틴어 in(안으로) + ferre(가져오다) → '안으로 끌어오다'",
+      "etym": {
+        "parts": [
+          {
+            "t": "in-",
+            "m": "안으로"
+          },
+          {
+            "t": "fer",
+            "m": "나르다",
+            "root": true
+          }
+        ],
+        "text": "라틴어 inferre 는 in(안으로)과 ferre(나르다)가 합쳐진 말로, 무언가를 안으로 가져온다는 뜻이었어요. 주어진 사실들을 머릿속으로 가져와 결론을 끌어낸다는 데서 '추론하다, 미루어 짐작하다'라는 뜻이 됐어요."
+      },
       "ipa": "/ɪnˈfɝː/",
       "def": "to reach a conclusion from evidence and reasoning",
       "forms": [
@@ -382,6 +472,20 @@
       ],
       "nuance": "배워서가 아니라 '태어날 때부터 가진'. inherent는 사물의 본질에 속한 것, innate는 생명체의 타고난 성질. 반대는 acquired, learned.",
       "etymology": "라틴어 in(안에) + natus(태어난) → '안에 태어난'",
+      "etym": {
+        "parts": [
+          {
+            "t": "in-",
+            "m": "안에"
+          },
+          {
+            "t": "nat",
+            "m": "태어난",
+            "root": true
+          }
+        ],
+        "text": "라틴어 innatus 는 in(안에)과 nasci(태어나다)의 과거분사 natus 가 합쳐진 말로, 태어날 때부터 안에 지니고 있다는 뜻이었어요. 배우거나 익힌 것이 아니라 처음부터 들어 있다는 데서 '타고난, 선천적인'이라는 뜻이 됐어요. native 도 같은 뿌리예요."
+      },
       "ipa": "/ɪˈneɪt/",
       "def": "existing from birth; natural rather than learned",
       "forms": [
@@ -446,6 +550,24 @@
       ],
       "nuance": "아무리 채워도 '만족하지 못하는' 욕구·호기심·식욕에 쓴다. 동사 satiate(충분히 만족시키다)의 부정형.",
       "etymology": "라틴어 in(아닌) + satiare(채우다) → '채울 수 없는'",
+      "etym": {
+        "parts": [
+          {
+            "t": "in-",
+            "m": "아닌"
+          },
+          {
+            "t": "sati",
+            "m": "채우다",
+            "root": true
+          },
+          {
+            "t": "-able",
+            "m": "~할 수 있는"
+          }
+        ],
+        "text": "라틴어 satiare(배부르게 채우다)는 '충분한'이라는 뜻의 satis 에서 나온 말이에요. 여기에 in-(아닌)과 '~할 수 있는'의 꼬리가 붙은 insatiabilis 가 영어로 들어와, 아무리 채워도 배부르지 않은 '채울 수 없는, 만족을 모르는'이라는 뜻이 됐어요."
+      },
       "ipa": "/ɪnˈseɪʃəbəl/",
       "def": "impossible to satisfy; always wanting more",
       "forms": [
@@ -510,6 +632,24 @@
       ],
       "nuance": "많은 부분이 '세밀하게 얽힌'. complex는 이해하기 어려움에 초점, intricate는 세부가 정교하게 짜인 것(종종 감탄). 명사 intricacy.",
       "etymology": "라틴어 in(안에) + tricae(얽힘, 어려움) → '얽혀 있는'",
+      "etym": {
+        "parts": [
+          {
+            "t": "in-",
+            "m": "안에"
+          },
+          {
+            "t": "tric",
+            "m": "얽힘",
+            "root": true
+          },
+          {
+            "t": "-ate",
+            "m": "~된"
+          }
+        ],
+        "text": "라틴어 intricare 는 in(안에)과 tricae(얽힘, 골치 아픈 일)가 합쳐진 말로, 얽힌 것 속에 빠뜨린다는 뜻이었어요. 그 과거분사 intricatus 에서 여러 갈래가 촘촘하게 얽힌 '복잡하고 정교한'이라는 뜻이 됐고, intrigue(음모)도 같은 말에서 나왔어요."
+      },
       "ipa": "/ˈɪntrɪkət/",
       "def": "having many small parts or details arranged in a complex way",
       "forms": [
@@ -575,6 +715,20 @@
       ],
       "nuance": "큰 이익을 '가져다주는'. profitable과 같지만 격식체이고 '벌이가 좋다'는 느낌이 강하다.",
       "etymology": "라틴어 lucrum(이익) → '이익이 되는'",
+      "etym": {
+        "parts": [
+          {
+            "t": "lucr",
+            "m": "이익",
+            "root": true
+          },
+          {
+            "t": "-ative",
+            "m": "~하는"
+          }
+        ],
+        "text": "라틴어 lucrum(이익, 벌이)에서 나온 lucrari(이익을 얻다)에 꼬리가 붙은 lucrativus 에서 온 말이에요. 이익을 가져다준다는 데서 '수익성이 좋은, 돈이 되는'이라는 뜻으로 쓰이고, 돈이나 이득을 낮춰 부르는 lucre 도 같은 뿌리예요."
+      },
       "ipa": "/ˈluːkrətɪv/",
       "def": "producing a lot of money; profitable",
       "forms": [
@@ -638,6 +792,20 @@
       ],
       "nuance": "아주 작은 것까지 '빠뜨리지 않고 신경 쓰는'(칭찬). careful보다 훨씬 강하다. 'meticulous about ~'. 부사 meticulously.",
       "etymology": "라틴어 metus(두려움) → '실수를 두려워하여 조심하는'",
+      "etym": {
+        "parts": [
+          {
+            "t": "met",
+            "m": "두려움",
+            "root": true
+          },
+          {
+            "t": "-iculous",
+            "m": "~이 많은"
+          }
+        ],
+        "text": "라틴어 metus(두려움)에서 나온 meticulosus 는 '겁이 많은, 소심한'이라는 뜻이었고, 영어에서도 처음에는 그런 뜻으로 쓰였어요. 실수할까 두려워 하나하나 조심스럽게 살핀다는 데서 '꼼꼼한, 세심한'이라는 뜻이 됐어요."
+      },
       "ipa": "/məˈtɪkjələs/",
       "def": "paying very careful attention to every detail",
       "forms": [

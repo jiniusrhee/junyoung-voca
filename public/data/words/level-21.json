@@ -59,6 +59,20 @@
       ],
       "nuance": "특별할 것 없이 '지루하게 일상적인'. ordinary는 중립적, mundane은 살짝 지루하다는 뉘앙스. 원래 '이 세상의, 세속적인'이라는 뜻에서 왔다.",
       "etymology": "라틴어 mundus(세계) → '이 세상에 속한'",
+      "etym": {
+        "parts": [
+          {
+            "t": "mund",
+            "m": "세상",
+            "root": true
+          },
+          {
+            "t": "-ane",
+            "m": "~에 속한"
+          }
+        ],
+        "text": "라틴어 mundus(세상)에서 나온 mundanus 는 '이 세상의'라는 뜻으로, 하늘나라나 영적인 것과 대비되는 세속의 삶을 가리켰어요. 특별할 것 없는 이 세상 일이라는 데서 '평범한, 일상적인'이라는 뜻이 됐어요."
+      },
       "ipa": "/mʌnˈdeɪn/",
       "def": "ordinary and not interesting; of everyday life",
       "forms": [
@@ -117,6 +131,20 @@
       ],
       "nuance": "의미·소리·색·감정의 '아주 작은 차이'. difference는 어떤 차이든 가리키고, nuance는 알아차리려면 섬세함이 필요한 차이. 형용사 nuanced(섬세한).",
       "etymology": "프랑스어 nuer(색조를 입히다) ← 라틴어 nubes(구름) → '구름 그늘처럼 미세한 색 변화'",
+      "etym": {
+        "parts": [
+          {
+            "t": "nu",
+            "m": "구름",
+            "root": true
+          },
+          {
+            "t": "-ance",
+            "m": "~한 상태"
+          }
+        ],
+        "text": "프랑스어 nuance 는 '빛깔에 그늘을 입히다'라는 뜻의 nuer 에서 나왔고, 그 뿌리는 구름을 뜻하는 nue(라틴어 nubes)예요. 구름이 지나가며 하늘빛이 조금씩 달라지는 것처럼, 색깔이나 뜻, 느낌의 '미묘한 차이'를 가리키게 됐어요."
+      },
       "ipa": "/ˈnuːɑːns/",
       "def": "a very slight difference in meaning, sound, feeling or appearance",
       "forms": [
@@ -184,6 +212,20 @@
       ],
       "nuance": "형용사로 '유명하지 않은, 뜻이 애매한', 동사로 '보이지 않게 가리다'. unknown보다 '묻혀 있는' 느낌. 명사 obscurity(무명).",
       "etymology": "라틴어 obscurus(어두운, 덮인)",
+      "etym": {
+        "parts": [
+          {
+            "t": "ob-",
+            "m": "위에"
+          },
+          {
+            "t": "scure",
+            "m": "덮인",
+            "root": true
+          }
+        ],
+        "text": "라틴어 obscurus 는 '어두운, 덮여서 보이지 않는'이라는 뜻으로, ob(위에)와 '덮다'를 뜻하는 옛 뿌리가 합쳐진 말로 봐요. 그늘에 가려 잘 보이지 않는다는 데서 '잘 알려지지 않은', '이해하기 어려운'이라는 뜻이 됐어요."
+      },
       "ipa": "/əbˈskjʊr/",
       "def": "not well known; difficult to understand; to hide from view",
       "forms": [
@@ -251,6 +293,20 @@
       ],
       "nuance": "나쁜 일이 '곧 일어날 것 같은' 느낌을 주는. threatening은 직접 위협하는 것, ominous는 조짐으로 불안하게 하는 것. 명사 omen(징조).",
       "etymology": "라틴어 omen(징조) → '징조가 되는'",
+      "etym": {
+        "parts": [
+          {
+            "t": "omin",
+            "m": "징조",
+            "root": true
+          },
+          {
+            "t": "-ous",
+            "m": "~가 깃든"
+          }
+        ],
+        "text": "라틴어 omen(징조, 조짐)의 어간 omin- 에 '~가 가득한'의 꼬리가 붙은 ominosus 에서 왔어요. 원래는 좋든 나쁘든 앞일을 알리는 징조가 깃든다는 뜻이었지만, 점점 나쁜 일을 예고하는 '불길한'이라는 뜻으로 굳어졌어요."
+      },
       "ipa": "/ˈɑːmɪnəs/",
       "def": "suggesting that something bad is going to happen",
       "forms": [
@@ -316,6 +372,24 @@
       ],
       "nuance": "'겉으로는 그렇다고 하지만 실제는 다를 수 있는'. apparent도 비슷하지만 ostensible은 거의 항상 '진짜 이유는 따로 있다'는 암시. 부사 ostensibly(표면상으로는).",
       "etymology": "라틴어 ostendere(보여 주다) → '보여 주기 위한'",
+      "etym": {
+        "parts": [
+          {
+            "t": "os-",
+            "m": "앞에"
+          },
+          {
+            "t": "tens",
+            "m": "뻗다, 내밀다",
+            "root": true
+          },
+          {
+            "t": "-ible",
+            "m": "~할 수 있는"
+          }
+        ],
+        "text": "라틴어 ostendere 는 obs-(앞에)와 tendere(뻗다, 내밀다)가 합쳐진 말로, 남의 눈앞에 내밀어 보여 준다는 뜻이었어요. 여기에 -ible 이 붙어, 보이라고 내세운, 곧 속사정과 달리 겉으로 드러낸 '표면상의'라는 뜻이 됐어요."
+      },
       "ipa": "/ɑːˈstɛnsəbəl/",
       "def": "appearing or stated to be true, but perhaps not really",
       "forms": [
@@ -380,6 +454,20 @@
       ],
       "nuance": "원래 '만질 수 있는'에서 감정·분위기가 '느껴질 만큼 강한'으로. tangible은 결과·증거에, palpable은 분위기·감정에 더 자주 쓴다.",
       "etymology": "라틴어 palpare(만지다, 더듬다) → '만질 수 있는'",
+      "etym": {
+        "parts": [
+          {
+            "t": "palp",
+            "m": "만지다",
+            "root": true
+          },
+          {
+            "t": "-able",
+            "m": "~할 수 있는"
+          }
+        ],
+        "text": "라틴어 palpare(가볍게 만지다, 더듬다)에 '~할 수 있는'의 꼬리가 붙은 palpabilis 에서 온 말이에요. 손으로 만져 느낄 수 있을 만큼 뚜렷하다는 데서, 긴장감처럼 눈에 보이지 않는 것도 '분명히 느껴지는'이라는 뜻으로 쓰여요."
+      },
       "ipa": "/ˈpælpəbəl/",
       "def": "so strong or obvious that it can almost be felt or touched",
       "forms": [
@@ -444,6 +532,24 @@
       ],
       "nuance": "모든 곳에 '퍼져 스며든'. widespread는 넓게 분포한 것, pervasive는 구석구석 침투한 것(종종 부정적). 동사 pervade.",
       "etymology": "라틴어 per(두루) + vadere(가다) → '두루 퍼져 가는'",
+      "etym": {
+        "parts": [
+          {
+            "t": "per-",
+            "m": "두루"
+          },
+          {
+            "t": "vas",
+            "m": "가다",
+            "root": true
+          },
+          {
+            "t": "-ive",
+            "m": "~하는"
+          }
+        ],
+        "text": "라틴어 pervadere 는 per(두루, 구석구석)와 vadere(가다)가 합쳐진 말로, 구석구석 퍼져 들어간다는 뜻이었어요. 영어 pervade(스며들다)에 -ive 가 붙어, 어디에나 널리 스며든 '만연한'이라는 뜻이 됐어요."
+      },
       "ipa": "/pɚˈveɪsɪv/",
       "def": "spreading through every part of something",
       "forms": [
@@ -510,6 +616,20 @@
       ],
       "nuance": "이론·이상보다 '실제로 효과가 있는지'를 중시하는. practical과 비슷하지만 사고방식·태도를 말할 때 더 쓴다. 명사 pragmatism.",
       "etymology": "그리스어 pragma(행위, 일) → '일에 관한'",
+      "etym": {
+        "parts": [
+          {
+            "t": "pragmat",
+            "m": "행위, 일",
+            "root": true
+          },
+          {
+            "t": "-ic",
+            "m": "~에 관한"
+          }
+        ],
+        "text": "그리스어 prassein(행하다)에서 나온 pragma 는 '행한 일, 실제의 일'을 뜻했고, 여기서 pragmatikos(일에 밝은)가 생겼어요. 이론보다 실제로 해 보는 일에 관심을 둔다는 데서 '실용적인, 현실적인'이라는 뜻이 됐어요."
+      },
       "ipa": "/præɡˈmætɪk/",
       "def": "dealing with things in a practical, realistic way",
       "forms": [
@@ -576,6 +696,20 @@
       ],
       "nuance": "언제 무너질지 모르는 '아슬아슬한'. unstable은 중립적, precarious는 위험이 임박한 느낌. 물리적 위치와 처지 모두에 쓴다.",
       "etymology": "라틴어 precarius(남의 호의에 달린) ← prex(기도, 간청)",
+      "etym": {
+        "parts": [
+          {
+            "t": "prec",
+            "m": "기도, 간청",
+            "root": true
+          },
+          {
+            "t": "-arious",
+            "m": "~로 얻은"
+          }
+        ],
+        "text": "라틴어 prex(기도, 간청)에서 나온 precarius 는 '간청해서 얻은'이라는 뜻으로, 남의 호의에 기대어 겨우 얻은 것을 가리켰어요. 상대가 마음을 바꾸면 언제든 잃을 수 있다는 데서 '불안정한, 위태로운'이라는 뜻이 됐어요. pray 도 같은 뿌리예요."
+      },
       "ipa": "/prɪˈkɛriəs/",
       "def": "not safe or certain; likely to fall or fail",
       "forms": [
@@ -641,6 +775,20 @@
       ],
       "nuance": "앞날의 위험을 생각해 '조심스럽고 현명하게' 판단하는. careful은 행동의 조심성, prudent는 판단의 분별력. 명사 prudence. 반대는 imprudent.",
       "etymology": "라틴어 providens(앞을 내다보는)의 축약 → prudens",
+      "etym": {
+        "parts": [
+          {
+            "t": "prud",
+            "m": "내다보다",
+            "root": true
+          },
+          {
+            "t": "-ent",
+            "m": "~하는"
+          }
+        ],
+        "text": "라틴어 prudens 는 providens(앞을 내다보는)가 줄어든 말이에요. pro(앞)와 videre(보다)가 합쳐져 앞일을 미리 내다본다는 뜻이었고, 앞을 생각하며 행동한다는 데서 '신중한, 분별 있는'이라는 뜻이 됐어요."
+      },
       "ipa": "/ˈpruːdənt/",
       "def": "sensible and careful, avoiding unnecessary risks",
       "forms": [

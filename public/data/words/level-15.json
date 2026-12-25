@@ -58,6 +58,24 @@
       ],
       "nuance": "'be reluctant to 동사'(~하기를 꺼리다). unwilling과 거의 같다. 부사 reluctantly(마지못해), 명사 reluctance.",
       "etymology": "라틴어 re(반대로) + luctari(싸우다) → '저항하는'",
+      "etym": {
+        "parts": [
+          {
+            "t": "re-",
+            "m": "맞서"
+          },
+          {
+            "t": "luct",
+            "m": "몸싸움하다",
+            "root": true
+          },
+          {
+            "t": "-ant",
+            "m": "~하는"
+          }
+        ],
+        "text": "라틴어 reluctari 는 re-(맞서, 거슬러)와 luctari(몸싸움하다)가 합쳐진 말로, 끌려가지 않으려고 버둥대며 맞선다는 뜻이었어요. 마음이 내키지 않아 버틴다는 데서 '꺼리는, 마지못해 하는'이 됐어요."
+      },
       "ipa": "/rɪˈlʌktənt/",
       "def": "unwilling to do something and slow to do it",
       "forms": [
@@ -123,6 +141,24 @@
       ],
       "nuance": "충격을 받아도 '다시 튀어 오르는'. strong은 버티는 힘, resilient는 '회복하는 힘'. 명사 resilience.",
       "etymology": "라틴어 re(다시) + salire(뛰다) → '다시 튀어 오르다'",
+      "etym": {
+        "parts": [
+          {
+            "t": "re-",
+            "m": "다시"
+          },
+          {
+            "t": "sili",
+            "m": "뛰다",
+            "root": true
+          },
+          {
+            "t": "-ent",
+            "m": "~하는"
+          }
+        ],
+        "text": "라틴어 resilire 는 re-(다시)와 salire(뛰다)가 합쳐진 말로, 눌렸던 것이 다시 튀어 오르는 모습을 그렸어요. 여기에 '~하는'을 만드는 -ent 가 붙어, 충격을 받아도 원래대로 돌아오는 성질을 가리키게 됐어요."
+      },
       "ipa": "/rɪˈzɪliənt/",
       "def": "able to recover quickly from difficulties or return to shape",
       "forms": [
@@ -188,6 +224,20 @@
       ],
       "nuance": "keep의 격식체로 '계속 가지고 있다'. maintain은 상태를 '관리하며 유지', retain은 잃지 않고 '보유'. 명사 retention(고객 유지, 기억 보유).",
       "etymology": "라틴어 re(뒤로) + tenere(잡다) → '붙잡아 두다'",
+      "etym": {
+        "parts": [
+          {
+            "t": "re-",
+            "m": "뒤로"
+          },
+          {
+            "t": "tain",
+            "m": "잡다",
+            "root": true
+          }
+        ],
+        "text": "라틴어 retinere 는 re-(뒤로)와 tenere(붙잡다)가 합쳐진 말로, 빠져나가지 않게 뒤에서 꽉 붙잡아 둔다는 뜻이었어요. 옛 프랑스어를 거쳐, 잃지 않고 계속 지닌다는 '유지하다, 보유하다'가 됐어요."
+      },
       "ipa": "/rɪˈteɪn/",
       "def": "to keep something or continue to have it",
       "forms": [
@@ -253,6 +303,20 @@
       ],
       "nuance": "strict는 규칙을 엄히 적용하는 것, rigorous는 '빈틈없이 꼼꼼하고 철저한'. 학문·검사·훈련에 자주 쓴다. 명사 rigor.",
       "etymology": "라틴어 rigor(단단함, 뻣뻣함)",
+      "etym": {
+        "parts": [
+          {
+            "t": "rigor",
+            "m": "뻣뻣함",
+            "root": true
+          },
+          {
+            "t": "-ous",
+            "m": "~한"
+          }
+        ],
+        "text": "라틴어 rigor 는 rigere(뻣뻣하다, 굳다)에서 나온 말로, 추위에 몸이 굳은 듯한 단단함을 뜻했어요. 여기에 -ous 가 붙어, 조금도 느슨하지 않은 '엄격한, 철저한'이 됐어요. rigid(단단한)도 같은 뿌리예요."
+      },
       "ipa": "/ˈrɪɡərəs/",
       "def": "done carefully with great attention to detail; strict",
       "forms": [
@@ -317,6 +381,20 @@
       ],
       "nuance": "examine보다 훨씬 '꼼꼼하고 비판적으로' 들여다보는 느낌. 명사 scrutiny(under scrutiny 조사를 받는 중).",
       "etymology": "라틴어 scrutari(뒤지다, 샅샅이 찾다) ← scruta(쓰레기)",
+      "etym": {
+        "parts": [
+          {
+            "t": "scrutin",
+            "m": "샅샅이 뒤지다",
+            "root": true
+          },
+          {
+            "t": "-ize",
+            "m": "~하다"
+          }
+        ],
+        "text": "라틴어 scrutari 는 샅샅이 뒤져 찾는다는 뜻으로, 넝마 더미(scruta)까지 뒤적인다는 데서 나왔다는 설명이 있어요. 여기서 나온 scrutiny(정밀 조사)에 -ize 가 붙어 '면밀히 살피다'가 됐어요."
+      },
       "ipa": "/ˈskruːtənaɪz/",
       "def": "to examine something very carefully and thoroughly",
       "forms": [
@@ -383,6 +461,20 @@
       ],
       "nuance": "정확히 '같은 시각에' 일어나는. concurrent는 같은 기간에 겹쳐 진행되는 것. 부사 simultaneously(동시에).",
       "etymology": "라틴어 simul(동시에) → '같은 때의'",
+      "etym": {
+        "parts": [
+          {
+            "t": "simul",
+            "m": "동시에",
+            "root": true
+          },
+          {
+            "t": "-taneous",
+            "m": "~한"
+          }
+        ],
+        "text": "중세 라틴어 simultaneus 는 라틴어 simul(동시에, 함께)에서 만들어진 말이에요. 여러 일이 한꺼번에 함께 일어난다는 데서 '동시의, 동시에 일어나는'이 됐어요."
+      },
       "ipa": "/ˌsaɪməlˈteɪniəs/",
       "def": "happening or done at exactly the same time",
       "forms": [
@@ -448,6 +540,28 @@
       ],
       "nuance": "기술·장비에는 '고도로 발달한', 사람·취향에는 '교양 있고 세련된'. complex는 단순히 복잡함, sophisticated는 '수준이 높아서' 복잡함.",
       "etymology": "그리스어 sophistes(현자, 소피스트) → '지혜로 다듬어진'",
+      "etym": {
+        "parts": [
+          {
+            "t": "soph",
+            "m": "지혜로운",
+            "root": true
+          },
+          {
+            "t": "-ist",
+            "m": "~하는 사람"
+          },
+          {
+            "t": "-ic",
+            "m": "~의"
+          },
+          {
+            "t": "-ate",
+            "m": "~하게 된"
+          }
+        ],
+        "text": "그리스어 sophos(지혜로운)에서 나온 sophistes 는 말솜씨를 가르치던 '소피스트'예요. 이들이 말을 교묘하게 꾸민다는 평을 들으면서 중세 라틴어 sophisticare 는 '꾸미다, 섞다'가 됐어요. 영어에서도 처음엔 '순수하지 않은'이었다가 '세련된, 정교한'으로 바뀌었어요."
+      },
       "ipa": "/səˈfɪstɪkeɪtɪd/",
       "def": "complex and advanced; having experience of culture and fashion",
       "forms": [
@@ -514,6 +628,24 @@
       ],
       "nuance": "'speculate about/on ~'. guess보다 격식체로 '근거가 부족한 상태에서 이론을 세우다'. 돈을 걸고 '투기하다'라는 뜻도. 명사 speculation.",
       "etymology": "라틴어 speculari(살피다, 관찰하다) ← specere(보다)",
+      "etym": {
+        "parts": [
+          {
+            "t": "spec",
+            "m": "보다",
+            "root": true
+          },
+          {
+            "t": "-ul",
+            "m": "~하는 곳"
+          },
+          {
+            "t": "-ate",
+            "m": "~하다"
+          }
+        ],
+        "text": "라틴어 speculari 는 specula(망루)에서 나온 말로, 높은 곳에 올라 멀리 살핀다는 뜻이었어요. specula 는 specere(보다)에서 왔어요. 보이지 않는 앞일을 이리저리 헤아리는 데서 '추측하다'가, 앞날을 보고 돈을 거는 '투기하다'가 나왔어요."
+      },
       "ipa": "/ˈspɛkjəleɪt/",
       "def": "to form opinions without knowing all the facts; to invest riskily",
       "forms": [
@@ -580,6 +712,24 @@
       ],
       "nuance": "어떤 사건 '뒤에 오는'. following과 비슷하지만 격식체. 반대는 previous, prior. 부사 subsequently(그 후에).",
       "etymology": "라틴어 sub(뒤에) + sequi(따르다) → '뒤따르는'",
+      "etym": {
+        "parts": [
+          {
+            "t": "sub-",
+            "m": "뒤에"
+          },
+          {
+            "t": "sequ",
+            "m": "따르다",
+            "root": true
+          },
+          {
+            "t": "-ent",
+            "m": "~하는"
+          }
+        ],
+        "text": "라틴어 subsequi 는 sub-(뒤에, 가까이)와 sequi(따르다)가 합쳐진 말로, 바로 뒤를 따라간다는 뜻이었어요. 그 현재분사에서 나온 subsequent 는 어떤 일 다음에 오는 '그 뒤의, 이후의'가 됐어요."
+      },
       "ipa": "/ˈsʌbsɪkwənt/",
       "def": "happening or coming after something else",
       "forms": [
@@ -645,6 +795,28 @@
       ],
       "nuance": "양·크기·중요성이 '무시할 수 없을 만큼 큰'. considerable과 거의 같다. substantive(실질적 내용에 관한)와 혼동 주의. 부사 substantially(상당히).",
       "etymology": "라틴어 substantia(실체, 본질) ← sub + stare(아래에 서다)",
+      "etym": {
+        "parts": [
+          {
+            "t": "sub-",
+            "m": "아래에"
+          },
+          {
+            "t": "st",
+            "m": "서다",
+            "root": true
+          },
+          {
+            "t": "-ant",
+            "m": "~하는"
+          },
+          {
+            "t": "-ial",
+            "m": "~의"
+          }
+        ],
+        "text": "라틴어 substantia 는 sub-(아래에)와 stare(서다)가 합쳐진 말로, 겉모습 아래에 서서 받치고 있는 '실체, 본질'을 뜻했어요. 여기서 나온 substantial 은 알맹이가 있다는 데서 '상당한, 실질적인'이 됐어요."
+      },
       "ipa": "/səbˈstænʃəl/",
       "def": "large in amount or importance; solid and strong",
       "forms": [

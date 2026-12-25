@@ -58,6 +58,24 @@
       ],
       "nuance": "fluent는 막힘없이 말하는 것, eloquent는 말이 '아름답고 설득력 있는' 것. 비유적으로 표정·침묵이 '뜻을 잘 전달하는'에도 쓴다. 명사 eloquence.",
       "etymology": "라틴어 e(밖으로) + loqui(말하다) → '말을 잘 내는'",
+      "etym": {
+        "parts": [
+          {
+            "t": "e-",
+            "m": "밖으로"
+          },
+          {
+            "t": "loqu",
+            "m": "말하다",
+            "root": true
+          },
+          {
+            "t": "-ent",
+            "m": "~하는"
+          }
+        ],
+        "text": "라틴어 eloqui 는 e(밖으로)와 loqui(말하다)가 합쳐진 말로, 속에 있는 생각을 말로 꺼내 놓는다는 뜻이었어요. 그 현재분사 eloquens 가 영어로 들어와, 생각을 막힘없이 말로 풀어내는 '유창한, 설득력 있게 말하는'이라는 뜻이 됐어요."
+      },
       "ipa": "/ˈɛləkwənt/",
       "def": "able to express ideas clearly and persuasively in speech or writing",
       "forms": [
@@ -124,6 +142,20 @@
       ],
       "nuance": "imitate는 단순히 따라 하기, emulate는 '그만큼 잘하려고' 따라 하는 것. 컴퓨터에서 다른 기기를 흉내 내는 emulator도 이 말.",
       "etymology": "라틴어 aemulus(경쟁자) → '경쟁하며 따라가다'",
+      "etym": {
+        "parts": [
+          {
+            "t": "emul",
+            "m": "경쟁자",
+            "root": true
+          },
+          {
+            "t": "-ate",
+            "m": "~하다"
+          }
+        ],
+        "text": "라틴어 aemulus 는 '맞서 겨루는 사람, 경쟁자'를 뜻했고, 여기서 '겨루다, 따라잡으려 애쓰다'라는 뜻의 aemulari 가 나왔어요. 앞선 사람에게 지지 않으려고 그를 따라 한다는 데서, 존경하는 사람을 '본받다, 모방하다'라는 뜻이 됐어요."
+      },
       "ipa": "/ˈɛmjəleɪt/",
       "def": "to try to be like someone you admire; to copy",
       "forms": [
@@ -189,6 +221,24 @@
       ],
       "nuance": "이미 나쁜 상황을 '더 나쁘게 하다'. worsen과 같지만 격식체. aggravate도 같은 뜻이지만 '짜증나게 하다'라는 구어 용법도 있다.",
       "etymology": "라틴어 ex(강조) + acerbus(쓴, 거친) → '더 거칠게 하다'",
+      "etym": {
+        "parts": [
+          {
+            "t": "ex-",
+            "m": "더욱"
+          },
+          {
+            "t": "acerb",
+            "m": "쓴, 거친",
+            "root": true
+          },
+          {
+            "t": "-ate",
+            "m": "~하게 하다"
+          }
+        ],
+        "text": "라틴어 exacerbare 는 ex(완전히, 더욱)와 acerbus(쓴, 거친)에서 나온 말로, 더 쓰고 거칠게 만든다는 뜻이었어요. 이미 나쁜 상태를 한층 더 쓰라리게 만든다는 데서, 병이나 문제를 '악화시키다'라는 뜻이 됐어요."
+      },
       "ipa": "/ɪɡˈzæsɚbeɪt/",
       "def": "to make a bad situation or problem worse",
       "forms": [
@@ -255,6 +305,20 @@
       ],
       "nuance": "주어 자체가 '좋은 예'가 된다는 뜻. illustrate는 예를 들어 설명하는 것, exemplify는 그 자체가 대표 사례인 것. 명사 example, exemplar.",
       "etymology": "라틴어 exemplum(예) + facere(만들다)",
+      "etym": {
+        "parts": [
+          {
+            "t": "exempl",
+            "m": "본보기",
+            "root": true
+          },
+          {
+            "t": "-ify",
+            "m": "~로 만들다"
+          }
+        ],
+        "text": "라틴어 exemplum(본보기)은 eximere(골라 꺼내다)에서 나온 말로, 여럿 가운데서 하나를 꺼내 보인 견본을 뜻했어요. 여기에 facere(만들다)에서 온 -ify 가 붙어, 무언가의 본보기가 되다, '예를 들어 보이다'라는 뜻이 됐어요."
+      },
       "ipa": "/ɪɡˈzɛmplɪfaɪ/",
       "def": "to be a typical example of something; to give an example",
       "forms": [
@@ -322,6 +386,24 @@
       ],
       "nuance": "가능한 모든 것을 '다 다룬'. exhausting(지치게 하는)과 철자 혼동 주의. thorough와 거의 같다. 부사 exhaustively.",
       "etymology": "라틴어 exhaurire(모두 퍼내다) → '다 퍼낸'",
+      "etym": {
+        "parts": [
+          {
+            "t": "ex-",
+            "m": "밖으로"
+          },
+          {
+            "t": "haust",
+            "m": "퍼내다",
+            "root": true
+          },
+          {
+            "t": "-ive",
+            "m": "~하는"
+          }
+        ],
+        "text": "라틴어 exhaurire 는 ex(밖으로)와 haurire(물을 길어 올리다)가 합쳐진 말로, 우물물을 바닥까지 다 퍼낸다는 뜻이었어요. 여기서 나온 exhaust 에 -ive 가 붙어, 남김없이 다 다루는 '빠짐없는, 철저한'이라는 뜻이 됐어요."
+      },
       "ipa": "/ɪɡˈzɔːstɪv/",
       "def": "including every possible detail; extremely thorough",
       "forms": [
@@ -386,6 +468,24 @@
       ],
       "nuance": "'말로 똑똑히 표현된'. 반대는 implicit(암묵적인). 'explicit content'는 노골적인(성적·폭력적) 내용이라는 뜻도. 부사 explicitly.",
       "etymology": "라틴어 ex(밖으로) + plicare(접다) → '접힌 것을 펼친'",
+      "etym": {
+        "parts": [
+          {
+            "t": "ex-",
+            "m": "밖으로"
+          },
+          {
+            "t": "plic",
+            "m": "접다",
+            "root": true
+          },
+          {
+            "t": "-it",
+            "m": "~된"
+          }
+        ],
+        "text": "라틴어 explicare 는 ex(밖으로)와 plicare(접다)가 합쳐진 말로, 접힌 것을 바깥으로 펼친다는 뜻이었어요. 그 과거분사 explicitus 가 영어로 들어와, 숨기거나 접어 두지 않고 다 펼쳐 보인 '명시적인, 분명한'이라는 뜻이 됐어요."
+      },
       "ipa": "/ɪkˈsplɪsɪt/",
       "def": "stated clearly and directly, leaving no doubt",
       "forms": [
@@ -451,6 +551,20 @@
       ],
       "nuance": "돈·자원을 '아껴 쓰는'(긍정적). thrifty와 비슷. stingy(인색한)는 남에게 안 쓰는 부정적 의미. 명사 frugality.",
       "etymology": "라틴어 frux(열매, 수확) → '열매를 알차게 쓰는'",
+      "etym": {
+        "parts": [
+          {
+            "t": "frug",
+            "m": "열매, 수확",
+            "root": true
+          },
+          {
+            "t": "-al",
+            "m": "~한"
+          }
+        ],
+        "text": "라틴어 frux(열매, 수확)에서 나온 frugi 는 '쓸모 있는, 알뜰한'이라는 뜻이었고, 여기서 frugalis 가 생겼어요. 땀 흘려 거둔 수확을 함부로 쓰지 않고 아껴 쓴다는 데서 '검소한, 절약하는'이라는 뜻이 됐어요."
+      },
       "ipa": "/ˈfruːɡəl/",
       "def": "careful to spend little money or use few resources",
       "forms": [
@@ -515,6 +629,20 @@
       ],
       "nuance": "노력해도 '결과가 나올 수 없는'. useless는 쓸모가 없는 것, futile은 시도 자체가 헛된 것. 명사 futility.",
       "etymology": "라틴어 futilis(새는, 쏟아지는) → '담아도 새는'",
+      "etym": {
+        "parts": [
+          {
+            "t": "fut",
+            "m": "쏟아지다",
+            "root": true
+          },
+          {
+            "t": "-ile",
+            "m": "~하기 쉬운"
+          }
+        ],
+        "text": "라틴어 futilis 는 '쉽게 새는, 쏟아지는'이라는 뜻으로, 물을 담아도 줄줄 새어 버리는 그릇을 떠올리게 하는 말이었어요. 아무리 채워도 남는 것이 없다는 데서, 애써도 결과가 없는 '소용없는, 헛된'이라는 뜻이 됐어요."
+      },
       "ipa": "/ˈfjuːtəl/",
       "def": "having no effect or chance of success; pointless",
       "forms": [
@@ -580,6 +708,20 @@
       ],
       "nuance": "사람에게는 '사람들과 어울리기 좋아하는', 동물에게는 '무리를 짓는'. sociable, outgoing과 비슷하지만 더 격식체.",
       "etymology": "라틴어 grex(무리, 떼) → '무리에 속하는'",
+      "etym": {
+        "parts": [
+          {
+            "t": "greg",
+            "m": "무리",
+            "root": true
+          },
+          {
+            "t": "-arious",
+            "m": "~에 속한"
+          }
+        ],
+        "text": "라틴어 grex(무리, 떼)에서 나온 gregarius 는 '무리에 속한'이라는 뜻이었고, 영어에서도 처음에는 떼 지어 사는 동물을 가리켰어요. 혼자 있기보다 여럿이 어울리기를 좋아한다는 데서 '사교적인'이라는 뜻이 됐어요."
+      },
       "ipa": "/ɡrɪˈɡɛriəs/",
       "def": "enjoying the company of others; sociable",
       "forms": [
@@ -643,6 +785,20 @@
       ],
       "nuance": "진행을 '느리게 하거나 어렵게 하다'. hinder와 거의 같고 격식체. 명사 impediment(장애물, speech impediment 언어 장애).",
       "etymology": "라틴어 im(안에) + pes(발) → '발에 족쇄를 채우다'",
+      "etym": {
+        "parts": [
+          {
+            "t": "im-",
+            "m": "안에"
+          },
+          {
+            "t": "ped",
+            "m": "발",
+            "root": true
+          }
+        ],
+        "text": "라틴어 impedire 는 in(안에)과 pes(발, 어간 ped-)가 합쳐진 말로, 발을 족쇄 안에 묶어 둔다는 뜻이었어요. 발이 묶이면 앞으로 나아가지 못하듯, 일의 진행을 가로막는 '방해하다, 지연시키다'라는 뜻이 됐어요."
+      },
       "ipa": "/ɪmˈpiːd/",
       "def": "to delay or block the progress of something",
       "forms": [

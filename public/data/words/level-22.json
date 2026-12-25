@@ -58,6 +58,24 @@
       ],
       "nuance": "어떤 부류의 '가장 완벽한 본보기'인. typical은 흔한 특징을 가진 것, quintessential은 그 본질을 가장 순수하게 보여 주는 것(강한 칭찬). 명사 quintessence.",
       "etymology": "중세 라틴어 quinta essentia(제5원소) → '가장 순수한 본질'",
+      "etym": {
+        "parts": [
+          {
+            "t": "quint",
+            "m": "다섯째"
+          },
+          {
+            "t": "essenti",
+            "m": "본질",
+            "root": true
+          },
+          {
+            "t": "-al",
+            "m": "~의"
+          }
+        ],
+        "text": "중세 라틴어 quinta essentia(다섯째 본질)에서 온 말이에요. 옛 철학에서는 흙·물·불·공기 말고 하늘을 이루는 가장 순수한 다섯째 원소가 있다고 보았는데, 여기서 가장 순수한 본질, 그것을 가장 잘 보여 주는 '전형적인'이라는 뜻이 됐어요."
+      },
       "ipa": "/ˌkwɪntɪˈsɛnʃəl/",
       "def": "being the most typical or perfect example of something",
       "forms": [
@@ -123,6 +141,24 @@
       ],
       "nuance": "주로 복수형. consequence는 결과 일반, ramification은 나뭇가지처럼 '여러 갈래로 뻗어 나가는 복잡한 결과'. implication과 가깝다.",
       "etymology": "라틴어 ramus(가지) + facere(만들다) → '가지를 치는 것'",
+      "etym": {
+        "parts": [
+          {
+            "t": "rami",
+            "m": "가지",
+            "root": true
+          },
+          {
+            "t": "fic",
+            "m": "만들다"
+          },
+          {
+            "t": "-ation",
+            "m": "~하는 것"
+          }
+        ],
+        "text": "라틴어 ramus(가지)와 facere(만들다)가 합쳐진 중세 라틴어 ramificare 는 '가지를 치다'라는 뜻이었어요. 한 줄기에서 가지가 여러 갈래로 뻗어 나가듯, 어떤 결정이나 사건에서 뻗어 나오는 '파급 효과, 결과'를 뜻하게 됐어요."
+      },
       "ipa": "/ˌræmɪfɪˈkeɪʃən/",
       "def": "a complex result or consequence of an action or decision",
       "forms": [
@@ -189,6 +225,24 @@
       ],
       "nuance": "'reconcile A with B'(A와 B를 조화시키다). 'be reconciled to ~'는 싫은 상황을 '받아들이다'. 명사 reconciliation.",
       "etymology": "라틴어 re(다시) + conciliare(모으다, 화합시키다)",
+      "etym": {
+        "parts": [
+          {
+            "t": "re-",
+            "m": "다시"
+          },
+          {
+            "t": "con-",
+            "m": "함께"
+          },
+          {
+            "t": "cile",
+            "m": "부르다",
+            "root": true
+          }
+        ],
+        "text": "라틴어 reconciliare 는 re(다시)와 conciliare(한데 모으다)가 합쳐진 말이에요. conciliare 는 사람들을 함께 불러 모은 모임(concilium)에서 나왔는데, 갈라선 사람들을 다시 한자리에 불러 모은다는 데서 '화해시키다'라는 뜻이 됐어요."
+      },
       "ipa": "/ˈrɛkənsaɪl/",
       "def": "to make two ideas or people agree or exist together again",
       "forms": [
@@ -256,6 +310,24 @@
       ],
       "nuance": "이미 있어서 '더 있을 필요가 없는'. unnecessary보다 '겹친다'는 뜻이 강하다. 영국 영어에서 'be made redundant'는 인력 과잉으로 해고되다. 명사 redundancy.",
       "etymology": "라틴어 redundare(넘쳐흐르다) ← re + unda(파도)",
+      "etym": {
+        "parts": [
+          {
+            "t": "red-",
+            "m": "다시"
+          },
+          {
+            "t": "und",
+            "m": "물결",
+            "root": true
+          },
+          {
+            "t": "-ant",
+            "m": "~하는"
+          }
+        ],
+        "text": "라틴어 redundare 는 red-(다시, 되돌아)와 unda(물결)에서 나온 undare(물결치다)가 합쳐진 말로, 물결이 다시 밀려와 넘쳐흐른다는 뜻이었어요. 넘칠 만큼 많다는 데서, 필요한 것보다 남아도는 '불필요한, 중복되는'이라는 뜻이 됐어요."
+      },
       "ipa": "/rɪˈdʌndənt/",
       "def": "not needed because something else already does the job",
       "forms": [
@@ -321,6 +393,24 @@
       ],
       "nuance": "권력·권리·소유를 '놓아 버리다'. give up보다 격식체이고, 보통 쥐고 있던 것을 아쉽게 놓는 느낌. abandon은 버리고 떠나는 것.",
       "etymology": "라틴어 re(뒤에) + linquere(남기다) → '뒤에 남겨 두다'",
+      "etym": {
+        "parts": [
+          {
+            "t": "re-",
+            "m": "뒤에"
+          },
+          {
+            "t": "linqu",
+            "m": "남기다",
+            "root": true
+          },
+          {
+            "t": "-ish",
+            "m": "~하다"
+          }
+        ],
+        "text": "라틴어 relinquere 는 re(뒤에)와 linquere(남기다, 떠나다)가 합쳐진 말로, 무언가를 뒤에 남겨 두고 떠난다는 뜻이었어요. 고대 프랑스어를 거쳐 영어로 들어와, 가지고 있던 것을 마지못해 내려놓는 '포기하다, 내주다'라는 뜻이 됐어요."
+      },
       "ipa": "/rɪˈlɪŋkwɪʃ/",
       "def": "to give up something such as power or a right, often unwillingly",
       "forms": [
@@ -387,6 +477,24 @@
       ],
       "nuance": "윗사람이 공식적으로 '꾸짖다'. scold는 부모가 아이를 혼내는 느낌, reprimand는 직장·조직에서의 공식적 질책. 명사로도 같은 형태.",
       "etymology": "라틴어 reprimere(억누르다) → '억눌러 꾸짖다'",
+      "etym": {
+        "parts": [
+          {
+            "t": "re-",
+            "m": "뒤로"
+          },
+          {
+            "t": "prim",
+            "m": "누르다",
+            "root": true
+          },
+          {
+            "t": "-and",
+            "m": "~해야 할"
+          }
+        ],
+        "text": "라틴어 reprimere 는 re(뒤로)와 premere(누르다)가 합쳐진 말로, 밀고 나오는 것을 뒤로 눌러 억누른다는 뜻이었어요. 여기서 '억눌러야 할 일'이라는 reprimenda 가 생겨 프랑스어를 거쳐 들어왔고, 잘못을 눌러 바로잡는 '질책, 질책하다'라는 뜻이 됐어요."
+      },
       "ipa": "/ˈrɛprɪmænd/",
       "def": "to tell someone officially that they have done something wrong",
       "forms": [
@@ -453,6 +561,16 @@
       ],
       "nuance": "필요한 만큼에 '턱없이 모자란'. little보다 격식체이고 '모자라서 아쉽다'는 뉘앙스. 형용사 scanty(빈약한), 동사 scant는 거의 안 쓴다.",
       "etymology": "고대 노르드어 skamt(짧은)",
+      "etym": {
+        "parts": [
+          {
+            "t": "scant",
+            "m": "짧은",
+            "root": true
+          }
+        ],
+        "text": "고대 노르드어 skammr(짧은)의 중성형 skamt 가 중세 영어로 들어온 말이에요. 길이가 짧아 모자란다는 뜻에서, 양이나 정도가 아주 적은 '부족한'이라는 뜻으로 쓰이게 됐어요."
+      },
       "ipa": "/skænt/",
       "def": "very little and not enough",
       "forms": [
@@ -518,6 +636,20 @@
       ],
       "nuance": "'skeptical about/of ~'. doubtful은 확신이 없는 것, skeptical은 증거를 요구하며 '쉽게 믿지 않는' 태도. 영국식 철자 sceptical. 명사 skepticism.",
       "etymology": "그리스어 skeptikos(깊이 살피는) ← skeptesthai(살피다)",
+      "etym": {
+        "parts": [
+          {
+            "t": "skept",
+            "m": "살피다",
+            "root": true
+          },
+          {
+            "t": "-ical",
+            "m": "~한"
+          }
+        ],
+        "text": "그리스어 skeptesthai(자세히 살펴보다)에서 나온 skeptikos 는 '깊이 따져 보는 사람'이라는 뜻으로, 무엇이든 쉽게 단정하지 않던 고대 회의학파 철학자들을 가리켰어요. 쉽게 믿지 않고 따져 본다는 데서 '회의적인, 의심하는'이라는 뜻이 됐어요."
+      },
       "ipa": "/ˈskɛptɪkəl/",
       "def": "doubting that something is true or useful",
       "forms": [
@@ -583,6 +715,16 @@
       ],
       "nuance": "돈·시간·기회를 '어리석게 다 써 버리다'. waste보다 강하고 비난이 담겨 있다. 특히 소중한 것을 날리는 느낌.",
       "etymology": "어원 불확실. 16세기 영어에서 '흩뿌리다'의 뜻으로 등장",
+      "etym": {
+        "parts": [
+          {
+            "t": "squander",
+            "m": "흩뿌리다",
+            "root": true
+          }
+        ],
+        "text": "어디서 왔는지 확실히 밝혀지지 않은 말로, 16세기 말 영어에 처음 나타났어요. 셰익스피어의 「베니스의 상인」에서 재산이 '여기저기 흩어져 있다'는 뜻으로 쓰인 것이 이른 예로 꼽히는데, 돈이나 시간을 흩뿌리듯 '헛되이 써 버리다'라는 뜻이 됐어요."
+      },
       "ipa": "/ˈskwɑːndɚ/",
       "def": "to waste money, time or a chance in a careless way",
       "forms": [
@@ -648,6 +790,20 @@
       ],
       "nuance": "흐르지 않고 '멈춰서 썩어 가는'. static은 단순히 변화가 없는 것, stagnant는 멈춰서 나빠지고 있다는 느낌. 동사 stagnate, 명사 stagnation(경기 침체).",
       "etymology": "라틴어 stagnum(고인 물, 늪)",
+      "etym": {
+        "parts": [
+          {
+            "t": "stagn",
+            "m": "고인 물",
+            "root": true
+          },
+          {
+            "t": "-ant",
+            "m": "~하는"
+          }
+        ],
+        "text": "라틴어 stagnum(고인 물, 늪)에서 나온 stagnare(물이 고이다)의 현재분사에서 온 말이에요. 흐르지 않고 한곳에 고여 썩어 가는 물처럼, 경제나 일이 움직이지 않는 '정체된, 침체된'이라는 뜻으로 쓰여요."
+      },
       "ipa": "/ˈstæɡnənt/",
       "def": "not flowing or moving; not developing or growing",
       "forms": [

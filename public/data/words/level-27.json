@@ -58,6 +58,24 @@
       ],
       "nuance": "부당하게 '가치를 깎아내리다'. criticize는 근거 있는 비판도 포함, denigrate는 상대를 하찮게 보이게 하려는 의도. belittle과 가깝다.",
       "etymology": "라틴어 de(완전히) + nigrare(검게 하다) → '검게 칠하다'",
+      "etym": {
+        "parts": [
+          {
+            "t": "de-",
+            "m": "완전히"
+          },
+          {
+            "t": "nigr",
+            "m": "검다",
+            "root": true
+          },
+          {
+            "t": "-ate",
+            "m": "~하게 하다"
+          }
+        ],
+        "text": "라틴어 denigrare 는 de(완전히)와 nigrare(검게 하다)가 합쳐진 말로, 무언가를 새까맣게 칠한다는 뜻이었어요. 남의 이름이나 명성에 검은 칠을 한다는 데서 '폄하하다, 비방하다'라는 뜻이 됐어요."
+      },
       "ipa": "/ˈdɛnɪɡreɪt/",
       "def": "to criticize someone unfairly; to say they have no value",
       "forms": [
@@ -123,6 +141,24 @@
       ],
       "nuance": "희망을 잃어 '기운이 빠진'. sad는 슬픔 일반, despondent는 상황이 나아질 것 같지 않아 의욕을 잃은 상태. 명사 despondency.",
       "etymology": "라틴어 despondere(포기하다, 약속을 거두다) ← de + spondere(약속하다)",
+      "etym": {
+        "parts": [
+          {
+            "t": "de-",
+            "m": "떼어"
+          },
+          {
+            "t": "spond",
+            "m": "약속하다",
+            "root": true
+          },
+          {
+            "t": "-ent",
+            "m": "~하는"
+          }
+        ],
+        "text": "라틴어 despondere 는 de(떼어 내다)와 spondere(약속하다)가 합쳐진 말로, 약속하여 내준다는 데서 '내주다, 포기하다'라는 뜻으로 쓰였어요. 특히 마음을 내준다, 곧 희망을 놓아 버린다는 데서 '낙담한, 의기소침한'이라는 뜻이 됐어요."
+      },
       "ipa": "/dɪˈspɑːndənt/",
       "def": "very unhappy and without hope",
       "forms": [
@@ -188,6 +224,20 @@
       ],
       "nuance": "손이나 몸을 '정교하고 빠르게 다루는'. skillful은 기술 전반, dexterous는 특히 손놀림의 민첩함. 명사 dexterity. 철자 dextrous도 쓴다.",
       "etymology": "라틴어 dexter(오른쪽의, 운 좋은) → '오른손처럼 능란한'",
+      "etym": {
+        "parts": [
+          {
+            "t": "dexter",
+            "m": "오른쪽의",
+            "root": true
+          },
+          {
+            "t": "-ous",
+            "m": "~한"
+          }
+        ],
+        "text": "라틴어 dexter 는 '오른쪽의'라는 뜻으로, 오른손을 잘 쓰는 사람이 많다는 데서 '솜씨 좋은'이라는 뜻도 함께 가졌어요. 여기에 -ous 가 붙어, 오른손처럼 능란하게 손을 놀리는 '손재주가 있는, 능숙한'이라는 뜻이 됐어요."
+      },
       "ipa": "/ˈdɛkstərəs/",
       "def": "skillful with your hands; quick and clever",
       "forms": [
@@ -254,6 +304,20 @@
       ],
       "nuance": "가르치려는 목적이 '드러나는'. educational은 긍정적, didactic은 중립이거나 '설교하는 듯해서 지루하다'는 부정적 뉘앙스가 많다.",
       "etymology": "그리스어 didaskein(가르치다)",
+      "etym": {
+        "parts": [
+          {
+            "t": "didact",
+            "m": "가르치다",
+            "root": true
+          },
+          {
+            "t": "-ic",
+            "m": "~의"
+          }
+        ],
+        "text": "그리스어 didaskein(가르치다)에서 나온 didaktikos 는 '가르치기에 알맞은'이라는 뜻이었어요. 영어로 들어와 가르치고 깨우치려는 뜻이 담긴 '교훈적인'이라는 뜻이 되었고, 지나치게 가르치려 드는 말투를 꼬집을 때도 써요."
+      },
       "ipa": "/daɪˈdæktɪk/",
       "def": "intended to teach; teaching in a way that is too preachy",
       "forms": [
@@ -318,6 +382,24 @@
       ],
       "nuance": "씨를 뿌리듯 '여러 곳에 퍼뜨리다'. spread는 퍼짐 일반, disseminate는 정보·지식·사상을 의도적으로 보급하는 것. 명사 dissemination.",
       "etymology": "라틴어 dis(사방으로) + seminare(씨를 뿌리다)",
+      "etym": {
+        "parts": [
+          {
+            "t": "dis-",
+            "m": "사방으로"
+          },
+          {
+            "t": "semin",
+            "m": "씨",
+            "root": true
+          },
+          {
+            "t": "-ate",
+            "m": "~하다"
+          }
+        ],
+        "text": "라틴어 disseminare 는 dis(사방으로)와 seminare(씨를 뿌리다)가 합쳐진 말이에요. seminare 는 씨앗을 뜻하는 semen 에서 왔는데, 밭에 씨를 흩뿌리듯 정보나 생각을 '널리 퍼뜨리다'라는 뜻으로 쓰여요."
+      },
       "ipa": "/dɪˈsɛmɪneɪt/",
       "def": "to spread information or ideas to many people",
       "forms": [
@@ -384,6 +466,20 @@
       ],
       "nuance": "자기 신념을 '의심 없이 절대 진리로 내세우는'. stubborn은 성격의 고집, dogmatic은 사상·원칙에서 반론을 허용하지 않는 태도. 명사 dogma.",
       "etymology": "그리스어 dogma(의견, 교리) ← dokein(생각하다)",
+      "etym": {
+        "parts": [
+          {
+            "t": "dogmat",
+            "m": "교리, 의견",
+            "root": true
+          },
+          {
+            "t": "-ic",
+            "m": "~한"
+          }
+        ],
+        "text": "그리스어 dokein(생각하다)에서 나온 dogma 는 '옳다고 여겨 정한 의견, 교리'를 뜻했어요. 여기에 -ic 이 붙어, 정해진 교리처럼 자기 생각만 옳다고 내세우며 따져 보지 않는 '독단적인, 교조적인'이라는 뜻이 됐어요."
+      },
       "ipa": "/dɔːɡˈmætɪk/",
       "def": "certain that your beliefs are right and refusing to consider others",
       "forms": [
@@ -450,6 +546,24 @@
       ],
       "nuance": "끓어 넘치듯 '감출 수 없는 활기와 기쁨이 넘치는'. cheerful은 밝은 것, ebullient는 넘쳐 흐를 만큼 들뜬 것. 명사 ebullience.",
       "etymology": "라틴어 ebullire(끓어 넘치다) ← e(밖으로) + bullire(끓다)",
+      "etym": {
+        "parts": [
+          {
+            "t": "e-",
+            "m": "밖으로"
+          },
+          {
+            "t": "bulli",
+            "m": "끓다",
+            "root": true
+          },
+          {
+            "t": "-ent",
+            "m": "~하는"
+          }
+        ],
+        "text": "라틴어 ebullire 는 e(밖으로)와 bullire(거품을 내며 끓다)가 합쳐진 말로, 끓어서 넘쳐흐른다는 뜻이었어요. 기쁨이나 힘이 속에서 보글보글 끓어 넘친다는 데서 '활기 넘치는, 신이 나서 들뜬'이라는 뜻이 됐어요."
+      },
       "ipa": "/ɪˈbʌljənt/",
       "def": "full of energy, excitement and cheerfulness",
       "forms": [
@@ -515,6 +629,24 @@
       ],
       "nuance": "너무 심해서 '눈에 확 띄는' 잘못. bad보다 훨씬 강하고 거의 항상 부정적 명사(error, violation)와 함께. 원래는 '뛰어난'이었으나 뜻이 뒤집혔다.",
       "etymology": "라틴어 e(밖으로) + grex(무리) → '무리에서 튀어나온'",
+      "etym": {
+        "parts": [
+          {
+            "t": "e-",
+            "m": "밖으로"
+          },
+          {
+            "t": "greg",
+            "m": "무리",
+            "root": true
+          },
+          {
+            "t": "-ious",
+            "m": "~한"
+          }
+        ],
+        "text": "라틴어 egregius 는 e(밖으로)와 grex(무리)가 합쳐진 말로, 무리에서 툭 튀어나올 만큼 뛰어나다는 칭찬이었어요. 영어에서도 처음에는 '뛰어난'이라는 뜻이었지만, 16세기 무렵부터 비꼬는 말로 쓰이면서 '지독한, 터무니없는'이라는 뜻으로 바뀌었어요."
+      },
       "ipa": "/ɪˈɡriːdʒəs/",
       "def": "extremely bad in a way that is very noticeable",
       "forms": [
@@ -578,6 +710,20 @@
       ],
       "nuance": "이해하기 어려워 '궁금증을 일으키는'. mysterious와 가깝지만 enigmatic은 특히 사람·표정·말이 해석을 거부하는 느낌. 명사 enigma.",
       "etymology": "그리스어 ainigma(수수께끼) ← ainos(이야기, 우화)",
+      "etym": {
+        "parts": [
+          {
+            "t": "enigmat",
+            "m": "수수께끼",
+            "root": true
+          },
+          {
+            "t": "-ic",
+            "m": "~같은"
+          }
+        ],
+        "text": "그리스어 ainos(이야기, 우화)에서 나온 ainigma 는 에둘러 말한 수수께끼를 뜻했고, 라틴어 aenigma 를 거쳐 영어 enigma 가 됐어요. 여기에 -ic 이 붙어, 속뜻을 알기 어려운 '수수께끼 같은, 알 수 없는'이라는 뜻으로 쓰여요."
+      },
       "ipa": "/ˌɛnɪɡˈmætɪk/",
       "def": "mysterious and difficult to understand",
       "forms": [
@@ -644,6 +790,24 @@
       ],
       "nuance": "하루살이처럼 '잠깐 있다가 사라지는'. temporary는 임시적이란 뜻, ephemeral은 짧음을 아쉬워하는 시적 뉘앙스. fleeting과 비슷.",
       "etymology": "그리스어 epi(동안) + hemera(하루) → '하루만 사는'",
+      "etym": {
+        "parts": [
+          {
+            "t": "ep-",
+            "m": "~동안"
+          },
+          {
+            "t": "hemer",
+            "m": "하루",
+            "root": true
+          },
+          {
+            "t": "-al",
+            "m": "~의"
+          }
+        ],
+        "text": "그리스어 ephemeros 는 epi(~동안)와 hemera(하루)가 합쳐진 말로, 단 하루만 가는 것을 뜻했어요. 하루살이처럼 짧은 목숨이나 하루 만에 낫는 열병을 가리키던 말이, '아주 짧게 지속되는, 덧없는'이라는 뜻이 됐어요."
+      },
       "ipa": "/ɪˈfɛmərəl/",
       "def": "lasting for only a very short time",
       "forms": [

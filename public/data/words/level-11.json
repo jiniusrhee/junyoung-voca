@@ -60,6 +60,24 @@
       ],
       "nuance": "'일부러 한'(intentional)과 '찬찬히 생각한' 두 뜻. 동사로 쓰면 '숙의하다'이고 발음이 [딜리버레이트]로 바뀐다. 부사 deliberately(고의로).",
       "etymology": "라틴어 de + librare(저울질하다) → '저울에 달아 보다'",
+      "etym": {
+        "parts": [
+          {
+            "t": "de-",
+            "m": "완전히"
+          },
+          {
+            "t": "liber",
+            "m": "저울에 달다",
+            "root": true
+          },
+          {
+            "t": "-ate",
+            "m": "~하다"
+          }
+        ],
+        "text": "라틴어 deliberare 는 de-(완전히)와 librare(저울에 달다)가 합쳐진 말로 보는 설명이 많아요. libra 는 저울이에요. 생각을 저울에 달듯 꼼꼼히 따져 본다는 데서 '숙고하다'가, 따져 보고 한 일이라는 데서 '고의적인'이 나왔어요."
+      },
       "ipa": "/dɪˈlɪbərət/",
       "def": "done on purpose; slow and careful",
       "forms": [
@@ -126,6 +144,20 @@
       ],
       "nuance": "worsen과 같지만 격식체. 서서히 상태가 '나빠지는' 과정. 반대는 improve. 명사 deterioration.",
       "etymology": "라틴어 deterior(더 나쁜)",
+      "etym": {
+        "parts": [
+          {
+            "t": "deterior",
+            "m": "더 나쁜",
+            "root": true
+          },
+          {
+            "t": "-ate",
+            "m": "~해지다"
+          }
+        ],
+        "text": "라틴어 deterior(더 나쁜)는 de(아래로)에 비교를 나타내는 꼬리가 붙은 말로, '더 아래쪽의'에서 '더 못한'이 됐어요. 여기서 나온 동사 deteriorare 가 들어와 '점점 나빠지다, 악화되다'가 됐어요."
+      },
       "ipa": "/dɪˈtɪriəreɪt/",
       "def": "to become worse in quality or condition",
       "forms": [
@@ -194,6 +226,24 @@
       ],
       "nuance": "decrease는 수치가 줄어드는 중립적 표현, diminish는 중요성·힘이 '약해지는' 느낌. 사람을 '하찮게 만들다'로도 쓴다.",
       "etymology": "라틴어 de(아래로) + minuere(작게 하다)",
+      "etym": {
+        "parts": [
+          {
+            "t": "di-",
+            "m": "아래로"
+          },
+          {
+            "t": "min",
+            "m": "작은",
+            "root": true
+          },
+          {
+            "t": "-ish",
+            "m": "~하게 하다"
+          }
+        ],
+        "text": "라틴어 deminuere 는 de-(아래로)와 minuere(작게 하다)가 합쳐진 말이에요. 영어에서 같은 뿌리의 옛말 minish(줄이다)와 섞여 diminish 가 됐고, 점점 작아진다는 '줄어들다, 줄이다'가 됐어요. minus, minor 도 같은 뿌리예요."
+      },
       "ipa": "/dɪˈmɪnɪʃ/",
       "def": "to become or make smaller, weaker or less important",
       "forms": [
@@ -260,6 +310,24 @@
       ],
       "nuance": "같아야 할 두 수치나 설명이 '맞지 않는' 상태. difference보다 '문제가 되는 차이'라는 느낌. 'discrepancy between A and B'.",
       "etymology": "라틴어 dis(따로) + crepare(소리 나다) → '소리가 어긋나다'",
+      "etym": {
+        "parts": [
+          {
+            "t": "dis-",
+            "m": "따로"
+          },
+          {
+            "t": "crep",
+            "m": "소리 나다",
+            "root": true
+          },
+          {
+            "t": "-ancy",
+            "m": "~한 상태"
+          }
+        ],
+        "text": "라틴어 discrepare 는 dis-(따로)와 crepare(덜그럭거리다, 소리 나다)가 합쳐진 말로, 소리가 서로 어긋나 맞지 않는다는 뜻이었어요. 여기서 나온 discrepantia 가 들어와, 두 말이나 수치가 어긋나는 '불일치'가 됐어요."
+      },
       "ipa": "/dɪˈskrɛpənsi/",
       "def": "a difference between things that should be the same",
       "forms": [
@@ -323,6 +391,20 @@
       ],
       "nuance": "'dispose of ~'(~를 처분하다)로 거의 항상 of와 함께. 형용사 disposable(일회용의), 명사 disposal(at your disposal 마음대로 쓸 수 있는).",
       "etymology": "라틴어 dis(따로) + ponere(놓다) → '따로 배치하다'",
+      "etym": {
+        "parts": [
+          {
+            "t": "dis-",
+            "m": "따로"
+          },
+          {
+            "t": "pose",
+            "m": "놓다",
+            "root": true
+          }
+        ],
+        "text": "라틴어 disponere 는 dis-(따로, 여기저기)와 ponere(놓다)가 합쳐진 말로, 물건을 제자리마다 나누어 놓는다는 뜻이었어요. 프랑스어 disposer 를 거쳐 '배치하다'가 됐고, 알맞게 치운다는 데서 dispose of(처분하다)도 나왔어요."
+      },
       "ipa": "/dɪˈspoʊz/",
       "def": "to get rid of something (dispose of); to arrange",
       "forms": [
@@ -390,6 +472,20 @@
       ],
       "nuance": "'distinct from ~'(~와 구별되는). distinctive는 '남과 구별되게 독특한'(a distinctive voice)으로 뜻이 다르다.",
       "etymology": "라틴어 distinguere(구별하다)의 과거분사",
+      "etym": {
+        "parts": [
+          {
+            "t": "di-",
+            "m": "따로"
+          },
+          {
+            "t": "stinct",
+            "m": "찔러 표시하다",
+            "root": true
+          }
+        ],
+        "text": "라틴어 distinguere 는 dis-(따로)와 '찌르다, 표시하다'라는 뜻의 뿌리가 합쳐진 말로, 점을 찍어 따로 구별한다는 뜻이었어요. 그 과거분사 distinctus 에서 다른 것과 뚜렷이 구별되는 '별개의, 뚜렷한'이 나왔어요."
+      },
       "ipa": "/dɪˈstɪŋkt/",
       "def": "clearly different or separate; easy to notice",
       "forms": [
@@ -456,6 +552,24 @@
       ],
       "nuance": "동사는 'elaborate on ~'(~를 상세히 말하다), 형용사는 '공들여 복잡하게 만든'. 동사 끝은 [-레이트], 형용사 끝은 [-릿]으로 발음.",
       "etymology": "라틴어 e(밖으로) + laborare(일하다) → '공들여 만들어 내다'",
+      "etym": {
+        "parts": [
+          {
+            "t": "e-",
+            "m": "밖으로"
+          },
+          {
+            "t": "labor",
+            "m": "일하다",
+            "root": true
+          },
+          {
+            "t": "-ate",
+            "m": "~하다"
+          }
+        ],
+        "text": "라틴어 elaborare 는 e-(밖으로)와 laborare(애써 일하다)가 합쳐진 말로, 공을 들여 일해서 만들어 낸다는 뜻이었어요. 그렇게 만든 것이 섬세하다는 데서 '정교한'이, 말을 공들여 덧붙인다는 데서 '자세히 설명하다'가 나왔어요."
+      },
       "ipa": "/ɪˈlæbəreɪt/",
       "def": "to explain something in more detail; having many careful details",
       "forms": [
@@ -523,6 +637,24 @@
       ],
       "nuance": "remove는 '옮겨 치우다', eliminate는 '완전히 없애다'. 대회에서 '탈락시키다'로도 자주 쓴다.",
       "etymology": "라틴어 e(밖으로) + limen(문지방) → '문밖으로 내쫓다'",
+      "etym": {
+        "parts": [
+          {
+            "t": "e-",
+            "m": "밖으로"
+          },
+          {
+            "t": "limin",
+            "m": "문지방",
+            "root": true
+          },
+          {
+            "t": "-ate",
+            "m": "~하다"
+          }
+        ],
+        "text": "라틴어 eliminare 는 e-(밖으로)와 limen(문지방)이 합쳐진 말로, 문지방 밖으로 내쫓는다는 뜻이었어요. 쫓아내서 없앤다는 데서 '제거하다, 탈락시키다'가 됐어요. preliminary 도 같은 limen 에서 왔어요."
+      },
       "ipa": "/ɪˈlɪmɪneɪt/",
       "def": "to remove or get rid of something completely",
       "forms": [
@@ -589,6 +721,20 @@
       ],
       "nuance": "이미 좋은 것을 '더 좋게' 만드는 것. improve는 나쁜 것을 고치는 데도 쓰지만 enhance는 질·가치·매력을 더하는 느낌. 명사 enhancement.",
       "etymology": "고대 프랑스어 enhaucier(높이다) ← 라틴어 altus(높은)",
+      "etym": {
+        "parts": [
+          {
+            "t": "en-",
+            "m": "~하게"
+          },
+          {
+            "t": "hance",
+            "m": "높이다",
+            "root": true
+          }
+        ],
+        "text": "옛 프랑스어 enhaucier 는 en-(~하게)과 haucier(높이 올리다)가 합쳐진 말이고, haucier 는 라틴어 altus(높은)에서 왔어요. 높이 끌어올린다는 데서 가치나 품질을 '높이다, 향상시키다'가 됐어요."
+      },
       "ipa": "/ɪnˈhæns/",
       "def": "to improve the quality, amount or strength of something",
       "forms": [
@@ -655,6 +801,20 @@
       ],
       "nuance": "수치나 한도를 '넘다'. surpass는 능력·성과에서 '능가하다'. 형용사 excessive(과도한), 부사 exceedingly(극히).",
       "etymology": "라틴어 ex(밖으로) + cedere(가다) → '범위 밖으로 나가다'",
+      "etym": {
+        "parts": [
+          {
+            "t": "ex-",
+            "m": "밖으로"
+          },
+          {
+            "t": "ceed",
+            "m": "가다",
+            "root": true
+          }
+        ],
+        "text": "라틴어 excedere 는 ex-(밖으로)와 cedere(가다)가 합쳐진 말로, 정해진 선 밖으로 넘어간다는 뜻이었어요. 한도나 기대를 넘어선다는 데서 '초과하다, 넘다'가 됐어요. proceed, succeed 도 같은 cedere 에서 왔어요."
+      },
       "ipa": "/ɪkˈsiːd/",
       "def": "to be greater than a number or amount; to go beyond a limit",
       "forms": [

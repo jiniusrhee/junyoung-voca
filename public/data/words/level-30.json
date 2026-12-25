@@ -58,6 +58,20 @@
       ],
       "nuance": "어떤 미덕을 '완벽하게 갖춘 본보기'. model, example보다 훨씬 강한 찬사. 'a paragon of virtue'(덕의 귀감)가 관용적.",
       "etymology": "이탈리아어 paragone(시금석, 비교) ← 그리스어 parakonan(날을 세우다)",
+      "etym": {
+        "parts": [
+          {
+            "t": "para-",
+            "m": "맞대어"
+          },
+          {
+            "t": "gon",
+            "m": "숫돌",
+            "root": true
+          }
+        ],
+        "text": "이탈리아어 paragone 는 금을 문질러 진짜인지 가려내던 시금석을 뜻했어요. 그리스어 parakonan(숫돌에 대고 갈다)에서 온 것으로 보는데, 다른 것들을 견주어 볼 기준이 된다는 데서 '모범, 완벽한 본보기'라는 뜻이 됐어요."
+      },
       "ipa": "/ˈpærəɡɑːn/",
       "def": "a person or thing that is a perfect example of a quality",
       "forms": [
@@ -122,6 +136,20 @@
       ],
       "nuance": "단어나 표현이 '대상을 낮추어 보는 느낌을 담은'. negative는 부정적 평가 일반, pejorative는 말 자체에 깔린 경멸. 사전에서 (pej.) 표시로 자주 본다.",
       "etymology": "라틴어 pejor(더 나쁜) → '더 나쁘게 만드는'",
+      "etym": {
+        "parts": [
+          {
+            "t": "pejor",
+            "m": "더 나쁜",
+            "root": true
+          },
+          {
+            "t": "-ative",
+            "m": "~하는"
+          }
+        ],
+        "text": "라틴어 pejor(더 나쁜)에서 나온 pejorare 는 '더 나쁘게 만들다'라는 뜻이었어요. 여기서 생긴 pejorative 는 말의 뜻을 나쁜 쪽으로 깎아내리는 것을 가리키게 되어 '경멸적인, 비하하는'이라는 뜻으로 쓰여요."
+      },
       "ipa": "/pɪˈdʒɔːrətɪv/",
       "def": "expressing disapproval or criticism; insulting",
       "forms": [
@@ -187,6 +215,24 @@
       ],
       "nuance": "해야 하니까 '최소한의 노력으로 대충 처리하는'. routine은 정해진 절차, perfunctory는 성의 없음을 비판하는 말. cursory는 빠르고 대충인 것.",
       "etymology": "라틴어 per(끝까지) + fungi(수행하다) → '그냥 해치우는'",
+      "etym": {
+        "parts": [
+          {
+            "t": "per-",
+            "m": "끝까지"
+          },
+          {
+            "t": "funct",
+            "m": "수행하다",
+            "root": true
+          },
+          {
+            "t": "-ory",
+            "m": "~하는"
+          }
+        ],
+        "text": "라틴어 perfungi 는 per(끝까지)와 fungi(일을 해내다)가 합쳐진 말로, 맡은 일을 해치운다는 뜻이었어요. 여기서 나온 perfunctorius 는 끝내는 것만이 목적인, 곧 대충 해치우는 것을 뜻했고, '형식적인, 마음이 담기지 않은'이라는 뜻이 됐어요."
+      },
       "ipa": "/pɚˈfʌŋktəri/",
       "def": "done quickly without real interest or care",
       "forms": [
@@ -251,6 +297,24 @@
       ],
       "nuance": "눈에 띄지 않게 '깊고 지속적인 해를 끼치는'. harmful은 해로움 일반, pernicious는 심각하고 교묘한 해악. insidious와 가깝지만 pernicious는 결과의 치명성에 초점.",
       "etymology": "라틴어 per(완전히) + nex(죽음) → '죽음에 이르게 하는'",
+      "etym": {
+        "parts": [
+          {
+            "t": "per-",
+            "m": "완전히"
+          },
+          {
+            "t": "nic",
+            "m": "죽음",
+            "root": true
+          },
+          {
+            "t": "-ious",
+            "m": "~한"
+          }
+        ],
+        "text": "라틴어 pernicies 는 per(완전히)와 nex(죽음, 어간 nec-)가 합쳐진 말로, 완전한 파멸을 뜻했어요. 여기서 나온 perniciosus 가 영어로 들어와, 눈에 잘 띄지 않게 서서히 해치는 '치명적인, 해악이 큰'이라는 뜻이 됐어요."
+      },
       "ipa": "/pɚˈnɪʃəs/",
       "def": "having a harmful effect, especially gradually and unnoticed",
       "forms": [
@@ -315,6 +379,24 @@
       ],
       "nuance": "아이가 '나이에 비해 지적·정신적으로 일찍 성숙한'. gifted는 재능이 있는 것, precocious는 발달 시기가 빠른 것. 때로 '어른처럼 구는'이라는 가벼운 비판도. 명사 precocity.",
       "etymology": "라틴어 prae(미리) + coquere(익히다) → '일찍 익은'",
+      "etym": {
+        "parts": [
+          {
+            "t": "pre-",
+            "m": "미리"
+          },
+          {
+            "t": "coc",
+            "m": "익히다",
+            "root": true
+          },
+          {
+            "t": "-ious",
+            "m": "~한"
+          }
+        ],
+        "text": "라틴어 praecox 는 prae(미리)와 coquere(익히다)가 합쳐진 말로, 제철보다 일찍 익은 열매를 가리켰어요. 남보다 먼저 여무는 열매처럼 나이에 비해 일찍 발달한 '조숙한'이라는 뜻이 됐고, 살구를 뜻하는 apricot 도 같은 말에서 나왔어요."
+      },
       "ipa": "/prɪˈkoʊʃəs/",
       "def": "developing abilities or behaving like an adult at an unusually young age",
       "forms": [
@@ -380,6 +462,24 @@
       ],
       "nuance": "'propensity to 동사 / for 명사'. tendency는 경향 일반, propensity는 타고난 또는 뿌리 깊은 성향. inclination은 마음의 끌림.",
       "etymology": "라틴어 propendere(앞으로 기울다) ← pro + pendere(매달리다)",
+      "etym": {
+        "parts": [
+          {
+            "t": "pro-",
+            "m": "앞으로"
+          },
+          {
+            "t": "pens",
+            "m": "달다, 매달다",
+            "root": true
+          },
+          {
+            "t": "-ity",
+            "m": "~한 성질"
+          }
+        ],
+        "text": "라틴어 propendere 는 pro(앞으로)와 pendere(매달다, 무게를 달다)가 합쳐진 말로, 저울이 한쪽으로 기운다는 뜻이었어요. 마음이 한쪽으로 기울어 있다는 데서, 어떤 행동을 하려는 '경향, 성향'이라는 뜻이 됐어요."
+      },
       "ipa": "/prəˈpɛnsəti/",
       "def": "a natural tendency to behave in a particular way",
       "forms": [
@@ -444,6 +544,24 @@
       ],
       "nuance": "권위·지시에 '끈질기게 저항하는'. disobedient는 불복종 일반, recalcitrant는 다스리기 힘들 만큼 완강한 것. stubborn보다 격식체이고 권위에 대한 저항이 핵심.",
       "etymology": "라틴어 recalcitrare(뒷발로 차다) ← re + calx(발꿈치)",
+      "etym": {
+        "parts": [
+          {
+            "t": "re-",
+            "m": "뒤로"
+          },
+          {
+            "t": "calcitr",
+            "m": "발로 차다",
+            "root": true
+          },
+          {
+            "t": "-ant",
+            "m": "~하는"
+          }
+        ],
+        "text": "라틴어 recalcitrare 는 re(뒤로)와 calx(발꿈치)에서 나온 calcitrare(발로 차다)가 합쳐진 말로, 말이나 노새가 뒷발질을 한다는 뜻이었어요. 고삐를 당겨도 뒷발로 차며 버티는 짐승처럼, 따르지 않고 버티는 '반항적인'이라는 뜻이 됐어요."
+      },
       "ipa": "/rɪˈkælsɪtrənt/",
       "def": "stubbornly refusing to obey rules or authority",
       "forms": [
@@ -507,6 +625,20 @@
       ],
       "nuance": "어려운 상황에서도 '희망적으로 보는'. optimistic과 같지만 격식체. 'sanguine about ~'. 어원이 '피'라서 '붉은, 혈색 좋은'이라는 뜻도 있다.",
       "etymology": "라틴어 sanguis(피) → 중세 의학에서 피가 많은 체질은 쾌활하다고 봄",
+      "etym": {
+        "parts": [
+          {
+            "t": "sangu",
+            "m": "피",
+            "root": true
+          },
+          {
+            "t": "-ine",
+            "m": "~의"
+          }
+        ],
+        "text": "라틴어 sanguis(피)에서 나온 말로, 처음에는 '핏빛의'라는 뜻이었어요. 중세 의학에서는 피가 넉넉한 체질의 사람이 얼굴빛이 붉고 쾌활하며 희망에 차 있다고 보았고, 여기서 '낙관적인, 자신감 있는'이라는 뜻이 됐어요."
+      },
       "ipa": "/ˈsæŋɡwɪn/",
       "def": "cheerfully confident about the future; optimistic",
       "forms": [
@@ -566,6 +698,20 @@
       ],
       "nuance": "힘 있는 사람에게 '비굴하게 아첨해 이익을 얻으려는 사람'. flatterer는 칭찬을 잘하는 사람, sycophant는 그 목적이 사익이라는 경멸적 뉘앙스. 형용사 sycophantic.",
       "etymology": "그리스어 sykophantes(무화과를 보이는 사람) → 고대 아테네의 밀고자에서",
+      "etym": {
+        "parts": [
+          {
+            "t": "syco",
+            "m": "무화과"
+          },
+          {
+            "t": "phant",
+            "m": "보여 주다",
+            "root": true
+          }
+        ],
+        "text": "그리스어 sykophantes 는 sykon(무화과)과 phainein(보여 주다)이 합쳐진 말로, 고대 아테네에서 남을 고발하던 밀고자를 가리켰어요. 왜 무화과인지는 분명하지 않지만, 남을 헐뜯어 힘 있는 사람의 환심을 사던 데서 '아첨꾼'이라는 뜻이 됐어요."
+      },
       "ipa": "/ˈsɪkəfənt/",
       "def": "a person who flatters important people to gain advantage",
       "forms": [
@@ -632,6 +778,20 @@
       ],
       "nuance": "싸움을 걸 듯 '거칠고 반항적으로 대하는'. belligerent는 싸우려 드는 태도, truculent는 말투와 태도의 거침·무례함에 초점. 명사 truculence.",
       "etymology": "라틴어 trux(사나운, 야만적인)",
+      "etym": {
+        "parts": [
+          {
+            "t": "truc",
+            "m": "사나운",
+            "root": true
+          },
+          {
+            "t": "-ulent",
+            "m": "~이 가득한"
+          }
+        ],
+        "text": "라틴어 trux(사나운, 거친)에서 나온 truculentus 는 '험상궂은, 사나운'이라는 뜻이었어요. 영어에서도 처음에는 잔인하고 사나운 것을 뜻했는데, 지금은 싸울 듯이 덤비는 '공격적이고 반항적인' 태도를 가리킬 때 많이 써요."
+      },
       "ipa": "/ˈtrʌkjələnt/",
       "def": "aggressive and quick to argue or fight",
       "forms": [

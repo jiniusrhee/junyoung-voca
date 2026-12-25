@@ -58,6 +58,24 @@
       ],
       "nuance": "그 사람(또는 사물)에게만 있는 '남과 다른 별난 특징'. habit은 습관 일반, idiosyncrasy는 유독 그 사람다운 독특함. 형용사 idiosyncratic.",
       "etymology": "그리스어 idios(자기만의) + synkrasis(혼합, 기질) → '자기만의 기질'",
+      "etym": {
+        "parts": [
+          {
+            "t": "idio",
+            "m": "자기만의",
+            "root": true
+          },
+          {
+            "t": "syn-",
+            "m": "함께"
+          },
+          {
+            "t": "crasy",
+            "m": "섞임"
+          }
+        ],
+        "text": "그리스어 idiosynkrasia 는 idios(자기만의)와 synkrasis(함께 섞임)가 합쳐진 말이에요. 옛 의학에서는 몸속 체액이 섞인 비율이 사람마다 달라 기질이 정해진다고 보았는데, 그 사람만의 체질이라는 데서 '특이한 습성, 기벽'이라는 뜻이 됐어요."
+      },
       "ipa": "/ˌɪdiəˈsɪŋkrəsi/",
       "def": "an unusual habit or way of behaving that someone has",
       "forms": [
@@ -123,6 +141,24 @@
       ],
       "nuance": "결과를 생각하지 않고 '감정에 휩쓸려 급히 행동하는'. impulsive와 거의 같지만 impetuous는 격한 기세가 더 느껴진다. 명사 impetuosity.",
       "etymology": "라틴어 impetus(돌진, 기세) ← in + petere(향해 가다)",
+      "etym": {
+        "parts": [
+          {
+            "t": "im-",
+            "m": "~을 향해"
+          },
+          {
+            "t": "pet",
+            "m": "달려가다",
+            "root": true
+          },
+          {
+            "t": "-uous",
+            "m": "~한"
+          }
+        ],
+        "text": "라틴어 impetus 는 in(~을 향해)과 petere(달려가다, 구하다)에서 나온 말로, 앞을 향해 세차게 달려드는 기세를 뜻했어요. 여기서 나온 impetuosus 가 영어로 들어와, 앞뒤 재지 않고 덤벼드는 '충동적인, 성급한'이라는 뜻이 됐어요."
+      },
       "ipa": "/ɪmˈpɛtʃuəs/",
       "def": "acting quickly without thinking about the results",
       "forms": [
@@ -188,6 +224,28 @@
       ],
       "nuance": "나쁜 버릇이 '교정할 수 없을 만큼 굳어진'. 가볍게 농담조로 '못 말리는'이라고도 쓴다. hopeless는 희망이 없는 것, incorrigible은 바뀔 여지가 없는 것.",
       "etymology": "라틴어 in(아닌) + corrigere(바로잡다) → '바로잡을 수 없는'",
+      "etym": {
+        "parts": [
+          {
+            "t": "in-",
+            "m": "아닌"
+          },
+          {
+            "t": "cor-",
+            "m": "완전히"
+          },
+          {
+            "t": "rig",
+            "m": "바로잡다",
+            "root": true
+          },
+          {
+            "t": "-ible",
+            "m": "~할 수 있는"
+          }
+        ],
+        "text": "라틴어 corrigere 는 cor-(완전히)와 regere(곧게 이끌다)가 합쳐진 말로, 굽은 것을 곧게 바로잡는다는 뜻이었어요. correct 도 여기서 나왔는데, in-(아닌)과 -ible 이 붙어 아무리 해도 바로잡을 수 없는 '구제 불능의'라는 뜻이 됐어요."
+      },
       "ipa": "/ɪnˈkɔːrɪdʒəbəl/",
       "def": "having bad habits that cannot be changed or corrected",
       "forms": [
@@ -251,6 +309,28 @@
       ],
       "nuance": "아무리 오래 해도 '피로를 모르는 듯 계속하는'. tireless와 같지만 더 격식체. 발음 [인디패티거블].",
       "etymology": "라틴어 in(아닌) + defatigare(지치게 하다) → '지치게 할 수 없는'",
+      "etym": {
+        "parts": [
+          {
+            "t": "in-",
+            "m": "아닌"
+          },
+          {
+            "t": "de-",
+            "m": "완전히"
+          },
+          {
+            "t": "fatig",
+            "m": "지치게 하다",
+            "root": true
+          },
+          {
+            "t": "-able",
+            "m": "~할 수 있는"
+          }
+        ],
+        "text": "라틴어 defatigare 는 de(완전히)와 fatigare(지치게 하다)가 합쳐진 말로, 기진맥진하게 만든다는 뜻이었어요. 여기에 in-(아닌)과 '~할 수 있는'의 꼬리가 붙어, 아무리 해도 지치게 할 수 없는 '지칠 줄 모르는'이라는 뜻이 됐어요. fatigue 도 같은 뿌리예요."
+      },
       "ipa": "/ˌɪndɪˈfætɪɡəbəl/",
       "def": "never getting tired or giving up",
       "forms": [
@@ -315,6 +395,24 @@
       ],
       "nuance": "눈에 띄지 않게 '조금씩 파고들어 해를 입히는'. dangerous는 위험 일반, insidious는 알아차렸을 때 이미 늦은 종류의 위험. sly(교활한)보다 피해에 초점.",
       "etymology": "라틴어 insidiae(함정, 복병) ← insidere(안에 앉아 기다리다)",
+      "etym": {
+        "parts": [
+          {
+            "t": "in-",
+            "m": "안에"
+          },
+          {
+            "t": "sid",
+            "m": "앉다",
+            "root": true
+          },
+          {
+            "t": "-ious",
+            "m": "~한"
+          }
+        ],
+        "text": "라틴어 insidere 는 in(안에)과 sedere(앉다)가 합쳐진 말로, 숨어 앉아 기다린다는 뜻이었어요. 여기서 매복이나 함정을 뜻하는 insidiae 가 나왔고, 눈에 띄지 않게 숨어 있다가 '서서히 해를 끼치는, 교활한'이라는 뜻이 됐어요."
+      },
       "ipa": "/ɪnˈsɪdiəs/",
       "def": "spreading gradually and harmfully without being noticed",
       "forms": [
@@ -379,6 +477,20 @@
       ],
       "nuance": "말이 너무 적어 '무뚝뚝하게 들릴 만큼 간결한'. concise는 글이 간결하다는 칭찬, laconic은 사람의 말수가 적다는 묘사. terse는 짧고 쌀쌀한 것.",
       "etymology": "그리스어 Lakonikos(라코니아, 스파르타의) → 말이 짧았던 스파르타인에서",
+      "etym": {
+        "parts": [
+          {
+            "t": "lacon",
+            "m": "라코니아",
+            "root": true
+          },
+          {
+            "t": "-ic",
+            "m": "~의"
+          }
+        ],
+        "text": "그리스어 Lakonikos 는 스파르타가 있던 라코니아 지방의 사람을 뜻했어요. 스파르타 사람들은 말을 짧게 하기로 유명해서, 쳐들어오겠다는 위협에 '만약에'라는 한마디로 답했다는 이야기도 전해요. 여기서 '말을 아끼는, 간결한'이라는 뜻이 됐어요."
+      },
       "ipa": "/ləˈkɑːnɪk/",
       "def": "using very few words",
       "forms": [
@@ -443,6 +555,24 @@
       ],
       "nuance": "자기보다 약하거나 적대적인 상대를 '큰 마음으로 품어 주는'. generous는 베풂 일반, magnanimous는 원한을 품을 만한 상황에서의 너그러움. 명사 magnanimity.",
       "etymology": "라틴어 magnus(큰) + animus(마음) → '큰 마음을 가진'",
+      "etym": {
+        "parts": [
+          {
+            "t": "magn",
+            "m": "큰"
+          },
+          {
+            "t": "anim",
+            "m": "마음",
+            "root": true
+          },
+          {
+            "t": "-ous",
+            "m": "~한"
+          }
+        ],
+        "text": "라틴어 magnanimus 는 magnus(큰)와 animus(마음)가 합쳐진 말로, 마음이 큰 사람을 뜻했어요. 작은 일에 얽매이지 않는 큰 마음이라는 데서, 특히 적이나 진 사람에게도 너그러운 '관대한'이라는 뜻이 됐어요."
+      },
       "ipa": "/mæɡˈnænɪməs/",
       "def": "kind and generous, especially toward a rival or enemy",
       "forms": [
@@ -508,6 +638,20 @@
       ],
       "nuance": "수은처럼 '빠르게 변해 예측할 수 없는'. capricious는 변덕 일반, mercurial은 특히 기분·성격이 급변하며 재기 넘친다는 뉘앙스도 있다.",
       "etymology": "라틴어 Mercurius(전령의 신 메르쿠리우스, 수은) → '수은처럼 유동적인'",
+      "etym": {
+        "parts": [
+          {
+            "t": "mercuri",
+            "m": "메르쿠리우스",
+            "root": true
+          },
+          {
+            "t": "-al",
+            "m": "~의"
+          }
+        ],
+        "text": "로마 신화의 메르쿠리우스(Mercurius)는 날개 달린 신발로 재빠르게 오가는 전령의 신이에요. 그 이름을 딴 수성과 수은처럼 재빠르고 이리저리 잘 움직인다는 데서, 기분이 종잡을 수 없이 변하는 '변덕스러운'이라는 뜻이 됐어요."
+      },
       "ipa": "/mɚˈkjʊriəl/",
       "def": "changing mood or mind suddenly and often",
       "forms": []
@@ -570,6 +714,24 @@
       ],
       "nuance": "범죄적으로 '악하고 비도덕적인'. evil은 악 일반, nefarious는 특히 음모·범죄 활동에 쓰는 격식체. wicked보다 무겁다.",
       "etymology": "라틴어 nefas(불경한 짓) ← ne(아닌) + fas(신의 법)",
+      "etym": {
+        "parts": [
+          {
+            "t": "ne-",
+            "m": "아닌"
+          },
+          {
+            "t": "far",
+            "m": "신의 법",
+            "root": true
+          },
+          {
+            "t": "-ious",
+            "m": "~한"
+          }
+        ],
+        "text": "라틴어 nefas 는 ne(아닌)와 fas(신의 뜻에 맞는 일)가 합쳐진 말로, 신의 법을 어기는 끔찍한 짓을 뜻했어요. 여기서 나온 nefarius 가 영어로 들어와, 하늘도 용서하지 못할 만큼 '극악한, 사악한'이라는 뜻이 됐어요."
+      },
       "ipa": "/nɪˈfɛriəs/",
       "def": "wicked, criminal or evil",
       "forms": [
@@ -633,6 +795,24 @@
       ],
       "nuance": "환심을 사려고 '지나치게 복종적이고 비굴한'. polite는 예의 바른 것, obsequious는 자존심을 버린 과도한 공손함(경멸적). servile, fawning과 비슷.",
       "etymology": "라틴어 obsequi(따르다, 순종하다) ← ob + sequi(따르다)",
+      "etym": {
+        "parts": [
+          {
+            "t": "ob-",
+            "m": "~을 향해"
+          },
+          {
+            "t": "sequ",
+            "m": "따르다",
+            "root": true
+          },
+          {
+            "t": "-ious",
+            "m": "~한"
+          }
+        ],
+        "text": "라틴어 obsequi 는 ob(~을 향해)와 sequi(따르다)가 합쳐진 말로, 남의 뜻을 좇아 따른다는 뜻이었어요. 처음에는 '순종하는'이라는 좋은 뜻이었지만, 지나치게 굽실거린다는 뜻으로 바뀌어 지금은 '아첨하는, 비굴하게 굽실거리는'이라는 뜻으로 쓰여요."
+      },
       "ipa": "/əbˈsiːkwiəs/",
       "def": "too eager to please or obey someone important",
       "forms": [

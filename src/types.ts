@@ -35,6 +35,19 @@ export interface WordSentence {
   alts?: Alt[];
 }
 
+/** 어원의 한 조각: 앞붙이 're-', 어근 'sili', 뒷붙이 '-ent'. root 는 어근(팝업 머리에서 초록) */
+export interface EtymPart {
+  t: string;
+  m: string;
+  root?: boolean;
+}
+
+export interface Etym {
+  parts: EtymPart[];
+  /** 해요체 풀이 두세 문장 */
+  text: string;
+}
+
 export interface WordEntry {
   id: string;
   word: string;
@@ -44,6 +57,8 @@ export interface WordEntry {
   sentences: WordSentence[];
   nuance?: string;
   etymology?: string;
+  /** 어원 팝업(낱말 상세의 '어원' 탭): 말을 이루는 조각과 풀이. 조각의 t 가 같은 다른 낱말이 '같은 어원 단어'로 묶인다 */
+  etym?: Etym;
   tags?: string[];
   /** 미국식 발음 기호 (/…/) */
   ipa?: string;

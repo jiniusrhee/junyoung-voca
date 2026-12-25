@@ -59,6 +59,20 @@
       ],
       "nuance": "'decide to + 동사'. determine은 더 단호하고 격식체. 명사형은 decision(make a decision).",
       "etymology": "라틴어 de(떼어) + caedere(자르다) → '잘라 내어 정하다'",
+      "etym": {
+        "parts": [
+          {
+            "t": "de-",
+            "m": "떼어"
+          },
+          {
+            "t": "cide",
+            "m": "자르다",
+            "root": true
+          }
+        ],
+        "text": "라틴어 decidere 는 de-(떼어)와 caedere(자르다)가 합쳐진 말로, 얽힌 것을 잘라 내어 매듭짓는다는 뜻이었어요. 망설임을 끊어 내고 하나로 정한다는 데서 '결정하다'가 됐어요."
+      },
       "ipa": "/dɪˈsaɪd/",
       "def": "to choose something after thinking about the possibilities",
       "forms": [
@@ -320,6 +334,20 @@
       ],
       "nuance": "'만날 약속'은 appointment(공식)나 plans(사적)이고, promise는 '~하겠다는 다짐'. 뜻이 다르니 주의.",
       "etymology": "라틴어 pro(앞으로) + mittere(보내다) → '미리 내보낸 말'",
+      "etym": {
+        "parts": [
+          {
+            "t": "pro-",
+            "m": "앞으로"
+          },
+          {
+            "t": "mise",
+            "m": "보내다",
+            "root": true
+          }
+        ],
+        "text": "라틴어 promittere 는 pro-(앞으로)와 mittere(보내다)가 합쳐진 말로, 말을 미리 앞으로 내보낸다는 뜻이었어요. 앞으로 할 일을 먼저 말해 두는 데서 '약속하다, 약속'이 됐어요."
+      },
       "ipa": "/ˈprɑːmɪs/",
       "def": "to tell someone that you will certainly do something",
       "forms": [
@@ -514,6 +542,24 @@
       ],
       "nuance": "가격이 비싸다는 'The price is high', 물건이 비싸다는 'It is expensive'. costly는 격식체이고 '손실이 큰'이란 뜻도 있다.",
       "etymology": "라틴어 ex(밖으로) + pendere(무게를 달다, 지불하다) → '많이 지불하는'",
+      "etym": {
+        "parts": [
+          {
+            "t": "ex-",
+            "m": "밖으로"
+          },
+          {
+            "t": "pens",
+            "m": "저울에 달다",
+            "root": true
+          },
+          {
+            "t": "-ive",
+            "m": "~하는"
+          }
+        ],
+        "text": "라틴어 expendere 는 ex-(밖으로)와 pendere(저울에 달다, 값을 치르다)가 합쳐진 말로, 돈을 달아서 내준다는 뜻이었어요. 옛날에는 금속을 저울에 달아 값을 치렀거든요. 여기서 나온 expense(비용)에 -ive 가 붙어 '돈이 많이 드는, 비싼'이 됐어요."
+      },
       "ipa": "/ɪkˈspɛnsɪv/",
       "def": "costing a lot of money",
       "forms": [

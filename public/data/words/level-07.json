@@ -58,6 +58,20 @@
       ],
       "nuance": "공식적으로 '알리다'. declare는 더 단호한 '선언', inform은 '특정인에게 알려주다'.",
       "etymology": "라틴어 ad(~에게) + nuntiare(소식을 전하다)",
+      "etym": {
+        "parts": [
+          {
+            "t": "an-",
+            "m": "~에게"
+          },
+          {
+            "t": "nounce",
+            "m": "소식을 전하다",
+            "root": true
+          }
+        ],
+        "text": "라틴어 annuntiare 는 ad-(~에게)와 nuntiare(소식을 전하다)가 합쳐진 말이에요. ad- 는 뒤의 n 에 맞춰 an- 으로 바뀌었고, 여러 사람에게 소식을 널리 알린다는 데서 '발표하다, 알리다'가 됐어요. pronounce 도 같은 뿌리예요."
+      },
       "ipa": "/əˈnaʊns/",
       "def": "to tell people something officially or publicly",
       "forms": [
@@ -125,6 +139,24 @@
       ],
       "nuance": "thank는 사람에게, appreciate는 행위·물건에 쓴다(appreciate your help). '가치를 알다, 감상하다', '(가치가) 오르다'라는 뜻도.",
       "etymology": "라틴어 ad + pretium(값) → '값을 매기다'",
+      "etym": {
+        "parts": [
+          {
+            "t": "ap-",
+            "m": "~에"
+          },
+          {
+            "t": "preci",
+            "m": "값",
+            "root": true
+          },
+          {
+            "t": "-ate",
+            "m": "~하다"
+          }
+        ],
+        "text": "후기 라틴어 appretiare 는 ad-(~에)와 pretium(값)이 합쳐진 말로, 무엇에 값을 매긴다는 뜻이었어요. 값을 높이 쳐 준다는 데서 '진가를 알아보다, 고마워하다'가 됐고, '값이 오르다'라는 뜻도 남아 있어요. price, precious 와 같은 뿌리예요."
+      },
       "ipa": "/əˈpriːʃieɪt/",
       "def": "to be grateful for something; to recognize the value of",
       "forms": [
@@ -191,6 +223,20 @@
       ],
       "nuance": "include는 전체 중 '일부로 포함', contain은 안에 '들어 있는 것 전체'. 명사 container(용기).",
       "etymology": "라틴어 con(함께) + tenere(잡다) → '함께 붙잡아 두다'",
+      "etym": {
+        "parts": [
+          {
+            "t": "con-",
+            "m": "함께"
+          },
+          {
+            "t": "tain",
+            "m": "잡다",
+            "root": true
+          }
+        ],
+        "text": "라틴어 continere 는 con-(함께)과 tenere(붙잡다)가 합쳐진 말로, 여럿을 한데 붙잡아 둔다는 뜻이었어요. 옛 프랑스어를 거치며 tain 꼴이 됐고, 안에 담아 두는 데서 '포함하다, 억누르다'가 됐어요. obtain, retain 도 같은 tenere 에서 왔어요."
+      },
       "ipa": "/kənˈteɪn/",
       "def": "to have something inside or as a part",
       "forms": [
@@ -257,6 +303,20 @@
       ],
       "nuance": "좋은 것도 나쁜 것도 '~할 만하다'(deserve punishment). 진행형으로 쓰지 않는다.",
       "etymology": "라틴어 de(완전히) + servire(봉사하다) → '충분히 봉사하여 얻다'",
+      "etym": {
+        "parts": [
+          {
+            "t": "de-",
+            "m": "완전히"
+          },
+          {
+            "t": "serve",
+            "m": "섬기다",
+            "root": true
+          }
+        ],
+        "text": "라틴어 deservire 는 de-(완전히)와 servire(섬기다)가 합쳐진 말로, 정성을 다해 섬긴다는 뜻이었어요. 그렇게 애쓴 만큼 대가를 받을 만하다는 데서 '~을 받을 자격이 있다, ~할 만하다'가 됐어요."
+      },
       "ipa": "/dɪˈzɝːv/",
       "def": "to be worthy of something because of what you have done",
       "forms": [
@@ -323,6 +383,20 @@
       ],
       "nuance": "'encourage 사람 to 동사'. 반대는 discourage. 명사 courage(용기)에서 나온 말로 '용기를 북돋다'.",
       "etymology": "고대 프랑스어 en(안에) + corage(용기) → '용기를 넣어주다'",
+      "etym": {
+        "parts": [
+          {
+            "t": "en-",
+            "m": "안에 넣다"
+          },
+          {
+            "t": "courage",
+            "m": "용기",
+            "root": true
+          }
+        ],
+        "text": "옛 프랑스어 encoragier 는 en-(안에)과 corage(용기)가 합쳐진 말로, 마음속에 용기를 불어넣는다는 뜻이었어요. corage 는 라틴어 cor(심장, 마음)에서 왔어요. 그래서 '격려하다, 북돋우다'가 됐어요."
+      },
       "ipa": "/ɪnˈkɝːɪdʒ/",
       "def": "to give someone confidence or support to do something",
       "forms": [
@@ -391,6 +465,20 @@
       ],
       "nuance": "정확한 계산이 아닌 '어림 계산'. guess는 근거 없는 추측, estimate는 근거가 있는 추정. 명사 발음은 [에스티밋].",
       "etymology": "라틴어 aestimare '값을 매기다'",
+      "etym": {
+        "parts": [
+          {
+            "t": "estim",
+            "m": "값을 매기다",
+            "root": true
+          },
+          {
+            "t": "-ate",
+            "m": "~하다"
+          }
+        ],
+        "text": "라틴어 aestimare 는 물건의 값을 따져 매긴다는 뜻이었어요. 정확히 재지 않고 대강 값을 헤아려 보는 데서 '어림잡다, 추정하다'가 됐어요. esteem(존경하다)도 같은 말에서 나와, 사람의 값을 높이 친다는 뜻이 됐어요."
+      },
       "ipa": "/ˈɛstɪmeɪt/",
       "def": "to form a rough idea of the size, cost or value of something",
       "forms": [
@@ -459,6 +547,20 @@
       ],
       "nuance": "keep보다 격식체로 '지속해서 관리하며 유지'. '(계속해서) 주장하다'라는 뜻도 있다. 명사 maintenance(유지 관리).",
       "etymology": "라틴어 manu(손으로) + tenere(잡다) → '손으로 붙잡고 있다'",
+      "etym": {
+        "parts": [
+          {
+            "t": "main",
+            "m": "손으로"
+          },
+          {
+            "t": "tain",
+            "m": "잡다",
+            "root": true
+          }
+        ],
+        "text": "라틴어 manu tenere 는 manus(손)와 tenere(붙잡다)가 합쳐진 표현으로, 손으로 꼭 붙잡고 있다는 뜻이었어요. 옛 프랑스어 maintenir 를 거쳐, 놓지 않고 그대로 이어 간다는 '유지하다, 주장하다'가 됐어요."
+      },
       "ipa": "/meɪnˈteɪn/",
       "def": "to keep something at the same level or in good condition",
       "forms": [
@@ -524,6 +626,20 @@
       ],
       "nuance": "get의 격식체. 특히 노력이나 절차를 거쳐 '획득'하는 느낌. acquire는 지식·습관처럼 시간이 걸려 얻는 것.",
       "etymology": "라틴어 ob(향하여) + tenere(잡다)",
+      "etym": {
+        "parts": [
+          {
+            "t": "ob-",
+            "m": "~을 향해"
+          },
+          {
+            "t": "tain",
+            "m": "잡다",
+            "root": true
+          }
+        ],
+        "text": "라틴어 obtinere 는 ob-(~을 향해)와 tenere(붙잡다)가 합쳐진 말로, 손을 뻗어 붙잡아 차지한다는 뜻이었어요. 애써서 손에 넣는다는 데서 '얻다, 획득하다'가 됐어요."
+      },
       "ipa": "/əbˈteɪn/",
       "def": "to get something, especially by effort",
       "forms": [
@@ -591,6 +707,20 @@
       ],
       "nuance": "stay와 비슷하지만 더 격식체. 'remain + 형용사'(remain silent 계속 침묵하다). 명사 remains는 '유적, 유해'.",
       "etymology": "라틴어 re(뒤에) + manere(머물다)",
+      "etym": {
+        "parts": [
+          {
+            "t": "re-",
+            "m": "뒤에"
+          },
+          {
+            "t": "main",
+            "m": "머물다",
+            "root": true
+          }
+        ],
+        "text": "라틴어 remanere 는 re-(뒤에)와 manere(머물다)가 합쳐진 말로, 다른 것이 떠난 뒤에도 그 자리에 머문다는 뜻이었어요. 옛 프랑스어를 거쳐 들어와 '남다, 여전히 ~이다'가 됐어요."
+      },
       "ipa": "/rɪˈmeɪn/",
       "def": "to stay in the same place or state; to be left",
       "forms": [
@@ -659,6 +789,20 @@
       ],
       "nuance": "'approach to 장소'가 아니라 'approach 장소'(타동사). 명사로 '접근 방식'이 매우 자주 쓰인다. 시간이 '다가오다'에도 쓴다(Winter is approaching).",
       "etymology": "라틴어 ad(~로) + propiare(가까이 가다)",
+      "etym": {
+        "parts": [
+          {
+            "t": "ap-",
+            "m": "~로"
+          },
+          {
+            "t": "proach",
+            "m": "가까이",
+            "root": true
+          }
+        ],
+        "text": "후기 라틴어 appropiare 는 ad-(~로)와 prope(가까이)가 합쳐진 말로, 가까이 다가간다는 뜻이었어요. 옛 프랑스어 aprochier 를 거쳐 들어와 '다가가다'가 됐고, 문제에 다가가는 방식인 '접근법'으로도 쓰여요."
+      },
       "ipa": "/əˈproʊtʃ/",
       "def": "to come nearer to someone or something; a way of dealing with",
       "forms": [

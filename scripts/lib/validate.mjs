@@ -48,6 +48,19 @@ export function validatePacks(packs) {
       if (!Number.isInteger(w.level) || w.level < 1 || w.level > 30) errors.push(`${at}: level은 1~30 정수`);
       if (!Array.isArray(w.meanings) || w.meanings.length === 0 || w.meanings.some((m) => typeof m !== 'string' || !m))
         errors.push(`${at}: meanings 비어 있음`);
+      if (w.etym !== undefined) {
+        const e = w.etym;
+        if (!e || !Array.isArray(e.parts) || e.parts.length < 1 || e.parts.length > 4) errors.push(`${at}: etym.parts 는 1~4개`);
+        else {
+          e.parts.forEach((p, k) => {
+            if (!p || typeof p.t !== 'string' || !/^-?[a-z]+-?$/.test(p.t)) errors.push(`${at}: etym.parts${k + 1}.t 형식 오류 (${p?.t})`);
+            if (!p || typeof p.m !== 'string' || !p.m || p.m.length > 14) errors.push(`${at}: etym.parts${k + 1}.m 은 14자 이하`);
+            if (p && p.root !== undefined && p.root !== true) errors.push(`${at}: etym.parts${k + 1}.root 는 true 만`);
+          });
+          if (e.parts.filter((p) => p && p.root).length !== 1) errors.push(`${at}: etym 의 어근(root)은 하나`);
+        }
+        if (!e || typeof e.text !== 'string' || e.text.length < 30 || e.text.length > 260) errors.push(`${at}: etym.text 는 30~260자`);
+      }
       if (!Array.isArray(w.sentences) || w.sentences.length === 0) {
         errors.push(`${at}: sentences 비어 있음`);
         return;

@@ -58,6 +58,20 @@
       ],
       "nuance": "정면으로 맞서지 않고 '빙 돌아서 피하다'. avoid는 피함 일반, circumvent는 규칙·장애물을 영리하게(종종 꼼수로) 돌아가는 것.",
       "etymology": "라틴어 circum(둘레) + venire(오다) → '돌아서 오다'",
+      "etym": {
+        "parts": [
+          {
+            "t": "circum-",
+            "m": "둘레"
+          },
+          {
+            "t": "vent",
+            "m": "오다",
+            "root": true
+          }
+        ],
+        "text": "라틴어 circumvenire 는 circum(둘레, 빙 돌아)과 venire(오다)가 합쳐진 말로, 원래 빙 둘러싸다, 꾀어 속이다라는 뜻이었어요. 정면으로 부딪치지 않고 빙 돌아서 간다는 데서, 규칙이나 장애물을 '피해 가다, 우회하다'라는 뜻이 됐어요."
+      },
       "ipa": "/ˌsɝːkəmˈvɛnt/",
       "def": "to find a way around a rule, problem or obstacle",
       "forms": [
@@ -123,6 +137,16 @@
       ],
       "nuance": "들키면 문제가 되기 때문에 '조직적으로 숨겨서 하는'. secret은 단순히 알려지지 않은 것, clandestine은 불법·금지된 느낌이 강하다. surreptitious는 개인의 몰래 하는 행동에 더 쓴다.",
       "etymology": "라틴어 clam(몰래) → clandestinus(숨겨진)",
+      "etym": {
+        "parts": [
+          {
+            "t": "clandestine",
+            "m": "숨겨진",
+            "root": true
+          }
+        ],
+        "text": "라틴어 clam(몰래, 남모르게)에서 나온 clandestinus 는 '숨겨진, 비밀의'라는 뜻이었어요. 프랑스어를 거쳐 영어로 들어와, 남의 눈을 피해 '비밀리에 하는, 은밀한'이라는 뜻으로 쓰여요."
+      },
       "ipa": "/klænˈdɛstɪn/",
       "def": "done secretly, often because it is not allowed",
       "forms": [
@@ -182,6 +206,20 @@
       ],
       "nuance": "논리가 분명해 '반박하기 어려운'. convincing은 결과적으로 믿게 되는 것, cogent는 논증 자체가 탄탄한 것. 주로 argument, reason과 함께.",
       "etymology": "라틴어 cogere(몰아가다, 강제하다) → '동의하게 몰아가는'",
+      "etym": {
+        "parts": [
+          {
+            "t": "cog",
+            "m": "몰아가다",
+            "root": true
+          },
+          {
+            "t": "-ent",
+            "m": "~하는"
+          }
+        ],
+        "text": "라틴어 cogere 는 co-(함께)와 agere(몰다, 움직이다)가 줄어 붙은 말로, 가축을 한데 몰아넣듯 억지로 하게 만든다는 뜻이었어요. 듣는 사람을 반박할 수 없게 몰아붙인다는 데서 '설득력 있는, 논리 정연한'이라는 뜻이 됐어요."
+      },
       "ipa": "/ˈkoʊdʒənt/",
       "def": "clear, logical and convincing",
       "forms": [
@@ -247,6 +285,24 @@
       ],
       "nuance": "'commensurate with ~'(~에 비례하는)로 거의 항상 with와 함께. proportional과 같지만 격식체. 채용 공고에 자주 나온다.",
       "etymology": "라틴어 com(함께) + mensura(치수) → '같은 치수로 재는'",
+      "etym": {
+        "parts": [
+          {
+            "t": "com-",
+            "m": "함께"
+          },
+          {
+            "t": "mensur",
+            "m": "재다",
+            "root": true
+          },
+          {
+            "t": "-ate",
+            "m": "~된"
+          }
+        ],
+        "text": "후기 라틴어 commensuratus 는 com(함께)과 mensura(치수, 재기)에서 나온 말로, 같은 잣대로 함께 잰다는 뜻이었어요. 같은 기준으로 재었을 때 크기나 정도가 서로 맞는다는 데서 '상응하는, 걸맞은'이라는 뜻이 됐어요. measure 도 같은 뿌리예요."
+      },
       "ipa": "/kəˈmɛnsərət/",
       "def": "matching something in size, amount or degree (commensurate with)",
       "forms": [
@@ -310,6 +366,24 @@
       ],
       "nuance": "예술·미식 분야에서 '좋은 것을 알아보는 안목 있는 사람'. expert는 지식 전문가, connoisseur는 취향과 감식안이 뛰어난 사람. 발음 [카너서].",
       "etymology": "고대 프랑스어 conoisseor(아는 사람) ← 라틴어 cognoscere(알다)",
+      "etym": {
+        "parts": [
+          {
+            "t": "con-",
+            "m": "완전히"
+          },
+          {
+            "t": "noiss",
+            "m": "알다",
+            "root": true
+          },
+          {
+            "t": "-eur",
+            "m": "~하는 사람"
+          }
+        ],
+        "text": "옛 프랑스어 connoisseur(지금은 connaisseur)는 '아는 사람'이라는 뜻으로, 라틴어 cognoscere(잘 알다)에서 나온 connoistre(알다)에 뿌리를 둬요. 18세기에 영어로 들어와, 미술·음식·와인 같은 분야를 깊이 아는 '감식가, 전문가'를 뜻하게 됐어요."
+      },
       "ipa": "/ˌkɑːnəˈsɝː/",
       "def": "an expert who knows a lot about art, food or wine",
       "forms": [
@@ -374,6 +448,20 @@
       ],
       "nuance": "잘못을 '진심으로 후회하고 미안해하는'. sorry는 가볍게도 쓰지만 contrite는 죄책감이 느껴지는 진지한 반성. 명사 contrition.",
       "etymology": "라틴어 contritus(부서진, 짓밟힌) → '마음이 부서진'",
+      "etym": {
+        "parts": [
+          {
+            "t": "con-",
+            "m": "완전히"
+          },
+          {
+            "t": "trite",
+            "m": "문질러 닳은",
+            "root": true
+          }
+        ],
+        "text": "라틴어 conterere 는 con(완전히)과 terere(문지르다, 갈다)가 합쳐진 말로, 갈아서 부스러뜨린다는 뜻이었어요. 그 과거분사 contritus 가 교회에서 죄를 뉘우쳐 마음이 부서진 상태를 가리키면서 '깊이 뉘우치는, 회개하는'이라는 뜻이 됐어요."
+      },
       "ipa": "/kənˈtraɪt/",
       "def": "very sorry and ashamed for something you have done",
       "forms": [
@@ -439,6 +527,24 @@
       ],
       "nuance": "다른 증거·증언으로 '사실임을 확인해 주다'. confirm은 확인 일반, corroborate는 독립적인 출처가 같은 결론을 지지하는 것. 법정·연구에서 자주. 명사 corroboration.",
       "etymology": "라틴어 cor(함께) + roborare(강하게 하다) ← robur(참나무)",
+      "etym": {
+        "parts": [
+          {
+            "t": "cor-",
+            "m": "함께"
+          },
+          {
+            "t": "robor",
+            "m": "튼튼하게 하다",
+            "root": true
+          },
+          {
+            "t": "-ate",
+            "m": "~하게 하다"
+          }
+        ],
+        "text": "라틴어 corroborare 는 cor-(함께, 완전히)와 roborare(튼튼하게 하다)가 합쳐진 말이에요. roborare 는 단단한 참나무, 곧 힘을 뜻하는 robur 에서 나왔는데, 증거를 덧대어 주장을 단단하게 만든다는 데서 '확증하다, 뒷받침하다'라는 뜻이 됐어요."
+      },
       "ipa": "/kəˈrɑːbəreɪt/",
       "def": "to provide evidence that supports a statement or theory",
       "forms": [
@@ -505,6 +611,20 @@
       ],
       "nuance": "힘을 빼앗아 '제대로 기능하지 못하게 만들다'. weaken보다 훨씬 강하고 질병·충격이 원인일 때 쓴다. 형용사 debilitating(심신을 쇠약하게 하는).",
       "etymology": "라틴어 debilis(약한) → '약하게 만들다'",
+      "etym": {
+        "parts": [
+          {
+            "t": "debilit",
+            "m": "약한",
+            "root": true
+          },
+          {
+            "t": "-ate",
+            "m": "~하게 하다"
+          }
+        ],
+        "text": "라틴어 debilis(약한, 힘없는)에서 나온 debilitare 는 '약하게 만들다'라는 뜻이었어요. 병이나 충격이 몸과 마음의 힘을 빼앗는다는 데서 '쇠약하게 하다, 심하게 약화시키다'라는 뜻으로 쓰여요."
+      },
       "ipa": "/dɪˈbɪlɪteɪt/",
       "def": "to make someone or something very weak",
       "forms": [
@@ -571,6 +691,20 @@
       ],
       "nuance": "공식적인 자리에서 '적절하고 품위 있는 행동'. manners는 일상 예절, decorum은 격식 있는 상황의 격조. 형용사 decorous.",
       "etymology": "라틴어 decorus(어울리는, 품위 있는) ← decor(아름다움)",
+      "etym": {
+        "parts": [
+          {
+            "t": "decor",
+            "m": "어울림",
+            "root": true
+          },
+          {
+            "t": "-um",
+            "m": "~한 것"
+          }
+        ],
+        "text": "라틴어 decere(어울리다, 알맞다)에서 나온 decorus 는 '격에 맞는, 점잖은'이라는 뜻이었고, decorum 은 '알맞은 것'을 뜻했어요. 그 자리에 어울리게 행동하는 것이라는 데서 '품위, 예의에 맞는 행동'이라는 뜻이 됐어요."
+      },
       "ipa": "/dɪˈkɔːrəm/",
       "def": "polite, proper behavior that is socially expected",
       "forms": [
@@ -630,6 +764,24 @@
       ],
       "nuance": "상대의 지위·판단을 존중해 '자기 뜻을 굽히는' 태도. respect는 존경 일반, deference는 그 존경 때문에 따르는 행동. 'in deference to ~'. 동사 defer to(~에게 따르다).",
       "etymology": "라틴어 deferre(가져가 바치다) ← de + ferre(나르다)",
+      "etym": {
+        "parts": [
+          {
+            "t": "de-",
+            "m": "아래로"
+          },
+          {
+            "t": "fer",
+            "m": "나르다",
+            "root": true
+          },
+          {
+            "t": "-ence",
+            "m": "~함"
+          }
+        ],
+        "text": "라틴어 deferre 는 de(아래로)와 ferre(나르다)가 합쳐진 말로, 무언가를 날라다 윗사람에게 맡긴다는 뜻이었어요. 판단을 남에게 넘겨 따른다는 뜻의 defer 에 -ence 가 붙어, 상대를 높여 그 뜻을 따르는 '존중, 경의'라는 뜻이 됐어요."
+      },
       "ipa": "/ˈdɛfərəns/",
       "def": "polite respect for someone's wishes or judgment",
       "forms": [

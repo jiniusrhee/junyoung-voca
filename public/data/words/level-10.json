@@ -58,6 +58,24 @@
       ],
       "nuance": "부분들이 논리적으로 '잘 이어진'. consistent는 시간이 지나도 '변함없이 같은'. 명사 coherence.",
       "etymology": "라틴어 co(함께) + haerere(붙다) → '함께 붙어 있는'",
+      "etym": {
+        "parts": [
+          {
+            "t": "co-",
+            "m": "함께"
+          },
+          {
+            "t": "her",
+            "m": "붙다",
+            "root": true
+          },
+          {
+            "t": "-ent",
+            "m": "~하는"
+          }
+        ],
+        "text": "라틴어 cohaerere 는 co-(함께)와 haerere(달라붙다)가 합쳐진 말로, 여럿이 서로 붙어 한 덩어리를 이룬다는 뜻이었어요. 생각이나 말의 각 부분이 잘 이어져 있다는 데서 '일관성 있는, 조리 있는'이 됐어요."
+      },
       "ipa": "/koʊˈhɪrənt/",
       "def": "logical and well organized; easy to understand",
       "forms": [
@@ -122,6 +140,20 @@
       ],
       "nuance": "force보다 격식체. 'compel 사람 to 동사'. 형용사 compelling은 '설득력 있는, 눈을 뗄 수 없는'.",
       "etymology": "라틴어 com(함께) + pellere(몰다) → '몰아붙이다'",
+      "etym": {
+        "parts": [
+          {
+            "t": "com-",
+            "m": "한데, 세게"
+          },
+          {
+            "t": "pel",
+            "m": "몰다",
+            "root": true
+          }
+        ],
+        "text": "라틴어 compellere 는 com-(한데, 세게)과 pellere(몰다, 밀다)가 합쳐진 말로, 가축을 한곳으로 몰아넣는다는 뜻이었어요. 빠져나갈 데 없이 몰아붙이는 데서 '억지로 ~하게 하다'가 됐어요."
+      },
       "ipa": "/kəmˈpɛl/",
       "def": "to force someone to do something",
       "forms": [
@@ -189,6 +221,24 @@
       ],
       "nuance": "모든 것을 '빠짐없이 포함하는'. comprehensible(이해할 수 있는)과 혼동 주의. comprehensive insurance는 종합 보험.",
       "etymology": "라틴어 com + prehendere(붙잡다) → '전부 붙잡는'",
+      "etym": {
+        "parts": [
+          {
+            "t": "com-",
+            "m": "모두"
+          },
+          {
+            "t": "prehens",
+            "m": "붙잡다",
+            "root": true
+          },
+          {
+            "t": "-ive",
+            "m": "~하는"
+          }
+        ],
+        "text": "라틴어 comprehendere 는 com-(모두, 함께)과 prehendere(붙잡다)가 합쳐진 말로, 여럿을 한꺼번에 움켜쥔다는 뜻이었어요. 여기서 빠짐없이 다 담는 '포괄적인'이 나왔고, 머리로 붙잡는다는 comprehend(이해하다)도 같은 말이에요."
+      },
       "ipa": "/ˌkɑːmprɪˈhɛnsɪv/",
       "def": "including everything or nearly everything; complete",
       "forms": [
@@ -255,6 +305,20 @@
       ],
       "nuance": "'conceive of ~'(~를 상상하다). 계획·아이디어를 '머릿속에 품다'. '임신하다'라는 뜻도. 명사 concept, conception.",
       "etymology": "라틴어 con + capere(잡다) → '안으로 받아들이다'",
+      "etym": {
+        "parts": [
+          {
+            "t": "con-",
+            "m": "완전히"
+          },
+          {
+            "t": "ceive",
+            "m": "잡다",
+            "root": true
+          }
+        ],
+        "text": "라틴어 concipere 는 con-(완전히)과 capere(잡다)가 합쳐진 말로, 안으로 받아 품는다는 뜻이었어요. 몸에 아이를 품는 '임신하다'와, 머릿속에 생각을 품는 '마음에 그리다, 착상하다'가 모두 여기서 나왔어요."
+      },
       "ipa": "/kənˈsiːv/",
       "def": "to form an idea or plan in your mind; to imagine",
       "forms": [
@@ -324,6 +388,20 @@
       ],
       "nuance": "admit은 잘못을 '시인', concede는 마지못해 '인정하거나 내주다'. 명사 concession(양보, 할인).",
       "etymology": "라틴어 con + cedere(물러나다) → '물러나 내주다'",
+      "etym": {
+        "parts": [
+          {
+            "t": "con-",
+            "m": "완전히"
+          },
+          {
+            "t": "cede",
+            "m": "물러나다",
+            "root": true
+          }
+        ],
+        "text": "라틴어 concedere 는 con-(완전히)과 cedere(물러나다, 양보하다)가 합쳐진 말로, 한 발 물러나 자리를 내준다는 뜻이었어요. 다툼에서 물러서는 데서 '인정하다, 양보하다'가 됐어요."
+      },
       "ipa": "/kənˈsiːd/",
       "def": "to admit that something is true although you do not want to",
       "forms": [
@@ -390,6 +468,20 @@
       ],
       "nuance": "criticize보다 훨씬 강한 '도덕적 단죄'. 'condemn 사람 to 형벌'(선고하다). condemned building은 철거 판정 건물.",
       "etymology": "라틴어 con + damnare(해를 입히다, 유죄 판결하다)",
+      "etym": {
+        "parts": [
+          {
+            "t": "con-",
+            "m": "완전히"
+          },
+          {
+            "t": "demn",
+            "m": "벌하다",
+            "root": true
+          }
+        ],
+        "text": "라틴어 condemnare 는 con-(완전히)과 damnare(손해를 입히다, 유죄로 판결하다)가 합쳐진 말로, 단단히 벌을 내린다는 뜻이었어요. 판결하는 뜻에서 '비난하다, 선고하다'가 됐어요. damage(손해)도 같은 뿌리예요."
+      },
       "ipa": "/kənˈdɛm/",
       "def": "to say strongly that something is wrong or bad; to sentence",
       "forms": [
@@ -455,6 +547,24 @@
       ],
       "nuance": "중간에 끊김 없이 '잇따른'. continuous는 '쭉 이어지는 하나', consecutive는 '하나씩 연달아'.",
       "etymology": "라틴어 con + sequi(따르다) → '뒤따르는'",
+      "etym": {
+        "parts": [
+          {
+            "t": "con-",
+            "m": "함께"
+          },
+          {
+            "t": "secut",
+            "m": "따르다",
+            "root": true
+          },
+          {
+            "t": "-ive",
+            "m": "~하는"
+          }
+        ],
+        "text": "라틴어 consequi 는 con-(함께)과 sequi(뒤따르다)가 합쳐진 말이에요. 그 과거분사 consecutus 에서 나온 consecutive 는 하나가 끝나면 곧바로 다음이 따라오는, '연이은, 연속된'이라는 뜻이 됐어요."
+      },
       "ipa": "/kənˈsɛkjətɪv/",
       "def": "following one after another without interruption",
       "forms": [
@@ -521,6 +631,20 @@
       ],
       "nuance": "'~를 이루다, ~로 간주되다'. compose, make up과 비슷하지만 격식체. 명사 constitution(헌법, 체질).",
       "etymology": "라틴어 con + statuere(세우다)",
+      "etym": {
+        "parts": [
+          {
+            "t": "con-",
+            "m": "함께"
+          },
+          {
+            "t": "stitute",
+            "m": "세우다",
+            "root": true
+          }
+        ],
+        "text": "라틴어 constituere 는 con-(함께)과 statuere(세우다)가 합쳐진 말로, 여러 것을 모아 하나로 세운다는 뜻이었어요. 모여서 무언가를 이룬다는 데서 '구성하다, ~이 되다'가 됐고, '제정하다'라는 뜻도 있어요."
+      },
       "ipa": "/ˈkɑːnstɪtuːt/",
       "def": "to form or make up something; to be considered as",
       "forms": [
@@ -587,6 +711,24 @@
       ],
       "nuance": "consider보다 더 오래, 깊이 '바라보며 생각하다'. 'contemplate -ing'. 명사 contemplation(명상, 숙고).",
       "etymology": "라틴어 con + templum(신전, 관찰 구역) → '신전에서 징조를 살피다'",
+      "etym": {
+        "parts": [
+          {
+            "t": "con-",
+            "m": "완전히"
+          },
+          {
+            "t": "templ",
+            "m": "신전, 점치는 곳",
+            "root": true
+          },
+          {
+            "t": "-ate",
+            "m": "~하다"
+          }
+        ],
+        "text": "라틴어 contemplari 는 con-(완전히)과 templum(점치는 사람이 하늘을 살피려고 정해 둔 구역)이 합쳐진 말이에요. 그 구역 안에서 징조를 오래 지켜보던 데서 '곰곰이 생각하다, 응시하다'가 됐어요. temple(신전)도 같은 말이에요."
+      },
       "ipa": "/ˈkɑːntəmpleɪt/",
       "def": "to think about something seriously for a long time",
       "forms": [
@@ -655,6 +797,20 @@
       ],
       "nuance": "사람에게 쓰면 '말에 반대하다', 사물에 쓰면 '서로 어긋나다'. 명사 contradiction, 형용사 contradictory.",
       "etymology": "라틴어 contra(반대로) + dicere(말하다)",
+      "etym": {
+        "parts": [
+          {
+            "t": "contra-",
+            "m": "반대로"
+          },
+          {
+            "t": "dict",
+            "m": "말하다",
+            "root": true
+          }
+        ],
+        "text": "라틴어 contradicere 는 contra-(반대로)와 dicere(말하다)가 합쳐진 말로, 남의 말에 맞서 반대로 말한다는 뜻이었어요. 서로 맞지 않는 말을 한다는 데서 '반박하다, 모순되다'가 됐어요."
+      },
       "ipa": "/ˌkɑːntrəˈdɪkt/",
       "def": "to say the opposite of what someone said; to conflict with",
       "forms": [

@@ -58,6 +58,20 @@
       ],
       "nuance": "겉으로 드러나지 않게 '밑에서부터 서서히 무너뜨리다'. weaken은 중립적, undermine은 교묘하고 점진적인 느낌.",
       "etymology": "under(아래) + mine(굴을 파다) → '성벽 아래에 굴을 파서 무너뜨리다'",
+      "etym": {
+        "parts": [
+          {
+            "t": "under-",
+            "m": "아래"
+          },
+          {
+            "t": "mine",
+            "m": "굴을 파다",
+            "root": true
+          }
+        ],
+        "text": "under(아래)와 mine(굴을 파다)이 합쳐진 말로, 성을 공격할 때 성벽 밑으로 굴을 파서 성벽을 무너뜨리던 방법에서 나왔어요. 겉으로 드러나지 않게 밑에서부터 힘을 빼 버린다는 데서 '약화시키다, 훼손하다'라는 뜻이 됐어요."
+      },
       "ipa": "/ˌʌndɚˈmaɪn/",
       "def": "to gradually make something weaker or less effective",
       "forms": [
@@ -123,6 +137,28 @@
       ],
       "nuance": "'이전에 한 번도 없었던'. new는 단순히 새로운 것, unprecedented는 역사상 처음이라는 강조. 명사 precedent(판례, 선례).",
       "etymology": "un(아닌) + precedent(선례) ← 라틴어 prae(앞) + cedere(가다)",
+      "etym": {
+        "parts": [
+          {
+            "t": "un-",
+            "m": "아닌"
+          },
+          {
+            "t": "pre-",
+            "m": "앞"
+          },
+          {
+            "t": "ced",
+            "m": "가다",
+            "root": true
+          },
+          {
+            "t": "-ent",
+            "m": "~하는"
+          }
+        ],
+        "text": "precedent(선례)는 라틴어 praecedere 에서 왔는데, prae(앞)와 cedere(가다)가 합쳐져 '앞서간 것', 곧 먼저 있었던 사례를 뜻해요. 여기에 un-(아닌)과 -ed 가 붙어, 앞서 있었던 사례가 하나도 없는 '전례 없는'이라는 뜻이 됐어요."
+      },
       "ipa": "/ʌnˈprɛsɪdɛntɪd/",
       "def": "never having happened or existed before",
       "forms": [
@@ -188,6 +224,16 @@
       ],
       "nuance": "자세하지 않아 '뚜렷하지 않은'. ambiguous는 여러 뜻으로 읽히는 것, vague는 그냥 불분명한 것. 부사 vaguely(어렴풋이).",
       "etymology": "라틴어 vagus(떠도는, 방황하는)",
+      "etym": {
+        "parts": [
+          {
+            "t": "vague",
+            "m": "떠도는",
+            "root": true
+          }
+        ],
+        "text": "라틴어 vagus(떠도는, 정처 없이 헤매는)가 프랑스어 vague 를 거쳐 영어로 들어온 말이에요. 생각이나 말이 한곳에 머물지 않고 이리저리 떠돌아 무엇을 가리키는지 분명하지 않다는 데서 '막연한, 모호한'이라는 뜻이 됐어요."
+      },
       "ipa": "/veɪɡ/",
       "def": "not clear, detailed or definite",
       "forms": [
@@ -255,6 +301,20 @@
       ],
       "nuance": "사람에게는 '여러 가지를 잘하는', 물건에는 '여러 용도로 쓸 수 있는'. 명사 versatility.",
       "etymology": "라틴어 versare(돌리다) → '이리저리 돌릴 수 있는'",
+      "etym": {
+        "parts": [
+          {
+            "t": "vers",
+            "m": "돌리다",
+            "root": true
+          },
+          {
+            "t": "-atile",
+            "m": "~하기 쉬운"
+          }
+        ],
+        "text": "라틴어 versare(이리저리 돌리다)는 vertere(돌리다)에서 나온 말이에요. 여기서 생긴 versatilis 는 '쉽게 돌아가는'이라는 뜻이었는데, 자유롭게 방향을 바꿀 수 있다는 데서 여러 일을 두루 잘하는 '다재다능한, 다용도의'라는 뜻이 됐어요."
+      },
       "ipa": "/ˈvɝːsətəl/",
       "def": "able to do many different things or be used in many ways",
       "forms": [
@@ -319,6 +379,20 @@
       ],
       "nuance": "원래 생물이 '살아갈 수 있는'에서 계획·사업이 '굴러갈 수 있는'으로. feasible은 '해낼 수 있는지', viable은 '해낸 뒤 살아남을 수 있는지'. 명사 viability.",
       "etymology": "프랑스어 vie(생명) → viable(살 수 있는)",
+      "etym": {
+        "parts": [
+          {
+            "t": "vi",
+            "m": "생명",
+            "root": true
+          },
+          {
+            "t": "-able",
+            "m": "~할 수 있는"
+          }
+        ],
+        "text": "프랑스어 vie(생명, 라틴어 vita)에 '~할 수 있는'의 -able 이 붙은 viable 에서 온 말로, 원래는 갓 태어난 아기나 씨앗이 '살아갈 수 있는'이라는 뜻이었어요. 계획이나 사업이 살아남아 제대로 굴러갈 수 있다는 '실행 가능한'이라는 뜻으로 넓어졌어요."
+      },
       "ipa": "/ˈvaɪəbəl/",
       "def": "able to work successfully; capable of surviving",
       "forms": [
@@ -383,6 +457,20 @@
       ],
       "nuance": "'vulnerable to ~'(~에 취약한). weak는 힘이 없는 것, vulnerable은 '공격이나 피해를 입기 쉬운'. 명사 vulnerability(취약점).",
       "etymology": "라틴어 vulnus(상처) → '상처 입을 수 있는'",
+      "etym": {
+        "parts": [
+          {
+            "t": "vulner",
+            "m": "상처",
+            "root": true
+          },
+          {
+            "t": "-able",
+            "m": "~할 수 있는"
+          }
+        ],
+        "text": "라틴어 vulnus(상처)에서 나온 vulnerare(상처를 입히다)에 '~할 수 있는'의 꼬리가 붙은 vulnerabilis 에서 온 말이에요. 쉽게 상처를 입을 수 있다는 데서, 몸이나 마음, 체계가 공격에 '취약한, 상처받기 쉬운'이라는 뜻이 됐어요."
+      },
       "ipa": "/ˈvʌlnərəbəl/",
       "def": "weak and easily hurt physically or emotionally; open to attack",
       "forms": [
@@ -447,6 +535,20 @@
       ],
       "nuance": "외부의 힘·압력·공격에 '손상 없이 버티다'. endure는 고통을 '참아 내다', withstand는 물리적·비유적 압력을 '막아 내다'.",
       "etymology": "고대 영어 with(맞서) + standan(서다) → '맞서 서다'",
+      "etym": {
+        "parts": [
+          {
+            "t": "with-",
+            "m": "맞서"
+          },
+          {
+            "t": "stand",
+            "m": "서다",
+            "root": true
+          }
+        ],
+        "text": "고대 영어 withstandan 은 with(~에 맞서)와 standan(서다)이 합쳐진 말이에요. 옛 영어의 with 는 '함께'보다 '맞서서'라는 뜻이 강했는데, 밀려오는 힘에 맞서 꿋꿋이 서 있는 모습에서 '견디다, 버티다'라는 뜻이 됐어요."
+      },
       "ipa": "/wɪðˈstænd/",
       "def": "to resist or survive something difficult without being harmed",
       "forms": [
@@ -511,6 +613,24 @@
       ],
       "nuance": "'allocate A to B'(A를 B에 배정하다). distribute는 '나누어 주다', allocate는 계획에 따라 '몫을 정해 주다'. 명사 allocation.",
       "etymology": "라틴어 ad(~에) + locare(놓다) → '자리를 정해 놓다'",
+      "etym": {
+        "parts": [
+          {
+            "t": "al-",
+            "m": "~에"
+          },
+          {
+            "t": "loc",
+            "m": "자리",
+            "root": true
+          },
+          {
+            "t": "-ate",
+            "m": "~하게 하다"
+          }
+        ],
+        "text": "중세 라틴어 allocare 는 ad(~에)가 l 앞에서 al- 로 바뀌어 locare(놓다)와 합쳐진 말이에요. locare 는 자리를 뜻하는 locus 에서 왔는데, 저마다 놓일 자리를 정해 준다는 데서 '할당하다, 배분하다'라는 뜻이 됐어요."
+      },
       "ipa": "/ˈæləkeɪt/",
       "def": "to give something officially to someone for a particular purpose",
       "forms": [
@@ -576,6 +696,24 @@
       ],
       "nuance": "고통·문제를 '덜 심하게 하다'(없애지는 못함). relieve와 거의 같지만 더 격식체. mitigate는 피해·위험의 심각성을 줄이는 데 더 자주 쓴다.",
       "etymology": "라틴어 ad + levis(가벼운) → '가볍게 하다'",
+      "etym": {
+        "parts": [
+          {
+            "t": "al-",
+            "m": "~에"
+          },
+          {
+            "t": "levi",
+            "m": "가벼운",
+            "root": true
+          },
+          {
+            "t": "-ate",
+            "m": "~하게 하다"
+          }
+        ],
+        "text": "후기 라틴어 alleviare 는 ad(~에)와 levis(가벼운)가 합쳐진 말로, 무거운 것을 가볍게 만든다는 뜻이었어요. 짓누르던 짐을 덜어 준다는 데서, 고통이나 걱정을 '완화하다, 덜어 주다'라는 뜻이 됐어요."
+      },
       "ipa": "/əˈliːvieɪt/",
       "def": "to make pain or a problem less severe",
       "forms": [
@@ -642,6 +780,20 @@
       ],
       "nuance": "이유나 기준 없이 '마음대로 정한'. random은 우연에 맡긴 것, arbitrary는 누군가 근거 없이 정한 것(종종 비판적). 부사 arbitrarily.",
       "etymology": "라틴어 arbiter(판정자) → '판정자 마음대로인'",
+      "etym": {
+        "parts": [
+          {
+            "t": "arbitr",
+            "m": "판정자",
+            "root": true
+          },
+          {
+            "t": "-ary",
+            "m": "~에 따른"
+          }
+        ],
+        "text": "라틴어 arbiter 는 다툼을 맡아 판정하는 사람을 뜻했어요. 법이 아니라 판정자의 판단에 맡겨진다는 뜻의 arbitrarius 가 영어로 들어와, 정해진 규칙 없이 마음 내키는 대로 정하는 '임의적인, 제멋대로인'이라는 뜻이 됐어요."
+      },
       "ipa": "/ˈɑːrbɪtrɛri/",
       "def": "based on chance or personal choice rather than reason",
       "forms": [

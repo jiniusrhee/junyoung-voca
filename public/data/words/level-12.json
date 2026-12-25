@@ -59,6 +59,20 @@
       ],
       "nuance": "직접 하는 게 아니라 '하기 쉽게 도와주다'. help보다 격식체. 회의 진행자를 facilitator라고 한다.",
       "etymology": "라틴어 facilis(쉬운) → '쉽게 만들다'",
+      "etym": {
+        "parts": [
+          {
+            "t": "facil",
+            "m": "쉬운",
+            "root": true
+          },
+          {
+            "t": "-ate",
+            "m": "~하게 하다"
+          }
+        ],
+        "text": "라틴어 facilis(쉬운)는 facere(하다)에서 나온 말로, '하기 쉬운'이라는 뜻이었어요. 여기서 나온 프랑스어 faciliter 가 영어로 들어와, 일을 쉽게 만들어 준다는 '용이하게 하다, 촉진하다'가 됐어요."
+      },
       "ipa": "/fəˈsɪlɪteɪt/",
       "def": "to make an action or process easier",
       "forms": [
@@ -126,6 +140,20 @@
       ],
       "nuance": "possible은 '일어날 수 있는', feasible은 현실적 조건(비용·시간·기술)에서 '해낼 수 있는'. 명사 feasibility(타당성 조사 feasibility study).",
       "etymology": "고대 프랑스어 faisable(할 수 있는) ← faire(하다)",
+      "etym": {
+        "parts": [
+          {
+            "t": "feas",
+            "m": "하다",
+            "root": true
+          },
+          {
+            "t": "-ible",
+            "m": "~할 수 있는"
+          }
+        ],
+        "text": "옛 프랑스어 faisable(할 수 있는)은 faire(하다)에서 나왔고, faire 는 라틴어 facere 에서 왔어요. 영어로 오며 철자가 바뀌어 feasible 이 됐고, 실제로 해낼 수 있다는 '실현 가능한'을 뜻해요."
+      },
       "ipa": "/ˈfiːzəbəl/",
       "def": "possible and likely to be achieved",
       "forms": [
@@ -190,6 +218,20 @@
       ],
       "nuance": "한 방향이 아니라 '위아래로 불규칙하게' 움직이는 것. change는 중립적. 명사 fluctuation.",
       "etymology": "라틴어 fluctus(파도) → '파도처럼 흔들리다'",
+      "etym": {
+        "parts": [
+          {
+            "t": "fluctu",
+            "m": "파도",
+            "root": true
+          },
+          {
+            "t": "-ate",
+            "m": "~하다"
+          }
+        ],
+        "text": "라틴어 fluctus 는 '파도'로, fluere(흐르다)에서 나온 말이에요. 여기서 나온 fluctuare 는 파도처럼 오르락내리락 흔들린다는 뜻이었고, 값이나 기분이 '오르내리다, 변동하다'로 쓰이게 됐어요."
+      },
       "ipa": "/ˈflʌktʃueɪt/",
       "def": "to change frequently in level, strength or value",
       "forms": [
@@ -256,6 +298,24 @@
       ],
       "nuance": "계획·이론·질문을 '체계적으로 구성해 표현하다'. make보다 '생각을 다듬어 형태를 갖추는' 느낌.",
       "etymology": "라틴어 formula(작은 형태, 규칙)",
+      "etym": {
+        "parts": [
+          {
+            "t": "form",
+            "m": "모양, 틀",
+            "root": true
+          },
+          {
+            "t": "-ul",
+            "m": "작은"
+          },
+          {
+            "t": "-ate",
+            "m": "~하다"
+          }
+        ],
+        "text": "라틴어 formula 는 forma(모양, 틀)에 '작은'을 뜻하는 꼬리가 붙은 말로, 정해진 작은 틀, 곧 규칙이나 공식을 가리켰어요. 여기에 -ate 가 붙어, 생각을 틀에 맞춰 짜낸다는 '만들어 내다, 공식화하다'가 됐어요."
+      },
       "ipa": "/ˈfɔːrmjəleɪt/",
       "def": "to create or prepare something carefully; to express in words",
       "forms": [
@@ -323,6 +383,20 @@
       ],
       "nuance": "prevent는 '못 하게 막다', hinder는 '어렵게 하고 늦추다'(완전히 막지는 않음). 명사 hindrance.",
       "etymology": "고대 영어 hindrian(뒤로 밀어 두다) ← hinder(뒤의)",
+      "etym": {
+        "parts": [
+          {
+            "t": "hind",
+            "m": "뒤",
+            "root": true
+          },
+          {
+            "t": "-er",
+            "m": "~쪽의"
+          }
+        ],
+        "text": "고대 영어 hindrian 은 hinder(뒤쪽에)에서 나온 동사로, 앞으로 가려는 것을 뒤로 붙잡아 둔다는 뜻이었어요. 나아가지 못하게 막는 데서 '방해하다'가 됐어요. behind(뒤에)와 같은 hind 에서 왔어요."
+      },
       "ipa": "/ˈhɪndɚ/",
       "def": "to make it difficult for something to happen or progress",
       "forms": [
@@ -387,6 +461,24 @@
       ],
       "nuance": "결정된 계획·정책을 '실제로 옮기다'. carry out과 비슷하지만 격식체. 명사일 땐 '도구'(farm implements). 명사형은 implementation.",
       "etymology": "라틴어 implere(채우다) → '채워서 완성하다'",
+      "etym": {
+        "parts": [
+          {
+            "t": "im-",
+            "m": "안에"
+          },
+          {
+            "t": "ple",
+            "m": "채우다",
+            "root": true
+          },
+          {
+            "t": "-ment",
+            "m": "~하는 것"
+          }
+        ],
+        "text": "후기 라틴어 implementum 은 implere(가득 채우다)에서 나온 말로, in-(안에)과 plere(채우다)가 합쳐졌어요. 빈 곳을 채워 일을 마무리하는 데 쓰는 것이라는 데서 '도구'가, 계획을 채워 실제로 해낸다는 '실행하다'가 나왔어요."
+      },
       "ipa": "/ˈɪmpləmɛnt/",
       "def": "to put a plan, decision or system into effect",
       "forms": [
@@ -455,6 +547,24 @@
       ],
       "nuance": "직접 말하지 않고 '넌지시 담긴 뜻', 또는 결정이 가져올 '파급 효과'(주로 복수). 동사 imply(암시하다), 형용사 implicit(암묵적인).",
       "etymology": "라틴어 im(안에) + plicare(접다) → '안에 접어 넣은 것'",
+      "etym": {
+        "parts": [
+          {
+            "t": "im-",
+            "m": "안에"
+          },
+          {
+            "t": "plic",
+            "m": "접다",
+            "root": true
+          },
+          {
+            "t": "-ation",
+            "m": "~하는 것"
+          }
+        ],
+        "text": "라틴어 implicare 는 in-(안에)과 plicare(접다)가 합쳐진 말로, 안으로 접어 넣는다는 뜻이었어요. 말 속에 접혀 들어 있어 겉으로 드러나지 않은 뜻이라는 데서 '함축, 암시'가 됐고, 일이 미치는 '영향'으로도 쓰여요."
+      },
       "ipa": "/ˌɪmplɪˈkeɪʃən/",
       "def": "a possible effect or result; something suggested but not said",
       "forms": [
@@ -521,6 +631,24 @@
       ],
       "nuance": "행동을 유도하는 '외부 보상'. motivation은 내적 동기까지 포함. 'incentive to 동사', 'incentive for 사람'.",
       "etymology": "라틴어 incentivus(가락을 시작하는) ← incinere(노래를 시작하다)",
+      "etym": {
+        "parts": [
+          {
+            "t": "in-",
+            "m": "안에"
+          },
+          {
+            "t": "cent",
+            "m": "노래하다",
+            "root": true
+          },
+          {
+            "t": "-ive",
+            "m": "~하는"
+          }
+        ],
+        "text": "라틴어 incentivus 는 incinere(가락을 시작하다)에서 나온 말로, in-(안에)과 canere(노래하다)가 합쳐졌어요. 첫 가락을 띄워 사람들을 따라 부르게 하던 것이라는 데서, 무언가를 하도록 북돋우는 '동기, 장려책'이 됐어요."
+      },
       "ipa": "/ɪnˈsɛntɪv/",
       "def": "something that encourages you to do something",
       "forms": [
@@ -585,6 +713,24 @@
       ],
       "nuance": "'반드시 일어날' 일. unavoidable과 같지만 더 격식체. 부사 inevitably(불가피하게).",
       "etymology": "라틴어 in(아닌) + evitare(피하다) → '피할 수 없는'",
+      "etym": {
+        "parts": [
+          {
+            "t": "in-",
+            "m": "아닌"
+          },
+          {
+            "t": "evit",
+            "m": "피하다",
+            "root": true
+          },
+          {
+            "t": "-able",
+            "m": "~할 수 있는"
+          }
+        ],
+        "text": "라틴어 evitare 는 e-(밖으로)와 vitare(피하다)가 합쳐진 말로, 비켜서 빠져나간다는 뜻이었어요. 여기에 in-(아닌)과 -able(~할 수 있는)이 붙은 inevitabilis 가 들어와 '피할 수 없는, 불가피한'이 됐어요."
+      },
       "ipa": "/ɪnˈɛvɪtəbəl/",
       "def": "certain to happen and impossible to avoid",
       "forms": [
@@ -650,6 +796,24 @@
       ],
       "nuance": "'inherent in ~'(~에 본래부터 있는). intrinsic과 거의 같다. 외부에서 더해진 것이 아니라 '본성에 속한' 특징.",
       "etymology": "라틴어 in(안에) + haerere(붙다) → '안에 붙어 있는'",
+      "etym": {
+        "parts": [
+          {
+            "t": "in-",
+            "m": "안에"
+          },
+          {
+            "t": "her",
+            "m": "붙다",
+            "root": true
+          },
+          {
+            "t": "-ent",
+            "m": "~하는"
+          }
+        ],
+        "text": "라틴어 inhaerere 는 in-(안에)과 haerere(달라붙다)가 합쳐진 말로, 안쪽에 딱 붙어 떨어지지 않는다는 뜻이었어요. 처음부터 그 안에 붙박여 있다는 데서 '타고난, 본래 갖춘'이 됐어요. coherent 와 같은 뿌리예요."
+      },
       "ipa": "/ɪnˈhɪrənt/",
       "def": "existing as a natural or basic part of something",
       "forms": [

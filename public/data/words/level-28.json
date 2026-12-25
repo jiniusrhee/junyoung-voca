@@ -58,6 +58,24 @@
       ],
       "nuance": "일부러 '어느 쪽으로도 해석되게' 말하는. ambiguous는 의도와 상관없이 중의적인 것, equivocal은 회피 의도가 들어간 것. 반대는 unequivocal(명백한). 동사 equivocate.",
       "etymology": "라틴어 aequus(같은) + vox(목소리) → '같은 소리로 두 뜻을 내는'",
+      "etym": {
+        "parts": [
+          {
+            "t": "equi",
+            "m": "같은"
+          },
+          {
+            "t": "voc",
+            "m": "목소리",
+            "root": true
+          },
+          {
+            "t": "-al",
+            "m": "~의"
+          }
+        ],
+        "text": "후기 라틴어 aequivocus 는 aequus(같은)와 vox(목소리, 말)가 합쳐진 말로, 같은 소리로 여러 뜻을 내는 말을 가리켰어요. 한 말이 이렇게도 저렇게도 들린다는 데서 '모호한, 애매하게 둘러대는'이라는 뜻이 됐어요."
+      },
       "ipa": "/ɪˈkwɪvəkəl/",
       "def": "deliberately unclear so it can be understood in more than one way",
       "forms": [
@@ -123,6 +141,24 @@
       ],
       "nuance": "책과 연구로 쌓은 '깊은 학문적 지식을 가진'. knowledgeable은 아는 게 많은 것, erudite는 학문적 깊이가 느껴지는 것. 명사 erudition.",
       "etymology": "라틴어 e(벗어난) + rudis(거친, 미숙한) → '미숙함에서 벗어난'",
+      "etym": {
+        "parts": [
+          {
+            "t": "e-",
+            "m": "벗어나"
+          },
+          {
+            "t": "rud",
+            "m": "거친",
+            "root": true
+          },
+          {
+            "t": "-ite",
+            "m": "~된"
+          }
+        ],
+        "text": "라틴어 erudire 는 e(벗어나)와 rudis(거친, 다듬어지지 않은)가 합쳐진 말로, 거친 상태에서 벗어나게 가르친다는 뜻이었어요. 그 과거분사 eruditus 가 영어로 들어와, 배움으로 잘 다듬어진 '학식이 깊은, 박식한'이라는 뜻이 됐어요. rude 도 같은 뿌리예요."
+      },
       "ipa": "/ˈɛrjədaɪt/",
       "def": "having or showing great knowledge gained from study",
       "forms": [
@@ -188,6 +224,20 @@
       ],
       "nuance": "전문 지식이 있는 '소수의 내부자만 아는'. obscure는 잘 알려지지 않은 것, esoteric은 알려졌어도 이해하려면 특별한 배경이 필요한 것.",
       "etymology": "그리스어 esoterikos(안쪽의) ← eso(안에)",
+      "etym": {
+        "parts": [
+          {
+            "t": "esoter",
+            "m": "더 안쪽의",
+            "root": true
+          },
+          {
+            "t": "-ic",
+            "m": "~의"
+          }
+        ],
+        "text": "그리스어 eso(안에)에서 나온 esoteros 는 '더 안쪽의'라는 뜻이고, esoterikos 는 안쪽 사람들에게만 속한 것을 가리켰어요. 스승이 가까운 제자들에게만 전하던 가르침을 이르던 데서 '소수만 이해하는, 난해한'이라는 뜻이 됐어요."
+      },
       "ipa": "/ˌɛsəˈtɛrɪk/",
       "def": "understood by only a small group with special knowledge",
       "forms": [
@@ -252,6 +302,24 @@
       ],
       "nuance": "공식적으로 '잘못이 없다고 선언하다'. acquit은 법원의 무죄 판결, exonerate는 더 넓게 비난·책임에서 벗어나게 하는 것. vindicate는 옳았음이 증명되는 것.",
       "etymology": "라틴어 ex(벗어나) + onus(짐) → '짐을 내려 주다'",
+      "etym": {
+        "parts": [
+          {
+            "t": "ex-",
+            "m": "벗어나"
+          },
+          {
+            "t": "oner",
+            "m": "짐",
+            "root": true
+          },
+          {
+            "t": "-ate",
+            "m": "~하게 하다"
+          }
+        ],
+        "text": "라틴어 exonerare 는 ex(벗어나)와 onus(짐, 어간 oner-)가 합쳐진 말로, 등에 진 짐을 내려 준다는 뜻이었어요. 죄나 책임이라는 무거운 짐을 벗겨 준다는 데서 '무죄임을 밝히다, 책임을 면해 주다'라는 뜻이 됐어요."
+      },
       "ipa": "/ɪɡˈzɑːnəreɪt/",
       "def": "to officially state that someone is not guilty or responsible",
       "forms": [
@@ -318,6 +386,20 @@
       ],
       "nuance": "열정적으로 '높이 치켜세우며 칭찬하다'. praise보다 훨씬 강하고 격식체. 'extol the virtues of ~'가 관용적.",
       "etymology": "라틴어 ex(위로) + tollere(들어 올리다) → '들어 올려 높이다'",
+      "etym": {
+        "parts": [
+          {
+            "t": "ex-",
+            "m": "위로"
+          },
+          {
+            "t": "tol",
+            "m": "들어 올리다",
+            "root": true
+          }
+        ],
+        "text": "라틴어 extollere 는 ex(위로)와 tollere(들어 올리다)가 합쳐진 말로, 무언가를 높이 들어 올린다는 뜻이었어요. 사람이나 일을 말로 높이 치켜세운다는 데서 '극찬하다, 격찬하다'라는 뜻이 됐어요."
+      },
       "ipa": "/ɪkˈstoʊl/",
       "def": "to praise someone or something very highly",
       "forms": [
@@ -383,6 +465,20 @@
       ],
       "nuance": "작은 결점도 못 참고 '깔끔함과 정확함에 집착하는'. meticulous는 꼼꼼함(긍정), fastidious는 까다로움이 지나칠 수 있다는 뉘앙스. picky보다 격식체.",
       "etymology": "라틴어 fastidium(혐오, 까탈) ← fastus(거만함)",
+      "etym": {
+        "parts": [
+          {
+            "t": "fastid",
+            "m": "까탈, 싫증",
+            "root": true
+          },
+          {
+            "t": "-ious",
+            "m": "~한"
+          }
+        ],
+        "text": "라틴어 fastidium 은 '역겨움, 까다롭게 싫어함'이라는 뜻으로, 거만함을 뜻하는 fastus 에서 나온 말로 봐요. 처음에는 '쉽게 싫증 내는, 까탈스러운'이라는 뜻이었는데, 작은 것까지 꼼꼼히 신경 쓰는 '까다로운, 세심한'이라는 뜻으로 쓰이게 됐어요."
+      },
       "ipa": "/fæˈstɪdiəs/",
       "def": "very careful about details; hard to please",
       "forms": [
@@ -448,6 +544,20 @@
       ],
       "nuance": "감정이 '뜨겁게 타오르는'. passionate와 비슷하지만 fervent는 믿음·소망·지지 같은 추상적 대상에 더 쓴다. 명사 fervor.",
       "etymology": "라틴어 fervere(끓다, 뜨겁다)",
+      "etym": {
+        "parts": [
+          {
+            "t": "ferv",
+            "m": "끓다",
+            "root": true
+          },
+          {
+            "t": "-ent",
+            "m": "~하는"
+          }
+        ],
+        "text": "라틴어 fervere(끓다, 이글거리다)의 현재분사 fervens 에서 온 말로, 말 그대로 '부글부글 끓는'이라는 뜻이었어요. 마음이 뜨겁게 끓어오른다는 데서 '열렬한, 간절한'이라는 뜻이 됐어요."
+      },
       "ipa": "/ˈfɝːvənt/",
       "def": "showing very strong and sincere feelings",
       "forms": [
@@ -513,6 +623,20 @@
       ],
       "nuance": "하찮은 이야기를 '끊임없이 지루하게 늘어놓는'. talkative는 중립적, garrulous는 듣는 사람이 피곤하다는 뉘앙스. loquacious는 유창하게 말이 많은 것.",
       "etymology": "라틴어 garrire(재잘거리다)",
+      "etym": {
+        "parts": [
+          {
+            "t": "garrul",
+            "m": "재잘거리는",
+            "root": true
+          },
+          {
+            "t": "-ous",
+            "m": "~한"
+          }
+        ],
+        "text": "라틴어 garrire(재잘거리다)에서 나온 garrulus 는 '수다스러운'이라는 뜻으로, 새가 지저귀듯 쉬지 않고 재잘대는 모습을 그린 말이에요. 영어로 들어와서도 쓸데없는 말까지 끝없이 늘어놓는 '수다스러운, 말이 많은'이라는 뜻으로 쓰여요."
+      },
       "ipa": "/ˈɡærələs/",
       "def": "talking too much, especially about unimportant things",
       "forms": [
@@ -577,6 +701,20 @@
       ],
       "nuance": "너무 자주 쓰여 '신선함을 잃은' 말·아이디어. cliché(명사)와 같은 뜻의 형용사. trite, banal과 비슷. old는 단순히 오래된 것.",
       "etymology": "hackney(빌려 타는 말, 혹사된 말) → '혹사되어 닳아 버린'",
+      "etym": {
+        "parts": [
+          {
+            "t": "hackney",
+            "m": "빌려 타는 말",
+            "root": true
+          },
+          {
+            "t": "-ed",
+            "m": "~된"
+          }
+        ],
+        "text": "hackney 는 돈을 받고 빌려주던 평범한 말을 가리키는데, 런던 근처 마을 Hackney 의 이름에서 왔다고 봐요. 누구나 빌려 타서 지칠 대로 혹사당한 말처럼, 너무 많이 써서 닳아 버린 표현을 두고 '진부한, 식상한'이라는 뜻이 됐어요."
+      },
       "ipa": "/ˈhæknid/",
       "def": "used so often that it is no longer interesting or original",
       "forms": []
@@ -639,6 +777,20 @@
       ],
       "nuance": "널리 존중받는 믿음·제도를 '깨부수려 드는 사람'. rebel은 권위에 반항하는 사람 전반, iconoclast는 특히 신성시되는 관습·우상을 공격하는 사람. 형용사 iconoclastic.",
       "etymology": "그리스어 eikon(성상) + klastes(부수는 사람) → '성상 파괴자'",
+      "etym": {
+        "parts": [
+          {
+            "t": "icono",
+            "m": "성상, 그림"
+          },
+          {
+            "t": "clast",
+            "m": "부수는 사람",
+            "root": true
+          }
+        ],
+        "text": "그리스어 eikon(성상, 그림)과 klastes(부수는 사람)가 합쳐진 말로, 8~9세기 비잔티움 제국에서 교회의 성상을 부수던 사람들을 가리켰어요. 숭배받던 상을 깨뜨리던 사람처럼, 오래된 관습이나 널리 믿는 생각을 공격하는 사람을 뜻하게 됐어요."
+      },
       "ipa": "/aɪˈkɑːnəklæst/",
       "def": "a person who attacks widely accepted beliefs or traditions",
       "forms": [

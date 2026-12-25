@@ -59,6 +59,24 @@
       ],
       "nuance": "'integrate A into/with B'. combine은 단순 결합, integrate는 하나의 체계로 '유기적으로 합치다'. 명사 integration.",
       "etymology": "라틴어 integer(온전한) → '온전하게 만들다'",
+      "etym": {
+        "parts": [
+          {
+            "t": "in-",
+            "m": "아닌"
+          },
+          {
+            "t": "tegr",
+            "m": "손대다",
+            "root": true
+          },
+          {
+            "t": "-ate",
+            "m": "~하게 하다"
+          }
+        ],
+        "text": "라틴어 integer 는 in-(아닌)과 tangere(손대다)의 뿌리가 합쳐진 말로, 아무도 손대지 않아 흠 없이 온전하다는 뜻이었어요. 여기서 나온 integrare 가 들어와, 나뉜 것을 합쳐 온전한 하나로 만든다는 '통합하다'가 됐어요."
+      },
       "ipa": "/ˈɪntɪɡreɪt/",
       "def": "to combine things so they work together; to join a group",
       "forms": [
@@ -125,6 +143,20 @@
       ],
       "nuance": "'intervene in ~'(~에 개입하다). interfere는 원치 않는 '간섭', intervene은 상황을 바꾸려는 '개입'. 명사 intervention.",
       "etymology": "라틴어 inter(사이에) + venire(오다) → '사이에 들어오다'",
+      "etym": {
+        "parts": [
+          {
+            "t": "inter-",
+            "m": "사이에"
+          },
+          {
+            "t": "vene",
+            "m": "오다",
+            "root": true
+          }
+        ],
+        "text": "라틴어 intervenire 는 inter-(사이에)와 venire(오다)가 합쳐진 말로, 둘 사이로 끼어 들어온다는 뜻이었어요. 다툼이나 일에 끼어들어 손을 쓴다는 데서 '개입하다, 중재하다'가 됐어요."
+      },
       "ipa": "/ˌɪntɚˈviːn/",
       "def": "to become involved in a situation to improve or change it",
       "forms": [
@@ -191,6 +223,20 @@
       ],
       "nuance": "'intrinsic to ~'. 반대는 extrinsic(외적인). intrinsic motivation(내적 동기)처럼 '그 자체에서 나오는'.",
       "etymology": "라틴어 intrinsecus(안쪽으로)",
+      "etym": {
+        "parts": [
+          {
+            "t": "intrins",
+            "m": "안쪽으로",
+            "root": true
+          },
+          {
+            "t": "-ic",
+            "m": "~한"
+          }
+        ],
+        "text": "라틴어 intrinsecus 는 '안쪽으로, 속에서'라는 뜻의 말이에요. 프랑스어를 거쳐 들어와, 밖에서 덧붙인 것이 아니라 속에 원래 들어 있는 '본질적인, 고유한'이 됐어요. 반대말 extrinsic(외적인)은 '바깥쪽으로'에서 왔어요."
+      },
       "ipa": "/ɪnˈtrɪnzɪk/",
       "def": "belonging to the basic nature of something; essential",
       "forms": [
@@ -256,6 +302,20 @@
       ],
       "nuance": "legal은 '법에 어긋나지 않는', legitimate는 법뿐 아니라 '이치에 맞아 인정받을 만한'. 구어로 legit이라고 줄여 쓴다.",
       "etymology": "라틴어 lex(법) → legitimus(법에 맞는)",
+      "etym": {
+        "parts": [
+          {
+            "t": "legitim",
+            "m": "법에 맞는",
+            "root": true
+          },
+          {
+            "t": "-ate",
+            "m": "~하게 된"
+          }
+        ],
+        "text": "라틴어 legitimus 는 lex(법)에서 나온 말로, '법에 맞는'이라는 뜻이었어요. 중세 라틴어에서 '법에 맞다고 인정하다'라는 legitimare 가 생겼고, 그 과거분사에서 '합법적인, 정당한'이 나왔어요. legal(법의)과 같은 뿌리예요."
+      },
       "ipa": "/lɪˈdʒɪtəmət/",
       "def": "allowed by law; fair and reasonable",
       "forms": [
@@ -323,6 +383,24 @@
       ],
       "nuance": "사람에게 쓰면 '교묘하게 조종하다'(부정적), 사물에 쓰면 '능숙하게 다루다'. control보다 교활한 느낌. 형용사 manipulative.",
       "etymology": "라틴어 manus(손) + plere(채우다) → '손으로 다루다'",
+      "etym": {
+        "parts": [
+          {
+            "t": "mani",
+            "m": "손",
+            "root": true
+          },
+          {
+            "t": "pul",
+            "m": "채우다"
+          },
+          {
+            "t": "-ate",
+            "m": "~하다"
+          }
+        ],
+        "text": "라틴어 manipulus 는 manus(손)와 '채우다'라는 뜻의 뿌리가 합쳐진 말로, 손에 가득 쥔 한 줌을 뜻했어요. 프랑스어를 거쳐 손으로 능숙하게 다룬다는 manipulate 가 생겼고, 사람이나 수치를 몰래 주무른다는 '조작하다'로도 쓰여요."
+      },
       "ipa": "/məˈnɪpjəleɪt/",
       "def": "to control or influence someone cleverly or unfairly; to handle skillfully",
       "forms": [
@@ -390,6 +468,20 @@
       ],
       "nuance": "나쁜 것의 '심각성을 덜다'. reduce보다 격식체이며 피해·위험·고통에 쓴다. 명사 mitigation. 'mitigating circumstances'는 정상 참작 사유.",
       "etymology": "라틴어 mitis(부드러운) + agere(만들다) → '부드럽게 만들다'",
+      "etym": {
+        "parts": [
+          {
+            "t": "miti",
+            "m": "부드러운",
+            "root": true
+          },
+          {
+            "t": "-gate",
+            "m": "~하게 만들다"
+          }
+        ],
+        "text": "라틴어 mitigare 는 mitis(부드러운)와 agere(만들다, 하다)가 합쳐진 말로, 거친 것을 부드럽게 만든다는 뜻이었어요. 고통이나 피해를 누그러뜨린다는 데서 '완화하다, 줄이다'가 됐어요."
+      },
       "ipa": "/ˈmɪtɪɡeɪt/",
       "def": "to make something less harmful, serious or painful",
       "forms": [
@@ -455,6 +547,24 @@
       ],
       "nuance": "너무 작아 '고려할 필요가 없는'. small은 중립적. negligent(부주의한)와 혼동 주의. 둘 다 neglect(무시하다)에서 나왔다.",
       "etymology": "라틴어 neglegere(돌보지 않다) → '무시할 수 있는'",
+      "etym": {
+        "parts": [
+          {
+            "t": "neg-",
+            "m": "아니"
+          },
+          {
+            "t": "lig",
+            "m": "골라 집다",
+            "root": true
+          },
+          {
+            "t": "-ible",
+            "m": "~할 수 있는"
+          }
+        ],
+        "text": "라틴어 neglegere 는 nec(아니)과 legere(골라 집다)가 합쳐진 말로, 주워 담지 않고 그냥 둔다는 뜻이었어요. neglect(소홀히 하다)도 여기서 왔어요. 여기에 -ible 이 붙어, 무시해도 될 만큼 작다는 '무시해도 될, 사소한'이 됐어요."
+      },
       "ipa": "/ˈnɛɡlɪdʒəbəl/",
       "def": "so small or unimportant that it is not worth considering",
       "forms": [
@@ -519,6 +629,20 @@
       ],
       "nuance": "idea보다 막연하고 '어떤 믿음이나 관념'에 가깝다. concept은 체계적으로 정리된 개념. 'the notion that ~'.",
       "etymology": "라틴어 notio(알게 됨) ← noscere(알다)",
+      "etym": {
+        "parts": [
+          {
+            "t": "not",
+            "m": "알다",
+            "root": true
+          },
+          {
+            "t": "-ion",
+            "m": "~하는 것"
+          }
+        ],
+        "text": "라틴어 notio 는 noscere(알다)에서 나온 말로, 무엇을 알게 됨, 또는 머릿속에 떠오른 생각을 뜻했어요. 그 뜻이 이어져 '개념, 생각'이 됐어요. notice(알아차리다)도 같은 뿌리예요."
+      },
       "ipa": "/ˈnoʊʃən/",
       "def": "an idea, belief or opinion about something",
       "forms": [
@@ -584,6 +708,20 @@
       ],
       "nuance": "더 나은 것이 나와 '더 이상 쓰이지 않는'. old-fashioned는 유행이 지난 것, outdated는 정보가 낡은 것, obsolete는 아예 안 쓰게 된 것.",
       "etymology": "라틴어 obsolescere(닳아 없어지다)",
+      "etym": {
+        "parts": [
+          {
+            "t": "ob-",
+            "m": "멀어져"
+          },
+          {
+            "t": "solete",
+            "m": "늘 쓰이다",
+            "root": true
+          }
+        ],
+        "text": "라틴어 obsolescere 는 ob-(멀어져)와 solere(늘 해 오다, 익숙하다)가 합쳐진 말로 보는 설명이 많아요. 늘 쓰던 것에서 점점 멀어져 낡아 간다는 뜻이었고, 그 과거분사 obsoletus 에서 '더는 쓰이지 않는, 구식의'가 나왔어요."
+      },
       "ipa": "/ˌɑːbsəˈliːt/",
       "def": "no longer used because something newer exists",
       "forms": [
@@ -649,6 +787,20 @@
       ],
       "nuance": "감정·양·힘이 너무 커서 '감당하지 못하게 하다'. 좋은 감정(감격)에도 나쁜 상황(압도)에도 쓴다. 형용사 overwhelming(압도적인).",
       "etymology": "over(위로) + 중세 영어 whelmen(뒤집다, 덮다) → '덮쳐 뒤집다'",
+      "etym": {
+        "parts": [
+          {
+            "t": "over-",
+            "m": "위로"
+          },
+          {
+            "t": "whelm",
+            "m": "뒤집어엎다",
+            "root": true
+          }
+        ],
+        "text": "중세 영어 whelmen 은 그릇을 엎듯 뒤집어 덮는다는 뜻이었어요. 여기에 over-(위로)가 붙어, 물결이 위에서 덮쳐 뒤집어엎는다는 overwhelm 이 됐고, 감정이나 수가 사람을 '압도하다'로 쓰여요."
+      },
       "ipa": "/ˌoʊvɚˈwɛlm/",
       "def": "to affect someone so strongly that they cannot cope; to defeat completely",
       "forms": [

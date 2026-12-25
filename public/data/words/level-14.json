@@ -58,6 +58,20 @@
       ],
       "nuance": "한 시대나 분야가 세상을 보는 '기본 틀'. model은 구체적인 모형, paradigm은 사고방식 전체. 'paradigm shift'(패러다임 전환). g는 묵음.",
       "etymology": "그리스어 para(옆에) + deiknynai(보이다) → '옆에 놓고 보여 주는 예'",
+      "etym": {
+        "parts": [
+          {
+            "t": "para-",
+            "m": "옆에"
+          },
+          {
+            "t": "digm",
+            "m": "보여 주다",
+            "root": true
+          }
+        ],
+        "text": "그리스어 paradeigma 는 para-(옆에)와 deiknynai(보여 주다)가 합쳐진 말로, 옆에 나란히 놓고 보여 주는 본보기를 뜻했어요. 라틴어를 거쳐 들어와 '전형적인 예'가 됐고, 지금은 생각의 큰 틀인 '패러다임'으로도 쓰여요."
+      },
       "ipa": "/ˈpærədaɪm/",
       "def": "a typical example or model of how something works",
       "forms": [
@@ -123,6 +137,20 @@
       ],
       "nuance": "감각으로 '알아차리다'와 '~라고 받아들이다' 두 뜻. notice는 우연히 눈치채는 것, perceive는 해석이 들어간 인식. 명사 perception.",
       "etymology": "라틴어 per(완전히) + capere(잡다) → '온전히 받아들이다'",
+      "etym": {
+        "parts": [
+          {
+            "t": "per-",
+            "m": "완전히"
+          },
+          {
+            "t": "ceive",
+            "m": "잡다",
+            "root": true
+          }
+        ],
+        "text": "라틴어 percipere 는 per-(완전히)와 capere(잡다)가 합쳐진 말로, 무엇을 온전히 붙잡아 들인다는 뜻이었어요. 눈과 귀, 마음으로 붙잡는 데서 '인지하다, 알아차리다'가 됐어요."
+      },
       "ipa": "/pɚˈsiːv/",
       "def": "to notice or become aware of something; to see in a certain way",
       "forms": [
@@ -191,6 +219,20 @@
       ],
       "nuance": "'persist in -ing'(고집스럽게 계속하다). continue는 중립적, persist는 어려움·반대에도 '버티며 계속'. 형용사 persistent(끈질긴, 지속적인).",
       "etymology": "라틴어 per(끝까지) + sistere(서 있다) → '끝까지 서 있다'",
+      "etym": {
+        "parts": [
+          {
+            "t": "per-",
+            "m": "끝까지"
+          },
+          {
+            "t": "sist",
+            "m": "버티고 서다",
+            "root": true
+          }
+        ],
+        "text": "라틴어 persistere 는 per-(끝까지)와 sistere(서다, 버티다)가 합쳐진 말로, 끝까지 버티고 서 있다는 뜻이었어요. 물러서지 않고 계속한다는 데서 '고집하다, 지속되다'가 됐어요."
+      },
       "ipa": "/pɚˈsɪst/",
       "def": "to continue to exist; to keep doing something despite difficulty",
       "forms": [
@@ -257,6 +299,20 @@
       ],
       "nuance": "'믿을 만해 보이는'. 사실인지는 모르지만 설득력이 있다는 뉘앙스. probable은 실제로 '일어날 가능성이 큰'. 반대는 implausible.",
       "etymology": "라틴어 plaudere(박수치다) → '박수받을 만한, 받아들일 만한'",
+      "etym": {
+        "parts": [
+          {
+            "t": "plaus",
+            "m": "손뼉 치다",
+            "root": true
+          },
+          {
+            "t": "-ible",
+            "m": "~할 만한"
+          }
+        ],
+        "text": "라틴어 plausibilis 는 plaudere(손뼉 치다)에서 나온 말로, 박수를 받을 만하다는 뜻이었어요. 듣는 사람이 고개를 끄덕일 만하다는 데서 '그럴듯한, 타당해 보이는'이 됐어요. applaud(박수 치다)와 같은 뿌리예요."
+      },
       "ipa": "/ˈplɔːzəbəl/",
       "def": "seeming likely to be true or reasonable",
       "forms": [
@@ -323,6 +379,24 @@
       ],
       "nuance": "여럿 중 '가장 힘이 세거나 수가 많은'. main은 중립적, predominant는 다른 것을 압도하는 느낌. 부사 predominantly(주로).",
       "etymology": "라틴어 prae(앞서) + dominari(지배하다)",
+      "etym": {
+        "parts": [
+          {
+            "t": "pre-",
+            "m": "앞서"
+          },
+          {
+            "t": "domin",
+            "m": "다스리다",
+            "root": true
+          },
+          {
+            "t": "-ant",
+            "m": "~하는"
+          }
+        ],
+        "text": "중세 라틴어 praedominari 는 prae-(앞서, 더)와 dominari(다스리다)가 합쳐진 말이고, dominari 는 dominus(주인)에서 왔어요. 남보다 앞서 다스린다는 데서 '우세한, 두드러진'이 됐어요."
+      },
       "ipa": "/prɪˈdɑːmɪnənt/",
       "def": "most common, noticeable or powerful",
       "forms": [
@@ -389,6 +463,24 @@
       ],
       "nuance": "본격적인 것 '앞에 오는'. initial은 단순히 '처음의', preliminary는 본 작업을 위한 준비라는 뜻이 강하다. 명사로 '예선'(preliminaries).",
       "etymology": "라틴어 prae(앞) + limen(문지방) → '문지방 앞의'",
+      "etym": {
+        "parts": [
+          {
+            "t": "pre-",
+            "m": "앞"
+          },
+          {
+            "t": "limin",
+            "m": "문지방",
+            "root": true
+          },
+          {
+            "t": "-ary",
+            "m": "~의"
+          }
+        ],
+        "text": "근대 라틴어 praeliminaris 는 prae-(앞)와 limen(문지방)이 합쳐진 말로, 문지방을 넘기 전 그 앞에서 하는 일을 뜻했어요. 본론에 들어가기 앞서 하는 '예비의, 준비의'가 됐어요. eliminate 와 같은 뿌리예요."
+      },
       "ipa": "/prɪˈlɪmɪnɛri/",
       "def": "happening before a more important action or event",
       "forms": [
@@ -452,6 +544,24 @@
       ],
       "nuance": "특정 시기·지역에 '만연한'. common보다 격식체이고 '퍼져 있음'에 초점. 명사 prevalence(유병률, 보급률).",
       "etymology": "라틴어 praevalere(더 힘이 세다) → '우세한'",
+      "etym": {
+        "parts": [
+          {
+            "t": "pre-",
+            "m": "더"
+          },
+          {
+            "t": "val",
+            "m": "힘이 세다",
+            "root": true
+          },
+          {
+            "t": "-ent",
+            "m": "~하는"
+          }
+        ],
+        "text": "라틴어 praevalere 는 prae-(앞서, 더)와 valere(힘이 세다)가 합쳐진 말로, 남보다 힘이 더 세다는 뜻이었어요. 힘이 세서 널리 퍼져 있다는 데서 '널리 퍼진, 흔한'이 됐어요. value, available 과 같은 뿌리예요."
+      },
       "ipa": "/ˈprɛvələnt/",
       "def": "existing very commonly or happening often",
       "forms": [
@@ -517,6 +627,20 @@
       ],
       "nuance": "deep의 격식체이지만 물리적 깊이에는 쓰지 않는다. 감정·영향·지식이 '아주 깊은'. 부사 profoundly(깊이).",
       "etymology": "라틴어 pro(앞으로) + fundus(바닥) → '바닥까지 이르는'",
+      "etym": {
+        "parts": [
+          {
+            "t": "pro-",
+            "m": "앞으로"
+          },
+          {
+            "t": "found",
+            "m": "바닥",
+            "root": true
+          }
+        ],
+        "text": "라틴어 profundus 는 pro-(앞으로)와 fundus(바닥)가 합쳐진 말로, 바닥을 향해 쭉 내려간 '깊은'을 뜻했어요. 옛 프랑스어를 거쳐 들어와 생각이나 영향이 '깊은, 심오한'이 됐어요."
+      },
       "ipa": "/prəˈfaʊnd/",
       "def": "very great or deep; showing great knowledge or understanding",
       "forms": [
@@ -583,6 +707,20 @@
       ],
       "nuance": "extend는 중립적 '연장', prolong은 '필요 이상으로 오래 끈다'는 부정적 느낌이 섞이기도 한다. 형용사 prolonged(장기간의).",
       "etymology": "라틴어 pro(앞으로) + longus(긴) → '앞으로 길게 하다'",
+      "etym": {
+        "parts": [
+          {
+            "t": "pro-",
+            "m": "앞으로"
+          },
+          {
+            "t": "long",
+            "m": "긴",
+            "root": true
+          }
+        ],
+        "text": "후기 라틴어 prolongare 는 pro-(앞으로)와 longus(긴)가 합쳐진 말로, 앞으로 더 길게 늘인다는 뜻이었어요. 그 뜻 그대로 시간이나 기간을 '연장하다, 늘이다'가 됐어요."
+      },
       "ipa": "/prəˈlɔːŋ/",
       "def": "to make something last longer",
       "forms": [
@@ -651,6 +789,20 @@
       ],
       "nuance": "반응·감정을 '일으키다'. cause는 중립적, provoke는 보통 분노·논란 같은 강한 반응. 형용사 provocative(도발적인).",
       "etymology": "라틴어 pro(앞으로) + vocare(부르다) → '불러내다'",
+      "etym": {
+        "parts": [
+          {
+            "t": "pro-",
+            "m": "앞으로"
+          },
+          {
+            "t": "voke",
+            "m": "부르다",
+            "root": true
+          }
+        ],
+        "text": "라틴어 provocare 는 pro-(앞으로)와 vocare(부르다)가 합쳐진 말로, 상대를 앞으로 불러낸다는 뜻이었어요. 싸움터로 불러내듯 자극한다는 데서 '도발하다, 불러일으키다'가 됐어요. voice(목소리)도 같은 뿌리예요."
+      },
       "ipa": "/prəˈvoʊk/",
       "def": "to cause a reaction; to deliberately make someone angry",
       "forms": [

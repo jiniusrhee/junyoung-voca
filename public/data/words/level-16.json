@@ -58,6 +58,20 @@
       ],
       "nuance": "너무 작거나 섬세해서 '알아차리기 어려운'. b는 묵음[서틀]. slight는 정도가 작은 것, subtle은 섬세해서 눈에 잘 안 띄는 것. 명사 subtlety.",
       "etymology": "라틴어 subtilis(가늘게 짠, 섬세한) ← sub + tela(직물)",
+      "etym": {
+        "parts": [
+          {
+            "t": "sub-",
+            "m": "아래"
+          },
+          {
+            "t": "tle",
+            "m": "직물, 짠 것",
+            "root": true
+          }
+        ],
+        "text": "라틴어 subtilis 는 sub(아래)와 tela(베틀의 날실, 짠 천)에서 온 말로, 원래 '실을 가늘고 촘촘하게 짠'이라는 뜻이었어요. 눈으로 잘 보이지 않을 만큼 섬세하게 짠 천처럼, 쉽게 알아차리기 힘든 '미묘한'이라는 뜻이 됐어요."
+      },
       "ipa": "/ˈsʌtəl/",
       "def": "not obvious and therefore difficult to notice; delicate",
       "forms": [
@@ -124,6 +138,24 @@
       ],
       "nuance": "enough의 격식체. adequate는 '필요한 최소치는 된다', sufficient는 '목적에 충분하다'. self-sufficient는 자급자족하는. 부사 sufficiently.",
       "etymology": "라틴어 sub(아래에서) + facere(만들다) → '받쳐 주다'",
+      "etym": {
+        "parts": [
+          {
+            "t": "suf-",
+            "m": "아래에서"
+          },
+          {
+            "t": "fic",
+            "m": "만들다",
+            "root": true
+          },
+          {
+            "t": "-ient",
+            "m": "~하는"
+          }
+        ],
+        "text": "라틴어 sufficere 는 sub(아래에서)가 facere(만들다, 놓다) 앞에서 suf- 로 바뀌어 합쳐진 말로, 밑에 받쳐 놓아 모자람을 채운다는 뜻이었어요. 필요한 만큼 밑을 받쳐 줄 수 있다는 데서 '충분한'이라는 뜻이 됐어요."
+      },
       "ipa": "/səˈfɪʃənt/",
       "def": "as much as is needed for a particular purpose",
       "forms": [
@@ -191,6 +223,24 @@
       ],
       "nuance": "부족한 것을 '더해서 채우다'. complement는 서로 '보완해 완성'하는 것. 명사 발음은 [서플리먼트], 동사는 끝이 [-멘트]로 조금 강하다.",
       "etymology": "라틴어 supplere(채우다) ← sub + plere(채우다)",
+      "etym": {
+        "parts": [
+          {
+            "t": "sup-",
+            "m": "아래에서"
+          },
+          {
+            "t": "ple",
+            "m": "채우다",
+            "root": true
+          },
+          {
+            "t": "-ment",
+            "m": "~하는 것"
+          }
+        ],
+        "text": "라틴어 supplere 는 sub(아래에서)와 plere(채우다)가 합쳐진 말로, 모자란 부분을 밑에서부터 채워 올린다는 뜻이었어요. 여기에 '~하는 것'을 만드는 꼬리가 붙은 supplementum 이 영어로 들어와, 부족한 것을 보태는 '보충'이나 '보충하다'라는 뜻이 됐어요."
+      },
       "ipa": "/ˈsʌpləmɛnt/",
       "def": "to add something to improve or complete it; something added",
       "forms": [
@@ -258,6 +308,20 @@
       ],
       "nuance": "감정·정보·반란을 '힘으로 눌러 드러나지 않게 하다'. repress는 무의식적으로 억누르는 심리 용어에 가깝다. 명사 suppression.",
       "etymology": "라틴어 sub(아래로) + premere(누르다) → '아래로 누르다'",
+      "etym": {
+        "parts": [
+          {
+            "t": "sup-",
+            "m": "아래로"
+          },
+          {
+            "t": "press",
+            "m": "누르다",
+            "root": true
+          }
+        ],
+        "text": "라틴어 supprimere 는 sub(아래로)와 premere(누르다)가 합쳐진 말로, 위에서 아래로 꾹 눌러 둔다는 뜻이었어요. 솟아오르려는 것을 내리누른다는 데서, 감정이나 움직임을 '억누르다, 참다'라는 뜻이 됐어요."
+      },
       "ipa": "/səˈprɛs/",
       "def": "to stop something by force; to hold back a feeling",
       "forms": [
@@ -325,6 +389,20 @@
       ],
       "nuance": "무게·활동을 '버텨 지속시키다'와 부상·손해를 '입다'(격식체) 두 뜻. 형용사 sustainable(지속 가능한)은 환경 분야 핵심어.",
       "etymology": "라틴어 sub(아래에서) + tenere(잡다) → '아래에서 받치다'",
+      "etym": {
+        "parts": [
+          {
+            "t": "sus-",
+            "m": "아래에서"
+          },
+          {
+            "t": "tain",
+            "m": "잡다",
+            "root": true
+          }
+        ],
+        "text": "라틴어 sustinere 는 sub(아래에서)와 tenere(잡다, 붙들다)가 합쳐진 말로, 무언가를 밑에서 받쳐 든 모습을 그렸어요. 고대 프랑스어를 거쳐 영어로 들어와, 무너지지 않게 떠받치다, 오래 '유지하다'라는 뜻이 됐어요."
+      },
       "ipa": "/səˈsteɪn/",
       "def": "to keep something going over time; to suffer damage or injury",
       "forms": [
@@ -392,6 +470,20 @@
       ],
       "nuance": "원래 '손으로 만질 수 있는'에서 '구체적이고 분명한'으로. 반대는 intangible(무형의, intangible assets 무형 자산).",
       "etymology": "라틴어 tangere(만지다) → '만질 수 있는'",
+      "etym": {
+        "parts": [
+          {
+            "t": "tang",
+            "m": "만지다",
+            "root": true
+          },
+          {
+            "t": "-ible",
+            "m": "~할 수 있는"
+          }
+        ],
+        "text": "라틴어 tangere(만지다)에 '~할 수 있는'을 뜻하는 꼬리가 붙은 tangibilis 에서 온 말이에요. 손으로 만질 수 있을 만큼 실제로 있다는 데서, 막연하지 않고 '실체가 있는, 명백한'이라는 뜻이 됐어요."
+      },
       "ipa": "/ˈtændʒəbəl/",
       "def": "clear enough to be seen, touched or measured; real",
       "forms": [
@@ -456,6 +548,20 @@
       ],
       "nuance": "boring은 재미없는 것 일반, tedious는 '길고 반복적이어서' 지치게 하는 느낌. 명사 tedium.",
       "etymology": "라틴어 taedium(싫증, 권태)",
+      "etym": {
+        "parts": [
+          {
+            "t": "ted",
+            "m": "싫증",
+            "root": true
+          },
+          {
+            "t": "-ious",
+            "m": "~한"
+          }
+        ],
+        "text": "라틴어 taedere(싫증 나다)에서 나온 taedium(지루함, 권태)에 '~한'을 만드는 꼬리가 붙은 말이에요. 같은 일이 끝없이 이어져 싫증이 나는 상태를 가리켜 '지루한, 싫증 나는'이라는 뜻으로 쓰여요."
+      },
       "ipa": "/ˈtiːdiəs/",
       "def": "boring and lasting too long",
       "forms": [
@@ -523,6 +629,20 @@
       ],
       "nuance": "'확정되지 않은'(일정·합의)과 '자신 없이 머뭇거리는'(행동) 두 뜻. provisional은 공식적으로 임시인 것. 부사 tentatively.",
       "etymology": "라틴어 tentare(시험하다, 시도하다) → '시험 삼아 하는'",
+      "etym": {
+        "parts": [
+          {
+            "t": "tent",
+            "m": "시험하다",
+            "root": true
+          },
+          {
+            "t": "-ative",
+            "m": "~하는"
+          }
+        ],
+        "text": "라틴어 tentare(시험하다, 더듬어 보다)에서 나온 중세 라틴어 tentativus 에서 온 말로, '시험 삼아 해 보는'이라는 뜻이었어요. 확정하기 전에 일단 해 보는 것이라는 데서 '잠정적인, 임시의'라는 뜻이 되었고, 망설이는 듯 조심스러운 태도도 가리켜요."
+      },
       "ipa": "/ˈtɛntətɪv/",
       "def": "not certain or fixed; done without confidence",
       "forms": [
@@ -585,6 +705,16 @@
       ],
       "nuance": "그냥 살아남는 survive와 달리 '활기차게 성장하다'. 'thrive on ~'(~을 즐기며 잘 해내다). 형용사 thriving(번성하는).",
       "etymology": "고대 노르드어 thrifask(붙잡다, 번영하다)",
+      "etym": {
+        "parts": [
+          {
+            "t": "thrive",
+            "m": "붙잡다",
+            "root": true
+          }
+        ],
+        "text": "고대 노르드어 thrifask(스스로 붙잡다, 잘 지내다)에서 온 말로, 중세 영어 시기에 들어왔어요. 좋은 것을 꽉 붙잡아 제 것으로 만든다는 데서, 무럭무럭 '잘 자라다, 번창하다'라는 뜻이 됐어요."
+      },
       "ipa": "/θraɪv/",
       "def": "to grow, develop or be successful",
       "forms": [
@@ -653,6 +783,24 @@
       ],
       "nuance": "물리적으로 '빛이 통과하는'과 비유적으로 '감추는 게 없는'. clear보다 격식체. 명사 transparency(투명성). 반대는 opaque.",
       "etymology": "라틴어 trans(통과하여) + parere(보이다) → '통과해 보이는'",
+      "etym": {
+        "parts": [
+          {
+            "t": "trans-",
+            "m": "통과하여"
+          },
+          {
+            "t": "par",
+            "m": "보이다",
+            "root": true
+          },
+          {
+            "t": "-ent",
+            "m": "~하는"
+          }
+        ],
+        "text": "중세 라틴어 transparere 는 trans(통과하여)와 parere(보이다, 나타나다)가 합쳐진 말로, 무언가를 지나 저편이 비쳐 보인다는 뜻이었어요. 여기에 '~하는'의 -ent 가 붙어, 빛이 통과해 속이 훤히 보이는 '투명한'이라는 뜻이 됐어요."
+      },
       "ipa": "/trænsˈpærənt/",
       "def": "allowing light through so things behind can be seen; easy to understand",
       "forms": [
