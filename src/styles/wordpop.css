@@ -5,12 +5,8 @@
   z-index: 60;
   padding: 0;
   background: rgba(0, 0, 0, 0.9);
-  animation: wdpFade 0.15s ease;
-}
-@keyframes wdpFade {
-  from {
-    opacity: 0;
-  }
+  /* 막은 첫 프레임부터 다 어둡다(실제 녹화 etpop: 흐려지는 움직임 없음) — styles.css 의 .modal-dim fadeIn 을 끈다 */
+  animation: none;
 }
 #root .wdp .wdp-box {
   --wdp-bg: #242629;
@@ -24,11 +20,14 @@
   background: var(--wdp-bg);
   overflow: hidden;
   text-align: left;
-  animation: wdpPop 0.15s ease;
+  /* 열릴 때: 처음부터 불투명, 0.9 배에서 0.4초 동안 back-out 으로 커진다(1.01 배까지 넘쳤다가 돌아옴). 닫힐 때는 움직임 없이 바로 사라진다.
+     실제 녹화 etpop(2026-12-25, 어원 팝업): 상자 높이 / 다 열린 높이 = 첫 프레임 0.951 → 0.997(+85ms) → 1.0099(+170 ~ 220ms) → 1.0(+300ms) — 아래 곡선과 ±0.005.
+     실제의 첫 프레임은 이미 0.95 배다(곡선의 47ms 자리) → 그만큼 앞당겨 시작한다(우리 녹화 ourpop: 앞당기기 전에는 0.90 · 0.92 · 0.93 이 먼저 보였다) */
+  animation: wdpPop 0.4s -0.047s linear(0, 0.2194, 0.4088, 0.5703, 0.7058, 0.8174, 0.9071, 0.977, 1.029, 1.0653, 1.0877, 1.0984, 1.0994, 1.0926, 1.0802, 1.0641, 1.0465, 1.0292, 1.0143, 1.0039, 1);
 }
 @keyframes wdpPop {
   from {
-    transform: scale(0.96);
+    transform: scale(0.9);
   }
 }
 /* 머리: 높이 157/1080, 아래 2/1080 줄 #313236 · 제목 44/1080 #d6d6d6 · × 잉크 35/1080 #70777c(가운데 x 963.5/1080) */

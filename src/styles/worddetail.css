@@ -475,7 +475,7 @@
   box-shadow: none;
   color: #fff;
 }
-/* 퀵버튼 '변화형' 알약: × 왼쪽 11, 65.33 x 34, 글자 40/1080 (r25_forms_quick — 팝업 막 아래라 색은 못 읽음: × 와 같은 색으로 둠 ?) */
+/* 퀵버튼 '변화형' 알약: × 왼쪽 11, 65.33 x 34, 글자 40/1080 (r25_forms_quick), 면 #55595a(× 와 같은 색) · 글자 흰색 (막이 없는 r25_rb7 에서 확인) */
 #root .word-page .wd-quick {
   position: fixed;
   right: 57.333px;

@@ -107,12 +107,16 @@ export default function Dictionary() {
   }, []);
   // 최근 검색에 남기기: 확인(완료)을 누르거나 결과를 열 때, 그리고 자판이 내려가 입력이 끝날 때(onBlur — 실제 1.2.445 도 치는 동안이 아니라 자판을 내릴 때 남긴다).
   // 결과가 없는 검색어는 남기지 않는다(pushRecent)
-  const submit = (term = draft) => {
-    const t = term.trim();
-    if (!t) return;
+  /** 검색어로 결과를 보인다 — 최근 검색은 건드리지 않는다(최근 검색 줄을 눌렀을 때: 실제 1.2.445 는 결과를 열 때에야 그 검색어를 맨 앞으로 옮긴다) */
+  const show = (t: string) => {
     setDraft(t);
     setQuery(t);
     lastQuery = t;
+  };
+  const submit = (term = draft) => {
+    const t = term.trim();
+    if (!t) return;
+    show(t);
     void pushRecent(t, tab);
   };
   const clear = () => {
@@ -155,7 +159,7 @@ export default function Dictionary() {
           </div>
           {recent.map((t) => (
             <div key={t} className="d2-recent-row">
-              <button className="d2-term" onClick={() => submit(t)}>
+              <button className="d2-term" onClick={() => show(t)}>
                 <KoText text={t} />
               </button>
               <button className="d2-x" onClick={() => void db.kv.put({ key: RECENT_KEY, value: recent.filter((x) => x !== t) })} aria-label="삭제">
