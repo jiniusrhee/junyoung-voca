@@ -19,6 +19,8 @@ import './styles/subhead.css';
 import './styles/modeset.css';
 import './styles/dict.css';
 import './styles/worddetail.css';
+import './styles/wordpop.css';
+import './styles/engdict.css';
 import './styles/grammar.css';
 import './styles/listening.css';
 import './styles/expr.css';

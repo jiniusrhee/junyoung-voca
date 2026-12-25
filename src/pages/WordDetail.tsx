@@ -1,29 +1,41 @@
 import { useLiveQuery } from 'dexie-react-hooks';
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import Icon from '../components/Icon';
 import KoText from '../components/KoText';
 import { FilledSentence } from '../components/QuizCard';
-import WrongItem from '../components/WrongItem';
+import { AltsPopup, EtymPopup, FormsPopup, type WordPopupKind } from '../components/WordPopups';
 import { db } from '../db';
 import { MASTERY_KO, masteryOf } from '../lib/scheduler';
 import { speak } from '../lib/speech';
 import { fullSentence, splitBold } from '../lib/text';
 import { formatAfter } from '../lib/time';
 import { toggleWordbook, useWordbook } from '../lib/wordbook';
-import { POS_KO, type Tone } from '../types';
+import { hasForms } from '../lib/wordForms';
+import { POS_KO } from '../types';
 
-const RATING_KO: Record<number, string> = { 1: '틀림', 2: '헷갈림', 3: '정답', 4: '쉬움' };
-const ALT_TONE: Record<string, Tone> = { ok: 'green', near: 'yellow', wrong: 'red' };
+/** 뜻 카드의 '+' (단어장) — 펼친 카드 · 접힌 카드가 같이 쓴다 */
+function MeanPlus({ on, onClick }: { on: boolean; onClick: () => void }) {
+  return (
+    <button className={`mean-plus ${on ? 'on' : ''}`} onClick={onClick} aria-label="단어장">
+      {on ? (
+        '✓'
+      ) : (
+        <svg width="7.667" height="7.667" viewBox="0 0 7.667 7.667" aria-hidden="true">
+          <path d="M3.833 0V7.667M0 3.833H7.667" fill="none" stroke="currentColor" strokeWidth="1.067" />
+        </svg>
+      )}
+    </button>
+  );
+}
 
-/** 단어 사전 상세 (말해보카 2026 구성: 발음 기호, 영영 풀이 토글, 변화형/영영사전/어원 탭) */
+/** 단어 사전 상세 (말해보카 1.2.445 구성: 발음 기호, 영영 풀이 토글, 변화형 · 영영사전 · 헷갈리는 답 · 어원 탭 — 탭은 팝업 · 영영사전 화면을 연다) */
 export default function WordDetail() {
   const { id = '' } = useParams();
   const nav = useNavigate();
   const wordId = decodeURIComponent(id);
   const word = useLiveQuery(() => db.words.get(wordId), [wordId]);
   const card = useLiveQuery(() => db.cards.get(wordId), [wordId]);
-  const logs = useLiveQuery(() => db.reviews.where('wordId').equals(wordId).reverse().sortBy('ts'), [wordId]);
   const [params] = useSearchParams();
   const [exIdx, setExIdx] = useState(0);
   /** 펼친 뜻: 실제 앱은 뜻마다 카드가 따로이고, 사전에서 누른 뜻의 카드만 보라 테두리로 펼쳐진다 */
@@ -32,12 +44,21 @@ export default function WordDetail() {
   const [open, setOpen] = useState(true);
   const [more, setMore] = useState(false);
   const wordbook = useWordbook();
-  const refs = {
-    forms: useRef<HTMLHeadingElement>(null),
-    mean: useRef<HTMLElement>(null),
-    etym: useRef<HTMLHeadingElement>(null),
-    alts: useRef<HTMLHeadingElement>(null),
-  };
+  const [popup, setPopup] = useState<WordPopupKind | null>(null);
+  /** 퀵버튼: 변화형 팝업 아래 줄의 스위치. 켜면 오른쪽 아래 × 옆에 '변화형' 알약이 뜬다 */
+  const [quick, setQuick] = useState(() => localStorage.getItem('formsQuick') === '1');
+  // 같은 화면에서 다른 낱말 · 다른 뜻으로 옮겨 가면(어원 팝업의 돋보기, 뒤로 가기) 처음 상태로 — 화면이 다시 만들어지지 않으므로
+  // 그리는 도중에 바로 고친다(효과로 고치면 한 프레임 동안 앞 낱말의 펼친 뜻 · 팝업이 남는다)
+  const shownKey = `${wordId}?${params.get('m') ?? ''}`;
+  const [keyNow, setKeyNow] = useState(shownKey);
+  if (keyNow !== shownKey) {
+    setKeyNow(shownKey);
+    setSel(Math.max(0, Number(params.get('m')) || 0));
+    setPopup(null);
+    setExIdx(0);
+    setOpen(true);
+    setMore(false);
+  }
 
   if (word === undefined) {
     return (
@@ -54,10 +75,17 @@ export default function WordDetail() {
     );
   }
   const mastery = card ? masteryOf(card) : null;
+  /** ?m= 이 뜻의 수를 넘으면(자료가 바뀐 낱말) 첫 뜻을 펼친다 — 펼친 카드가 하나도 없는 일이 없게 */
+  const selMi = sel < word.meanings.length ? sel : 0;
   const alts = word.sentences.flatMap((s) => s.alts ?? []).filter((a, i, arr) => arr.findIndex((b) => b.w.toLowerCase() === a.w.toLowerCase()) === i);
   const ex = word.sentences[exIdx % word.sentences.length];
   const inBook = wordbook?.includes(word.id) ?? false;
-  const go = (k: keyof typeof refs) => refs[k].current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  const forms = hasForms(word);
+  const etym = !!(word.etym || word.etymology);
+  const setQuickOn = (on: boolean) => {
+    localStorage.setItem('formsQuick', on ? '1' : '0');
+    setQuick(on);
+  };
   const toggleDef = () => {
     setEngDef((v) => {
       localStorage.setItem('engDef', v ? '0' : '1');
@@ -102,26 +130,28 @@ export default function WordDetail() {
         </div>
       </section>
       <nav className="dict-tabs">
-        <button onClick={() => go('forms')} disabled={!word.forms?.length}>
+        <button onClick={() => setPopup('forms')} disabled={!forms}>
           변화형
         </button>
-        <button className="active" onClick={() => go('mean')}>
+        <button className="active" onClick={() => nav(`/eng-dict/${encodeURIComponent(word.word)}`)}>
           영영사전
         </button>
-        <button onClick={() => go('etym')} disabled={!word.etymology}>
-          어원
-        </button>
-        <button onClick={() => go('alts')} disabled={!alts.length}>
+        {/* 실제 셋째 탭은 발음진단(만들지 않는 기능) — 그 자리에 헷갈리는 답 */}
+        <button onClick={() => setPopup('alts')} disabled={!alts.length}>
           헷갈리는 답
+        </button>
+        <button onClick={() => setPopup('etym')} disabled={!etym}>
+          어원
         </button>
       </nav>
 
       {word.meanings.map((meaning, mi) =>
-        mi !== sel ? (
+        mi !== selMi ? (
           <section key={mi} className="mean-card wd-mini">
             <div className="mean-tags">
               <span className="chip">{POS_KO[word.pos]}</span>
               <span className="chip level">레벨 {word.level}</span>
+              <MeanPlus on={inBook} onClick={() => void toggleWordbook(word.id)} />
             </div>
             <p className="mean-text">{meaning}</p>
             <button
@@ -136,19 +166,11 @@ export default function WordDetail() {
             </button>
           </section>
         ) : (
-          <section key={mi} className="mean-card" ref={refs.mean}>
+          <section key={mi} className="mean-card">
             <div className="mean-tags">
               <span className="chip">{POS_KO[word.pos]}</span>
               <span className="chip level">레벨 {word.level}</span>
-              <button className={`mean-plus ${inBook ? 'on' : ''}`} onClick={() => void toggleWordbook(word.id)} aria-label="단어장">
-                {inBook ? (
-                  '✓'
-                ) : (
-                  <svg width="7.667" height="7.667" viewBox="0 0 7.667 7.667" aria-hidden="true">
-                    <path d="M3.833 0V7.667M0 3.833H7.667" fill="none" stroke="currentColor" strokeWidth="1.067" />
-                  </svg>
-                )}
-              </button>
+              <MeanPlus on={inBook} onClick={() => void toggleWordbook(word.id)} />
             </div>
             <p className="mean-text">{meaning}</p>
             {word.nuance && <p className="mean-nuance">{word.nuance}</p>}
@@ -209,62 +231,26 @@ export default function WordDetail() {
         ),
       )}
 
-      {word.forms && word.forms.length > 0 && (
-        <>
-          <h3 className="sec-title" ref={refs.forms}>
-            변화형
-          </h3>
-          <div className="text-card forms-card">
-            {word.forms.map((f) => {
-              const m = f.match(/^(.*?)\s*\((.*)\)$/);
-              return (
-                <button key={f} className="form-row" onClick={() => speak(m ? m[1] : f)}>
-                  <b>{m ? m[1] : f}</b>
-                  {m && <span>{m[2]}</span>}
-                  <Icon name="speaker" size={14} />
-                </button>
-              );
-            })}
-          </div>
-        </>
-      )}
-      {word.etymology && (
-        <>
-          <h3 className="sec-title" ref={refs.etym}>
-            어원
-          </h3>
-          <div className="text-card">{word.etymology}</div>
-        </>
-      )}
-      {alts.length > 0 && (
-        <>
-          <h3 className="sec-title" ref={refs.alts}>
-            헷갈리기 쉬운 답
-          </h3>
-          {alts.map((a, i) => (
-            <WrongItem key={i} w={a.w} tone={ALT_TONE[a.t]} m={a.m} />
-          ))}
-        </>
-      )}
-      {logs && logs.length > 0 && (
-        <>
-          <h3 className="sec-title">학습 기록</h3>
-          <ul className="log-list">
-            {logs.map((l) => (
-              <li key={l.id}>
-                {new Date(l.ts).toLocaleString('ko-KR', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' })} ·{' '}
-                {RATING_KO[l.rating] ?? l.rating}
-                {l.hints ? ' · 힌트' : ''}
-                {l.showedAnswer ? ' · 정답 봄' : ''}
-                {l.isTest ? ' · 레벨 테스트' : ''}
-              </li>
-            ))}
-          </ul>
-        </>
+      {quick && forms && (
+        <button className="wd-quick" onClick={() => setPopup('forms')}>
+          변화형
+        </button>
       )}
       <button className="wd-close" onClick={() => nav(-1)} aria-label="닫기">
         <Icon name="close" size={22} />
       </button>
+      {popup === 'forms' && <FormsPopup word={word} onClose={() => setPopup(null)} quick={quick} onQuick={setQuickOn} />}
+      {popup === 'etym' && (
+        <EtymPopup
+          word={word}
+          onClose={() => setPopup(null)}
+          onGo={(to) => {
+            setPopup(null);
+            nav(`/words/${encodeURIComponent(to)}`);
+          }}
+        />
+      )}
+      {popup === 'alts' && <AltsPopup alts={alts} onClose={() => setPopup(null)} />}
     </div>
   );
 }

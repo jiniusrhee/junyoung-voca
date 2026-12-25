@@ -1,0 +1,528 @@
+/* 낱말 상세의 탭 팝업(변화형 · 어원 · 헷갈리는 답) — 말해보카 1.2.445 실측(2026-12-25, r25_*). 선택자는 #root .wdp …, 새 클래스는 wdp- */
+
+/* ---- 공통 틀: 막은 검정 0.9(#121212 → #030303), 상자 #242629 · 모서리 40.25/1080(cfit: 변화형 40.25 · 어원 39.75 ~ 41.25), 웹 영역의 가운데 ---- */
+#root .modal-dim.wdp {
+  z-index: 60;
+  padding: 0;
+  background: rgba(0, 0, 0, 0.9);
+  animation: wdpFade 0.15s ease;
+}
+@keyframes wdpFade {
+  from {
+    opacity: 0;
+  }
+}
+#root .wdp .wdp-box {
+  --wdp-bg: #242629;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: 336px;
+  max-height: calc(100% - 23px);
+  border-radius: 13.417px;
+  background: var(--wdp-bg);
+  overflow: hidden;
+  text-align: left;
+  animation: wdpPop 0.15s ease;
+}
+@keyframes wdpPop {
+  from {
+    transform: scale(0.96);
+  }
+}
+/* 머리: 높이 157/1080, 아래 2/1080 줄 #313236 · 제목 44/1080 #d6d6d6 · × 잉크 35/1080 #70777c(가운데 x 963.5/1080) */
+#root .wdp .wdp-head {
+  position: relative;
+  flex: none;
+  box-sizing: border-box;
+  height: 53px;
+  border-bottom: 0.667px solid #313236;
+}
+#root .wdp .wdp-title {
+  margin: 0;
+  font-size: 16.184px;
+  line-height: 52.333px;
+  font-weight: 400;
+  text-align: center;
+  color: #d6d6d6;
+}
+#root .wdp .wdp-x {
+  position: absolute;
+  top: 0;
+  right: 11.833px;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #70777c;
+}
+#root .wdp .wdp-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  /* 실제 앱(Cocos)의 스크롤 칸에는 막대가 보이지 않는다 — 조각이 넷인 낱말에서 넘친다 */
+  scrollbar-width: none;
+}
+#root .wdp .wdp-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+/* ---- 변화형: 상자 x 36~1044 · 줄 212/1080 간격 ---- */
+#root .wdp .wdp-sec {
+  padding: 0 20px;
+}
+/* 구역 제목 굵은 48/1080, 잉크 위 끝이 내용 위 끝 + 96/1080 */
+#root .wdp .wdp-sec-t {
+  margin: 0;
+  padding: 29.5px 0 20.833px;
+  margin-left: -1.333px;
+  font-size: 17.655px;
+  line-height: 20px;
+  font-weight: 700;
+  color: #d6d6d6;
+}
+#root .wdp .wdp-row {
+  position: relative;
+  height: 70.667px;
+}
+/* 줄 사이 2/1080 #313236, x 90~990/1080, 배지 위 끝 + 168/1080 */
+#root .wdp .wdp-row::after {
+  content: '';
+  position: absolute;
+  left: -2px;
+  right: -2px;
+  bottom: 14px;
+  height: 0.667px;
+  background: #313236;
+}
+#root .wdp .wdp-row:last-child {
+  height: 63.333px;
+}
+#root .wdp .wdp-row:last-child::after {
+  content: none;
+}
+/* 구역이 둘인 낱말(동사 + 명사: benefit) — 실제 캡처 없음, 우리 설계: 앞 구역의 끝에도 줄 사이 선(배지 위 끝 + 168/1080) */
+#root .wdp .wdp-sec:not(:last-child) .wdp-row:last-child::after {
+  content: '';
+  bottom: 6.667px;
+}
+/* 배지 높이 46/1080, 글자 28/1080 #faf9fe, 동사 #647b90 · 형용사 #73886f */
+#root .wdp .wdp-badge {
+  display: block;
+  width: fit-content;
+  box-sizing: border-box;
+  height: 15.333px;
+  padding: 0 4px;
+  border-radius: 2px;
+  background: #647b90;
+  font-size: 10.299px;
+  line-height: 15.333px;
+  color: #faf9fe;
+}
+#root .wdp .wdp-adj .wdp-badge {
+  background: #73886f;
+}
+#root .wdp .wdp-noun .wdp-badge {
+  background: #7d7390;
+}
+/* 낱말 Roboto 48/1080 #d6d6d6, 발음 기호 Roboto 48/1080 #7b848d */
+#root .wdp .wdp-line {
+  margin: 4.333px 0 0;
+  padding-right: 36px;
+  overflow: hidden;
+  white-space: nowrap;
+  font-family: var(--font-sent);
+  font-size: 16px;
+  line-height: 23.667px;
+  color: #d6d6d6;
+  --ls: 0;
+}
+#root .wdp .wdp-form {
+  font-weight: 500;
+}
+/* 발음 기호는 낱말 상세 머리의 것(.word-ipa)과 같은 글꼴 묶음 — 빗금이 Pretendard(잉크 높이 42/1080 = 실제와 같음, Roboto 면 37) */
+#root .wdp .wdp-ipa {
+  font-family: var(--font-en);
+  margin-left: 5.667px;
+  color: #7b848d;
+}
+/* 듣기 단추 88 x 71/1080, 테 3/1080 #202122, 그림 #6263b2 */
+#root .wdp .wdp-say {
+  position: absolute;
+  top: 21.333px;
+  right: -2.667px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 29.333px;
+  height: 23.667px;
+  padding: 0;
+  border: 1px solid #202122;
+  border-radius: 5px;
+  background: var(--wdp-bg);
+  color: #6263b2;
+}
+/* 퀵버튼 줄: 위 2/1080 줄, 높이 145/1080, 글자 #a0a2a3(r25_forms_quick 의 가장 짙은 칸), 스위치 33.33 x 19.33(lists.css 의 것과 같은 값) */
+#root .wdp .wdp-quick {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 13.667px;
+  box-sizing: border-box;
+  height: 49px;
+  padding: 0 20px 0 0;
+  border-top: 0.667px solid #313236;
+}
+/* 글자 36/1080 (잉크 폭 229/1080) */
+#root .wdp .wdp-quick-t {
+  font-size: 13.241px;
+  line-height: 16px;
+  color: #a0a2a3;
+}
+#root .wdp .wdp-quick input {
+  display: none;
+}
+#root .wdp .wdp-switch {
+  position: relative;
+  flex: none;
+  width: 33.333px;
+  height: 19.333px;
+  border-radius: 9.667px;
+  background: #2b2b2c;
+}
+#root .wdp .wdp-switch::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3.333px;
+  width: 13.333px;
+  height: 13.333px;
+  border-radius: 50%;
+  background: #d6d6d6;
+}
+#root .wdp .wdp-quick input:checked + .wdp-switch {
+  background: #7575db;
+}
+#root .wdp .wdp-quick input:checked + .wdp-switch::after {
+  left: 16.667px;
+}
+
+/* ---- 어원: 상자 x 44~1036 · 높이 2430/1080 고정 ---- */
+#root .wdp-etym .wdp-box {
+  width: 330.667px;
+  height: min(810px, calc(100% - 23px));
+}
+#root .wdp-etym .wdp-head {
+  height: 51.167px;
+  border-bottom: 0;
+}
+#root .wdp-etym .wdp-title {
+  line-height: 51.167px;
+}
+#root .wdp-etym .wdp-x {
+  right: 9.167px;
+}
+/* 띠 y 280~786/1080 #191a1d */
+#root .wdp .wdp-band {
+  position: relative;
+  height: 168.667px;
+  background: #191a1d;
+}
+#root .wdp .wdp-band.bare {
+  height: 72px;
+}
+#root .wdp .wdp-parts {
+  position: absolute;
+  top: 21.62px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+}
+#root .wdp .wdp-pc {
+  display: flex;
+  align-items: flex-start;
+}
+#root .wdp .wdp-plus {
+  flex: none;
+  margin: 16.967px 6.333px 0;
+  color: #545858;
+}
+#root .wdp .wdp-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+/* 조각 Roboto 굵은 56/1080, 어근 #34cc78 — 기준선 397/1080 */
+#root .wdp .wdp-piece {
+  font-family: var(--font-sent);
+  font-size: 18.667px;
+  line-height: 22px;
+  font-weight: 500;
+  color: #d6d6d6;
+  white-space: nowrap;
+  --ls: 0;
+}
+#root .wdp .wdp-piece.root {
+  color: #34cc78;
+}
+/* 풀이 36/1080 #a9a9a9, 잉크 433~466/1080 */
+#root .wdp .wdp-gloss {
+  margin-top: 5.214px;
+  font-size: 13.241px;
+  line-height: 16px;
+  color: #a9a9a9;
+  white-space: nowrap;
+}
+/* 화살표 줄: 선 3/1080 #373a3e (y 532~534), 화살표 #5f5f6d */
+#root .wdp .wdp-arrow {
+  position: absolute;
+  top: 77.667px;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 13.333px;
+  color: #5f5f6d;
+}
+#root .wdp .wdp-arrow i {
+  width: 120px;
+  height: 1px;
+  margin: 0 8.333px;
+  background: #373a3e;
+}
+/* 결과: 낱말 Roboto 49/1080 · 기준선 644/1080, 뜻 36/1080 #a9a9a9 */
+#root .wdp .wdp-res {
+  position: absolute;
+  top: 106.417px;
+  left: 0;
+  right: 0;
+  font-family: var(--font-sent);
+  font-size: 16.333px;
+  line-height: 20px;
+  font-weight: 500;
+  text-align: center;
+  color: #d6d6d6;
+  --ls: 0;
+}
+#root .wdp .wdp-resm {
+  position: absolute;
+  top: 132.167px;
+  left: 0;
+  right: 0;
+  font-size: 13.241px;
+  line-height: 16px;
+  text-align: center;
+  color: #a9a9a9;
+}
+#root .wdp .wdp-band.bare .wdp-res {
+  top: 14px;
+}
+#root .wdp .wdp-band.bare .wdp-resm {
+  top: 40px;
+}
+/* 풀이 글 40/1080 #a9a9a9, x 110~970/1080, 줄 72/1080 — 안의 영어도 UI 글꼴 */
+#root .wdp .wdp-text {
+  margin: 20px 0 0;
+  padding: 0 22px;
+  font-size: 14.713px;
+  line-height: 24px;
+  color: #a9a9a9;
+  word-break: keep-all;
+}
+#root .wdp .wdp-hr {
+  height: 1px;
+  margin: 20px 22px 0;
+  border: 0;
+  background: #313236;
+}
+/* '같은 어원 단어 보기' 굵은 39/1080 */
+#root .wdp .wdp-rel-t {
+  margin: 16.8px 22px 0;
+  font-size: 14.345px;
+  line-height: 18px;
+  font-weight: 700;
+  color: #d6d6d6;
+}
+/* 칩: 글자 Roboto 보통 44/1080(잉크 폭으로 고름) · 판 x 110~970 · y 1478~1581/1080 #191a1d, 고른 칸 안쪽 10.5/1080 #242629 */
+#root .wdp .wdp-seg {
+  display: grid;
+  grid-template-columns: repeat(var(--n), 1fr);
+  box-sizing: border-box;
+  height: 34.333px;
+  margin: 11px 22px 0;
+  padding: 3.5px;
+  border-radius: 6.833px; /* 모서리 ≈ 20.5/1080(cfit 20.25 · 21) */
+  background: #191a1d;
+}
+#root .wdp .wdp-seg-b {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 3.667px; /* 고른 칸의 모서리 11/1080(cfit: 위 11.5 · 아래 10.5) */
+  background: none;
+  font-family: var(--font-sent);
+  font-size: 14.667px;
+  line-height: 27.333px;
+  font-weight: 400;
+  color: #d6d6d6;
+  --ls: 0;
+}
+#root .wdp .wdp-seg-b.none {
+  color: #393c43;
+}
+#root .wdp .wdp-seg-b.on {
+  background: var(--wdp-bg);
+  color: #34cc78;
+}
+/* 같은 어원 낱말: 상자 테 3/1080 #313236, 줄 230/1080 */
+#root .wdp .wdp-rel,
+#root .wdp .wdp-empty {
+  box-sizing: border-box;
+  /* 칩 판 아래 끝 1580.6 → 상자 위 끝 1631.5/1080 (r25_8 · r25_9 · r25_10) */
+  margin: 16.833px 22px 22px;
+  border: 1px solid #313236;
+  border-radius: 12.167px; /* 바깥 모서리 36.5/1080 — 대각선에서 테 가운데가 모서리 + 11.75/1080 */
+}
+#root .wdp .wdp-rel {
+  padding: 11px 0 0.333px;
+  list-style: none;
+}
+/* 줄 높이 230/1080. 조각이 넷인 낱말(indispensable · sophisticated …)은 조각 줄이 상자보다 길다 — 실제 캡처가 없어 우리 설계: 조각 단위로 다음 줄로 넘기고 그만큼 줄이 길어진다 */
+#root .wdp .wdp-rrow {
+  position: relative;
+  min-height: 76.667px;
+  padding: 2.9px 12.333px 12px;
+}
+/* 낱말 Roboto Medium 44/1080 — 잉크 폭 return 114 · reflect 124 · react 98(실제와 같음), 상자 위 끝 → 낱말 잉크 아래 끝 86.5/1080 */
+#root .wdp .wdp-rword {
+  display: block;
+  margin: 0;
+  font-family: var(--font-sent);
+  font-size: 14.667px;
+  line-height: 18px;
+  font-weight: 500;
+  color: #d6d6d6;
+  --ls: 0;
+}
+#root .wdp .wdp-hit {
+  font-style: normal;
+  color: #34cc78;
+}
+/* 조각 줄 · 뜻 줄 38/1080 #a9a9a9, 동그라미 32/1080 #5e5e5e */
+#root .wdp .wdp-rparts,
+#root .wdp .wdp-rmean {
+  display: flex;
+  align-items: center;
+  margin: 8.763px 0 0;
+  font-size: 13.977px;
+  line-height: 16px;
+  color: #a9a9a9;
+  white-space: nowrap;
+}
+#root .wdp .wdp-rparts {
+  flex-wrap: wrap;
+  row-gap: 3px;
+}
+#root .wdp .wdp-rmean {
+  margin-top: 3px;
+  margin-left: 0;
+}
+#root .wdp .wdp-rpart {
+  display: flex;
+  align-items: center;
+}
+#root .wdp .wdp-dot {
+  flex: none;
+  color: #5e5e5e;
+}
+#root .wdp .wdp-rparts .wdp-dot {
+  margin: 0 2.667px 0 3px;
+}
+#root .wdp .wdp-rmean .wdp-dot {
+  margin-right: 3.333px;
+}
+/* 돋보기 단추 70 x 70/1080, 테 3/1080 #121212, 그림 #9e92e2 */
+#root .wdp .wdp-go {
+  position: absolute;
+  top: 0;
+  right: 12.333px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 23.333px;
+  height: 23.333px;
+  padding: 0;
+  border: 1px solid #121212;
+  border-radius: 6px;
+  background: var(--wdp-bg);
+  color: #9e92e2;
+}
+/* 비어 있을 때(r25_10): 상자 y 1631~1904/1080, '!' 동그라미 60/1080 #616870(가운데 y 1726), 글 #7b848d 잉크 1798~1829 */
+/* 바깥 높이 271.5/1080 (r25_10: 테 위 끝 1631.5 · 아래 끝 1903) */
+#root .wdp .wdp-empty {
+  position: relative;
+  height: 90.5px;
+}
+#root .wdp .wdp-bang {
+  position: absolute;
+  top: 20.333px; /* 동그라미 1696~1755/1080 = 상자 위 끝 + 64.5 */
+  left: calc(50% - 10px);
+  color: #616870;
+}
+#root .wdp .wdp-empty-t {
+  position: absolute;
+  top: 51.833px;
+  left: 0;
+  right: 0;
+  font-size: 12.506px;
+  line-height: 16px;
+  text-align: center;
+  color: #7b848d;
+}
+/* 아래 줄: 글자 36/1080 #7b848d, 단추 84 x 76/1080 #1a1a1b · 테 #25282b · 그림 #50575d, 상자 아래 끝에서 31/1080 */
+#root .wdp .wdp-fb {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 5.333px;
+  padding: 8px 22px 10.333px;
+}
+#root .wdp .wdp-fb-t {
+  flex: 1;
+  font-size: 13.241px;
+  line-height: 16px;
+  color: #7b848d;
+}
+#root .wdp .wdp-fb-b {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  position: relative;
+  top: -0.5px; /* 바깥 테 y 2450 ~ 2523.5/1080 (r25_8) */
+  width: 28px;
+  height: 25px;
+  padding: 0;
+  border: 1px solid #25282b; /* 바깥 테 3/1080(x 786~788) 안이 #1a1a1b */
+  border-radius: 6.833px; /* 바깥 모서리 ≈ 20.5/1080(대각선 안쪽 6/1080) */
+  background: #1a1a1b;
+  color: #50575d;
+}
+#root .wdp .wdp-fb-b.on {
+  color: #9e92e2;
+}
+
+/* ---- 헷갈리는 답(우리 설계): 변화형과 같은 틀 ---- */
+#root .wdp .wdp-alts {
+  padding: 12px 16px 16px;
+}

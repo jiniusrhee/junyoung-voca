@@ -275,3 +275,49 @@
 .dict2.typing .d2-bar input::placeholder {
   color: transparent;
 }
+
+/* ---- 결과 없음 (실제 1.2.445 r25_18, 기기 px) ----
+   상자: x 32.35 ~ 1047.65 · y 372.49 ~ 571.78(탭 아래 끝 338 에서 34.5 아래), 테 1.93 #373a3e, 모서리 26(줄마다 윤곽을 맞대어 고름), 안은 바탕색.
+   '!' 동그라미: 바깥 지름 61.22(테 4.1, 덮임으로 잰 값) · 가운데 (539.63, 448.15), 막대 5.9 폭 432.4 ~ 451.4 · 점 5.9 x 5.6 (461.4), #687179(글보다 조금 어둡다 — 면 가운데 545칸이 이 값).
+   글 '검색 결과가 없습니다.': 나눔바른고딕 38/1080 #70777c, 기준선 525.6.
+   알약 '영영 사전 보기': x 373.1 ~ 706 · y 627.48 ~ 722.79(상자 아래 끝에서 55.7), 바탕 #2f3336, 글 38/1080 #95959c · 기준선 686.5 */
+.dict2 .d2-none-box {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 66.43px;
+  margin: 3.497px 5.983px 0;
+  padding-top: 14.24px;
+  border: 0.667px solid #373a3e;
+  border-radius: 8.667px;
+  color: #70777c;
+}
+.dict2 .d2-none-ic {
+  flex: none;
+  display: block;
+  color: #687179;
+}
+.dict2 .d2-none-box p {
+  margin: 0;
+  padding-top: 2px;
+  font-size: 13.977px;
+  line-height: 20px;
+}
+.dict2 .d2-none-eng {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 111.333px;
+  height: 31.767px;
+  margin: 18.567px auto 0;
+  /* 헤드리스(폰 기준선 흉내)에서 글이 1px 높았다 → 가운데 맞춤의 반만큼 내림 */
+  padding-top: 0.667px;
+  border-radius: 15.9px;
+  background: #2f3336;
+  color: #95959c;
+  font-size: 13.977px;
+  line-height: 20px;
+  text-decoration: none;
+}

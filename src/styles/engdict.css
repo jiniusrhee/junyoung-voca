@@ -1,0 +1,107 @@
+/* 영영사전 화면(낱말 상세의 영영사전 탭 · 사전의 결과 없음 → 영영 사전 보기) — 말해보카 1.2.445 실측(2026-12-25, r25_6 · r25_6c). 선택자는 #root .ed2 …, 새 클래스는 ed2- */
+
+/* 화면: 머리줄(43.33, 사전과 같은 vs-head) + 칩 줄 + 사이트. 사이트는 웹 영역 위에서 94.333(기기 375 − 92)부터 */
+#root .ed2 {
+  padding-bottom: 0;
+  background: #121212;
+}
+/* 실제 영영사전의 머리줄에는 아래 선이 없다 (x 5 세로 줄이 92 ~ 374 내내 #121212) */
+#root .ed2 > .vs-head,
+:root[data-theme='dark'] #root .ed2 > .vs-head {
+  border-bottom-color: #121212;
+  background: #121212;
+}
+
+/* 칩 줄: 높이 51 (기기 222 ~ 375), 칩의 위 끝 248.26 · 첫 칩의 왼쪽 끝 24.26 · 칩 사이 16.56. 화면 밖으로 넘친 칩은 옆으로 밀어 본다 */
+#root .ed2-row {
+  box-sizing: border-box;
+  display: flex;
+  gap: 5.52px;
+  height: 51px;
+  padding: 8.753px 8.087px 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  background: #121212;
+}
+#root .ed2-row::-webkit-scrollbar {
+  display: none;
+}
+/* 칩: 높이 103.5 · 테 4.1(#262728, 고른 칩 #9e92e2) · 안은 바탕과 같은 #121212. 그림 56 x 56 은 칩 왼쪽 끝에서 35.5, 글자 원점은 115.2 */
+#root .ed2-chip {
+  flex: none;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  height: 34.5px;
+  padding: 0 10.667px 0 10.5px;
+  border: 1.334px solid #262728;
+  border-radius: 5.417px;
+  background: #121212;
+}
+/* 칩 폭은 실측 그대로 (r25_6c, y 300 의 테 덮임으로 소수 px — $SP/ed_chipedges.py): 첫 칩 24.29 ~ 495.71 (471.42), 둘째 512.27 ~ 796.73 (284.46), 셋째 813.29 부터. 칩 사이는 늘 16.56.
+   글자 폭으로 두면 기기 px 에 맞춰지며 495 · 513 이 되어 테가 1px 씩 어긋났다 */
+#root .ed2-chip:nth-child(1) {
+  width: 157.14px;
+}
+#root .ed2-chip:nth-child(2) {
+  width: 94.82px;
+}
+#root .ed2-chip.on {
+  border-color: #9e92e2;
+}
+#root .ed2-ic {
+  flex: none;
+  display: block;
+}
+#root .ed2-spin {
+  animation: ed2Spin 0.8s steps(8) infinite;
+}
+@keyframes ed2Spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+/* 칩 글자: Roboto Regular 44/1080 #d6d6d6 (r25_6c 'Collins' rms 9.6), 기준선 315.6 — 폰에서 top 0.334 는 1px 높고 0.667 은 무게중심이 0.65 낮다(세로 윤곽 차 718). 0.5 가 가장 가깝다(무게중심 0.33 높음, 윤곽 차 460 — ed_r2b) */
+#root .ed2-name {
+  position: relative;
+  top: 0.5px;
+  margin-left: 8.033px; /* 글자의 첫 획이 칩 왼쪽 끝에서 118.18 (Collins) — 7.9 는 세 칩 모두 0.4 모자랐다 */
+  font-family: var(--font-sent);
+  font-size: 14.667px;
+  font-weight: 400;
+  line-height: 20px;
+  color: #d6d6d6;
+  white-space: nowrap;
+  letter-spacing: 0;
+}
+
+/* 사이트 자리: 앱에서는 WebPanePlugin 의 판이 이 자리를 덮는다. 웹에서는 iframe(넣을 수 있는 사이트) 또는 '새 창에서 열기' */
+#root .ed2-body {
+  height: calc(100dvh - 94.333px);
+  background: #121212;
+}
+#root .ed2-frame {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #fff;
+}
+#root .ed2-out {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding-top: 60px;
+  color: #70777c;
+  font-size: 13.977px;
+}
+#root .ed2-open {
+  height: 31.767px;
+  padding: 0 18px;
+  border-radius: 15.9px;
+  background: #2f3336;
+  color: #95959c;
+  font-size: 13.977px;
+}

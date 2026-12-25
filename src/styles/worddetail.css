@@ -170,7 +170,9 @@
 #root .word-page .dict-tabs button:last-child {
   border-right: 0;
 }
+/* 내용이 없는 탭: 글자만 #444445(r25_5 · r25_15), 사이 줄은 그대로 — 전역 button:disabled 의 opacity 0.4 를 끈다 */
 #root .word-page .dict-tabs button:disabled {
+  opacity: 1;
   color: #444445;
 }
 
@@ -471,6 +473,24 @@
   border-radius: 50%;
   background: #55595a;
   box-shadow: none;
+  color: #fff;
+}
+/* 퀵버튼 '변화형' 알약: × 왼쪽 11, 65.33 x 34, 글자 40/1080 (r25_forms_quick — 팝업 막 아래라 색은 못 읽음: × 와 같은 색으로 둠 ?) */
+#root .word-page .wd-quick {
+  position: fixed;
+  right: 57.333px;
+  bottom: 21px;
+  z-index: 8;
+  box-sizing: border-box;
+  width: 65.333px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  border-radius: 17px;
+  background: #55595a;
+  font-size: 14.713px;
+  line-height: 34px;
+  font-weight: 400;
   color: #fff;
 }
 #root .word-page .wd-close svg {

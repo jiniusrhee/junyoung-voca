@@ -15,6 +15,8 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(TtsPlugin.class);
         // 음성 인식 (핸즈프리: 진짜 취소 · 인식기 재사용 · 말이 끝난 뒤 기다리는 길이)
         registerPlugin(VoiceRecPlugin.class);
+        // 영영사전 화면의 사전 사이트를 띄우는 판 (옥스퍼드 · 콜린스는 iframe 에 넣을 수 없다)
+        registerPlugin(WebPanePlugin.class);
         super.onCreate(savedInstanceState);
         fixTextZoom();
     }

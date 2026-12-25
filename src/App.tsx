@@ -29,6 +29,7 @@ import ListeningQuiz from './pages/ListeningQuiz';
 import Pairs, { PairQuiz } from './pages/Pairs';
 import Wordbook, { WordbookDetail } from './pages/Wordbook';
 import Dictionary from './pages/Dictionary';
+import EngDict from './pages/EngDict';
 import Favorites from './pages/Favorites';
 import Home from './pages/Home';
 import Quiz from './pages/Quiz';
@@ -149,6 +150,7 @@ function Shell() {
       <Route path="/wordbook/:id" element={<WordbookDetail />} />
       <Route path="/guide" element={<Guide />} />
       <Route path="/dict" element={<Dictionary />} />
+      <Route path="/eng-dict/:word" element={<EngDict />} />
       <Route path="/words" element={<LearnedMenu />} />
       <Route path="/words/all" element={<Words />} />
       <Route path="/learned-words/:kind" element={<LearnedWords />} />

@@ -6,6 +6,7 @@ import Icon from '../components/Icon';
 import KoText from '../components/KoText';
 import { speak } from '../lib/speech';
 import { db } from '../db';
+import { sentenceHit, termHasHits, wordHit } from '../lib/dictSearch';
 
 type Tab = 'word' | 'sentence';
 const RECENT_KEY = 'recentSearches';
@@ -13,7 +14,9 @@ const RECENT_KEY = 'recentSearches';
 async function getRecent(): Promise<string[]> {
   return ((await db.kv.get(RECENT_KEY))?.value as string[] | undefined) ?? [];
 }
-async function pushRecent(term: string): Promise<void> {
+/** 최근 검색에 남기기 — 그 탭에서 결과가 있는 검색어만 (실제 1.2.445: 결과가 없던 'bigprepare' 는 남지 않았다) */
+async function pushRecent(term: string, tab: Tab): Promise<void> {
+  if (!termHasHits(await db.words.toArray(), term, tab)) return;
   const cur = await getRecent();
   await db.kv.put({ key: RECENT_KEY, value: [term, ...cur.filter((t) => t !== term)].slice(0, 20) });
 }
@@ -46,7 +49,7 @@ export default function Dictionary() {
     if (!q || tab !== 'word') return [];
     const all = await db.words.toArray();
     return all
-      .filter((w) => w.word.toLowerCase().includes(q) || w.meanings.some((m) => m.includes(q)))
+      .filter((w) => wordHit(w, q))
       .sort((a, b) => {
         const as = a.word.toLowerCase().startsWith(q) ? 0 : 1;
         const bs = b.word.toLowerCase().startsWith(q) ? 0 : 1;
@@ -62,11 +65,8 @@ export default function Dictionary() {
     const out: { id: string; idx: number; w: (typeof all)[number] }[] = [];
     for (const w of all) {
       w.sentences.forEach((s, idx) => {
-        const en = s.en.replace('___', s.answer).toLowerCase();
-        // 말해보카: 영어는 단어 단위로 (big 이 ambiguous 에 걸리지 않게), 한글은 포함
-        const esc = (t: string) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-        const hit = /^[a-z' ]+$/.test(q) ? q.split(/\s+/).every((t) => new RegExp('(^|[^a-z])' + esc(t) + '([^a-z]|$)').test(en)) : s.ko.replace(/\*\*/g, '').includes(q);
-        if (hit) out.push({ id: w.id, idx, w });
+        // 말해보카: 영어는 단어 단위로 (big 이 ambiguous 에 걸리지 않게), 한글은 포함 — lib/dictSearch.ts
+        if (sentenceHit(s, q)) out.push({ id: w.id, idx, w });
       });
       if (out.length > 100) break;
     }
@@ -105,14 +105,15 @@ export default function Dictionary() {
     window.addEventListener('resize', onResize);
     return () => window.removeEventListener('resize', onResize);
   }, []);
-  // 최근 검색에 남기기: 확인(완료)을 누르거나 결과를 열 때, 그리고 자판이 내려가 입력이 끝날 때(onBlur — 실제 1.2.445 도 치는 동안이 아니라 자판을 내릴 때 남긴다)
+  // 최근 검색에 남기기: 확인(완료)을 누르거나 결과를 열 때, 그리고 자판이 내려가 입력이 끝날 때(onBlur — 실제 1.2.445 도 치는 동안이 아니라 자판을 내릴 때 남긴다).
+  // 결과가 없는 검색어는 남기지 않는다(pushRecent)
   const submit = (term = draft) => {
     const t = term.trim();
     if (!t) return;
     setDraft(t);
     setQuery(t);
     lastQuery = t;
-    void pushRecent(t);
+    void pushRecent(t, tab);
   };
   const clear = () => {
     setDraft('');
@@ -169,11 +170,26 @@ export default function Dictionary() {
 
       {q && tab === 'word' && (
         <div className="d2-results">
-          {words && words.length === 0 && <p className="empty-note">검색 결과가 없습니다.</p>}
+          {/* 결과 없음 (실제 r25_18): 테두리 상자 안의 '!' 동그라미 + 글, 그 아래 '영영 사전 보기' 알약 → 영영사전 화면 */}
+          {words && words.length === 0 && (
+            <div className="d2-none">
+              <div className="d2-none-box">
+                <svg className="d2-none-ic" width="20.667" height="20.667" viewBox="0 0 62 62" aria-hidden="true">
+                  <circle cx="30.63" cy="31.15" r="28.56" fill="none" stroke="currentColor" strokeWidth="4.1" />
+                  <path d="M30.65 18.4v13.1" fill="none" stroke="currentColor" strokeWidth="5.9" strokeLinecap="round" />
+                  <circle cx="30.65" cy="44.4" r="2.9" fill="currentColor" />
+                </svg>
+                <p>검색 결과가 없습니다.</p>
+              </div>
+              <Link className="d2-none-eng" to={`/eng-dict/${encodeURIComponent(query.trim())}`}>
+                영영 사전 보기
+              </Link>
+            </div>
+          )}
           {(words ?? []).map((w) => (
             <div key={w.id} className="d2-card">
               {/* 뜻 줄마다 따로 눌린다 — 누른 뜻의 카드가 상세 화면에서 펼쳐진다(?m=) */}
-              <Link to={`/words/${encodeURIComponent(w.id)}`} className="d2-word" lang="en" onClick={() => void pushRecent(query.trim())}>
+              <Link to={`/words/${encodeURIComponent(w.id)}`} className="d2-word" lang="en" onClick={() => void pushRecent(query.trim(), tab)}>
                 {w.word}
               </Link>
               <span className="d2-means">
@@ -182,7 +198,7 @@ export default function Dictionary() {
                     key={i}
                     to={`/words/${encodeURIComponent(w.id)}${i ? `?m=${i}` : ''}`}
                     className="d2-mean"
-                    onClick={() => void pushRecent(query.trim())}
+                    onClick={() => void pushRecent(query.trim(), tab)}
                   >
                     {/* 실제 1.2.445 의 검색 결과에는 품사 줄이 없다 (뜻 아래의 회색 설명 줄은 고유 명사 등에만 — 우리 자료에는 없다) */}
                     <span className="d2-mean-text">
@@ -274,7 +290,7 @@ export default function Dictionary() {
             setFocused(false);
             setCaret(null);
             const t = e.target.value.trim();
-            if (t) void pushRecent(t);
+            if (t) void pushRecent(t, tab);
           }}
           enterKeyHint="done"
           autoCapitalize="off"
