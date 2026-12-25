@@ -167,22 +167,30 @@
   margin: 0 12px 0 0;
   color: #9e92e2;
 }
+/* 칸의 높이는 글줄보다 6 크게(위아래 3 씩) — 16 이면 g · p 의 아래가 잘린다(실제 r25_18 의 잉크 아래 끝 2486 · 우리 2481) */
 .dict2 .d2-bar input {
   flex: 1;
   min-width: 0;
-  height: 16px;
-  margin-top: -0.167px;
+  height: 22px;
+  margin-top: -3.167px;
   padding: 0;
   border: 0;
   outline: 0;
   background: none;
   font-size: 16px;
-  line-height: 16px;
+  line-height: 22px;
   color: #d6d6d6;
   caret-color: #d6d6d6;
 }
+/* 안내 글은 친 글자보다 2/1080 위에 있다(실제: 안내 글 잉크 2439 ~ 2477, 친 글자 2437 ~) — 안내 글이 보일 때만 칸을 올린다.
+   ::placeholder 에는 line-height · 자리 속성이 먹지 않는다(폰에서 확인). 치는 동안의 규칙(.typing, 아래)이 margin 을 0 으로 되돌린다 */
+.dict2 .d2-bar input:placeholder-shown {
+  margin-top: -3.834px;
+}
+/* 안내 글은 친 글자(16 = 43.5/1080)보다 한 단계 작은 42/1080 · #53565a (실제 r25_30: 낱말 잉크 폭 110 · 110 · 184) */
 .dict2 .d2-bar input::placeholder {
-  color: #676d77;
+  font-size: 15.448px;
+  color: #53565a;
   letter-spacing: 0;
 }
 .dict2 .d2-clear,
