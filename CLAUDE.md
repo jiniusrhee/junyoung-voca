@@ -372,3 +372,15 @@ Vite + React + TypeScript, Dexie(IndexedDB), ts-fsrs(복습 스케줄), vite-plu
 - 낱말 상세(12-25 실제 1.2.445, `WordDetail.tsx` · `worddetail.css`): **뜻마다 카드가 따로**이고 사전에서 누른 뜻(`?m=`)의 카드만 보라 테두리로 펼쳐진다(나머지는 `.wd-mini`, 접기 단추를 누르면 그 뜻이 펼쳐짐).
   흐린 테두리(카드 · '발음 듣기' 알약)는 `border: 0.334px` + inset 그림자 여럿으로 한 칸씩 칠한다 — 실제 캡처의 칸 값과 그대로 같다. 예문에는 스피커 단추가 없고(문장을 누르면 읽음) 번역에 강조가 없다.
   사전의 최근 검색은 자판이 내려갈 때(onBlur) 남는다.
+
+## 2026-12-25 낱말 상세의 탭 팝업 · 영영사전 · 어원 자료 (수치는 docs/SPEC.md 맨 끝 절)
+
+- 낱말 상세의 탭은 구역으로 스크롤하지 않고 **팝업 · 화면을 연다**: 변화형 · 어원 · 헷갈리는 답(실제의 발음진단 자리)은 `components/WordPopups.tsx` + `styles/wordpop.css`(`.modal-dim.wdp …`, 새 클래스 `wdp-`), 영영사전은 `/eng-dict/:word`(`pages/EngDict.tsx` · `styles/engdict.css`, `ed2-`).
+  팝업은 `.modal-dim` 이라 폰의 뒤로 가기(nativeBack)가 먼저 닫는다. 뜻 카드 아래의 구역(변화형 · 어원 · 학습 기록)은 없앴다.
+- `WordDetail` 은 /words/a → /words/b · ?m 만 바뀔 때 다시 만들어지지 않는다 — 낱말마다 처음으로 돌아가야 하는 상태(펼친 뜻 · 팝업 …)는 그리는 도중에 `${wordId}?${m}` 열쇠로 되돌린다(효과로 하면 한 프레임 남는다).
+- 변화형 줄은 `lib/wordForms.ts`(굴절형만 · 파생어는 뺀다 · 3인칭 단수는 만든다 · 발음 기호는 규칙 + 불규칙 표). 퀵버튼은 localStorage `formsQuick`.
+- 어원 자료는 낱말 팩의 `etym`(`{ parts: [{ t, m, root? }], text }`, 검사는 validate.mjs). '같은 어원 단어' 는 `lib/etym.ts`: **붙이(t 에 '-')는 철자만, 어근은 철자 + 뜻이 같을 때만** 묶는다(동형 어근 main · par · port).
+  풀이(text)는 직접 쓴 해요체 글이다 — 기원이 불확실한 낱말은 단정하지 않게 쓴다. 예전 `etymology` 문자열은 etym 이 없을 때만 쓰인다.
+- 영영사전: 옥스퍼드 · 콜린스는 iframe 에 넣을 수 없어서(X-Frame-Options) 앱에서는 `WebPanePlugin.java`(앱 화면 위에 따로 띄운 WebView — `lib/webPane.ts`)를 쓴다. 판은 화면이 다 밀려 들어온 뒤(PUSH_MS + 30) 뜨고 화면이 숨거나 사라지면 없앤다. 웹에서는 Free Dictionary 만 iframe, 나머지는 '새 창에서 열기'.
+  **판이 떠 있는 동안 폰의 WebView DevTools(9225)에 페이지가 둘 잡힌다** — `ev.mjs` 는 첫 것(사전 사이트)을 잡으므로 판이 뜬 상태에서는 쓰지 말고 폰의 뒤로 가기 키(`input keyevent 4`)로 나온다. 판 플러그인을 바꾸면 디버그 앱을 다시 설치한다(`live-apk.sh`).
+- 사전: 결과가 없으면 '!' 상자 + '영영 사전 보기' 알약, **결과가 없는 검색어는 최근 검색에 남기지 않는다**(`lib/dictSearch.ts` 의 `termHasHits`). 자판을 내린 줄의 안내 글은 친 글자보다 작고(42/1080) 2/1080 위 — `::placeholder` 에는 자리 속성이 먹지 않아 `:placeholder-shown` 으로 칸을 올린다.
