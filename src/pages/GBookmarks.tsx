@@ -2,6 +2,7 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import Icon from '../components/Icon';
+import { LsAlert, LsGear, LsPlus } from '../components/listArt';
 import SubHeader from '../components/SubHeader';
 import { db } from '../db';
 import { GRAMMAR_BOOKMARKS, createFolder, deleteFolder, removeFromFolder, renameFolder, useFolders } from '../lib/folders';
@@ -29,13 +30,14 @@ export default function GBookmarks() {
         title="문법 북마크"
         right={
           <button className={`wb-edit ${edit ? 'on' : ''}`} onClick={() => setEdit((v) => !v)}>
-            <Icon name="gear" size={18} /> {edit ? '완료' : '편집'}
+            <LsGear />
+            <span>{edit ? '완료' : '편집'}</span>
           </button>
         }
       />
       {folders && folders.length === 0 && (
         <div className="lw-empty">
-          <Icon name="info" size={28} />
+          <LsAlert />
           <p>내가 만든 북마크가 아직 없어요.</p>
         </div>
       )}
@@ -93,7 +95,7 @@ export default function GBookmarks() {
       </ul>
       {!edit && (
         <button className="wb-fab" onClick={openCreate}>
-          <Icon name="plus" size={18} /> 새 북마크 만들기
+          <LsPlus /> 새 북마크 만들기
         </button>
       )}
       {creating && (

@@ -4,6 +4,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 import Icon from '../components/Icon';
 import OrderDialog, { shuffled } from '../components/OrderDialog';
 import { HChevron, HReader } from '../components/HomeIcons';
+import { LsAlert, LsChev, LsDots } from '../components/listArt';
 import SubHeader from '../components/SubHeader';
 import { LEARNED_KINDS, importedDay, learnedCounts, learnedList, logText, type LearnedKind, type LearnedRow } from '../lib/learned';
 import { speak } from '../lib/speech';
@@ -49,6 +50,9 @@ const FILTER_OPTS: { v: Filter; label: string }[] = [
   { v: 'wrong', label: '틀린 단어만 보기' },
 ];
 
+/** 잊은 날: 그 단어의 가장 최근 잊음 기록(learned.ts 의 recentLapses 는 잊음 기록만 담는다) */
+const lapseDay = (r?: LearnedRow) => r?.logs[0]?.studyDate ?? '';
+
 /** 목록 화면: 일별 학습 어휘 등 */
 export function LearnedWords() {
   const nav = useNavigate();
@@ -87,7 +91,7 @@ export function LearnedWords() {
         title={title}
         right={
           <label className="vs-help">
-            학습 기록
+            <span className="ls2-lbl">학습 기록</span>
             <input type="checkbox" checked={showLog} onChange={(e) => setShowLog(e.target.checked)} />
             <span className="toggle" />
           </label>
@@ -103,19 +107,22 @@ export function LearnedWords() {
                 setSheet('hide');
               }}
             >
-              {HIDE_OPTS.find((o) => o.v === hide)?.label}
-          <i className="chip-tri" />
+              <span className="ls2-ct">{HIDE_OPTS.find((o) => o.v === hide)?.label}</span>
+              <i className="chip-tri" />
             </button>
-            <button
-              className="chip-btn"
-              onClick={() => {
-                setPick(filter);
-                setSheet('filter');
-              }}
-            >
-              {FILTER_OPTS.find((o) => o.v === filter)?.label}
-          <i className="chip-tri" />
-            </button>
+            {/* 실제 1.2.445: '최근에 잊어버린 어휘' 에는 '가릴 부분' 칩 하나뿐 (12-26) */}
+            {k !== 'recent' && (
+              <button
+                className="chip-btn"
+                onClick={() => {
+                  setPick(filter);
+                  setSheet('filter');
+                }}
+              >
+                <span className="ls2-ct">{FILTER_OPTS.find((o) => o.v === filter)?.label}</span>
+                <i className="chip-tri" />
+              </button>
+            )}
           </>
         )}
         {k === 'daily' && (
@@ -129,7 +136,7 @@ export function LearnedWords() {
 
       {rows && extra && list.length === 0 && plain.length === 0 && (
         <div className="lw-empty">
-          <Icon name="info" size={26} />
+          <LsAlert />
           <p>표시할 어휘가 없어요.</p>
         </div>
       )}
@@ -137,7 +144,18 @@ export function LearnedWords() {
         {list.map((r, idx) => (
           <Fragment key={r.word.id}>
             {k === 'pron' && r.note !== list[idx - 1]?.note && <p className="lw-date">{r.note}</p>}
-            <WordCard row={k === 'pron' ? { ...r, note: undefined } : r} hide={k === 'pron' ? 'none' : hide} open={revealed.has(r.word.id)} onToggle={() => reveal(r.word.id)} showLog={showLog} menu={menu === r.word.id} onMenu={() => setMenu((m) => (m === r.word.id ? null : r.word.id))} inBook={book?.includes(r.word.id) ?? false} />
+            {/* 최근에 잊어버린 어휘: 잊은 날(YYYY-MM-DD)마다 머리글, 카드에는 날짜를 적지 않는다 */}
+            {k === 'recent' && lapseDay(r) !== lapseDay(list[idx - 1]) && <p className="lw-date ls2-day">{lapseDay(r)}</p>}
+            <WordCard
+              row={k === 'pron' || k === 'recent' ? { ...r, note: undefined } : r}
+              hide={k === 'pron' ? 'none' : hide}
+              open={revealed.has(r.word.id)}
+              onToggle={() => reveal(r.word.id)}
+              showLog={showLog}
+              menu={menu === r.word.id}
+              onMenu={() => setMenu((m) => (m === r.word.id ? null : r.word.id))}
+              inBook={book?.includes(r.word.id) ?? false}
+            />
           </Fragment>
         ))}
         {plain.map((w) => (
@@ -152,7 +170,7 @@ export function LearnedWords() {
       {list.length > 0 && (
         <div className="nb-foot">
           <button className="btn primary big" onClick={() => setOrderOpen(true)}>
-            히스토리 학습 ({list.length}개) <Icon name="chevron" size={16} />
+            히스토리 학습 ({list.length}개) <LsChev />
           </button>
         </div>
       )}
@@ -202,7 +220,25 @@ export function LearnedWords() {
   );
 }
 
-function WordCard({ row, hide, open, onToggle, showLog, menu, onMenu, inBook }: { row: LearnedRow; hide: Hide; open: boolean; onToggle: () => void; showLog: boolean; menu: boolean; onMenu: () => void; inBook: boolean }) {
+function WordCard({
+  row,
+  hide,
+  open,
+  onToggle,
+  showLog,
+  menu,
+  onMenu,
+  inBook,
+}: {
+  row: LearnedRow;
+  hide: Hide;
+  open: boolean;
+  onToggle: () => void;
+  showLog: boolean;
+  menu: boolean;
+  onMenu: () => void;
+  inBook: boolean;
+}) {
   const nav = useNavigate();
   const w = row.word;
   const meaning = w.meanings.join(', ');
@@ -216,7 +252,7 @@ function WordCard({ row, hide, open, onToggle, showLog, menu, onMenu, inBook }: 
         {row.note && <span className="lw-log">{row.note}</span>}
       </button>
       <button className="lw-more" onClick={onMenu} aria-label="더 보기">
-        ⋮
+        <LsDots />
       </button>
       {menu && (
         <div className="lw-pop">

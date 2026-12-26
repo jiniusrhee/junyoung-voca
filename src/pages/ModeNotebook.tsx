@@ -1,7 +1,9 @@
 import { useLiveQuery } from 'dexie-react-hooks';
 import { Fragment, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
+import { HChevron } from '../components/HomeIcons';
 import Icon from '../components/Icon';
+import { LsGBook } from '../components/listArt';
 import OrderDialog, { shuffled } from '../components/OrderDialog';
 import SubHeader from '../components/SubHeader';
 import { db } from '../db';
@@ -216,14 +218,14 @@ export function ModeLearnedMenu() {
         {kinds.map((k) => (
           <li key={k.kind}>
             <button className="menu-row" onClick={() => nav(`/learned/${m}/${k.kind}`)}>
-              <span className="menu-icon blue soft">
-                <Icon name={m === 'grammar' ? 'gbook' : m === 'expr' ? 'chat' : 'headphones'} size={22} />
+              <span className={`menu-icon ${m === 'grammar' ? 'ls2-g' : 'blue soft'}`}>
+                {m === 'grammar' ? <LsGBook /> : <Icon name={m === 'expr' ? 'chat' : 'headphones'} size={22} />}
               </span>
               <span className="menu-text">
                 <b>{k.label}</b>
               </span>
               <span className="lw-count">{counts?.[k.kind] ?? 0}</span>
-              <Icon name="chevron" size={18} className="muted-ic" />
+              <HChevron />
             </button>
           </li>
         ))}

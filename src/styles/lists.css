@@ -15,8 +15,9 @@
 }
 /* 머리줄 오른쪽: 가방 18 x 18.33(#a486e8) + 'N / 500' 12.67px */
 #root .sub-head .bag-count {
-  gap: 10.333px;
-  margin-right: 4.667px;
+  /* 12-26 실제 1.2.445: 주머니 잉크 x 820 ~ 874 · y 136 ~ 190.6, 'N / 500' x 905 ~ 1029 · 숫자 y 151 ~ 180 */
+  gap: 10px;
+  margin-right: 4px;
   font-size: 13.333px;
   color: #d6d6d6;
   --ls: 0;
@@ -24,13 +25,15 @@
 }
 #root .sub-head .bag-count svg {
   display: block;
+  position: relative;
+  top: 0.467px;
   width: 18px;
   height: 18.333px;
   color: #a486e8;
 }
 #root .sub-head .bag-count span {
   position: relative;
-  top: 0.667px;
+  top: 1.667px;
   font-size: 13.333px;
 }
 #root .list-page .sub-head-right,
@@ -40,18 +43,25 @@
   align-items: center;
   padding-right: 0;
 }
-/* 머리줄의 '학습 기록' 토글: 글자 12.33px(#a0a2a3), 토글 33.33 x 19.33 */
+/* 머리줄의 '학습 기록' 토글: 글자 36/1080(#a0a2a3, 12-26 실제 1.2.445 — 잉크 x 780 ~ 916 · y 145 ~ 178), 토글 33.33 x 19.33 */
 #root .sub-head .vs-help {
   gap: 5.667px;
   margin-right: 3.333px;
-  font-size: 12.333px;
+  font-size: 13.241px;
   color: #a0a2a3;
 }
+#root .sub-head .vs-help .ls2-lbl {
+  position: relative;
+  top: 0.667px;
+}
+/* 12-26 실제(0.5 경계): 판 x 934.21 ~ 1033.79 · y 133.9 ~ 190.1(99.6 x 56.2 기기), 손잡이 지름 39.56 · 가운데 (963.95, 161.5).
+   Chrome 은 상자를 기기 px 로 맞추므로(100 x 57 · 40) 크기는 transform 으로 줄인다 */
 #root .sub-head .vs-help .toggle {
   width: 33.333px;
   height: 19.333px;
   border-radius: 9.667px;
   background: #2b2b2c;
+  transform: scale(0.996, 0.988);
 }
 #root .sub-head .vs-help .toggle::after {
   top: 3px;
@@ -60,13 +70,14 @@
   height: 13.333px;
   background: #d6d6d6 !important;
   box-shadow: none;
+  transform: scale(0.985, 0.996);
 }
 #root .sub-head .vs-help input:checked + .toggle {
   background: #7575db;
 }
 #root .sub-head .vs-help input:checked + .toggle::after {
   left: 16.667px;
-  transform: none;
+  transform: scale(0.985, 0.996);
 }
 
 /* 칩 줄 */
@@ -77,16 +88,36 @@
   flex-wrap: nowrap;
   gap: 8px;
   box-sizing: border-box;
-  height: 49.333px;
+  /* 12-26: 아래 선 y 370 ~ 372(2 기기 px), 칩 가운데 y 291 */
+  height: 50px;
   margin: 0 0 24px;
   padding: 0 20px 3.333px;
   border-bottom: 0.667px solid #25282b;
 }
+/* 오답노트(12-26 실제 1.2.445): 칩 y 257.33 ~ 346.67 · 칩1 x 56.33 · 칩 사이 20.67(기기), 아래 선 1 기기 px(y 381), 빈 상자는 선 아래 8.
+   톱니는 좋아하는 문장보다 4 왼쪽(가운데 x 921.7) — '편집' 글자는 같은 자리 */
+/* 오답노트만 머리줄(상태바까지)이 조금 밝다: 실제 r26_wrong y 0 ~ 219 = (26, 26, 27), 다른 목록 화면은 (18, 18, 18). 아래 선은 같다 */
+:root[data-theme='dark'] #root .list-page.ls2-wrong > .sub-head {
+  background: #1a1a1b;
+}
+#root .list-page.ls2-wrong .list-filters {
+  gap: 6.88px;
+  height: 53.333px;
+  margin-bottom: 8px;
+  padding: 0.333px 20px 0 18.773px;
+  border-bottom-width: 0.334px;
+}
+#root .list-page.ls2-wrong .edit-btn {
+  gap: 5.333px;
+}
+/* 학습한 어휘 목록(12-26 실제 1.2.445 '최근에 잊어버린 어휘'): 칩 y 257.33 ~ 346.67 · x 56.35 ~ 374.65, 테 #373a3e, 아래 선 1 기기 px(y 381) */
 #root .lw-page .nb-filters {
   gap: 6.667px;
-  height: 53px;
-  margin-bottom: 8px;
-  padding: 0 19.667px 0 18.667px;
+  height: 53.333px;
+  /* 첫 카드 위 끝 522.28(기기) */
+  margin-bottom: 8.027px;
+  padding: 0.333px 19.667px 0 18.783px;
+  border-bottom-width: 0.334px;
 }
 #root .list-page .chip-btn,
 #root .lw-page .nb-filters .chip-btn {
@@ -94,42 +125,76 @@
   box-sizing: border-box;
   display: inline-flex;
   align-items: center;
-  height: 30px;
-  padding: 0 12.333px 0 15.333px;
-  border: 0.667px solid #2c2d30;
+  /* 12-26 실제 1.2.445: 칩 높이 89.36(기기) · 테 #25282b, 글자 34/1080, 왼쪽 끝 → 글자 51.7 · 세모 → 오른쪽 끝 44.7 */
+  height: 29.787px;
+  padding: 0 14.222px 0 16.333px;
+  border: 0.667px solid #25282b;
   border-radius: 15px;
   background: none;
-  font-size: 12.667px;
-  line-height: 28.667px;
+  font-size: 12.506px;
+  line-height: 28.453px;
   font-weight: 400;
   color: #a4a4ac;
   white-space: nowrap;
 }
+/* 칩 글자(span.ls2-ct): 12-26 실제의 낱자 무게중심이 1 기기 px 아래 · 0.9 왼쪽('영어 문장 먼저 보기' 잉크 x 112.1 ~ 374.4, 무게중심 y 289.6) */
+#root .list-page .chip-btn .ls2-ct,
+#root .lw-page .nb-filters .chip-btn .ls2-ct {
+  position: relative;
+  top: 0.334px;
+  left: -0.3px;
+}
+/* 학습한 어휘 목록의 칩은 가로 자리가 이미 맞다('한글 먼저 보기' 무게중심 x 196.8) */
+#root .lw-page .nb-filters .chip-btn .ls2-ct {
+  left: 0;
+}
+/* 글자 → 세모 29, 세모 → 오른쪽 끝 26.65(기기) — 좋아하는 문장의 칩(32 · 44.7)보다 좁다 */
 #root .lw-page .nb-filters .chip-btn {
-  padding: 0 8.667px 0 12.667px;
+  padding: 0 8.222px 0 16.333px;
+  border-color: #373a3e;
+}
+#root .lw-page .nb-filters .chip-tri {
+  margin-left: 8px;
 }
 /* 칩 오른쪽의 작은 세모 (7 x 5, 글자에서 9.67 띄움) */
 #root .chip-btn .chip-tri {
   flex: none;
-  width: 0;
-  height: 0;
-  margin: 1px 0 0 9.667px;
-  border: 3.5px solid transparent;
-  border-top: 5px solid #616161;
-  border-bottom: 0;
+  /* 칩이 flex 가 아닌 화면(일별 학습 문장 /expr/notebook)에서도 상자가 생기게 — inline 이면 폭 0 이라 세모가 사라진다(12-26 검증) */
+  display: inline-block;
+  vertical-align: middle;
+  /* 12-26: 모서리가 둥근 세모 18 x 16(기기, #616161), 글자 끝에서 32 */
+  width: 6px;
+  height: 5.333px;
+  margin: 0 0 0 9px;
+  border: 0;
+  background: #616161;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 16'%3E%3Cpath d='M2 0.3H16Q18 0.3 17.4 2.6L10.2 15Q9 16.6 7.8 15L0.6 2.6Q0 0.3 2 0.3Z'/%3E%3C/svg%3E")
+    center / 100% 100% no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 16'%3E%3Cpath d='M2 0.3H16Q18 0.3 17.4 2.6L10.2 15Q9 16.6 7.8 15L0.6 2.6Q0 0.3 2 0.3Z'/%3E%3C/svg%3E")
+    center / 100% 100% no-repeat;
+  /* 검증(12-26): 실제 잉크 넓이 172.5 · 줄마다 1 넓고 0.25 높다(우리 158.1) — 상자는 기기 px 에 맞춰지므로 크기는 transform 으로 */
+  transform: scale(1.06, 1.022);
 }
 /* 편집: 톱니 13.33(#70777c) + 글자 12.33px */
 #root .list-page .edit-btn {
-  gap: 4.667px;
-  margin: 0 1.333px 0 auto;
+  /* 12-26: 톱니 가운데 x 925.7 · y 290.5(기기, 바깥 지름 40.4), '편집' 잉크 x 960 ~ 1015 */
+  gap: 4px;
+  margin: 0 0.333px 0 auto;
   font-size: 12.333px;
   color: #a4a4ac;
 }
 #root .list-page .edit-btn svg {
-  width: 19px;
-  height: 19px;
-  margin: 0 -3px;
+  flex: none;
+  width: 14px;
+  height: 14px;
+  margin: 0;
   color: #70777c;
+  /* 실제 톱니 잉크(0.5 경계): 38.29 x 40.0(기기) · 가운데 (925.69, 290.5) — 그린 모양 그대로는 37.62 x 40.34 */
+  transform: translateX(0.067px) scale(1.018, 0.992);
+}
+#root .list-page .edit-btn > span {
+  position: relative;
+  top: 0.333px;
 }
 /* 날짜 이동: ‹ 보라, 날짜 12.33px 굵게, › (오늘이면 회색) */
 #root .lw-page .nb-date {
@@ -150,8 +215,10 @@
   padding: 0;
   background: currentColor;
   color: #6e66e0;
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 12.667'%3E%3Cpolyline points='6,1 1,6.333 6,11.667' fill='none' stroke='%23000' stroke-width='1.667' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 7px 12.667px no-repeat;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 12.667'%3E%3Cpolyline points='6,1 1,6.333 6,11.667' fill='none' stroke='%23000' stroke-width='1.667' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 7px 12.667px no-repeat;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 12.667'%3E%3Cpolyline points='6,1 1,6.333 6,11.667' fill='none' stroke='%23000' stroke-width='1.667' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+    center / 7px 12.667px no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 12.667'%3E%3Cpolyline points='6,1 1,6.333 6,11.667' fill='none' stroke='%23000' stroke-width='1.667' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+    center / 7px 12.667px no-repeat;
 }
 #root .lw-page .nb-date button:last-child {
   transform: scaleX(-1);
@@ -167,6 +234,7 @@
 #root .list-page .lw-empty,
 #root .lw-page .lw-empty,
 #root .wb-page .lw-empty {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -181,20 +249,30 @@
   background: none;
   color: #6e757b;
 }
+/* 12-26 실제 1.2.445: 상자 위 끝에서 동그라미 가운데 87.6(기기) · x 는 상자 가운데보다 0.9 왼쪽, 글 38/1080 · 잉크 위 끝 144 · #70777c.
+   느낌표 동그라미는 글보다 어둡다: #687179(면 가운데 값, 12-26 검증) */
 #root .list-page .lw-empty svg,
 #root .lw-page .lw-empty svg,
 #root .wb-page .lw-empty svg {
+  position: absolute;
+  top: 17.6px;
+  left: calc(50% - 11.067px);
   width: 22px;
   height: 22px;
-  color: #6e757b;
+  color: #687179;
 }
 #root .list-page .lw-empty p,
 #root .lw-page .lw-empty p,
 #root .wb-page .lw-empty p {
+  position: absolute;
+  top: 45.833px;
+  left: 0;
+  right: 0;
   margin: 0;
-  font-size: 13px;
+  font-size: 13.977px;
   line-height: 16px;
-  color: #6e757b;
+  text-align: center;
+  color: #70777c;
 }
 #root .lw-page .lw-empty {
   margin-top: 13px;
@@ -205,16 +283,17 @@
 /* 제목 옆 '?' : 지름 19.33 회색 동그라미 (제목 오른쪽 5) */
 #root .wb-page .wb-help {
   position: absolute;
-  top: 14.333px;
+  top: 13.667px;
   left: 89.333px;
   z-index: 6;
   width: 19.333px;
   height: 19.333px;
   padding: 0;
   border-radius: 50%;
-  background: #929292;
-  font-size: 13px;
-  line-height: 19.333px;
+  /* 12-26: 동그라미 58 x 58(기기, #949494), '?' 잉크 x 287 ~ 306 · 고리 y 146 ~ 167 · 점 172 ~ 178 */
+  background: #949494;
+  font-size: 15.5px;
+  line-height: 20.333px;
   font-weight: 700;
   color: #121212;
   --ls: 0;
@@ -227,28 +306,44 @@
 }
 
 /* 일별 학습 어휘 카드: 322.67 x 80(사이 5.33), 안쪽 막대 253 x 27.33(#34343c), 뜻 12.67px, 오른쪽 ⋮ */
+/* 카드 사이 16.56(기기, 0.5 경계 — 카드 주기 256.0), 날짜 머리글: 잉크 x 80 · 숫자 높이 26 · #787780 · 34/1080, 위 카드 끝 → 잉크 위 66.3 · 카드 끝 → 다음 카드 132.56 */
 #root .lw-page .lw-list {
-  gap: 5.333px;
+  gap: 5.52px;
   padding: 0 18.667px 96px;
 }
+#root .lw-page .lw-list .ls2-day {
+  box-sizing: border-box;
+  height: 33.147px;
+  margin: 0;
+  padding: 0 0 0 7.333px;
+  font-size: 12.506px;
+  line-height: 33.147px;
+  color: #787780;
+  position: relative;
+  top: 4.55px;
+}
+/* 카드 239.44(기기) 높이 · 막대 위 끝까지 34.9 · 막대 83.4 x (94.3 ~ 853.7), 막대 아래 → 뜻 잉크 28.3 */
 #root .lw-page .lw-card {
   box-sizing: border-box;
-  min-height: 80px;
-  padding: 12px 57px 12.667px 12.667px;
-  border-radius: 10px;
+  min-height: 79.813px;
+  padding: 11.633px 57px 12.667px 12.667px;
+  /* 모서리 반지름 25(기기, cfit) */
+  border-radius: 8.333px;
   background: #202122;
 }
 #root .lw-page .lw-body {
-  gap: 8px;
+  gap: 6.767px;
 }
 #root .lw-page .lw-reveal {
   box-sizing: border-box;
-  height: 27.333px;
-  padding: 0;
-  border-radius: 5px;
+  height: 27.8px;
+  /* 글 잉크 위 끝이 막대 위 끝에서 25.8(기기) 아래 */
+  padding: 0.667px 0 0;
+  /* 모서리 반지름 14.25(기기, cfit) */
+  border-radius: 4.75px;
   background: #34343c;
-  font-size: 12.667px;
-  line-height: 27.333px;
+  font-size: 12.506px;
+  line-height: 27.133px;
   color: #b4b4b4;
 }
 #root .lw-page .lw-en {
@@ -261,7 +356,14 @@
   --ls: 0;
   font-family: var(--font-en);
 }
+/* 뜻은 한 줄: 넘치면 잘리고 오른쪽 끝(x 853, 기기)에서 83 ~ 13 앞까지 바탕으로 사라진다(12-26 실제, 불투명도 772: .97 · 802: .55 · 820: .25 · 838: .04) */
 #root .lw-page .lw-ko {
+  align-self: stretch;
+  overflow: hidden;
+  white-space: nowrap;
+  text-align: left;
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 27.667px), transparent calc(100% - 4.333px));
+  mask-image: linear-gradient(to right, #000 calc(100% - 27.667px), transparent calc(100% - 4.333px));
   padding-left: 3.667px;
   font-size: 12.333px;
   line-height: 16px;
@@ -273,68 +375,115 @@
   line-height: 14px;
   color: #70777c;
 }
+/* ⋮ : 점 가운데 x 937.5(기기) · 카드 세로 가운데 */
 #root .lw-page .lw-more {
   right: 13.333px;
   width: 32px;
   height: 40px;
   padding: 0;
-  font-size: 23px;
+  font-size: 0;
   color: #70777c;
 }
-/* 아래 고정 버튼 '히스토리 학습 (N개) >' : 322.67 x 49, 바닥에서 9.33 */
+#root .lw-page .lw-more svg {
+  position: relative;
+  left: 0.6px;
+}
+/* 아래 고정 버튼 '히스토리 학습 (N개) >' (12-26 실제 1.2.445): 면 x 56.35 ~ 1023.65 · y 2416.34 ~ 2563.66(기기, 화면 아래에서 27.3), #8661eb,
+   글 48/1080 흰색, 꺾쇠 16 x 30 · 오른쪽 끝에서 51. 단추 위 70(기기)에 걸쳐 목록이 바탕색으로 사라지고(불투명도 ≈ ((y − 시작) / 70)^1.6), 단추 아래도 바탕색 */
 #root .lw-page .nb-foot {
-  left: 18.667px;
-  right: 18.667px;
-  bottom: 9.333px;
+  left: 18.783px;
+  right: 18.783px;
+  bottom: 9.111px;
+  /* 카드의 ⋮ 메뉴(.lw-pop, z-index 4)가 이 단추 위에 떠야 한다 — 맨 아래 카드의 메뉴가 단추에 가려지지 않게 4 보다 작게 */
+  z-index: 3;
   width: auto;
   padding: 0;
   background: none;
   transform: none;
 }
+#root .lw-page .nb-foot::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: -18.783px;
+  right: -18.783px;
+  top: -23.333px;
+  bottom: -9.111px;
+  background: linear-gradient(
+    to bottom,
+    rgba(18, 18, 18, 0) 0,
+    rgba(18, 18, 18, 0.076) 4.667px,
+    rgba(18, 18, 18, 0.231) 9.333px,
+    rgba(18, 18, 18, 0.442) 14px,
+    rgba(18, 18, 18, 0.66) 18.667px,
+    rgba(18, 18, 18, 0.94) 23.333px,
+    #121212 23.334px
+  );
+}
 #root .lw-page .nb-foot .btn {
   position: relative;
   width: 100%;
-  height: 49px;
+  height: 49.107px;
   min-height: 0;
-  border-radius: 8px;
-  background: #8571ef;
+  padding-top: 1.333px;
+  /* 모서리 반지름 25(기기, cfit) */
+  border-radius: 8.333px;
+  background: #8661eb;
   box-shadow: none;
-  font-size: 15px;
+  font-size: 17.655px;
   font-weight: 400;
   color: #fff;
 }
+/* 꺾쇠(LsChev 18 x 33 기기): 상자 x 955 ~ 973 · y 2473.5 ~ 2506.5 = 단추 오른쪽 끝에서 50.65 · 세로 가운데 */
 #root .lw-page .nb-foot .btn svg {
   position: absolute;
-  right: 14px;
+  right: 16.883px;
   top: 50%;
-  width: 13px;
-  height: 13px;
-  margin-top: -6.5px;
+  width: 6px;
+  height: 11px;
+  margin-top: -5.5px;
 }
 
 /* 내 단어장: 제목 옆 '?' , 오른쪽 '편집', 오른쪽 아래 '+ 새 단어장 만들기' 알약 */
+/* 12-26 실제 1.2.445: 톱니 가운데 (943, 161.5)(기기) · '편집' 36/1080 · 잉크 x 980 ~ 1039 · #70777c */
 #root .wb-page .wb-edit {
-  gap: 5.333px;
-  margin-right: 1.333px;
-  font-size: 12.333px;
+  gap: 4.667px;
+  margin-right: 0.333px;
+  font-size: 13.241px;
   color: #70777c;
 }
 #root .wb-page .wb-edit svg {
-  width: 15px;
-  height: 15px;
+  flex: none;
+  width: 14px;
+  height: 14px;
   color: #70777c;
+  /* 내 단어장 · 문법 북마크의 톱니는 좋아하는 문장 것보다 넓다: 39.11 x 40.0(기기) · 가운데 (943.01, 161.51) */
+  transform: translateX(-0.16px) scale(1.04, 0.992);
 }
+#root .wb-page .wb-edit > span {
+  position: relative;
+  top: 0.667px;
+}
+/* '+ 새 단어장 만들기': 면 429.4 x 127.4(기기) #6e66e0, 오른쪽 30.3 · 아래 66.3, 더하기 32 x 32 · 글 40/1080, 글의 가장 밝은 칸 (250, 249, 254) — 흰색이 아니다 */
 #root .wb-page .wb-fab {
-  right: 10.333px;
-  bottom: 22.333px;
-  height: 42px;
-  padding: 0 19.333px;
-  border-radius: 21px;
-  background: #8571ef;
+  right: 10.107px;
+  bottom: 22.107px;
+  gap: 5.333px;
+  height: 42.467px;
+  padding: 0 17.9px 0 19.563px;
+  border-radius: 21.233px;
+  background: #6e66e0;
   box-shadow: none;
-  font-size: 13.667px;
+  font-size: 14.712px;
   font-weight: 400;
+  color: #faf9fe;
+}
+/* 더하기는 흰색(가장 밝은 칸 255) */
+#root .wb-page .wb-fab svg {
+  flex: none;
   color: #fff;
+  width: 10.667px;
+  height: 10.667px;
 }
 
 /* ---------- '학습 순서 설정' 창 (components/OrderDialog.tsx — 플립 실측 2026-11-14) ----------
@@ -454,3 +603,11 @@
   filter: brightness(1.12);
 }
 
+/* '내가 학습한 어휘' · '내가 학습한 문법' 메뉴의 줄 이름 (12-26 실제 1.2.445): 44/1080 굵게 — 낱자 사이가 16px(= 43.5/1080) 보다 1.1% 넓다
+   ('역대 가장 많이 잊어버린 어휘' 잉크 x 196.3 ~ 703.2, 무게중심 y 630.8). 16.184 는 폰에서 글줄이 1px 올라가는 크기 → top 0.334. 줄 · 그림 · 수는 subhead.css */
+#root .screen.sub > .lw-menu .menu-text b {
+  position: relative;
+  top: 0.334px;
+  left: 0.367px;
+  font-size: 16.184px;
+}

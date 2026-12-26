@@ -2,6 +2,7 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import Icon from '../components/Icon';
+import { LsAlert, LsGear, LsPlus } from '../components/listArt';
 import SubHeader from '../components/SubHeader';
 import { db } from '../db';
 import { MASTERY_KO, masteryOf } from '../lib/scheduler';
@@ -28,7 +29,8 @@ export default function Wordbook() {
         title="내 단어장"
         right={
           <button className={`wb-edit ${edit ? 'on' : ''}`} onClick={() => setEdit((v) => !v)}>
-            <Icon name="gear" size={18} /> {edit ? '완료' : '편집'}
+            <LsGear />
+            <span>{edit ? '완료' : '편집'}</span>
           </button>
         }
       />
@@ -38,7 +40,7 @@ export default function Wordbook() {
       {help && <p className="vs-help-box">단어 정보 화면이나 목록의 ⋮ 메뉴에서 단어를 단어장에 담아요. 담은 단어는 어휘 학습에서 먼저 나와요.</p>}
       {books && books.length === 0 && (
         <div className="lw-empty">
-          <Icon name="info" size={26} />
+          <LsAlert />
           <p>내 단어장이 아직 없어요.</p>
         </div>
       )}
@@ -96,7 +98,7 @@ export default function Wordbook() {
       </ul>
       {!edit && (
         <button className="wb-fab" onClick={openCreate}>
-          <Icon name="plus" size={18} /> 새 단어장 만들기
+          <LsPlus /> 새 단어장 만들기
         </button>
       )}
       {creating && (
@@ -145,7 +147,9 @@ export function WordbookDetail() {
   return (
     <div className="screen sub wb-detail">
       <SubHeader title={book?.name ?? '내 단어장'} right={<span className="count-pill purple">{rows?.length ?? 0}</span>} />
-      {rows && rows.length === 0 && <p className="empty-note">단어 정보 화면이나 목록의 ⋮ 메뉴에서 '단어장에 추가'를 누르면 여기에 모여요. 담은 단어는 어휘 학습에서 먼저 나와요.</p>}
+      {rows && rows.length === 0 && (
+        <p className="empty-note">단어 정보 화면이나 목록의 ⋮ 메뉴에서 '단어장에 추가'를 누르면 여기에 모여요. 담은 단어는 어휘 학습에서 먼저 나와요.</p>
+      )}
       <ul className="dict-list">
         {(rows ?? []).map(({ id: wid, w, c }) => (
           <li key={wid}>
