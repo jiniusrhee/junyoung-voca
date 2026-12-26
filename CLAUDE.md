@@ -384,3 +384,17 @@ Vite + React + TypeScript, Dexie(IndexedDB), ts-fsrs(복습 스케줄), vite-plu
 - 영영사전: 옥스퍼드 · 콜린스는 iframe 에 넣을 수 없어서(X-Frame-Options) 앱에서는 `WebPanePlugin.java`(앱 화면 위에 따로 띄운 WebView — `lib/webPane.ts`)를 쓴다. 판은 화면이 다 밀려 들어온 뒤(PUSH_MS + 30) 뜨고 화면이 숨거나 사라지면 없앤다. 웹에서는 Free Dictionary 만 iframe, 나머지는 '새 창에서 열기'.
   **판이 떠 있는 동안 폰의 WebView DevTools(9225)에 페이지가 둘 잡힌다** — `ev.mjs` 는 첫 것(사전 사이트)을 잡으므로 판이 뜬 상태에서는 쓰지 말고 폰의 뒤로 가기 키(`input keyevent 4`)로 나온다. 판 플러그인을 바꾸면 디버그 앱을 다시 설치한다(`live-apk.sh`).
 - 사전: 결과가 없으면 '!' 상자 + '영영 사전 보기' 알약, **결과가 없는 검색어는 최근 검색에 남기지 않는다**(`lib/dictSearch.ts` 의 `termHasHits`). 자판을 내린 줄의 안내 글은 친 글자보다 작고(42/1080) 2/1080 위 — `::placeholder` 에는 자리 속성이 먹지 않아 `:placeholder-shown` 으로 칸을 올린다.
+
+## 2026-12-26 목록 화면 · 문법 사전 · 문법 설명 화면 (수치는 docs/SPEC.md 맨 끝 절)
+
+- 새 캡처는 `ref/flip/u1226/`(실제 1.2.445 의 `r26_*`). 목록 화면(좋아하는 문장 · 오답노트 · 학습한 어휘 · 단어장 · 학습한 문법 · 문법 북마크)의 그림은 `components/listArt.tsx`(톱니 · 주머니 · '!' · 책 + G …), 규칙은 `styles/lists.css`(새 클래스 `ls2-`).
+  오답노트만 칩 줄 · 빈 상자의 자리와 머리줄 색(#1a1a1b)이 다르다(`.ls2-wrong`). `#root .chip-btn .chip-tri` 는 전역 규칙이다(/expr/notebook 의 칩에도 걸린다).
+- 문법 사전 · 설명 화면은 `pages/GrammarDict.tsx` + `styles/gdict.css`(`#root .gd2 …`, 새 클래스 `gd2-`) + `components/gdictArt.tsx` + `lib/grammarLesson.ts`(소단원 나누기 · 진행 줄).
+  목록은 분류마다 카드(분류 이름이 sticky), 설명 화면은 머리줄 탭 · 칩 + 제목 · '한 줄 요약' 카드 · 번호 소단원 · 아래 줄(진행 줄 · 소단원 시트 · 목록으로 → `?sel=<id>`).
+  문장 검색 탭은 단어 사전의 검색 줄 클래스(`.d2-bar` · `.d2-float-x`)를 그대로 쓴다 — 뿌리에 `dict2` 가 같이 붙어 있다(dict.css 를 고치면 여기도 바뀐다).
+  styles.css 의 옛 `.gd-*` · `.dict-tabs2` · `.dict-searchbar` 규칙은 이제 쓰이지 않는다(`.lesson-*` 일부는 설명 화면의 블록이 아직 쓴다).
+- 문법 자료의 `lesson.key`(요약 카드의 회색 머리말 = 그 주제의 문법 용어, 20자 이하)는 직접 쓴 글이다. 새 주제를 쓸 때 같이 넣는다(검사는 validate-extra.mjs).
+- **뒤로 돌아올 화면은 `useCachedQuery` 로 읽는다**: `useLiveQuery` 는 첫 그림에 자료가 없어 PageHost 가 스크롤 자리를 되돌리지 못한다(목록 → 설명 → 뒤로 가면 맨 위로 튀었다).
+- **옅은 색 차이는 글자 대조로는 안 잡힌다**: 에이전트의 블라인드 대조(차이 40 이상)가 오답노트의 머리줄 색(8 단계)을 놓쳤다 → 면의 색만 맞대는 `scripts/devtools/bgdiff.py <실제> <우리>`(칸마다 가장 많은 색)를 같이 돌린다.
+- 폰에서만 드러난 것: 실제 화면의 맨 아래 한 줄(y 2590)은 바탕색이라 아래에 붙는 줄이 우리보다 1 위에서 끝난다(`bottom: 0.334px`), 한글로 시작하는 줄과 굵은 영문자로 시작하는 줄은 왼쪽 끝이 2 다르다(영문자 줄에 맞추면 한글 줄이 밀린다).
+- 진행 줄의 뜻(실제는 스크롤을 따라가지 않았다) · 다른 하위 목록 · 채워진 목록은 실제 캡처가 없어 아직 모른다.
