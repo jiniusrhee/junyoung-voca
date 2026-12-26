@@ -1,5 +1,5 @@
 {
-  "totalWords": 460,
+  "totalWords": 620,
   "packs": [
     {
       "file": "level-01.json",
@@ -139,7 +139,7 @@
     },
     {
       "file": "level-18.json",
-      "hash": "068576afdef5",
+      "hash": "4e59761e6243",
       "count": 10,
       "levels": [
         18
@@ -155,7 +155,7 @@
     },
     {
       "file": "level-20.json",
-      "hash": "1def1f426640",
+      "hash": "d903fc571ec4",
       "count": 10,
       "levels": [
         20
@@ -179,7 +179,7 @@
     },
     {
       "file": "level-23.json",
-      "hash": "9b0100b7b4ca",
+      "hash": "6322b7876844",
       "count": 10,
       "levels": [
         23
@@ -187,7 +187,7 @@
     },
     {
       "file": "level-24.json",
-      "hash": "2bed5a3ab676",
+      "hash": "ba5a20c85f13",
       "count": 10,
       "levels": [
         24
@@ -195,23 +195,23 @@
     },
     {
       "file": "level-25.json",
-      "hash": "8e921b7cf087",
-      "count": 10,
+      "hash": "58c6f208107a",
+      "count": 50,
       "levels": [
         25
       ]
     },
     {
       "file": "level-26.json",
-      "hash": "506a7c95fffb",
-      "count": 10,
+      "hash": "426e98a289d9",
+      "count": 50,
       "levels": [
         26
       ]
     },
     {
       "file": "level-27.json",
-      "hash": "cc1084f557ad",
+      "hash": "bbce1ff62331",
       "count": 50,
       "levels": [
         27
@@ -219,7 +219,7 @@
     },
     {
       "file": "level-28.json",
-      "hash": "85e426eb3fb4",
+      "hash": "6d60dd975557",
       "count": 50,
       "levels": [
         28
@@ -227,16 +227,16 @@
     },
     {
       "file": "level-29.json",
-      "hash": "e39012e98cc7",
-      "count": 50,
+      "hash": "6eae8e0c2ba7",
+      "count": 90,
       "levels": [
         29
       ]
     },
     {
       "file": "level-30.json",
-      "hash": "496c554b7963",
-      "count": 50,
+      "hash": "27b1aca3dbb9",
+      "count": 90,
       "levels": [
         30
       ]

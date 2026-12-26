@@ -1,5 +1,5 @@
 import { useLiveQuery } from 'dexie-react-hooks';
-import { type CSSProperties, useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode, type TouchEvent as RTouchEvent } from 'react';
+import { type CSSProperties, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode, type TouchEvent as RTouchEvent } from 'react';
 import { State } from 'ts-fsrs';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import AfterPanel, { type MoreAction } from '../components/AfterPanel';
@@ -40,6 +40,7 @@ import { useScreenActive } from '../lib/screenActive';
 import { judgeVoice } from '../lib/handsFreeRules';
 import { finishWithStreakPop } from '../lib/streakPop';
 import { answerWords, evaluate, feedbackFor, fullSentence, normalize, revealPrefix, speechMatchRate, typoOf } from '../lib/text';
+import { buildSynIndex, impliedAlt } from '../lib/synonyms';
 import { toggleWordbook, useWordbook } from '../lib/wordbook';
 import { keepScreenOn, useNavBarColor, useStatusBarColor } from '../lib/statusBar';
 import { formatAfter, formatAgo, studyDateOf } from '../lib/time';
@@ -194,6 +195,8 @@ export default function Quiz({ mode }: { mode: 'study' | 'test' }) {
   const favorites = useLiveQuery(() => db.favorites.toCollection().primaryKeys(), []) as string[] | undefined;
   // 입력 말풍선: 사전(단어 팩)에 있는 단어면 밑줄 + 누르면 뜻 (말해보카)
   const dictWords = useLiveQuery(async () => new Map((await db.words.toArray()).map((w) => [w.word.toLowerCase(), w])), []);
+  // 팩의 낱말끼리 서로 받아 주는 답(한쪽 문장에만 적힌 동의어 짝을 반대쪽에서도 받는다 — lib/synonyms.ts)
+  const synIndex = useMemo(() => (dictWords ? buildSynIndex([...dictWords.values()]) : null), [dictWords]);
   // 입력 말풍선 밑줄: 사전에 있는 낱말이면 밑줄. 말해보카는 큰 사전이라 웬만한 낱말·알파벳 한 글자도 밑줄이 붙는다 → 우리는 단어 팩의 표제어·예문·등록 답에 나온 낱말 + 알파벳
   const knownTokens = useLiveQuery(async () => {
     const set = new Set<string>('abcdefghijklmnopqrstuvwxyz'.split(''));
@@ -683,10 +686,15 @@ export default function Quiz({ mode }: { mode: 'study' | 'test' }) {
       return;
     }
     const s = sentenceOf(live.q);
-    const e = evaluate(live.input, s, live.q.word.word);
+    let e = evaluate(live.input, s, live.q.word.word);
     if (e.kind === 'correct') {
       void finalize(live, 'keyboard');
       return;
+    }
+    // 등록되지 않은 답이라도 팩에서 짝으로 묶인 말이면 '맞는 다른 답'(초록 말풍선 · 감점 없음)으로 본다
+    if ((e.kind === 'wrong' || e.kind === 'typo') && synIndex) {
+      const alt = impliedAlt(live.input, live.q.word.id, s, synIndex);
+      if (alt) e = { kind: 'alt', alt };
     }
     const fb = feedbackFor(e);
     // 말풍선은 등록된 답(정답·비슷·오답 설명)과 오타(칸 단위, 길이에 따라 1~3글자)에만 뜬다. 기본형(relocate↔relocating)이나 다른 단어는 말풍선 없음.

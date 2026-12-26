@@ -6,6 +6,10 @@
 //   node scripts/devtools/words_add.mjs --lint <레벨>          이미 팩에 든 그 레벨의 낱말을 새 낱말 규칙으로 다시 검사
 //   node scripts/devtools/words_add.mjs --ids [레벨부터]       팩에 든 낱말을 레벨마다 한 줄씩(낱말 · 품사 · 첫 뜻) — 뜻이 가까운 낱말을 alts 에 넣을 때 본다
 //   node scripts/devtools/words_add.mjs --uses <낱말>          그 낱말이 정답 · alts 로 쓰인 문장(레벨 · 표제어 · 문장) — 닮은 문장 · 서로 받아 주는지 볼 때
+//   node scripts/devtools/words_add.mjs --alts <덧댐.json> [--check]   이미 팩에 든 문장에 다른 답을 덧붙인다
+//       덧댐 파일: [{ "word": "rebuke", "s": 1, "w": "castigated", "t": "ok", "m": "설명(해요체)", "drop": "빼낼 답(없어도 됨)" }, …]
+//       팩의 문장은 alts 를 5개까지 둘 수 있다(새 낱말을 쓸 때는 2 ~ 3개). 같은 팩의 낱말끼리는 한쪽 문장에만 ok 로 적어도
+//       앱이 반대쪽에서도 받아 준다(src/lib/synonyms.ts) — 팩에 없는 흔한 동의어나 near · wrong 판단을 넣을 때 쓴다.
 // 조각 파일은 { "words": [ … ] } 꼴이고 낱말마다 level 이 들어 있어야 한다(CONTENT.md 의 규칙 + 아래의 '새 낱말 규칙').
 // 새 낱말 규칙: 문장 2개 · 문장마다 alts 2 ~ 3개 · ko 의 강조 한 쌍 · nuance · etym · ipa · def · forms 가 모두 있어야 하고,
 //   alts 의 설명(m)에 정답 낱말을 쓰지 않는다.
@@ -18,7 +22,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const dir = join(root, 'public', 'data', 'words');
 const args = process.argv.slice(2);
 
-function strict(w, errors, at) {
+function strict(w, errors, at, maxAlts = 3) {
   const need = (ok, msg) => {
     if (!ok) errors.push(`${at}: ${msg}`);
   };
@@ -40,7 +44,7 @@ function strict(w, errors, at) {
     bad(typeof s.en === 'string' && /[.!?]["']?$/.test(s.en.trim()), 'en 은 문장부호로 끝난다');
     bad(typeof s.ko === 'string' && (s.ko.match(/\*\*/g) || []).length === 2, 'ko 의 **강조** 는 한 쌍');
     if (s.ctx !== undefined) bad(typeof s.ctx === 'string' && !/[.。]$/.test(s.ctx), 'ctx 는 마침표 없이');
-    bad(Array.isArray(s.alts) && s.alts.length >= 2 && s.alts.length <= 3, 'alts 는 2 ~ 3개');
+    bad(Array.isArray(s.alts) && s.alts.length >= 2 && s.alts.length <= maxAlts, `alts 는 2 ~ ${maxAlts}개`);
     const ans = String(s.answer || '').toLowerCase();
     (s.alts || []).forEach((a, k) => {
       const m = String(a.m || '').toLowerCase();
@@ -106,10 +110,51 @@ if (args[0] === '--lint') {
   const lv = String(args[1]).padStart(2, '0');
   const data = JSON.parse(readFileSync(join(dir, `level-${lv}.json`), 'utf8'));
   const errors = [];
-  data.words.forEach((w, i) => strict(w, errors, `level-${lv}#${i + 1} (${w.word})`));
+  data.words.forEach((w, i) => strict(w, errors, `level-${lv}#${i + 1} (${w.word})`, 5));
   errors.forEach((e) => console.log(e));
   console.log(`${data.words.length}개 가운데 지적 ${errors.length}건`);
   process.exit(errors.length ? 1 : 0);
+}
+
+if (args[0] === '--alts') {
+  const checkOnly = args.includes('--check');
+  const patch = JSON.parse(readFileSync(args[1], 'utf8'));
+  const packs = loadPacks(dir).map(({ file, text }) => ({ file, data: JSON.parse(text), dirty: false }));
+  const errors = [];
+  let done = 0;
+  for (const [n, e] of patch.entries()) {
+    const at = `#${n + 1} ${e.word} 문장${e.s} ← ${e.w}`;
+    const pack = packs.find((p) => p.data.words.some((w) => w.word === e.word || w.id === e.word));
+    const word = pack?.data.words.find((w) => w.word === e.word || w.id === e.word);
+    const sn = word?.sentences[e.s - 1];
+    if (!sn) {
+      errors.push(`${at}: 그런 낱말 · 문장이 없음`);
+      continue;
+    }
+    const low = (x) => String(x).toLowerCase();
+    const alts = (sn.alts ?? []).filter((a) => !e.drop || low(a.w) !== low(e.drop));
+    if (e.drop && alts.length === (sn.alts ?? []).length) errors.push(`${at}: 빼낼 답(${e.drop})이 없음`);
+    if (alts.some((a) => low(a.w) === low(e.w))) errors.push(`${at}: 이미 적혀 있음`);
+    if (low(e.w) === low(sn.answer)) errors.push(`${at}: 정답과 같음`);
+    if (!['ok', 'near', 'wrong'].includes(e.t)) errors.push(`${at}: t 는 ok · near · wrong`);
+    if (alts.length + 1 > 5) errors.push(`${at}: alts 가 5개를 넘음`);
+    const m = String(e.m ?? '').trim();
+    if (m.length < 8 || m.length > 90) errors.push(`${at}: 설명은 8 ~ 90자`);
+    if (!/[요죠다]\??[.!?]?['’)]?$/.test(m) && !/[?？]$/.test(m)) errors.push(`${at}: 설명은 해요체 문장으로 끝낸다`);
+    const hit = [low(sn.answer), low(word.word)].filter((x) => new RegExp(`(^|[^a-z])${x.replace(/[^a-z]/g, '.')}([^a-z]|$)`).test(low(m)));
+    if (hit.length) errors.push(`${at}: 설명에 정답 낱말(${hit[0]})이 들어 있음`);
+    sn.alts = [...alts, { w: e.w, t: e.t, m }];
+    pack.dirty = true;
+    done++;
+  }
+  errors.forEach((x) => console.log(`오류 ${x}`));
+  console.log(`덧댐 ${patch.length}건: 오류 ${errors.length}`);
+  if (errors.length) process.exit(1);
+  if (!checkOnly) {
+    for (const p of packs) if (p.dirty) writeFileSync(join(dir, p.file), JSON.stringify(p.data, null, 2) + '\n');
+    console.log(`${done}건을 넣음 (${packs.filter((p) => p.dirty).map((p) => p.file).join(', ')})`);
+  }
+  process.exit(0);
 }
 
 const file = args.find((a) => !a.startsWith('--'));
