@@ -814,6 +814,3177 @@
         "ephemerally (부사)",
         "ephemera (명사: 일시적인 것들)"
       ]
+    },
+    {
+      "id": "acquiesce",
+      "word": "acquiesce",
+      "pos": "v",
+      "level": 27,
+      "meanings": [
+        "(마지못해) 따르다, 묵인하다"
+      ],
+      "sentences": [
+        {
+          "en": "She decided to ___ rather than argue with her boss any longer.",
+          "ko": "그녀는 상사와 더 다투느니 **마지못해 따르기로** 했다.",
+          "answer": "acquiesce",
+          "ctx": "회의에서 의견이 끝내 갈렸을 때",
+          "note": "내키지 않지만 반대 없이 받아들인다는 뜻",
+          "alts": [
+            {
+              "w": "yield",
+              "t": "ok",
+              "m": "yield도 맞지만, 내키지 않아도 군말 없이 받아들인다는 격식 있는 단어가 있어요."
+            },
+            {
+              "w": "agree",
+              "t": "near",
+              "m": "agree는 진심으로 찬성할 때 써요. 내키지 않지만 반대하지 않고 받아들이는 건요?"
+            },
+            {
+              "w": "accept",
+              "t": "wrong",
+              "m": "accept는 목적어가 있어야 해요. 목적어 없이 '마지못해 따르다'라는 단어는요?"
+            }
+          ]
+        },
+        {
+          "en": "Though he had doubts, he ___ in the plan without a word.",
+          "ko": "그는 의구심이 있었지만 한마디 없이 그 계획을 **묵인했다**.",
+          "answer": "acquiesced",
+          "alts": [
+            {
+              "w": "concurred",
+              "t": "near",
+              "m": "concurred는 적극적으로 뜻을 같이했다는 말이에요. 내키지 않지만 말없이 받아들인 건요?"
+            },
+            {
+              "w": "joined",
+              "t": "wrong",
+              "m": "joined in은 '함께 참여했다'예요. 반대하지 않고 조용히 받아들였다는 단어는요?"
+            },
+            {
+              "w": "agreed",
+              "t": "wrong",
+              "m": "agreed 뒤에는 to나 with가 와요. in과 함께 써서 말없이 받아들였다는 단어는요?"
+            }
+          ]
+        }
+      ],
+      "nuance": "내키지 않지만 '반대하지 않고 받아들이다'. agree는 진심으로 찬성하는 것, comply는 규칙·요구에 따르는 것. 'acquiesce in/to + 명사' 꼴로 쓰는 격식어이고 목적어를 바로 받지 않는다.",
+      "etym": {
+        "parts": [
+          {
+            "t": "ac-",
+            "m": "~에"
+          },
+          {
+            "t": "quiesce",
+            "m": "조용해지다",
+            "root": true
+          }
+        ],
+        "text": "라틴어 acquiescere 는 ad-(~에)와 quiescere(조용해지다, 쉬다)가 합쳐진 말로, 어떤 것에 기대어 편히 쉰다는 뜻이었어요. 더 따지지 않고 잠잠해진다는 데서 '마지못해 따르다, 묵인하다'가 됐어요. quiet(조용한)와 뿌리가 같아요."
+      },
+      "ipa": "/ˌækwiˈɛs/",
+      "def": "to go along with something without protest, though you would rather not",
+      "forms": [
+        "acquiesced (과거·과거분사)",
+        "acquiescing (현재분사)",
+        "acquiescence (명사)"
+      ]
+    },
+    {
+      "id": "adamant",
+      "word": "adamant",
+      "pos": "adj",
+      "level": 27,
+      "meanings": [
+        "단호한, 요지부동의"
+      ],
+      "sentences": [
+        {
+          "en": "She was ___ that she would not sell the family house.",
+          "ko": "그녀는 가족이 살아온 집을 팔지 않겠다는 뜻이 **단호했다**.",
+          "answer": "adamant",
+          "ctx": "중개인이 여러 번 설득했지만",
+          "note": "누가 뭐래도 뜻을 굽히지 않는다는 뜻",
+          "alts": [
+            {
+              "w": "determined",
+              "t": "ok",
+              "m": "determined도 맞지만, 어떤 설득도 통하지 않을 만큼 굽히지 않는다는 단어가 있어요."
+            },
+            {
+              "w": "certain",
+              "t": "near",
+              "m": "certain은 사실을 '확신하는'이에요. 확신이 아니라 뜻을 굽히지 않는 태도를 말하는 단어는요?"
+            },
+            {
+              "w": "stubborn",
+              "t": "wrong",
+              "m": "stubborn 뒤에는 that절이 올 수 없어요. '~하겠다고 굽히지 않는'이라는 형용사는요?"
+            }
+          ]
+        },
+        {
+          "en": "The coach remained ___ in his refusal to change the lineup.",
+          "ko": "감독은 선발 명단을 바꾸지 않겠다며 끝까지 **요지부동이었다**.",
+          "answer": "adamant",
+          "alts": [
+            {
+              "w": "firm",
+              "t": "ok",
+              "m": "firm도 맞지만, 어떤 설득에도 꿈쩍하지 않는다는 더 강한 단어가 있어요."
+            },
+            {
+              "w": "stubborn",
+              "t": "near",
+              "m": "stubborn은 '고집 센'이라고 탓하는 말이에요. 뜻이 확고해 꿈쩍 않는다는 단어는요?"
+            },
+            {
+              "w": "resolute",
+              "t": "ok",
+              "m": "resolute도 맞아요. 다만 남의 설득을 물리치고 버틴다는 느낌이 더 뚜렷한 단어가 있어요."
+            }
+          ]
+        }
+      ],
+      "nuance": "누가 설득해도 '뜻을 굽히지 않는'. stubborn은 고집을 탓하는 말, determined는 해내려는 의지, adamant는 거절·주장이 확고한 것. 'be adamant that ~', 'adamant about/in ~' 꼴로 쓴다.",
+      "etym": {
+        "parts": [
+          {
+            "t": "a-",
+            "m": "없는"
+          },
+          {
+            "t": "damant",
+            "m": "길들이다",
+            "root": true
+          }
+        ],
+        "text": "그리스어 adamas 는 보통 a-(없는)와 daman(길들이다, 꺾다)이 합쳐진 말로 풀이해요. 꺾을 수 없는 것, 곧 가장 단단한 금속이나 금강석을 가리켰어요. 그 단단함이 사람의 태도로 옮겨 와 '뜻을 굽히지 않는, 단호한'이 됐어요. diamond 도 같은 말에서 나왔어요."
+      },
+      "ipa": "/ˈædəmənt/",
+      "def": "so firm in a decision or opinion that nobody can change your mind",
+      "forms": [
+        "adamantly (부사)"
+      ]
+    },
+    {
+      "id": "ameliorate",
+      "word": "ameliorate",
+      "pos": "v",
+      "level": 27,
+      "meanings": [
+        "개선하다",
+        "(나쁜 상태를) 완화하다"
+      ],
+      "sentences": [
+        {
+          "en": "The new housing program was designed to ___ living conditions in the poorest districts.",
+          "ko": "새 주택 사업은 가장 가난한 지역의 생활 여건을 **개선하기** 위해 마련되었다.",
+          "answer": "ameliorate",
+          "ctx": "시의 복지 정책을 설명하며",
+          "note": "나쁜 상태를 더 낫게 만든다는 격식어",
+          "alts": [
+            {
+              "w": "improve",
+              "t": "ok",
+              "m": "improve도 맞지만, 열악한 상황을 견딜 만하게 낫게 한다는 격식 있는 단어가 있어요."
+            },
+            {
+              "w": "alleviate",
+              "t": "near",
+              "m": "alleviate는 고통이나 문제를 '덜어 주다'예요. 여건 자체를 더 낫게 만든다는 단어는요?"
+            },
+            {
+              "w": "upgrade",
+              "t": "near",
+              "m": "upgrade는 장비나 등급을 한 단계 올릴 때 써요. 열악한 여건을 낫게 한다는 격식어는요?"
+            }
+          ]
+        },
+        {
+          "en": "The medicine ___ her symptoms, but it did not cure the disease.",
+          "ko": "그 약은 그녀의 증상을 **완화했지만** 병을 낫게 하지는 못했다.",
+          "answer": "ameliorated",
+          "alts": [
+            {
+              "w": "eased",
+              "t": "ok",
+              "m": "eased도 맞지만, 나쁜 상태를 낫게 했다는 격식 있는 단어가 있어요."
+            },
+            {
+              "w": "alleviated",
+              "t": "ok",
+              "m": "alleviated도 맞아요. 증상을 '덜어 주었다'는 말인데, 상태를 더 낫게 했다는 격식어가 있어요."
+            },
+            {
+              "w": "cured",
+              "t": "wrong",
+              "m": "cured는 '완치했다'라 뒤 내용과 어긋나요. 낫게는 했지만 없애지는 못한 거예요."
+            }
+          ]
+        }
+      ],
+      "nuance": "나쁜 상태를 '더 낫게 만들다'. improve의 격식어로 주로 문제·여건·증상에 쓴다. alleviate·mitigate는 고통이나 피해를 '덜다', ameliorate는 상태 자체를 낫게 하는 쪽이다.",
+      "etym": {
+        "parts": [
+          {
+            "t": "a-",
+            "m": "~로"
+          },
+          {
+            "t": "melior",
+            "m": "더 좋은",
+            "root": true
+          },
+          {
+            "t": "-ate",
+            "m": "~하게 하다"
+          }
+        ],
+        "text": "라틴어 melior 는 '더 좋은'이라는 뜻이에요. 프랑스어 améliorer(더 좋게 만들다)의 영향을 받아 생긴 말로, a-(~로)와 melior 로 이루어져 있어요. '더 좋은 쪽으로 만들다'라는 짜임 그대로 '개선하다, 완화하다'를 뜻해요."
+      },
+      "ipa": "/əˈmiːliəreɪt/",
+      "def": "to improve a situation that is bad or hard to bear",
+      "forms": [
+        "ameliorated (과거·과거분사)",
+        "ameliorating (현재분사)",
+        "amelioration (명사)"
+      ]
+    },
+    {
+      "id": "amenable",
+      "word": "amenable",
+      "pos": "adj",
+      "level": 27,
+      "meanings": [
+        "(제안 등을) 잘 받아들이는, 순응하는",
+        "(처치가) 잘 통하는"
+      ],
+      "sentences": [
+        {
+          "en": "The manager seemed ___ to the idea of a four-day week.",
+          "ko": "팀장은 주 4일 근무 제안을 **받아들일 뜻이 있어** 보였다.",
+          "answer": "amenable",
+          "ctx": "새 근무 제도를 건의한 뒤",
+          "note": "설득이나 제안에 순순히 따를 자세라는 뜻",
+          "alts": [
+            {
+              "w": "open",
+              "t": "ok",
+              "m": "open도 맞지만, 제안에 순순히 따를 의향이 있다는 격식 있는 단어가 있어요."
+            },
+            {
+              "w": "receptive",
+              "t": "ok",
+              "m": "receptive도 맞아요. 다만 '이끄는 대로 따라 줄 만한'이라는 느낌의 단어가 있어요."
+            },
+            {
+              "w": "favorable",
+              "t": "near",
+              "m": "favorable은 이미 '찬성하는' 쪽이에요. 설득하면 받아들일 자세가 돼 있다는 단어는요?"
+            }
+          ]
+        },
+        {
+          "en": "Some infections are not ___ to treatment with ordinary antibiotics.",
+          "ko": "어떤 감염은 일반 항생제 치료에 **잘 반응하지** 않는다.",
+          "answer": "amenable",
+          "ctx": "의학 기사에서",
+          "alts": [
+            {
+              "w": "responsive",
+              "t": "ok",
+              "m": "responsive도 맞지만, 어떤 처치가 잘 통한다는 뜻으로도 쓰는 격식어가 있어요."
+            },
+            {
+              "w": "sensitive",
+              "t": "near",
+              "m": "sensitive to는 '~에 민감한'이에요. 치료가 잘 통한다는 뜻의 단어는요?"
+            },
+            {
+              "w": "available",
+              "t": "wrong",
+              "m": "available은 '이용할 수 있는'이에요. 치료가 통하느냐를 말하는 단어가 아니에요."
+            }
+          ]
+        }
+      ],
+      "nuance": "제안·설득·통제를 '순순히 받아들일 자세가 된'. 늘 'amenable to + 명사' 꼴. open보다 격식 있고, 사물이 주어면 '~가 잘 통하는'(amenable to treatment)이라는 뜻이 된다.",
+      "etym": {
+        "parts": [
+          {
+            "t": "a-",
+            "m": "~로"
+          },
+          {
+            "t": "men",
+            "m": "이끌다",
+            "root": true
+          },
+          {
+            "t": "-able",
+            "m": "~할 수 있는"
+          }
+        ],
+        "text": "옛 프랑스어 amener 는 a-(~로)와 mener(이끌다)가 합쳐져 '~로 데려오다'라는 뜻이었어요. 여기에 -able 이 붙은 amenable 은 처음에 법정에 불려 나올 수 있는, 곧 법에 따라야 하는 사람을 가리켰고, 차츰 '이끄는 대로 잘 따르는, 순순히 받아들이는'이 됐어요."
+      },
+      "ipa": "/əˈmiːnəbəl/",
+      "def": "ready to go along with a suggestion or request; responding well to treatment",
+      "forms": [
+        "amenably (부사)",
+        "amenability (명사)"
+      ]
+    },
+    {
+      "id": "apprehensive",
+      "word": "apprehensive",
+      "pos": "adj",
+      "level": 27,
+      "meanings": [
+        "(앞일을) 걱정하는, 불안해하는"
+      ],
+      "sentences": [
+        {
+          "en": "Many parents feel ___ about sending their children abroad alone.",
+          "ko": "많은 부모가 아이를 혼자 외국에 보내는 것을 **불안해한다**.",
+          "answer": "apprehensive",
+          "ctx": "유학 설명회에서",
+          "note": "앞으로 생길 일이 잘못될까 걱정한다는 뜻",
+          "alts": [
+            {
+              "w": "anxious",
+              "t": "ok",
+              "m": "anxious도 맞지만, 앞일이 잘못될까 조심스레 걱정한다는 격식어가 있어요."
+            },
+            {
+              "w": "uneasy",
+              "t": "ok",
+              "m": "uneasy도 맞지만, 닥쳐올 일을 미리 염려한다는 뜻이 뚜렷한 격식어가 있어요."
+            },
+            {
+              "w": "afraid",
+              "t": "wrong",
+              "m": "afraid는 about이 아니라 of와 써요. 앞일이 걱정된다는 형용사는요?"
+            }
+          ]
+        },
+        {
+          "en": "He gave the dark clouds an ___ glance before setting sail.",
+          "ko": "그는 출항하기 전에 먹구름을 **불안한** 눈으로 힐끗 보았다.",
+          "answer": "apprehensive",
+          "alts": [
+            {
+              "w": "anxious",
+              "t": "ok",
+              "m": "anxious도 맞지만, 곧 나쁜 일이 닥칠까 염려한다는 격식어가 있어요."
+            },
+            {
+              "w": "alarmed",
+              "t": "near",
+              "m": "alarmed는 이미 벌어진 일에 깜짝 놀란 거예요. 닥칠 일을 미리 걱정하는 눈빛은요?"
+            },
+            {
+              "w": "comprehensive",
+              "t": "wrong",
+              "m": "comprehensive는 '포괄적인'이에요. 철자는 닮았지만 걱정스러운 마음을 뜻하는 단어는 따로 있어요."
+            }
+          ]
+        }
+      ],
+      "nuance": "앞으로 일어날 일이 '잘못될까 걱정하는'. anxious보다 격식 있고 afraid보다 두려움이 약하다. 'apprehensive about/of ~'로 쓰고, 명사 apprehension은 '불안'과 '체포' 두 뜻이 있다.",
+      "etym": {
+        "parts": [
+          {
+            "t": "ap-",
+            "m": "~에"
+          },
+          {
+            "t": "prehens",
+            "m": "붙잡다",
+            "root": true
+          },
+          {
+            "t": "-ive",
+            "m": "~하는"
+          }
+        ],
+        "text": "라틴어 apprehendere 는 ad-(~에)와 prehendere(붙잡다)가 합쳐져 '붙잡다'를 뜻했어요. 마음으로 붙잡는다는 데서 '이해하다'가 되고, 다가올 일을 미리 머릿속에 그려 본다는 데서 '나쁜 일을 예상하고 걱정하는'으로 옮겨 갔어요. comprehensive 와 어근이 같아요."
+      },
+      "ipa": "/ˌæprɪˈhɛnsɪv/",
+      "def": "uneasy because you think something bad may be coming",
+      "forms": [
+        "apprehensively (부사)",
+        "apprehension (명사)"
+      ]
+    },
+    {
+      "id": "archaic",
+      "word": "archaic",
+      "pos": "adj",
+      "level": 27,
+      "meanings": [
+        "고어의, 옛 시대의",
+        "시대에 뒤떨어진"
+      ],
+      "sentences": [
+        {
+          "en": "The contract is full of ___ legal terms nobody uses anymore.",
+          "ko": "그 계약서는 이제 아무도 쓰지 않는 **고어투의** 법률 용어로 가득하다.",
+          "answer": "archaic",
+          "ctx": "오래된 계약서를 검토하다가",
+          "note": "아주 옛 시대의 것이라 지금은 거의 안 쓴다는 뜻",
+          "alts": [
+            {
+              "w": "outdated",
+              "t": "ok",
+              "m": "outdated도 맞지만, 먼 옛 시대의 것이라는 느낌을 주는 단어가 있어요."
+            },
+            {
+              "w": "ancient",
+              "t": "near",
+              "m": "ancient는 고대 문명처럼 아주 먼 옛날 것에 써요. 말이나 방식이 옛 시대 것이라는 단어는요?"
+            },
+            {
+              "w": "antique",
+              "t": "wrong",
+              "m": "antique는 값진 골동품에 써요. 말투나 제도가 옛 시대 것이라는 단어는요?"
+            }
+          ]
+        },
+        {
+          "en": "Critics called the voting system ___ and demanded immediate reform.",
+          "ko": "비판하는 사람들은 그 투표 제도가 **시대에 뒤떨어졌다며** 즉각적인 개혁을 요구했다.",
+          "answer": "archaic",
+          "alts": [
+            {
+              "w": "outdated",
+              "t": "ok",
+              "m": "outdated도 맞지만, 옛 시대에 머물러 있다는 더 강한 비판이 담긴 단어가 있어요."
+            },
+            {
+              "w": "obsolete",
+              "t": "near",
+              "m": "obsolete는 이미 쓰이지 않게 된 것에 써요. 아직 쓰이지만 너무 옛날식이라는 단어는요?"
+            },
+            {
+              "w": "primitive",
+              "t": "near",
+              "m": "primitive는 '원시적인'이에요. 옛 시대에 머물러 있다는 단어는요?"
+            }
+          ]
+        }
+      ],
+      "nuance": "아주 옛 시대의 것이라 '지금은 거의 쓰이지 않는'. old-fashioned보다 훨씬 오래된 느낌이고, 제도·법에 쓰면 시대착오적이라는 비판이 된다. 사전의 (archaic) 표시는 '고어'라는 뜻.",
+      "etym": {
+        "parts": [
+          {
+            "t": "archa",
+            "m": "처음, 옛날",
+            "root": true
+          },
+          {
+            "t": "-ic",
+            "m": "~의"
+          }
+        ],
+        "text": "그리스어 arkhe 는 '처음, 시작'이라는 뜻이에요. 여기서 나온 arkhaios(처음 무렵의, 아주 오래된)에 -ikos 가 붙어 arkhaikos 가 됐고, 프랑스어를 거쳐 영어에 들어왔어요. '맨 처음 시절의'라는 데서 '옛 시대의, 낡은'이 됐어요. archaeology(고고학)도 같은 뿌리예요."
+      },
+      "ipa": "/ɑːrˈkeɪɪk/",
+      "def": "very old or old-fashioned; no longer in common use",
+      "forms": [
+        "archaically (부사)",
+        "archaism (명사)"
+      ]
+    },
+    {
+      "id": "assuage",
+      "word": "assuage",
+      "pos": "v",
+      "level": 27,
+      "meanings": [
+        "(불안·고통을) 달래다, 누그러뜨리다"
+      ],
+      "sentences": [
+        {
+          "en": "Nothing the doctor said could ___ her fears about the surgery.",
+          "ko": "의사가 무슨 말을 해도 수술에 대한 그녀의 두려움을 **달랠** 수 없었다.",
+          "answer": "assuage",
+          "ctx": "수술 전날 병실에서",
+          "note": "괴로운 감정을 가라앉힌다는 격식어",
+          "alts": [
+            {
+              "w": "ease",
+              "t": "ok",
+              "m": "ease도 맞지만, 불안·죄책감 같은 감정을 가라앉힌다는 격식 있는 단어가 있어요."
+            },
+            {
+              "w": "allay",
+              "t": "ok",
+              "m": "allay도 맞아요. fears와 잘 어울리는 말인데, 뜻이 같은 또 다른 격식어가 있어요."
+            },
+            {
+              "w": "comfort",
+              "t": "wrong",
+              "m": "comfort는 사람을 목적어로 써요. 두려움 같은 감정을 가라앉힌다는 단어는요?"
+            }
+          ]
+        },
+        {
+          "en": "A long phone call with her sister ___ some of her loneliness.",
+          "ko": "언니와 길게 통화한 것이 그녀의 외로움을 얼마간 **달래 주었다**.",
+          "answer": "assuaged",
+          "alts": [
+            {
+              "w": "soothed",
+              "t": "ok",
+              "m": "soothed도 맞지만, 괴로운 감정을 누그러뜨렸다는 격식 있는 단어가 있어요."
+            },
+            {
+              "w": "consoled",
+              "t": "wrong",
+              "m": "consoled는 사람을 위로할 때 써요. 외로움이라는 감정을 누그러뜨렸다는 단어는요?"
+            },
+            {
+              "w": "solved",
+              "t": "wrong",
+              "m": "solved는 문제를 '해결했다'예요. 감정을 가라앉혔다는 단어가 필요해요."
+            }
+          ]
+        }
+      ],
+      "nuance": "불안·죄책감·갈증·허기 같은 '불쾌한 느낌을 누그러뜨리다'. 목적어는 사람이 아니라 감정이다(assuage fears/guilt/doubts). ease·relieve의 격식어로 주로 글에서 쓴다.",
+      "etym": {
+        "parts": [
+          {
+            "t": "as-",
+            "m": "~에"
+          },
+          {
+            "t": "suage",
+            "m": "달콤한",
+            "root": true
+          }
+        ],
+        "text": "옛 프랑스어 assouagier 는 라틴어 ad-(~에)와 suavis(달콤한, 기분 좋은)에서 나온 말로, '달콤하게 만들다'라는 뜻이었어요. 쓰고 거친 것을 달게 한다는 데서 고통이나 불안을 '달래다, 누그러뜨리다'가 됐어요. sweet, suave 와 뿌리가 같아요."
+      },
+      "ipa": "/əˈsweɪdʒ/",
+      "def": "to calm or soften a painful feeling such as fear, guilt or grief",
+      "forms": [
+        "assuaged (과거·과거분사)",
+        "assuaging (현재분사)"
+      ]
+    },
+    {
+      "id": "astute",
+      "word": "astute",
+      "pos": "adj",
+      "level": 27,
+      "meanings": [
+        "상황 판단이 빠른, 기민한",
+        "(관찰·질문이) 날카로운"
+      ],
+      "sentences": [
+        {
+          "en": "An ___ investor would have noticed the warning signs much earlier.",
+          "ko": "**기민한** 투자자라면 경고 신호를 훨씬 일찍 알아챘을 것이다.",
+          "answer": "astute",
+          "ctx": "주가가 폭락한 뒤의 기사에서",
+          "note": "상황을 꿰뚫어 보고 유리하게 판단한다는 뜻",
+          "alts": [
+            {
+              "w": "shrewd",
+              "t": "wrong",
+              "m": "shrewd는 뜻은 맞지만 앞의 an과 어울리지 않아요. 모음으로 시작하는 비슷한 말은요?"
+            },
+            {
+              "w": "intelligent",
+              "t": "near",
+              "m": "intelligent는 머리가 좋다는 일반적인 말이에요. 상황을 읽고 유리하게 판단하는 감각은요?"
+            },
+            {
+              "w": "experienced",
+              "t": "wrong",
+              "m": "experienced는 '경험 많은'이에요. 경험이 아니라 꿰뚫어 보는 판단력을 말하는 단어는요?"
+            }
+          ]
+        },
+        {
+          "en": "Her ___ questions revealed a flaw in the business plan.",
+          "ko": "그녀의 **날카로운** 질문이 사업 계획의 허점을 드러냈다.",
+          "answer": "astute",
+          "alts": [
+            {
+              "w": "sharp",
+              "t": "ok",
+              "m": "sharp도 맞지만, 상황을 꿰뚫어 보는 판단력을 칭찬하는 격식 있는 단어가 있어요."
+            },
+            {
+              "w": "shrewd",
+              "t": "ok",
+              "m": "shrewd도 맞아요. 같은 뜻인데 계산적인 느낌이 덜한 단어가 있어요."
+            },
+            {
+              "w": "cunning",
+              "t": "near",
+              "m": "cunning은 남을 속이는 '교활한' 느낌이에요. 통찰력을 좋게 평가하는 단어는요?"
+            }
+          ]
+        }
+      ],
+      "nuance": "상황과 사람을 꿰뚫어 보고 '유리하게 판단하는'. shrewd와 거의 같지만 더 긍정적이고, cunning은 남을 속이는 교활함이다. an astute observer/investor/remark처럼 쓴다.",
+      "etym": {
+        "parts": [
+          {
+            "t": "astute",
+            "m": "꾀, 재주",
+            "root": true
+          }
+        ],
+        "text": "라틴어 astus 는 '꾀, 재주'라는 뜻이고, 여기서 나온 astutus 는 '꾀가 많은, 약삭빠른'을 뜻했어요. astus 가 어디서 왔는지는 분명하지 않아요. 영어에서는 교활하다는 느낌이 옅어지고 '상황을 꿰뚫어 보는, 기민한'이라는 칭찬으로 주로 쓰여요."
+      },
+      "ipa": "/əˈstuːt/",
+      "def": "sharp at reading people and situations and using them to your advantage",
+      "forms": [
+        "astutely (부사)",
+        "astuteness (명사)"
+      ]
+    },
+    {
+      "id": "augment",
+      "word": "augment",
+      "pos": "v",
+      "level": 27,
+      "meanings": [
+        "(보태어) 늘리다",
+        "보강하다"
+      ],
+      "sentences": [
+        {
+          "en": "She took a weekend job to ___ her modest income.",
+          "ko": "그녀는 넉넉지 않은 수입을 **늘리려고** 주말 일자리를 구했다.",
+          "answer": "augment",
+          "ctx": "월세가 오르자",
+          "note": "이미 있는 것에 보태어 키운다는 격식어",
+          "alts": [
+            {
+              "w": "supplement",
+              "t": "ok",
+              "m": "supplement도 맞지만, 있는 것에 보태 더 크게 만든다는 격식 있는 단어가 있어요."
+            },
+            {
+              "w": "increase",
+              "t": "ok",
+              "m": "increase도 맞지만, 원래 있던 것에 덧붙여 키운다는 격식 있는 단어가 있어요."
+            },
+            {
+              "w": "expand",
+              "t": "near",
+              "m": "expand는 범위나 규모를 넓히는 거예요. 수입에 보태서 늘린다는 단어는요?"
+            }
+          ]
+        },
+        {
+          "en": "The orchestra was ___ by twenty singers for the final concert.",
+          "ko": "마지막 공연을 위해 그 오케스트라는 가수 스무 명으로 **보강되었다**.",
+          "answer": "augmented",
+          "alts": [
+            {
+              "w": "reinforced",
+              "t": "ok",
+              "m": "reinforced도 맞지만, 수를 보태 규모를 키웠다는 뜻의 단어가 있어요."
+            },
+            {
+              "w": "joined",
+              "t": "near",
+              "m": "joined는 '합류했다'는 사실만 말해요. 인원을 보태 규모를 키웠다는 단어는요?"
+            },
+            {
+              "w": "added",
+              "t": "wrong",
+              "m": "added는 더해진 쪽이 주어여야 해요. 오케스트라가 '보강되었다'는 단어는요?"
+            }
+          ]
+        }
+      ],
+      "nuance": "이미 있는 것에 '보태어 더 크게·강하게 하다'. increase는 단순히 양이 느는 것, augment는 덧붙여 보강하는 격식어. augment income/a team, augmented reality(증강 현실)로 익숙하다.",
+      "etym": {
+        "parts": [
+          {
+            "t": "aug",
+            "m": "늘리다",
+            "root": true
+          },
+          {
+            "t": "-ment",
+            "m": "~하는 것"
+          }
+        ],
+        "text": "라틴어 augere 는 '늘리다, 키우다'라는 뜻이에요. 여기에 -mentum 이 붙은 augmentum(늘어난 것, 증가)에서 동사 augmentare 가 나왔고, 프랑스어를 거쳐 영어의 augment 가 됐어요. author(무언가를 자라게 한 사람), auction(값을 올려 가는 경매)도 같은 뿌리예요."
+      },
+      "ipa": "/ɔːɡˈmɛnt/",
+      "def": "to make something larger or stronger by adding to it",
+      "forms": [
+        "augmented (과거·과거분사)",
+        "augmenting (현재분사)",
+        "augmentation (명사)"
+      ]
+    },
+    {
+      "id": "bolster",
+      "word": "bolster",
+      "pos": "v",
+      "level": 27,
+      "meanings": [
+        "떠받치다, 강화하다",
+        "(자신감 등을) 북돋우다"
+      ],
+      "sentences": [
+        {
+          "en": "The government cut taxes to ___ the struggling economy.",
+          "ko": "정부는 어려움을 겪는 경제를 **떠받치려고** 세금을 내렸다.",
+          "answer": "bolster",
+          "ctx": "경기 침체 대책을 다룬 뉴스",
+          "note": "약해진 것을 받쳐 힘을 실어 준다는 뜻",
+          "alts": [
+            {
+              "w": "boost",
+              "t": "ok",
+              "m": "boost도 맞지만, 약해진 것을 받쳐서 힘을 실어 준다는 단어가 있어요."
+            },
+            {
+              "w": "support",
+              "t": "ok",
+              "m": "support도 맞지만, 흔들리는 것을 받쳐 더 든든하게 한다는 단어가 있어요."
+            },
+            {
+              "w": "rescue",
+              "t": "near",
+              "m": "rescue는 위기에서 '구해 내다'예요. 받쳐서 힘을 보태 준다는 단어는요?"
+            }
+          ]
+        },
+        {
+          "en": "Winning the first match ___ the team's confidence.",
+          "ko": "첫 경기에서 이긴 것이 팀의 자신감을 **북돋웠다**.",
+          "answer": "bolstered",
+          "alts": [
+            {
+              "w": "boosted",
+              "t": "ok",
+              "m": "boosted도 맞지만, 흔들리던 것을 받쳐 더 든든하게 했다는 단어가 있어요."
+            },
+            {
+              "w": "increased",
+              "t": "near",
+              "m": "increased는 양이 늘었다는 말이에요. 받쳐서 든든하게 해 줬다는 느낌의 단어는요?"
+            },
+            {
+              "w": "encouraged",
+              "t": "wrong",
+              "m": "encouraged는 사람을 격려할 때 써요. 자신감을 든든하게 받쳐 줬다는 단어는요?"
+            }
+          ]
+        }
+      ],
+      "nuance": "약해졌거나 흔들리는 것을 '받쳐서 힘을 실어 주다'. support보다 적극적이고, bolster confidence/the economy/a claim처럼 쓴다. 명사로는 받침으로 쓰는 긴 베개.",
+      "etym": {
+        "parts": [
+          {
+            "t": "bolster",
+            "m": "긴 베개",
+            "root": true
+          }
+        ],
+        "text": "고대 영어 bolster 는 머리 밑에 받치는 길고 통통한 베개를 가리켰어요. '부풀다'라는 뜻의 게르만어 뿌리에서 온 것으로 봐요. 베개로 받쳐 준다는 데서 동사로 쓰이게 되어, 약해진 것을 '떠받치다, 강화하다, 북돋우다'라는 뜻이 됐어요."
+      },
+      "ipa": "/ˈboʊlstɚ/",
+      "def": "to prop up something weak and give it more strength",
+      "forms": [
+        "bolstered (과거·과거분사)",
+        "bolstering (현재분사)"
+      ]
+    },
+    {
+      "id": "brevity",
+      "word": "brevity",
+      "pos": "n",
+      "level": 27,
+      "meanings": [
+        "간결함",
+        "(시간의) 짧음"
+      ],
+      "sentences": [
+        {
+          "en": "The editor praised the article for its clarity and ___.",
+          "ko": "편집자는 그 기사의 명료함과 **간결함**을 칭찬했다.",
+          "answer": "brevity",
+          "ctx": "원고 검토 의견에서",
+          "note": "말이나 글이 짧고 군더더기 없다는 뜻",
+          "alts": [
+            {
+              "w": "conciseness",
+              "t": "ok",
+              "m": "conciseness도 맞지만, 같은 뜻으로 훨씬 자주 쓰는 짧은 단어가 있어요."
+            },
+            {
+              "w": "shortness",
+              "t": "near",
+              "m": "shortness는 길이가 짧다는 사실만 말해요. 군더더기 없이 짧게 쓴 미덕을 뜻하는 단어는요?"
+            },
+            {
+              "w": "simplicity",
+              "t": "near",
+              "m": "simplicity는 '단순함'이에요. 적은 말로 짧게 표현한 것을 칭찬하는 단어는요?"
+            }
+          ]
+        },
+        {
+          "en": "The ___ of human life is a common theme in poetry.",
+          "ko": "인생의 **짧음**은 시에서 흔히 다루는 주제다.",
+          "answer": "brevity",
+          "ctx": "문학 수업에서",
+          "alts": [
+            {
+              "w": "shortness",
+              "t": "ok",
+              "m": "shortness도 맞지만, 시간이 짧다는 뜻의 격식 있는 문어체 단어가 있어요."
+            },
+            {
+              "w": "length",
+              "t": "wrong",
+              "m": "length는 '길이'라는 중립적인 말이에요. 덧없이 짧다는 뜻이 필요해요."
+            },
+            {
+              "w": "brief",
+              "t": "wrong",
+              "m": "brief는 형용사라 주어 자리에 올 수 없어요. 그 명사형을 써야 해요."
+            }
+          ]
+        }
+      ],
+      "nuance": "말·글이 '짧고 군더더기 없음', 또는 시간이 '짧음'. 형용사 brief의 명사형으로 격식 있는 말. 'for the sake of brevity'(간단히 하기 위해), 'Brevity is the soul of wit.'가 유명하다.",
+      "etym": {
+        "parts": [
+          {
+            "t": "brev",
+            "m": "짧은",
+            "root": true
+          },
+          {
+            "t": "-ity",
+            "m": "~함"
+          }
+        ],
+        "text": "라틴어 brevis 는 '짧은'이라는 뜻이고, 여기에 성질을 나타내는 -itas 가 붙어 brevitas(짧음)가 됐어요. 그대로 '짧음, 간결함'을 뜻해요. brief(짧은), abbreviate(줄여 쓰다), abridge(요약하다)가 모두 같은 뿌리에서 나왔어요."
+      },
+      "ipa": "/ˈbrɛvəti/",
+      "def": "the use of only a few words; the short length of a period of time",
+      "forms": [
+        "brief (형용사)"
+      ]
+    },
+    {
+      "id": "coalesce",
+      "word": "coalesce",
+      "pos": "v",
+      "level": 27,
+      "meanings": [
+        "(하나로) 합쳐지다, 뭉치다"
+      ],
+      "sentences": [
+        {
+          "en": "Over time, the small protest groups began to ___ into a national movement.",
+          "ko": "시간이 지나면서 작은 시위 단체들이 전국적인 운동으로 **뭉치기** 시작했다.",
+          "answer": "coalesce",
+          "ctx": "사회 운동의 역사를 다룬 글",
+          "note": "따로 있던 것들이 서서히 한 덩어리가 된다는 뜻",
+          "alts": [
+            {
+              "w": "merge",
+              "t": "ok",
+              "m": "merge도 맞지만, 따로 있던 것들이 서서히 한 덩어리로 자라난다는 단어가 있어요."
+            },
+            {
+              "w": "gather",
+              "t": "near",
+              "m": "gather는 한곳에 모이는 거예요. 모여서 하나의 덩어리로 합쳐진다는 단어는요?"
+            },
+            {
+              "w": "collapse",
+              "t": "wrong",
+              "m": "collapse는 '무너지다'예요. 철자는 닮았지만 뜻은 정반대에 가까워요."
+            }
+          ]
+        },
+        {
+          "en": "The tiny droplets ___ into larger drops and fell as rain.",
+          "ko": "작은 물방울들이 더 큰 방울로 **합쳐져** 비가 되어 내렸다.",
+          "answer": "coalesced",
+          "alts": [
+            {
+              "w": "merged",
+              "t": "ok",
+              "m": "merged도 맞지만, 여럿이 붙어 자연스레 한 덩어리가 됐다는 단어가 있어요."
+            },
+            {
+              "w": "condensed",
+              "t": "near",
+              "m": "condensed는 기체가 액체로 '응결했다'예요. 방울끼리 붙어 하나가 됐다는 단어는요?"
+            },
+            {
+              "w": "mixed",
+              "t": "near",
+              "m": "mixed는 서로 다른 것이 '섞였다'예요. 같은 것끼리 붙어 하나가 됐다는 단어는요?"
+            }
+          ]
+        }
+      ],
+      "nuance": "따로 있던 것들이 '서서히 한 덩어리로 합쳐지다'. 자동사로 'coalesce into/around ~'. merge는 회사·조직의 합병에도 쓰고, coalesce는 생각·세력·물방울이 자연스레 뭉치는 느낌이다.",
+      "etym": {
+        "parts": [
+          {
+            "t": "co-",
+            "m": "함께"
+          },
+          {
+            "t": "alesce",
+            "m": "자라나다",
+            "root": true
+          }
+        ],
+        "text": "라틴어 coalescere 는 co-(함께)와 alescere(자라나다)가 합쳐진 말로, 함께 자라 하나로 붙는다는 뜻이었어요. alescere 는 alere(기르다, 먹이다)에서 나왔어요. 따로 있던 것들이 자라면서 한 몸이 된다는 데서 '합쳐지다, 뭉치다'가 됐어요. coalition(연합)도 같은 말에서 나왔어요."
+      },
+      "ipa": "/ˌkoʊəˈlɛs/",
+      "def": "to join gradually into a single group or mass",
+      "forms": [
+        "coalesced (과거·과거분사)",
+        "coalescing (현재분사)",
+        "coalescence (명사)"
+      ]
+    },
+    {
+      "id": "condone",
+      "word": "condone",
+      "pos": "v",
+      "level": 27,
+      "meanings": [
+        "(잘못을) 용납하다, 묵과하다"
+      ],
+      "sentences": [
+        {
+          "en": "The school does not ___ violence of any kind.",
+          "ko": "학교는 어떤 종류의 폭력도 **용납하지** 않는다.",
+          "answer": "condone",
+          "ctx": "학교 폭력 예방 안내문",
+          "note": "잘못된 행동을 문제 삼지 않고 넘어간다는 뜻",
+          "alts": [
+            {
+              "w": "tolerate",
+              "t": "ok",
+              "m": "tolerate도 맞지만, 잘못을 문제 삼지 않고 넘어가 준다는 격식 있는 단어가 있어요."
+            },
+            {
+              "w": "allow",
+              "t": "near",
+              "m": "allow는 '허락하다'예요. 나쁜 행동을 알면서 눈감아 준다는 단어는요?"
+            },
+            {
+              "w": "condemn",
+              "t": "wrong",
+              "m": "condemn은 정반대로 '규탄하다'예요. 철자가 닮아서 헷갈리기 쉬워요."
+            }
+          ]
+        },
+        {
+          "en": "By staying silent, the manager was effectively ___ the bullying.",
+          "ko": "팀장은 침묵함으로써 사실상 그 괴롭힘을 **묵인하고** 있었다.",
+          "answer": "condoning",
+          "alts": [
+            {
+              "w": "tolerating",
+              "t": "ok",
+              "m": "tolerating도 맞지만, 괜찮다고 넘어가 준 셈이라는 뜻이 뚜렷한 단어가 있어요."
+            },
+            {
+              "w": "ignoring",
+              "t": "near",
+              "m": "ignoring은 '못 본 체하는' 거예요. 못 본 체해서 결국 괜찮다고 해 준 셈이라는 단어는요?"
+            },
+            {
+              "w": "encouraging",
+              "t": "near",
+              "m": "encouraging은 적극적으로 부추기는 거예요. 문제 삼지 않고 넘어가 준다는 단어는요?"
+            }
+          ]
+        }
+      ],
+      "nuance": "나쁜 행동을 '문제 삼지 않고 넘어가 주다'. 주로 부정문(do not condone)으로 쓴다. forgive는 사람을 용서하는 것, tolerate는 참고 견디는 것. condemn(규탄하다)과 철자를 혼동하기 쉽다.",
+      "etym": {
+        "parts": [
+          {
+            "t": "con-",
+            "m": "완전히"
+          },
+          {
+            "t": "done",
+            "m": "주다",
+            "root": true
+          }
+        ],
+        "text": "라틴어 condonare 는 con-(완전히)과 donare(주다)가 합쳐진 말로, 아낌없이 내어 준다는 뜻이었어요. 빚이나 벌을 그냥 내어 주듯 없애 준다는 데서 '용서하다'가 됐고, 영어에서는 잘못을 '문제 삼지 않고 용납하다'라는 뜻으로 쓰여요. donate(기부하다), pardon(용서)도 같은 뿌리예요."
+      },
+      "ipa": "/kənˈdoʊn/",
+      "def": "to let wrong behavior pass as if it were acceptable",
+      "forms": [
+        "condoned (과거·과거분사)",
+        "condoning (현재분사)"
+      ]
+    },
+    {
+      "id": "conjecture",
+      "word": "conjecture",
+      "pos": "n",
+      "level": 27,
+      "meanings": [
+        "추측, 억측"
+      ],
+      "sentences": [
+        {
+          "en": "Without any evidence, his theory remains pure ___.",
+          "ko": "아무 증거가 없으니 그의 이론은 여전히 순전한 **추측**일 뿐이다.",
+          "answer": "conjecture",
+          "ctx": "학회 발표에 대한 평",
+          "note": "확실한 근거 없이 짐작한 것이라는 격식어",
+          "alts": [
+            {
+              "w": "speculation",
+              "t": "ok",
+              "m": "speculation도 맞지만, 불완전한 정보로 내린 짐작을 뜻하는 격식 있는 단어가 있어요."
+            },
+            {
+              "w": "hypothesis",
+              "t": "near",
+              "m": "hypothesis는 검증하려고 세운 '가설'이고 셀 수 있어요. 근거 없는 짐작이라는 단어는요?"
+            },
+            {
+              "w": "guess",
+              "t": "wrong",
+              "m": "guess는 셀 수 있는 명사라 a가 필요해요. 근거 없는 짐작을 뜻하는 격식어는요?"
+            }
+          ]
+        },
+        {
+          "en": "The newspapers were full of wild ___ about the cause of the crash.",
+          "ko": "신문들은 추락 원인에 대한 터무니없는 **억측들**로 가득했다.",
+          "answer": "conjectures",
+          "alts": [
+            {
+              "w": "guesses",
+              "t": "ok",
+              "m": "guesses도 맞지만, 근거가 부족한 짐작을 뜻하는 격식 있는 단어가 있어요."
+            },
+            {
+              "w": "rumors",
+              "t": "near",
+              "m": "rumors는 사람들 사이에 떠도는 '소문'이에요. 근거 없이 짐작해 낸 생각들은요?"
+            },
+            {
+              "w": "speculation",
+              "t": "ok",
+              "m": "speculation도 맞지만, 근거 없이 짐작해 낸 생각 하나하나를 세는 격식 있는 단어가 있어요."
+            }
+          ]
+        }
+      ],
+      "nuance": "불완전한 정보로 내린 '짐작'. guess의 격식어이고 speculation과 거의 같다. 'pure conjecture', 'a matter of conjecture'처럼 쓰고, 수학에서는 아직 증명되지 않은 명제를 가리킨다.",
+      "etym": {
+        "parts": [
+          {
+            "t": "con-",
+            "m": "함께"
+          },
+          {
+            "t": "ject",
+            "m": "던지다",
+            "root": true
+          },
+          {
+            "t": "-ure",
+            "m": "~하는 것"
+          }
+        ],
+        "text": "라틴어 conicere 는 con-(함께)과 jacere(던지다)가 합쳐져 '한데 던지다'라는 뜻이었어요. 흩어진 단서를 한데 던져 모아 결론을 지어 본다는 데서 conjectura(짐작, 풀이)가 나왔고, 영어에서도 확실한 근거 없이 내린 '추측'을 뜻해요. project, reject 와 어근이 같아요."
+      },
+      "ipa": "/kənˈdʒɛktʃɚ/",
+      "def": "an opinion or idea based on incomplete information; a guess",
+      "forms": [
+        "conjectures (복수)",
+        "conjectural (형용사)",
+        "conjecture (동사: 추측하다)"
+      ]
+    },
+    {
+      "id": "contentious",
+      "word": "contentious",
+      "pos": "adj",
+      "level": 27,
+      "meanings": [
+        "논란이 많은, 논쟁을 부르는",
+        "다투기 좋아하는"
+      ],
+      "sentences": [
+        {
+          "en": "Parking fees have become the most ___ issue in our town this year.",
+          "ko": "주차 요금은 올해 우리 동네에서 가장 **논란이 많은** 쟁점이 되었다.",
+          "answer": "contentious",
+          "ctx": "주민 회의를 다룬 지역 신문",
+          "note": "의견이 맞서 다툼을 부른다는 뜻",
+          "alts": [
+            {
+              "w": "controversial",
+              "t": "ok",
+              "m": "controversial도 맞지만, 실제로 언쟁과 다툼을 부른다는 느낌이 더 강한 단어가 있어요."
+            },
+            {
+              "w": "debatable",
+              "t": "near",
+              "m": "debatable은 '논의의 여지가 있는'이에요. 실제로 격한 다툼을 부르는 쟁점은요?"
+            },
+            {
+              "w": "sensitive",
+              "t": "near",
+              "m": "sensitive는 조심스럽게 다뤄야 한다는 뜻이에요. 의견이 맞서 다툼을 부른다는 단어는요?"
+            }
+          ]
+        },
+        {
+          "en": "He was a ___ colleague who turned every meeting into an argument.",
+          "ko": "그는 회의 때마다 언쟁을 벌이는, **걸핏하면 다투는** 동료였다.",
+          "answer": "contentious",
+          "alts": [
+            {
+              "w": "quarrelsome",
+              "t": "ok",
+              "m": "quarrelsome도 맞지만, 걸핏하면 논쟁을 벌인다는 격식 있는 단어가 있어요."
+            },
+            {
+              "w": "controversial",
+              "t": "near",
+              "m": "controversial은 그 사람을 두고 평가가 엇갈린다는 뜻이에요. 본인이 다툼을 즐긴다는 단어는요?"
+            },
+            {
+              "w": "difficult",
+              "t": "near",
+              "m": "difficult는 '대하기 까다로운'이라는 넓은 말이에요. 걸핏하면 언쟁을 벌인다는 단어는요?"
+            }
+          ]
+        }
+      ],
+      "nuance": "의견이 갈려 '다툼을 부르는'(a contentious issue), 또는 사람이 '걸핏하면 다투는'. controversial은 찬반이 갈린다는 데, contentious는 실제 언쟁이 벌어진다는 데 초점이 있다.",
+      "etym": {
+        "parts": [
+          {
+            "t": "con-",
+            "m": "완전히"
+          },
+          {
+            "t": "tent",
+            "m": "뻗다, 내밀다",
+            "root": true
+          },
+          {
+            "t": "-ious",
+            "m": "~한"
+          }
+        ],
+        "text": "라틴어 contendere 는 con-(완전히)과 tendere(뻗다, 팽팽히 당기다)가 합쳐져 '온 힘을 다하다, 겨루다'라는 뜻이었어요. 여기서 나온 contentio(다툼)에 -osus 가 붙어 '다툼이 많은'이 됐고, 영어에서 '논쟁을 부르는, 다투기 좋아하는'이 됐어요. contend(겨루다, 주장하다)의 형용사예요."
+      },
+      "ipa": "/kənˈtɛnʃəs/",
+      "def": "tending to stir up arguments; fond of arguing",
+      "forms": [
+        "contentiously (부사)",
+        "contention (명사)"
+      ]
+    },
+    {
+      "id": "convoluted",
+      "word": "convoluted",
+      "pos": "adj",
+      "level": 27,
+      "meanings": [
+        "복잡하게 꼬인, 난해한"
+      ],
+      "sentences": [
+        {
+          "en": "The movie's plot was so ___ that I lost track of who was who.",
+          "ko": "그 영화는 줄거리가 너무 **복잡하게 꼬여 있어서** 누가 누구인지 놓쳐 버렸다.",
+          "answer": "convoluted",
+          "ctx": "영화를 보고 나오며",
+          "note": "얽히고설켜 따라가기 힘들다는 뜻",
+          "alts": [
+            {
+              "w": "complicated",
+              "t": "ok",
+              "m": "complicated도 맞지만, 배배 꼬여서 따라가기 힘들다는 느낌의 단어가 있어요."
+            },
+            {
+              "w": "difficult",
+              "t": "near",
+              "m": "difficult는 그냥 '어려운'이에요. 구조가 얽히고설켜 따라가기 힘들다는 단어는요?"
+            },
+            {
+              "w": "confusing",
+              "t": "near",
+              "m": "confusing은 '헷갈리게 하는'이라는 결과예요. 구조가 얽히고설켰다는 단어는요?"
+            }
+          ]
+        },
+        {
+          "en": "The lawyer gave a long, ___ explanation that satisfied no one.",
+          "ko": "변호사는 길고 **배배 꼬인** 설명을 늘어놓았지만 아무도 납득하지 못했다.",
+          "answer": "convoluted",
+          "alts": [
+            {
+              "w": "complicated",
+              "t": "ok",
+              "m": "complicated도 맞지만, 쓸데없이 꼬아 놓았다는 비판이 담긴 단어가 있어요."
+            },
+            {
+              "w": "vague",
+              "t": "near",
+              "m": "vague는 '모호한'이에요. 내용이 흐릿한 게 아니라 배배 꼬여 복잡한 설명은요?"
+            },
+            {
+              "w": "detailed",
+              "t": "wrong",
+              "m": "detailed는 '자세한'이라는 좋은 뜻이에요. 쓸데없이 꼬여 알아듣기 힘든 설명이에요."
+            }
+          ]
+        }
+      ],
+      "nuance": "문장·논리·줄거리가 '배배 꼬여 따라가기 힘든'. complicated보다 부정적이어서 쓸데없이 복잡하다는 비판이 담긴다. a convoluted plot/argument/process처럼 쓴다.",
+      "etym": {
+        "parts": [
+          {
+            "t": "con-",
+            "m": "함께"
+          },
+          {
+            "t": "volut",
+            "m": "굴리다, 말다",
+            "root": true
+          },
+          {
+            "t": "-ed",
+            "m": "~된"
+          }
+        ],
+        "text": "라틴어 convolvere 는 con-(함께)과 volvere(굴리다, 말다)가 합쳐져 '한데 둘둘 말다'라는 뜻이었어요. 그 과거분사 convolutus 에서 나온 convoluted 는 돌돌 말리고 겹친 모양을 가리켰고, 말이나 논리가 '배배 꼬여 복잡한'이라는 뜻으로 넓어졌어요. revolve, evolve 와 어근이 같아요."
+      },
+      "ipa": "/ˈkɑːnvəluːtɪd/",
+      "def": "so twisted and complicated that it is hard to follow",
+      "forms": [
+        "convolution (명사)"
+      ]
+    },
+    {
+      "id": "delineate",
+      "word": "delineate",
+      "pos": "v",
+      "level": 27,
+      "meanings": [
+        "(범위·내용을) 명확히 밝히다",
+        "(경계를) 나타내다"
+      ],
+      "sentences": [
+        {
+          "en": "The contract should clearly ___ each partner's responsibilities.",
+          "ko": "계약서는 동업자 각자의 책임을 분명하게 **밝혀 두어야** 한다.",
+          "answer": "delineate",
+          "ctx": "동업 계약을 맺기 전에",
+          "note": "범위와 경계를 선 긋듯 정확히 밝힌다는 뜻",
+          "alts": [
+            {
+              "w": "define",
+              "t": "ok",
+              "m": "define도 맞지만, 선을 긋듯 범위를 또렷이 그려 보인다는 격식 있는 단어가 있어요."
+            },
+            {
+              "w": "outline",
+              "t": "near",
+              "m": "outline은 '대강의 윤곽'만 말하는 거예요. 경계까지 정확하게 그어 밝힌다는 단어는요?"
+            },
+            {
+              "w": "specify",
+              "t": "ok",
+              "m": "specify도 맞지만, 범위와 경계를 선 긋듯 또렷이 밝힌다는 격식 있는 단어가 있어요."
+            }
+          ]
+        },
+        {
+          "en": "A low stone wall ___ the boundary between the two farms.",
+          "ko": "낮은 돌담이 두 농장 사이의 경계를 **나타낸다**.",
+          "answer": "delineates",
+          "alts": [
+            {
+              "w": "marks",
+              "t": "ok",
+              "m": "marks도 맞지만, 경계선을 또렷이 그어 보인다는 격식 있는 단어가 있어요."
+            },
+            {
+              "w": "draws",
+              "t": "near",
+              "m": "draws는 사람이 선을 그릴 때 써요. 담이 경계를 또렷이 나타낸다는 격식 있는 단어는요?"
+            },
+            {
+              "w": "divides",
+              "t": "wrong",
+              "m": "divides는 농장을 '나누다'예요. 목적어가 경계라서, 그 선을 그어 보인다는 단어가 필요해요."
+            }
+          ]
+        }
+      ],
+      "nuance": "경계·범위·내용을 '선을 긋듯 정확히 그려 보이다'. describe보다 세밀하고 격식 있는 말. delineate boundaries/roles/responsibilities처럼 쓴다.",
+      "etym": {
+        "parts": [
+          {
+            "t": "de-",
+            "m": "완전히"
+          },
+          {
+            "t": "line",
+            "m": "선",
+            "root": true
+          },
+          {
+            "t": "-ate",
+            "m": "~하다"
+          }
+        ],
+        "text": "라틴어 delineare 는 de-(완전히)와 linea(선, 줄)에서 나온 말로, 선으로 윤곽을 다 그려 낸다는 뜻이었어요. linea 는 본래 아마(linum)로 꼰 실이었어요. 밑그림을 그리듯 테두리를 또렷이 긋는다는 데서 '경계를 나타내다, 명확히 밝히다'가 됐어요."
+      },
+      "ipa": "/dɪˈlɪnieɪt/",
+      "def": "to describe or mark something precisely, showing its limits",
+      "forms": [
+        "delineated (과거·과거분사)",
+        "delineating (현재분사)",
+        "delineation (명사)"
+      ]
+    },
+    {
+      "id": "denounce",
+      "word": "denounce",
+      "pos": "v",
+      "level": 27,
+      "meanings": [
+        "(공개적으로) 규탄하다, 맹비난하다",
+        "고발하다"
+      ],
+      "sentences": [
+        {
+          "en": "Human rights groups were quick to ___ the new law as unjust.",
+          "ko": "인권 단체들은 새 법이 부당하다며 곧바로 **규탄했다**.",
+          "answer": "denounce",
+          "ctx": "법안 통과 직후의 보도",
+          "note": "공개적으로 강하게 비난한다는 뜻",
+          "alts": [
+            {
+              "w": "condemn",
+              "t": "ok",
+              "m": "condemn도 맞지만, 여러 사람 앞에서 선언하듯 비난한다는 단어가 있어요."
+            },
+            {
+              "w": "criticize",
+              "t": "near",
+              "m": "criticize는 수위가 약해요. 공개적으로 강하게 규탄한다는 단어는요?"
+            },
+            {
+              "w": "blame",
+              "t": "wrong",
+              "m": "blame은 책임을 '~탓으로 돌리다'예요. 공개적으로 강하게 비난한다는 단어는요?"
+            }
+          ]
+        },
+        {
+          "en": "He was ___ to the police by one of his own neighbors.",
+          "ko": "다름 아닌 이웃 사람 하나가 그를 경찰에 **고발했다**.",
+          "answer": "denounced",
+          "alts": [
+            {
+              "w": "reported",
+              "t": "ok",
+              "m": "reported도 맞지만, 잘못을 저질렀다고 당국에 일러바친다는 강한 단어가 있어요."
+            },
+            {
+              "w": "accused",
+              "t": "wrong",
+              "m": "accused는 'of + 죄'와 함께 써요. 경찰에 일러바쳐졌다는 뜻의 단어는요?"
+            },
+            {
+              "w": "announced",
+              "t": "wrong",
+              "m": "announced는 소식을 '발표했다'예요. 철자가 닮았지만 고발·규탄의 뜻은 없어요."
+            }
+          ]
+        }
+      ],
+      "nuance": "공개적으로 '강하게 비난하다'(denounce A as B), 또는 당국에 '고발하다'(denounce A to the police). criticize보다 훨씬 강하고 공식적이며 condemn과 가깝다. 명사는 denunciation.",
+      "etym": {
+        "parts": [
+          {
+            "t": "de-",
+            "m": "아래로"
+          },
+          {
+            "t": "nounce",
+            "m": "소식을 전하다",
+            "root": true
+          }
+        ],
+        "text": "라틴어 denuntiare 는 de-(아래로)와 nuntiare(소식을 전하다)가 합쳐진 말로, 공식적으로 알리거나 경고한다는 뜻이었어요. 누군가의 잘못을 여러 사람 앞에 알린다는 데서 '공개적으로 비난하다, 고발하다'가 됐어요. announce, pronounce 와 어근이 같아요."
+      },
+      "ipa": "/dɪˈnaʊns/",
+      "def": "to condemn someone or something openly; to report someone to the authorities",
+      "forms": [
+        "denounced (과거·과거분사)",
+        "denouncing (현재분사)",
+        "denunciation (명사)"
+      ]
+    },
+    {
+      "id": "deride",
+      "word": "deride",
+      "pos": "v",
+      "level": 27,
+      "meanings": [
+        "비웃다, 조롱하다"
+      ],
+      "sentences": [
+        {
+          "en": "Older scientists used to ___ the theory as pure fantasy.",
+          "ko": "선배 과학자들은 그 이론을 순전한 공상이라며 **비웃곤** 했다.",
+          "answer": "deride",
+          "ctx": "뒤늦게 인정받은 연구 이야기",
+          "note": "하찮게 여기며 깔보고 웃는다는 격식어",
+          "alts": [
+            {
+              "w": "mock",
+              "t": "ok",
+              "m": "mock도 맞지만, 가치 없다고 깔보며 비웃는다는 격식 있는 단어가 있어요."
+            },
+            {
+              "w": "dismiss",
+              "t": "near",
+              "m": "dismiss는 '일축하다'예요. 무시에 그치지 않고 깔보며 비웃는 건요?"
+            },
+            {
+              "w": "ridicule",
+              "t": "ok",
+              "m": "ridicule도 맞아요. 다만 하찮다고 깔보는 경멸이 더 짙게 담긴 격식 있는 단어가 있어요."
+            }
+          ]
+        },
+        {
+          "en": "His first novel was ___ by reviewers but loved by readers.",
+          "ko": "그의 첫 소설은 평론가들에게 **조롱당했지만** 독자들에게는 사랑받았다.",
+          "answer": "derided",
+          "alts": [
+            {
+              "w": "ridiculed",
+              "t": "ok",
+              "m": "ridiculed도 맞지만, 하찮다고 깔보는 경멸이 담긴 격식 있는 단어가 있어요."
+            },
+            {
+              "w": "criticized",
+              "t": "near",
+              "m": "criticized는 '비판받았다'예요. 비판을 넘어 우습다고 깔봤다는 단어는요?"
+            },
+            {
+              "w": "ignored",
+              "t": "wrong",
+              "m": "ignored는 '무시당했다'예요. 깔보며 비웃었다는 뜻이 필요해요."
+            }
+          ]
+        }
+      ],
+      "nuance": "하찮다고 깔보며 '비웃다'. mock은 흉내 내며 놀리는 느낌, ridicule은 웃음거리로 만드는 것, deride는 경멸이 짙은 격식어. 'deride A as B' 꼴이 흔하고 명사는 derision.",
+      "etym": {
+        "parts": [
+          {
+            "t": "de-",
+            "m": "아래로"
+          },
+          {
+            "t": "ride",
+            "m": "웃다",
+            "root": true
+          }
+        ],
+        "text": "라틴어 deridere 는 de-(아래로)와 ridere(웃다)가 합쳐진 말로, 상대를 내려다보며 웃는다는 뜻이었어요. 그래서 그냥 웃는 것이 아니라 깔보며 '비웃다, 조롱하다'를 뜻해요. ridiculous(우스꽝스러운), ridicule(조롱)도 같은 ridere 에서 나왔어요."
+      },
+      "ipa": "/dɪˈraɪd/",
+      "def": "to laugh at someone or something as stupid or worthless",
+      "forms": [
+        "derided (과거·과거분사)",
+        "deriding (현재분사)",
+        "derision (명사)"
+      ]
+    },
+    {
+      "id": "deter",
+      "word": "deter",
+      "pos": "v",
+      "level": 27,
+      "meanings": [
+        "(겁·부담을 줘서) 막다, 단념시키다"
+      ],
+      "sentences": [
+        {
+          "en": "High prices did not ___ fans from buying tickets.",
+          "ko": "비싼 가격도 팬들이 표를 사는 것을 **막지** 못했다.",
+          "answer": "deter",
+          "ctx": "콘서트 예매 기사에서",
+          "note": "겁이나 부담을 줘서 마음을 접게 한다는 뜻",
+          "alts": [
+            {
+              "w": "discourage",
+              "t": "ok",
+              "m": "discourage도 맞지만, 겁이나 부담을 줘서 엄두를 못 내게 한다는 단어가 있어요."
+            },
+            {
+              "w": "prevent",
+              "t": "ok",
+              "m": "prevent도 맞지만, 부담을 느끼게 해서 스스로 마음을 접게 한다는 단어가 있어요."
+            },
+            {
+              "w": "defer",
+              "t": "wrong",
+              "m": "defer는 '미루다'예요. 철자가 닮았지만 하지 못하게 막는다는 뜻은 없어요."
+            }
+          ]
+        },
+        {
+          "en": "Security cameras have ___ thieves from entering the parking garage.",
+          "ko": "보안 카메라가 도둑들이 주차장에 들어오는 것을 **막아 왔다**.",
+          "answer": "deterred",
+          "alts": [
+            {
+              "w": "stopped",
+              "t": "ok",
+              "m": "stopped도 맞지만, 겁을 줘서 엄두를 못 내게 했다는 뜻이 담긴 단어가 있어요."
+            },
+            {
+              "w": "banned",
+              "t": "near",
+              "m": "banned는 규칙으로 '금지했다'예요. 겁을 줘서 엄두를 못 내게 했다는 단어는요?"
+            },
+            {
+              "w": "scared",
+              "t": "near",
+              "m": "scared는 from -ing보다 away와 써요. 겁을 줘 못 하게 막았다는 단어는요?"
+            }
+          ]
+        }
+      ],
+      "nuance": "겁·부담·위험을 느끼게 해서 '하려던 일을 그만두게 하다'. 'deter A from -ing' 꼴. prevent는 실제로 못 하게 막는 것, deter는 마음을 접게 하는 것. deterrent는 '억지력, 억제책'.",
+      "etym": {
+        "parts": [
+          {
+            "t": "de-",
+            "m": "떼어"
+          },
+          {
+            "t": "ter",
+            "m": "겁주다",
+            "root": true
+          }
+        ],
+        "text": "라틴어 deterrere 는 de-(떼어)와 terrere(겁주다)가 합쳐진 말로, 겁을 줘서 떨어져 나가게 한다는 뜻이었어요. 그래서 지금도 위험이나 부담을 느끼게 해서 '하지 못하게 막다, 단념시키다'를 뜻해요. terror(공포), terrible(끔찍한)과 뿌리가 같아요."
+      },
+      "ipa": "/dɪˈtɝː/",
+      "def": "to put someone off doing something by making it seem risky or costly",
+      "forms": [
+        "deterred (과거·과거분사)",
+        "deterring (현재분사)",
+        "deterrent (명사·형용사)"
+      ]
+    },
+    {
+      "id": "disparage",
+      "word": "disparage",
+      "pos": "v",
+      "level": 27,
+      "meanings": [
+        "깎아내리다, 폄하하다"
+      ],
+      "sentences": [
+        {
+          "en": "A good coach never needs to ___ other teams to motivate her own.",
+          "ko": "좋은 코치는 자기 팀의 의욕을 북돋우려고 다른 팀을 **깎아내릴** 필요가 없다.",
+          "answer": "disparage",
+          "ctx": "스포츠 지도자 인터뷰에서",
+          "note": "별것 아니라는 듯 낮춰 말한다는 뜻",
+          "alts": [
+            {
+              "w": "belittle",
+              "t": "ok",
+              "m": "belittle도 맞지만, 가치 없다는 듯 낮춰 말한다는 격식 있는 단어가 있어요."
+            },
+            {
+              "w": "criticize",
+              "t": "near",
+              "m": "criticize는 근거를 들어 '비판하다'예요. 얕보며 낮춰 말하는 건요?"
+            },
+            {
+              "w": "denigrate",
+              "t": "ok",
+              "m": "denigrate도 맞아요. 거의 같은 뜻으로, 별것 아니라는 듯 낮춰 말한다는 또 다른 격식어가 있어요."
+            }
+          ]
+        },
+        {
+          "en": "In her review, she ___ the film as cheap entertainment.",
+          "ko": "그녀는 평론에서 그 영화를 싸구려 오락물이라며 **폄하했다**.",
+          "answer": "disparaged",
+          "alts": [
+            {
+              "w": "dismissed",
+              "t": "ok",
+              "m": "dismissed도 맞지만, 하찮다는 듯 낮춰 말했다는 뜻이 뚜렷한 단어가 있어요."
+            },
+            {
+              "w": "described",
+              "t": "near",
+              "m": "described는 중립적으로 '묘사했다'예요. 얕보며 낮춰 말했다는 단어는요?"
+            },
+            {
+              "w": "disappointed",
+              "t": "wrong",
+              "m": "disappointed는 '실망시켰다'예요. 철자가 닮았지만 낮춰 말한다는 뜻은 없어요."
+            }
+          ]
+        }
+      ],
+      "nuance": "별것 아니라는 듯 '낮춰 말하다'. criticize는 근거 있는 비판, disparage는 가치를 얕보는 태도가 담긴 격식어. belittle·denigrate와 가깝고, 'disparaging remarks'(깎아내리는 말)로 자주 쓴다.",
+      "etym": {
+        "parts": [
+          {
+            "t": "dis-",
+            "m": "아닌"
+          },
+          {
+            "t": "par",
+            "m": "같은",
+            "root": true
+          },
+          {
+            "t": "-age",
+            "m": "~의 지위"
+          }
+        ],
+        "text": "옛 프랑스어 desparagier 는 des-(아닌)와 parage(대등한 신분)가 합쳐진 말로, 신분이 낮은 사람과 결혼시켜 격을 떨어뜨린다는 뜻이었어요. parage 는 라틴어 par(같은)에서 나왔어요. 격을 낮춘다는 데서 남을 '깎아내리다, 폄하하다'가 됐어요. peer(동료, 대등한 사람)와 뿌리가 같아요."
+      },
+      "ipa": "/dɪˈspærɪdʒ/",
+      "def": "to speak about someone or something as having little value",
+      "forms": [
+        "disparaged (과거·과거분사)",
+        "disparaging (현재분사)",
+        "disparagement (명사)"
+      ]
+    },
+    {
+      "id": "divulge",
+      "word": "divulge",
+      "pos": "v",
+      "level": 27,
+      "meanings": [
+        "(비밀을) 누설하다, 털어놓다"
+      ],
+      "sentences": [
+        {
+          "en": "The journalist refused to ___ the name of her source.",
+          "ko": "그 기자는 취재원의 이름을 **밝히기를** 거부했다.",
+          "answer": "divulge",
+          "ctx": "법정에서 증언을 요구받고",
+          "note": "숨겨 온 정보를 남에게 알린다는 격식어",
+          "alts": [
+            {
+              "w": "reveal",
+              "t": "ok",
+              "m": "reveal도 맞지만, 비밀이나 사적인 정보를 털어놓는다는 격식 있는 단어가 있어요."
+            },
+            {
+              "w": "disclose",
+              "t": "ok",
+              "m": "disclose도 맞아요. 다만 말해선 안 될 것을 털어놓는다는 느낌이 더 강한 단어가 있어요."
+            },
+            {
+              "w": "leak",
+              "t": "near",
+              "m": "leak은 몰래 흘리는 거예요. 요구를 받고 비밀을 밝힌다는 격식 있는 단어는요?"
+            }
+          ]
+        },
+        {
+          "en": "The company was fined for ___ customers' personal data to advertisers.",
+          "ko": "그 회사는 고객의 개인 정보를 광고주에게 **누설한** 일로 벌금을 물었다.",
+          "answer": "divulging",
+          "alts": [
+            {
+              "w": "disclosing",
+              "t": "ok",
+              "m": "disclosing도 맞지만, 알려선 안 될 것을 넘겼다는 느낌이 더 강한 단어가 있어요."
+            },
+            {
+              "w": "selling",
+              "t": "near",
+              "m": "selling은 돈을 받고 '판' 거예요. 알려서는 안 될 정보를 넘겨 알렸다는 단어는요?"
+            },
+            {
+              "w": "spreading",
+              "t": "near",
+              "m": "spreading은 널리 '퍼뜨리는' 거예요. 비밀 정보를 상대에게 알려 준다는 단어는요?"
+            }
+          ]
+        }
+      ],
+      "nuance": "비밀이나 사적인 정보를 '남에게 알리다'. reveal·disclose와 가깝지만 말해선 안 될 것을 털어놓는다는 느낌이 강한 격식어. 흔히 거부·부정 표현(refuse to divulge)과 함께 쓴다.",
+      "etym": {
+        "parts": [
+          {
+            "t": "di-",
+            "m": "사방으로"
+          },
+          {
+            "t": "vulge",
+            "m": "뭇사람",
+            "root": true
+          }
+        ],
+        "text": "라틴어 divulgare 는 di-(사방으로)와 vulgare(뭇사람에게 퍼뜨리다)가 합쳐진 말이에요. vulgare 는 vulgus(민중, 보통 사람들)에서 나왔어요. 몇몇만 알던 것을 뭇사람 사이에 퍼뜨린다는 데서 비밀을 '누설하다, 털어놓다'가 됐어요. vulgar(저속한, 본래는 서민의)와 뿌리가 같아요."
+      },
+      "ipa": "/dɪˈvʌldʒ/",
+      "def": "to make secret or private information known to others",
+      "forms": [
+        "divulged (과거·과거분사)",
+        "divulging (현재분사)"
+      ]
+    },
+    {
+      "id": "dormant",
+      "word": "dormant",
+      "pos": "adj",
+      "level": 27,
+      "meanings": [
+        "휴면 중인, 활동을 쉬는",
+        "잠복한"
+      ],
+      "sentences": [
+        {
+          "en": "The volcano has been ___ for over three hundred years.",
+          "ko": "그 화산은 300년이 넘도록 **휴면 상태**다.",
+          "answer": "dormant",
+          "ctx": "화산섬 여행 안내서에서",
+          "note": "지금은 잠잠하지만 다시 깨어날 수 있다는 뜻",
+          "alts": [
+            {
+              "w": "inactive",
+              "t": "ok",
+              "m": "inactive도 맞지만, 잠든 듯 쉬고 있어 다시 깨어날 수 있다는 단어가 있어요."
+            },
+            {
+              "w": "extinct",
+              "t": "near",
+              "m": "extinct는 완전히 죽은 '사화산'에 써요. 다시 활동할 수 있는 쉬는 상태는요?"
+            },
+            {
+              "w": "asleep",
+              "t": "near",
+              "m": "asleep은 사람·동물이 잠든 거예요. 화산이나 씨앗이 활동을 쉬고 있다는 단어는요?"
+            }
+          ]
+        },
+        {
+          "en": "The seeds can lie ___ in the soil until the spring rains come.",
+          "ko": "그 씨앗들은 봄비가 올 때까지 흙 속에서 **잠든 채로** 있을 수 있다.",
+          "answer": "dormant",
+          "ctx": "식물을 다룬 교양서에서",
+          "alts": [
+            {
+              "w": "inactive",
+              "t": "ok",
+              "m": "inactive도 맞지만, 살아 있는 채로 잠들어 있다는 느낌의 단어가 있어요."
+            },
+            {
+              "w": "hidden",
+              "t": "near",
+              "m": "hidden은 '숨겨진'이에요. 살아 있지만 자라기를 멈추고 쉬는 상태는요?"
+            },
+            {
+              "w": "dead",
+              "t": "wrong",
+              "m": "dead는 '죽은'이에요. 봄비에 다시 싹틀 수 있으니 쉬고 있을 뿐이에요."
+            }
+          ]
+        }
+      ],
+      "nuance": "살아 있지만 '활동을 멈추고 쉬는'. inactive보다 다시 깨어날 수 있다는 느낌이 뚜렷하다. a dormant volcano(휴화산), lie dormant(잠복해 있다), a dormant account(휴면 계좌).",
+      "etym": {
+        "parts": [
+          {
+            "t": "dorm",
+            "m": "자다",
+            "root": true
+          },
+          {
+            "t": "-ant",
+            "m": "~하는"
+          }
+        ],
+        "text": "라틴어 dormire 는 '자다'라는 뜻이고, 옛 프랑스어 dormir 의 현재분사 dormant(자고 있는)이 그대로 영어에 들어왔어요. 죽은 것이 아니라 잠들어 있다는 데서 '활동을 쉬고 있는, 휴면 중인'을 뜻해요. dormitory(기숙사, 자는 곳)와 뿌리가 같아요."
+      },
+      "ipa": "/ˈdɔːrmənt/",
+      "def": "inactive for the time being, as if asleep, but able to wake again",
+      "forms": [
+        "dormancy (명사)"
+      ]
+    },
+    {
+      "id": "elicit",
+      "word": "elicit",
+      "pos": "v",
+      "level": 27,
+      "meanings": [
+        "(반응·정보를) 끌어내다"
+      ],
+      "sentences": [
+        {
+          "en": "The teacher asked open questions to ___ ideas from the quieter students.",
+          "ko": "교사는 조용한 학생들에게서 생각을 **끌어내려고** 열린 질문을 던졌다.",
+          "answer": "elicit",
+          "ctx": "수업 참관 기록에서",
+          "note": "상대에게서 반응이나 답을 이끌어 낸다는 뜻",
+          "alts": [
+            {
+              "w": "draw",
+              "t": "ok",
+              "m": "draw도 맞지만, 반응이나 정보를 이끌어 낸다는 격식 있는 단어가 있어요."
+            },
+            {
+              "w": "extract",
+              "t": "near",
+              "m": "extract는 억지로 '뽑아내다'예요. 자연스럽게 답이 나오게 이끈다는 단어는요?"
+            },
+            {
+              "w": "illicit",
+              "t": "wrong",
+              "m": "illicit은 '불법의'라는 형용사예요. 발음이 같아 헷갈리지만 여기엔 동사가 필요해요."
+            }
+          ]
+        },
+        {
+          "en": "Her joke ___ only a few polite smiles from the audience.",
+          "ko": "그녀의 농담은 청중에게서 예의상의 미소 몇 번만 **이끌어 냈다**.",
+          "answer": "elicited",
+          "alts": [
+            {
+              "w": "drew",
+              "t": "ok",
+              "m": "drew도 맞지만, 어떤 반응을 불러일으켰다는 격식 있는 단어가 있어요."
+            },
+            {
+              "w": "received",
+              "t": "near",
+              "m": "received는 '받았다'예요. 농담이 반응을 밖으로 이끌어 냈다는 단어는요?"
+            },
+            {
+              "w": "provoked",
+              "t": "near",
+              "m": "provoked는 주로 분노 같은 강한 반응을 '자극했다'예요. 중립적으로 반응을 이끌어 낸 건요?"
+            }
+          ]
+        }
+      ],
+      "nuance": "질문·자극으로 상대에게서 '반응·정보를 이끌어 내다'. 'elicit A from B' 꼴. evoke는 감정·기억을 불러일으키는 것, extract는 억지로 뽑아내는 것. illicit(불법의)과 발음이 같다.",
+      "etym": {
+        "parts": [
+          {
+            "t": "e-",
+            "m": "밖으로"
+          },
+          {
+            "t": "licit",
+            "m": "꾀어내다",
+            "root": true
+          }
+        ],
+        "text": "라틴어 elicere 는 e-(밖으로)와 lacere(꾀다, 유인하다)가 합쳐져 '밖으로 꾀어내다'라는 뜻이었어요. 그 과거분사 elicitus 에서 영어 elicit 이 나왔고, 질문이나 자극으로 상대 안에 있는 반응·정보를 '끌어내다'를 뜻해요. delight, delicious 도 같은 lacere 에서 갈라진 말이에요."
+      },
+      "ipa": "/ɪˈlɪsɪt/",
+      "def": "to draw out a response or a piece of information from someone",
+      "forms": [
+        "elicited (과거·과거분사)",
+        "eliciting (현재분사)",
+        "elicitation (명사)"
+      ]
+    },
+    {
+      "id": "exemplary",
+      "word": "exemplary",
+      "pos": "adj",
+      "level": 27,
+      "meanings": [
+        "모범적인",
+        "(처벌이) 본보기로 삼는"
+      ],
+      "sentences": [
+        {
+          "en": "She was given an award for her ___ service to the community.",
+          "ko": "그녀는 지역 사회를 위한 **모범적인** 봉사로 상을 받았다.",
+          "answer": "exemplary",
+          "ctx": "시상식 소개 글에서",
+          "note": "남들이 본받을 만큼 훌륭하다는 뜻",
+          "alts": [
+            {
+              "w": "outstanding",
+              "t": "ok",
+              "m": "outstanding도 맞지만, 남들이 본보기로 삼을 만하다는 뜻의 단어가 있어요."
+            },
+            {
+              "w": "ideal",
+              "t": "near",
+              "m": "ideal은 '이상적인'이에요. 실제 행동이 본받을 만큼 훌륭하다는 단어는요?"
+            },
+            {
+              "w": "typical",
+              "t": "wrong",
+              "m": "typical은 '전형적인'이에요. 본받을 만큼 훌륭하다는 칭찬이 필요해요."
+            }
+          ]
+        },
+        {
+          "en": "The court imposed an ___ punishment to warn other companies.",
+          "ko": "법원은 다른 회사들에 경고가 되도록 **본보기가 될** 처벌을 내렸다.",
+          "answer": "exemplary",
+          "note": "다른 이들에게 경고가 되게 한다는 뜻",
+          "alts": [
+            {
+              "w": "extreme",
+              "t": "near",
+              "m": "extreme은 '극단적인'이에요. 다른 이들에게 경고가 되도록 본을 보인다는 단어는요?"
+            },
+            {
+              "w": "excessive",
+              "t": "near",
+              "m": "excessive는 '지나친'이라는 비판이에요. 경고의 본보기로 삼는다는 단어는요?"
+            },
+            {
+              "w": "example",
+              "t": "wrong",
+              "m": "example은 명사예요. 처벌 앞에서 '본보기로 삼는'이라는 뜻의 형용사는요?"
+            }
+          ]
+        }
+      ],
+      "nuance": "남들이 '본받을 만큼 훌륭한'(exemplary behavior/service). 처벌에 쓰면 '본보기로 삼는, 일벌백계의'(exemplary punishment/damages). excellent보다 본보기라는 뜻이 뚜렷한 격식어.",
+      "etym": {
+        "parts": [
+          {
+            "t": "exempl",
+            "m": "본보기",
+            "root": true
+          },
+          {
+            "t": "-ary",
+            "m": "~의"
+          }
+        ],
+        "text": "라틴어 exemplum 은 여럿 가운데서 꺼내 보인 것, 곧 '본보기, 견본'이라는 뜻이었어요. 여기에 -aris 가 붙은 exemplaris 는 '본보기가 되는'을 뜻했고, 영어에서 '모범적인', 그리고 처벌이 '본보기로 삼는'이라는 뜻으로 쓰여요. example, sample 과 뿌리가 같아요."
+      },
+      "ipa": "/ɪɡˈzɛmpləri/",
+      "def": "good enough to be a model for others; (of a punishment) meant as a warning",
+      "forms": [
+        "exemplar (명사)",
+        "exemplify (동사)"
+      ]
+    },
+    {
+      "id": "expedite",
+      "word": "expedite",
+      "pos": "v",
+      "level": 27,
+      "meanings": [
+        "신속히 처리하다, 앞당기다"
+      ],
+      "sentences": [
+        {
+          "en": "We paid an extra fee to ___ the processing of our visas.",
+          "ko": "우리는 비자 처리를 **앞당기려고** 추가 수수료를 냈다.",
+          "answer": "expedite",
+          "ctx": "출국이 일주일밖에 안 남아서",
+          "note": "절차가 더 빨리 진행되게 한다는 격식어",
+          "alts": [
+            {
+              "w": "accelerate",
+              "t": "ok",
+              "m": "accelerate도 맞지만, 절차나 업무를 빨리 처리되게 한다는 격식 있는 단어가 있어요."
+            },
+            {
+              "w": "facilitate",
+              "t": "near",
+              "m": "facilitate는 '수월하게 하다'예요. 쉽게가 아니라 빨리 진행되게 한다는 단어는요?"
+            },
+            {
+              "w": "hurry",
+              "t": "near",
+              "m": "hurry는 사람을 재촉하거나 서두르는 거예요. 절차가 빨리 진행되게 한다는 단어는요?"
+            }
+          ]
+        },
+        {
+          "en": "The new software has ___ the handling of customer complaints.",
+          "ko": "새 소프트웨어는 고객 불만 처리를 **한층 빠르게 해 주었다**.",
+          "answer": "expedited",
+          "alts": [
+            {
+              "w": "accelerated",
+              "t": "ok",
+              "m": "accelerated도 맞지만, 업무·절차에 주로 쓰는 격식 있는 단어가 있어요."
+            },
+            {
+              "w": "simplified",
+              "t": "near",
+              "m": "simplified는 '간단하게 했다'예요. 처리가 더 빨리 되게 했다는 단어는요?"
+            },
+            {
+              "w": "improved",
+              "t": "near",
+              "m": "improved는 '개선했다'라는 넓은 말이에요. 속도를 높였다는 뜻이 분명한 단어는요?"
+            }
+          ]
+        }
+      ],
+      "nuance": "절차·업무·배송이 '더 빨리 진행되게 하다'. speed up의 격식어로 행정·비즈니스에서 쓴다. expedite a process/an application, expedited shipping(빠른 배송). facilitate는 '수월하게 하다'.",
+      "etym": {
+        "parts": [
+          {
+            "t": "ex-",
+            "m": "밖으로"
+          },
+          {
+            "t": "ped",
+            "m": "발",
+            "root": true
+          },
+          {
+            "t": "-ite",
+            "m": "~된"
+          }
+        ],
+        "text": "라틴어 expedire 는 ex-(밖으로)와 pes(발)에서 나온 말로, 족쇄에서 발을 빼내 준다는 뜻이었어요. 그 과거분사 expeditus(발이 풀린, 걸림 없는)에서 영어 expedite 가 나왔고, 걸림돌을 치워 일이 '빨리 진행되게 하다'를 뜻해요. 반대로 발을 묶는 것이 impede(방해하다)예요."
+      },
+      "ipa": "/ˈɛkspədaɪt/",
+      "def": "to speed up a process so that it is finished sooner",
+      "forms": [
+        "expedited (과거·과거분사)",
+        "expediting (현재분사)",
+        "expeditious (형용사)"
+      ]
+    },
+    {
+      "id": "fallacy",
+      "word": "fallacy",
+      "pos": "n",
+      "level": 27,
+      "meanings": [
+        "그릇된 생각, 잘못된 통념",
+        "(논리의) 오류"
+      ],
+      "sentences": [
+        {
+          "en": "It is a common ___ that money always brings happiness.",
+          "ko": "돈이 언제나 행복을 가져다준다는 것은 흔한 **그릇된 생각**이다.",
+          "answer": "fallacy",
+          "ctx": "행복에 관한 강연에서",
+          "note": "많은 사람이 믿지만 사실은 틀린 생각",
+          "alts": [
+            {
+              "w": "misconception",
+              "t": "ok",
+              "m": "misconception도 맞지만, 그럴듯해 보여도 틀린 생각·논리를 뜻하는 단어가 있어요."
+            },
+            {
+              "w": "myth",
+              "t": "ok",
+              "m": "myth도 맞아요. 다만 논리가 잘못됐다는 점을 짚는 격식 있는 단어가 있어요."
+            },
+            {
+              "w": "mistake",
+              "t": "near",
+              "m": "mistake는 한 번의 '실수'예요. 널리 퍼진 틀린 믿음을 뜻하는 단어는요?"
+            }
+          ]
+        },
+        {
+          "en": "The essay points out several logical ___ in the politician's speech.",
+          "ko": "그 글은 그 정치인의 연설에 담긴 논리적 **오류** 몇 가지를 지적한다.",
+          "answer": "fallacies",
+          "alts": [
+            {
+              "w": "errors",
+              "t": "ok",
+              "m": "errors도 맞지만, 추론이 잘못된 것을 가리키는 논리학 용어가 있어요."
+            },
+            {
+              "w": "mistakes",
+              "t": "near",
+              "m": "mistakes는 일반적인 실수예요. 논증이 잘못된 것을 가리키는 전문 용어는요?"
+            },
+            {
+              "w": "flaws",
+              "t": "ok",
+              "m": "flaws도 맞아요. 다만 논증의 틀 자체가 잘못됐다는 것을 가리키는 논리학 용어가 있어요."
+            }
+          ]
+        }
+      ],
+      "nuance": "많은 사람이 믿지만 '틀린 생각', 또는 논증에서 '추론의 오류'. mistake는 한 번의 실수, fallacy는 그럴듯해 보여서 속기 쉬운 잘못. a logical fallacy, 'It is a fallacy that ~'.",
+      "etym": {
+        "parts": [
+          {
+            "t": "fall",
+            "m": "속이다",
+            "root": true
+          },
+          {
+            "t": "-acy",
+            "m": "~한 성질"
+          }
+        ],
+        "text": "라틴어 fallere 는 '속이다, 헛디디게 하다'라는 뜻이에요. 여기서 나온 fallax(속이는)와 fallacia(속임수)를 거쳐 영어 fallacy 가 됐어요. 처음에는 '속임수'를 뜻했지만, 지금은 그럴듯해서 사람을 속이는 '그릇된 생각, 논리의 오류'를 가리켜요. false, fail, fault 가 모두 같은 뿌리예요."
+      },
+      "ipa": "/ˈfæləsi/",
+      "def": "a widely held but mistaken belief; an error in reasoning",
+      "forms": [
+        "fallacies (복수)",
+        "fallacious (형용사)"
+      ]
+    },
+    {
+      "id": "flagrant",
+      "word": "flagrant",
+      "pos": "adj",
+      "level": 27,
+      "meanings": [
+        "노골적인, 뻔뻔할 만큼 명백한"
+      ],
+      "sentences": [
+        {
+          "en": "The referee sent him off for a ___ foul on the goalkeeper.",
+          "ko": "심판은 골키퍼에게 **노골적인** 반칙을 한 그를 퇴장시켰다.",
+          "answer": "flagrant",
+          "ctx": "축구 경기 중계에서",
+          "note": "숨길 생각도 없이 대놓고 저질렀다는 뜻",
+          "alts": [
+            {
+              "w": "blatant",
+              "t": "ok",
+              "m": "blatant도 맞지만, 규칙·법을 대놓고 어긴 잘못에 자주 쓰는 단어가 있어요."
+            },
+            {
+              "w": "serious",
+              "t": "near",
+              "m": "serious는 '심각한'이에요. 숨길 생각도 없이 대놓고 저질렀다는 단어는요?"
+            },
+            {
+              "w": "fragrant",
+              "t": "wrong",
+              "m": "fragrant는 '향기로운'이에요. l과 r이 뒤바뀌면 전혀 다른 말이 돼요."
+            }
+          ]
+        },
+        {
+          "en": "Publishing the photos was a ___ violation of her privacy.",
+          "ko": "그 사진들을 공개한 것은 그녀의 사생활에 대한 **명백한** 침해였다.",
+          "answer": "flagrant",
+          "alts": [
+            {
+              "w": "gross",
+              "t": "ok",
+              "m": "gross도 맞아요. 다만 숨기지도 않고 대놓고 저질렀다는 단어가 있어요."
+            },
+            {
+              "w": "clear",
+              "t": "near",
+              "m": "clear는 '분명한'이라는 중립적인 말이에요. 뻔뻔하게 대놓고 저질렀다는 비난이 담긴 단어는요?"
+            },
+            {
+              "w": "blatant",
+              "t": "ok",
+              "m": "blatant도 맞아요. 법이나 권리를 대놓고 짓밟은 잘못에 자주 쓰는 비슷한 말이 있어요."
+            }
+          ]
+        }
+      ],
+      "nuance": "잘못이 '숨길 생각도 없이 대놓고 저질러진'. 늘 나쁜 일에 쓴다(a flagrant violation/foul/abuse). obvious는 중립적으로 뻔하다는 말이고, flagrant는 blatant와 거의 같다. fragrant(향기로운)와 철자 주의.",
+      "etym": {
+        "parts": [
+          {
+            "t": "flagr",
+            "m": "타오르다",
+            "root": true
+          },
+          {
+            "t": "-ant",
+            "m": "~하는"
+          }
+        ],
+        "text": "라틴어 flagrare 는 '타오르다'라는 뜻이고, 그 현재분사 flagrans 는 '활활 타는'이었어요. 불길처럼 누구 눈에나 훤히 보인다는 데서, 잘못이 '숨길 수 없이 뻔한, 노골적인'이라는 뜻이 됐어요. 범행 현장에서 붙잡혔다는 법률 표현 in flagrante delicto 도 여기서 나왔어요. conflagration(큰불)과 어근이 같아요."
+      },
+      "ipa": "/ˈfleɪɡrənt/",
+      "def": "obviously wrong or offensive and done without any shame",
+      "forms": [
+        "flagrantly (부사)"
+      ]
+    },
+    {
+      "id": "fortuitous",
+      "word": "fortuitous",
+      "pos": "adj",
+      "level": 27,
+      "meanings": [
+        "우연한",
+        "(우연히 일어나) 다행스러운"
+      ],
+      "sentences": [
+        {
+          "en": "Their meeting on the train was entirely ___, but it changed both their lives.",
+          "ko": "기차에서 그들이 만난 것은 순전히 **우연이었지만**, 두 사람의 인생을 바꿔 놓았다.",
+          "answer": "fortuitous",
+          "ctx": "부부가 처음 만난 이야기",
+          "note": "계획 없이 우연히 일어났다는 격식어",
+          "alts": [
+            {
+              "w": "accidental",
+              "t": "ok",
+              "m": "accidental도 맞지만, 뜻밖의 일이 좋게 풀렸다는 느낌까지 주는 격식 있는 단어가 있어요."
+            },
+            {
+              "w": "fortunate",
+              "t": "near",
+              "m": "fortunate는 '운 좋은'이에요. 철자가 닮았지만 우연히 일어났다는 뜻의 단어는 따로 있어요."
+            },
+            {
+              "w": "coincidental",
+              "t": "ok",
+              "m": "coincidental도 맞아요. 다만 우연이 좋은 결과로 이어졌다는 느낌까지 담는 격식 있는 단어가 있어요."
+            }
+          ]
+        },
+        {
+          "en": "By a ___ coincidence, a doctor happened to be sitting nearby.",
+          "ko": "**운 좋은** 우연으로 마침 의사 한 사람이 가까이에 앉아 있었다.",
+          "answer": "fortuitous",
+          "ctx": "기내에서 승객이 쓰러졌을 때",
+          "alts": [
+            {
+              "w": "lucky",
+              "t": "ok",
+              "m": "lucky도 맞지만, 뜻밖에 일어나 좋은 결과가 된 일을 뜻하는 격식 있는 단어가 있어요."
+            },
+            {
+              "w": "strange",
+              "t": "near",
+              "m": "strange는 '이상한'이에요. 우연이 좋은 쪽으로 맞아떨어졌다는 단어는요?"
+            },
+            {
+              "w": "fortunate",
+              "t": "ok",
+              "m": "fortunate도 맞지만, 뜻밖에 일어난 일이라는 점까지 담은 격식 있는 단어가 있어요."
+            }
+          ]
+        }
+      ],
+      "nuance": "계획 없이 '우연히 일어난', 요즘은 특히 '우연히 일어나 결과가 좋은'. fortunate(운 좋은)와 달리 본뜻은 '우연'이다. a fortuitous meeting/coincidence/discovery처럼 쓴다.",
+      "etym": {
+        "parts": [
+          {
+            "t": "fortuit",
+            "m": "우연히",
+            "root": true
+          },
+          {
+            "t": "-ous",
+            "m": "~한"
+          }
+        ],
+        "text": "라틴어 fors 는 '우연, 운'이라는 뜻이고, forte 는 '우연히'였어요. 여기서 나온 fortuitus(우연히 일어난)에 -ous 가 붙어 영어 fortuitous 가 됐어요. 본뜻은 '우연한'인데, 같은 뿌리의 fortune(행운), fortunate(운 좋은)에 이끌려 '우연히 일어나 다행스러운'이라는 뜻으로도 많이 쓰여요."
+      },
+      "ipa": "/fɔːrˈtuːɪtəs/",
+      "def": "happening by chance, often with a lucky result",
+      "forms": [
+        "fortuitously (부사)"
+      ]
+    },
+    {
+      "id": "haphazard",
+      "word": "haphazard",
+      "pos": "adj",
+      "level": 27,
+      "meanings": [
+        "되는대로의, 주먹구구식의"
+      ],
+      "sentences": [
+        {
+          "en": "Books were piled on the shelves in a ___ way, with no order at all.",
+          "ko": "책들이 아무런 순서도 없이 선반에 **되는대로** 쌓여 있었다.",
+          "answer": "haphazard",
+          "ctx": "헌책방에 들어서며",
+          "note": "계획이나 질서 없이 아무렇게나라는 뜻",
+          "alts": [
+            {
+              "w": "random",
+              "t": "ok",
+              "m": "random도 맞지만, 계획도 질서도 없이 엉성하다는 비판이 담긴 단어가 있어요."
+            },
+            {
+              "w": "careless",
+              "t": "near",
+              "m": "careless는 '부주의한'이에요. 순서나 계획 없이 아무렇게나라는 단어는요?"
+            },
+            {
+              "w": "messy",
+              "t": "near",
+              "m": "messy는 '지저분한'이에요. 정해진 순서나 체계가 없다는 단어는요?"
+            }
+          ]
+        },
+        {
+          "en": "Our approach to hiring has been ___ at best.",
+          "ko": "우리 회사의 채용 방식은 좋게 말해도 **주먹구구식**이었다.",
+          "answer": "haphazard",
+          "alts": [
+            {
+              "w": "disorganized",
+              "t": "ok",
+              "m": "disorganized도 맞지만, 그때그때 되는대로 한다는 느낌의 단어가 있어요."
+            },
+            {
+              "w": "sloppy",
+              "t": "near",
+              "m": "sloppy는 '일처리가 엉성한'이에요. 계획이나 체계 없이 되는대로라는 단어는요?"
+            },
+            {
+              "w": "unfair",
+              "t": "wrong",
+              "m": "unfair는 '불공정한'이에요. 체계 없이 그때그때 되는대로 했다는 단어는요?"
+            }
+          ]
+        }
+      ],
+      "nuance": "계획·질서 없이 '되는대로 하는'. random은 중립적인 '무작위', haphazard는 체계가 없다는 비판. in a haphazard way/fashion으로 자주 쓰고 부사는 haphazardly.",
+      "etym": {
+        "parts": [
+          {
+            "t": "hap",
+            "m": "우연, 운",
+            "root": true
+          },
+          {
+            "t": "hazard",
+            "m": "주사위 놀이"
+          }
+        ],
+        "text": "hap 은 옛 노르드어에서 온 말로 '우연, 운'을 뜻해요(happen, perhaps 에 남아 있어요). hazard 는 옛 프랑스어에서 온 말로 본래 주사위 놀이를 가리켰고, 아랍어에서 왔다고 보는 견해가 많아요. '우연'과 '운에 맡김'을 겹쳐 놓은 말이라, 계획 없이 '되는대로 하는'이라는 뜻이 됐어요."
+      },
+      "ipa": "/ˌhæpˈhæzɚd/",
+      "def": "done without any plan or organization",
+      "forms": [
+        "haphazardly (부사)"
+      ]
+    },
+    {
+      "id": "impartial",
+      "word": "impartial",
+      "pos": "adj",
+      "level": 27,
+      "meanings": [
+        "공정한, 치우치지 않은"
+      ],
+      "sentences": [
+        {
+          "en": "A judge must remain ___ no matter who stands before the court.",
+          "ko": "판사는 누가 법정에 서든 끝까지 **공정해야** 한다.",
+          "answer": "impartial",
+          "ctx": "법학 개론 수업에서",
+          "note": "어느 쪽 편도 들지 않는다는 뜻",
+          "alts": [
+            {
+              "w": "fair",
+              "t": "ok",
+              "m": "fair도 맞지만, 어느 한쪽으로 기울지 않는다는 뜻이 분명한 단어가 있어요."
+            },
+            {
+              "w": "neutral",
+              "t": "ok",
+              "m": "neutral도 맞아요. 다만 판단은 내리되 어느 편에도 기울지 않는다는 뜻이 뚜렷한 단어가 있어요."
+            },
+            {
+              "w": "partial",
+              "t": "wrong",
+              "m": "partial은 정반대로 '편파적인'이에요. 부정의 접두사가 붙어야 해요."
+            }
+          ]
+        },
+        {
+          "en": "We need ___ advice from someone outside the family.",
+          "ko": "우리는 가족이 아닌 사람에게서 **치우치지 않은** 조언을 들어야 한다.",
+          "answer": "impartial",
+          "ctx": "유산 문제로 형제가 다툴 때",
+          "alts": [
+            {
+              "w": "unbiased",
+              "t": "ok",
+              "m": "unbiased도 맞지만, 누구 편도 들지 않는다는 뜻의 격식 있는 단어가 있어요."
+            },
+            {
+              "w": "honest",
+              "t": "near",
+              "m": "honest는 '솔직한'이에요. 어느 편에도 기울지 않았다는 단어는요?"
+            },
+            {
+              "w": "professional",
+              "t": "near",
+              "m": "professional은 '전문적인'이에요. 이해관계가 없어 어느 편도 들지 않는 조언은요?"
+            }
+          ]
+        }
+      ],
+      "nuance": "이해관계나 선호에 휘둘리지 않고 '어느 편도 들지 않는'. neutral은 아예 관여하지 않는 중립, impartial은 판단은 하되 치우치지 않는 것. an impartial judge/observer, impartial advice.",
+      "etym": {
+        "parts": [
+          {
+            "t": "im-",
+            "m": "아닌"
+          },
+          {
+            "t": "part",
+            "m": "부분, 한쪽",
+            "root": true
+          },
+          {
+            "t": "-ial",
+            "m": "~의"
+          }
+        ],
+        "text": "라틴어 pars 는 '부분, 한쪽'이라는 뜻이에요. 여기서 나온 partial 은 전체가 아니라 한쪽에만 붙는, 곧 '편드는'을 뜻하게 됐고, 그 앞에 부정의 im-(아닌)이 붙은 impartial 은 '어느 한쪽에도 치우치지 않는, 공정한'이 됐어요. part, party 와 뿌리가 같아요."
+      },
+      "ipa": "/ɪmˈpɑːrʃəl/",
+      "def": "not favoring any side; treating all parties equally",
+      "forms": [
+        "impartially (부사)",
+        "impartiality (명사)"
+      ]
+    },
+    {
+      "id": "lenient",
+      "word": "lenient",
+      "pos": "adj",
+      "level": 27,
+      "meanings": [
+        "(처벌·규칙에) 관대한, 너그러운"
+      ],
+      "sentences": [
+        {
+          "en": "The teacher was too ___ with students who handed in work late.",
+          "ko": "그 선생님은 과제를 늦게 내는 학생들에게 너무 **관대했다**.",
+          "answer": "lenient",
+          "ctx": "학부모 상담에서 나온 불만",
+          "note": "벌이나 규칙을 엄하게 적용하지 않는다는 뜻",
+          "alts": [
+            {
+              "w": "soft",
+              "t": "ok",
+              "m": "soft도 맞지만, 처벌이나 규칙 적용이 엄하지 않다는 격식 있는 단어가 있어요."
+            },
+            {
+              "w": "generous",
+              "t": "near",
+              "m": "generous는 돈이나 마음을 '후하게 베푸는' 거예요. 벌을 엄하게 주지 않는다는 단어는요?"
+            },
+            {
+              "w": "kind",
+              "t": "near",
+              "m": "kind는 '친절한'이에요. 잘못에 엄하게 대하지 않는다는 단어는요?"
+            }
+          ]
+        },
+        {
+          "en": "Many people felt the two-year sentence was far too ___.",
+          "ko": "많은 사람이 징역 2년 형은 너무 **가볍다고** 느꼈다.",
+          "answer": "lenient",
+          "ctx": "판결을 다룬 뉴스 댓글",
+          "alts": [
+            {
+              "w": "light",
+              "t": "ok",
+              "m": "light도 맞지만, 처벌이 엄하지 않다는 뜻의 격식 있는 단어가 있어요."
+            },
+            {
+              "w": "short",
+              "t": "near",
+              "m": "short는 기간이 짧다는 말이에요. 죄에 비해 처벌이 너그럽다는 단어는요?"
+            },
+            {
+              "w": "weak",
+              "t": "wrong",
+              "m": "weak는 힘이 '약한'이에요. 처벌이 너그럽다고 할 때는 쓰지 않아요."
+            }
+          ]
+        }
+      ],
+      "nuance": "벌·규칙을 '엄하게 적용하지 않는'. generous는 베푸는 후함, tolerant는 다름을 참아 주는 것, lenient는 처벌·단속의 너그러움. 'lenient with/toward 사람', a lenient sentence(가벼운 형).",
+      "etym": {
+        "parts": [
+          {
+            "t": "leni",
+            "m": "부드러운",
+            "root": true
+          },
+          {
+            "t": "-ent",
+            "m": "~하는"
+          }
+        ],
+        "text": "라틴어 lenis 는 '부드러운, 순한'이라는 뜻이고, 여기서 나온 lenire 는 '부드럽게 하다, 누그러뜨리다'였어요. 그 현재분사 leniens 에서 영어 lenient 가 나왔어요. 처음에는 아픔을 가라앉힌다는 뜻이었는데, 벌이나 규칙을 부드럽게 한다는 데서 '관대한, 너그러운'이 됐어요."
+      },
+      "ipa": "/ˈliːniənt/",
+      "def": "mild in punishing people or in applying rules",
+      "forms": [
+        "leniently (부사)",
+        "leniency (명사)"
+      ]
+    },
+    {
+      "id": "mediocre",
+      "word": "mediocre",
+      "pos": "adj",
+      "level": 27,
+      "meanings": [
+        "그저 그런, 평범한(뛰어나지 못한)"
+      ],
+      "sentences": [
+        {
+          "en": "The food was ___, but the view from the terrace made up for it.",
+          "ko": "음식은 **그저 그랬지만** 테라스에서 보는 경치가 그것을 메워 주었다.",
+          "answer": "mediocre",
+          "ctx": "여행지 식당 후기",
+          "note": "나쁘진 않지만 기대에 못 미친다는 뜻",
+          "alts": [
+            {
+              "w": "average",
+              "t": "ok",
+              "m": "average도 맞지만, 기대에 못 미쳐 실망스럽다는 느낌이 담긴 단어가 있어요."
+            },
+            {
+              "w": "terrible",
+              "t": "near",
+              "m": "terrible은 '형편없는'이에요. 나쁘다기보다 별 볼 일 없는 수준은요?"
+            },
+            {
+              "w": "moderate",
+              "t": "wrong",
+              "m": "moderate는 양이나 정도가 '적당한'이에요. 질이 그저 그렇다는 단어는요?"
+            }
+          ]
+        },
+        {
+          "en": "After a brilliant debut, the band released two ___ albums.",
+          "ko": "눈부신 데뷔 이후 그 밴드는 **별 볼 일 없는** 앨범 두 장을 냈다.",
+          "answer": "mediocre",
+          "alts": [
+            {
+              "w": "ordinary",
+              "t": "ok",
+              "m": "ordinary도 맞지만, 기대에 못 미쳐 시시하다는 평가가 담긴 단어가 있어요."
+            },
+            {
+              "w": "poor",
+              "t": "near",
+              "m": "poor는 질이 '나쁜'이에요. 나쁘지는 않지만 평범해서 실망스러운 수준은요?"
+            },
+            {
+              "w": "medium",
+              "t": "wrong",
+              "m": "medium은 크기·정도가 '중간'이라는 말이에요. 질이 그저 그렇다는 평가에는 쓰지 않아요."
+            }
+          ]
+        }
+      ],
+      "nuance": "나쁘지는 않지만 '뛰어난 데가 없어 실망스러운'. average는 중립적인 '평균', mediocre는 낮잡아 보는 말. a mediocre performance/student처럼 쓰고 명사는 mediocrity.",
+      "etym": {
+        "parts": [
+          {
+            "t": "medi",
+            "m": "가운데",
+            "root": true
+          },
+          {
+            "t": "ocre",
+            "m": "험한 산"
+          }
+        ],
+        "text": "라틴어 mediocris 는 medius(가운데)와 ocris(험한 산)가 합쳐진 말로 풀이하는 견해가 많아요. 산을 중턱까지만 오른 것, 곧 높지도 낮지도 않은 중간이라는 뜻이었어요. 영어에서는 꼭대기에 못 미친다는 쪽이 두드러져 '그저 그런, 평범한'이라는 낮은 평가가 됐어요. medium, middle 과 뿌리가 같아요."
+      },
+      "ipa": "/ˌmiːdiˈoʊkɚ/",
+      "def": "ordinary in quality and rather disappointing",
+      "forms": [
+        "mediocrity (명사)"
+      ]
+    },
+    {
+      "id": "opulent",
+      "word": "opulent",
+      "pos": "adj",
+      "level": 27,
+      "meanings": [
+        "호화로운",
+        "아주 부유한"
+      ],
+      "sentences": [
+        {
+          "en": "The palace was famous for its ___ rooms filled with gold and marble.",
+          "ko": "그 궁전은 금과 대리석으로 가득한 **호화로운** 방들로 유명했다.",
+          "answer": "opulent",
+          "ctx": "유럽 궁전 관람 안내에서",
+          "note": "돈을 아낌없이 들여 화려하다는 뜻",
+          "alts": [
+            {
+              "w": "luxurious",
+              "t": "ok",
+              "m": "luxurious도 맞지만, 부를 과시하듯 화려하다는 느낌의 격식 있는 단어가 있어요."
+            },
+            {
+              "w": "expensive",
+              "t": "near",
+              "m": "expensive는 값이 '비싼'이에요. 부유함이 드러나게 화려하다는 단어는요?"
+            },
+            {
+              "w": "elegant",
+              "t": "near",
+              "m": "elegant는 절제된 '우아함'이에요. 금과 대리석으로 부를 드러내는 화려함은요?"
+            }
+          ]
+        },
+        {
+          "en": "The documentary offers a glimpse of the ___ lifestyle of the city's richest families.",
+          "ko": "그 다큐멘터리는 그 도시에서 가장 부유한 집안들의 **호사스러운** 생활을 엿보게 해 준다.",
+          "answer": "opulent",
+          "alts": [
+            {
+              "w": "lavish",
+              "t": "ok",
+              "m": "lavish도 맞지만, 넘치는 부가 그대로 드러난다는 느낌의 격식 있는 단어가 있어요."
+            },
+            {
+              "w": "wealthy",
+              "t": "near",
+              "m": "wealthy는 사람이나 집안이 '부유한'이에요. 생활이 눈부시게 화려하다는 단어는요?"
+            },
+            {
+              "w": "comfortable",
+              "t": "near",
+              "m": "comfortable은 '넉넉하고 편안한' 정도예요. 부가 넘쳐 화려하다는 단어는요?"
+            }
+          ]
+        }
+      ],
+      "nuance": "부를 드러내며 '호화로운'(an opulent hotel/lifestyle), 격식체로 '아주 부유한'. luxurious는 안락한 고급스러움, opulent는 과시적일 만큼 화려한 느낌. 명사는 opulence.",
+      "etym": {
+        "parts": [
+          {
+            "t": "op",
+            "m": "재산, 풍요",
+            "root": true
+          },
+          {
+            "t": "-ulent",
+            "m": "~이 가득한"
+          }
+        ],
+        "text": "라틴어 ops 는 '재산, 힘, 풍요'라는 뜻이고, 여기에 '가득한'을 뜻하는 -ulentus 가 붙어 opulentus(재산이 넘치는)가 됐어요. 그래서 영어 opulent 는 '아주 부유한, 호화로운'을 뜻해요. copious(풍부한), copy(본래 '넉넉함')도 같은 ops 에서 나온 말이에요."
+      },
+      "ipa": "/ˈɑːpjələnt/",
+      "def": "very rich and showing great wealth; luxurious",
+      "forms": [
+        "opulently (부사)",
+        "opulence (명사)"
+      ]
+    },
+    {
+      "id": "perilous",
+      "word": "perilous",
+      "pos": "adj",
+      "level": 27,
+      "meanings": [
+        "몹시 위험한, 위태로운"
+      ],
+      "sentences": [
+        {
+          "en": "The climbers began the ___ descent down the icy ridge.",
+          "ko": "등반가들은 얼어붙은 능선을 따라 **위험천만한** 하산을 시작했다.",
+          "answer": "perilous",
+          "ctx": "산악 다큐멘터리에서",
+          "note": "목숨이 걸릴 만큼 위험하다는 문어체 말",
+          "alts": [
+            {
+              "w": "dangerous",
+              "t": "ok",
+              "m": "dangerous도 맞지만, 목숨이 걸린 큰 위험을 뜻하는 문어체 단어가 있어요."
+            },
+            {
+              "w": "risky",
+              "t": "near",
+              "m": "risky는 손해 볼 수 있다는 가벼운 '위험 부담'이에요. 목숨이 걸린 위험은요?"
+            },
+            {
+              "w": "difficult",
+              "t": "near",
+              "m": "difficult는 '어려운'이에요. 자칫하면 크게 다칠 만큼 위험하다는 단어는요?"
+            }
+          ]
+        },
+        {
+          "en": "After the scandal, the minister found herself in a ___ position.",
+          "ko": "그 추문 이후 장관은 **위태로운** 처지에 놓였다.",
+          "answer": "perilous",
+          "alts": [
+            {
+              "w": "precarious",
+              "t": "ok",
+              "m": "precarious도 맞지만, 큰 위험이 닥쳤다는 뜻의 문어체 단어가 있어요."
+            },
+            {
+              "w": "difficult",
+              "t": "near",
+              "m": "difficult는 '곤란한'이에요. 자리를 잃을 만큼 위험이 크다는 단어는요?"
+            },
+            {
+              "w": "weak",
+              "t": "near",
+              "m": "weak는 입지가 '약한'이에요. 금방이라도 무너질 듯 위험하다는 단어는요?"
+            }
+          ]
+        }
+      ],
+      "nuance": "크게 다치거나 죽을 수 있을 만큼 '몹시 위험한'. dangerous의 문어체이고 여행·모험 이야기에 자주 나온다. a perilous journey/position, 명사는 peril(in peril: 위험에 처한).",
+      "etym": {
+        "parts": [
+          {
+            "t": "peril",
+            "m": "위험",
+            "root": true
+          },
+          {
+            "t": "-ous",
+            "m": "~가 가득한"
+          }
+        ],
+        "text": "라틴어 periculum 은 '시험해 보는 일'이었다가 '위험'을 뜻하게 된 말이에요. 프랑스어를 거치며 peril 로 줄었고, 여기에 '가득한'을 뜻하는 -ous 가 붙어 perilous(위험이 가득한)가 됐어요. 해 봐야 결과를 아는 일에는 위험이 따른다는 생각이 담겨 있어요. experience, experiment 와 뿌리가 같아요."
+      },
+      "ipa": "/ˈpɛrələs/",
+      "def": "very dangerous; full of risk",
+      "forms": [
+        "perilously (부사)",
+        "peril (명사)"
+      ]
+    },
+    {
+      "id": "tacit",
+      "word": "tacit",
+      "pos": "adj",
+      "level": 27,
+      "meanings": [
+        "암묵적인, 무언의"
+      ],
+      "sentences": [
+        {
+          "en": "There was a ___ agreement among the staff never to mention the incident.",
+          "ko": "직원들 사이에는 그 사건을 절대 입에 올리지 않기로 한 **암묵적인** 합의가 있었다.",
+          "answer": "tacit",
+          "ctx": "회사 분위기를 설명하며",
+          "note": "말로 하지 않았지만 서로 알고 있다는 뜻",
+          "alts": [
+            {
+              "w": "silent",
+              "t": "ok",
+              "m": "silent도 맞지만, 말없이도 서로 통한다는 뜻의 격식 있는 단어가 있어요."
+            },
+            {
+              "w": "secret",
+              "t": "near",
+              "m": "secret은 남들 모르게 숨긴 '비밀'이에요. 말하지 않아도 서로 아는 합의는요?"
+            },
+            {
+              "w": "unspoken",
+              "t": "wrong",
+              "m": "unspoken은 뜻은 맞지만 앞의 a와 어울리지 않아요. 자음으로 시작하는 같은 뜻의 단어는요?"
+            }
+          ]
+        },
+        {
+          "en": "Her silence was taken as ___ approval of the plan.",
+          "ko": "그녀의 침묵은 그 계획에 대한 **무언의** 승인으로 받아들여졌다.",
+          "answer": "tacit",
+          "alts": [
+            {
+              "w": "implicit",
+              "t": "ok",
+              "m": "implicit도 맞지만, 말없이 이루어졌다는 뜻이 더 분명한 단어가 있어요."
+            },
+            {
+              "w": "quiet",
+              "t": "near",
+              "m": "quiet는 소리가 '조용한'이에요. 말로 하지 않았지만 뜻이 통한다는 단어는요?"
+            },
+            {
+              "w": "taciturn",
+              "t": "wrong",
+              "m": "taciturn은 사람이 '말수가 적은'이에요. 뿌리는 같지만 승인을 꾸밀 수는 없어요."
+            }
+          ]
+        }
+      ],
+      "nuance": "말로 하지 않았지만 '서로 알고 받아들이는'. implicit은 '넌지시 담긴', tacit은 '말없이 이루어진' 쪽. tacit agreement/approval/consent/knowledge처럼 명사 앞에서 쓴다.",
+      "etym": {
+        "parts": [
+          {
+            "t": "tacit",
+            "m": "말 없는",
+            "root": true
+          }
+        ],
+        "text": "라틴어 tacere 는 '입을 다물다, 말하지 않다'라는 뜻이고, 그 과거분사 tacitus 는 '말 없는'이었어요. 여기서 온 tacit 은 입 밖에 내지 않았지만 서로 알고 있다는 뜻의 '암묵적인, 무언의'가 됐어요. 말수가 적다는 뜻의 taciturn, 말을 삼간다는 뜻의 reticent 도 같은 뿌리예요."
+      },
+      "ipa": "/ˈtæsɪt/",
+      "def": "understood or agreed to without being put into words",
+      "forms": [
+        "tacitly (부사)"
+      ]
+    },
+    {
+      "id": "resolute",
+      "word": "resolute",
+      "pos": "adj",
+      "level": 27,
+      "meanings": [
+        "결연한, 확고한"
+      ],
+      "sentences": [
+        {
+          "en": "The firefighters remained ___ in the face of danger and kept searching for survivors.",
+          "ko": "소방관들은 위험 앞에서도 끝까지 **결연했고** 생존자 수색을 멈추지 않았다.",
+          "answer": "resolute",
+          "ctx": "화재 현장을 전한 기사에서",
+          "note": "마음을 굳게 정해 흔들리지 않는다는 뜻",
+          "alts": [
+            {
+              "w": "determined",
+              "t": "ok",
+              "m": "determined도 맞지만, 굳게 마음먹고 물러서지 않는다는 격식 있는 단어가 있어요."
+            },
+            {
+              "w": "brave",
+              "t": "near",
+              "m": "brave는 겁내지 않는 '용감한'이에요. 마음을 굳게 정해 흔들리지 않는다는 단어는요?"
+            },
+            {
+              "w": "calm",
+              "t": "near",
+              "m": "calm은 '침착한'이에요. 굳은 의지로 끝까지 물러서지 않는다는 단어는요?"
+            }
+          ]
+        },
+        {
+          "en": "The country needs ___ leadership to get through the crisis.",
+          "ko": "그 나라가 위기를 헤쳐 나가려면 **결연한** 지도력이 필요하다.",
+          "answer": "resolute",
+          "alts": [
+            {
+              "w": "strong",
+              "t": "ok",
+              "m": "strong도 맞지만, 굳게 결심하고 물러서지 않는다는 뜻의 단어가 있어요."
+            },
+            {
+              "w": "decisive",
+              "t": "ok",
+              "m": "decisive도 맞아요. 다만 빨리 정한다기보다 흔들리지 않는다는 단어가 있어요."
+            },
+            {
+              "w": "strict",
+              "t": "near",
+              "m": "strict는 규칙에 '엄격한'이에요. 굳은 의지로 밀고 나간다는 단어는요?"
+            }
+          ]
+        }
+      ],
+      "nuance": "굳게 결심해 '흔들리지 않는'. determined보다 격식 있고 칭찬의 느낌이 강하며, stubborn(고집 센)과 달리 긍정적이다. resolute in ~, a resolute refusal처럼 쓰고 반대말은 irresolute.",
+      "etym": {
+        "parts": [
+          {
+            "t": "re-",
+            "m": "되돌려"
+          },
+          {
+            "t": "solute",
+            "m": "풀다",
+            "root": true
+          }
+        ],
+        "text": "라틴어 resolvere 는 re-(되돌려)와 solvere(풀다)가 합쳐져 묶인 것을 풀어 헤친다는 뜻이었어요. 얽힌 문제를 풀어 결론을 낸다는 데서 '결정하다'가 됐고, 그 과거분사 resolutus 에서 나온 resolute 는 마음을 이미 정한, 곧 '결연한, 확고한'을 뜻해요. solve, solution, resolve 와 어근이 같아요."
+      },
+      "ipa": "/ˈrɛzəluːt/",
+      "def": "firm and determined; not willing to give up",
+      "forms": [
+        "resolutely (부사)",
+        "resolve (명사: 결의)"
+      ]
+    },
+    {
+      "id": "sagacious",
+      "word": "sagacious",
+      "pos": "adj",
+      "level": 27,
+      "meanings": [
+        "현명한, 슬기로운"
+      ],
+      "sentences": [
+        {
+          "en": "The villagers often turned to the ___ old doctor for advice.",
+          "ko": "마을 사람들은 조언이 필요할 때면 그 **현명한** 노의사를 찾곤 했다.",
+          "answer": "sagacious",
+          "ctx": "옛 마을을 그린 소설에서",
+          "note": "경험에서 나온 깊은 판단력을 갖췄다는 뜻",
+          "alts": [
+            {
+              "w": "wise",
+              "t": "ok",
+              "m": "wise도 맞지만, 앞을 내다보는 예리한 판단력을 뜻하는 격식 있는 단어가 있어요."
+            },
+            {
+              "w": "clever",
+              "t": "near",
+              "m": "clever는 '머리 회전이 빠른'이에요. 경험에서 우러난 깊은 판단력은요?"
+            },
+            {
+              "w": "knowledgeable",
+              "t": "near",
+              "m": "knowledgeable은 '아는 것이 많은'이에요. 지식보다 깊은 판단력을 말하는 단어는요?"
+            }
+          ]
+        },
+        {
+          "en": "It proved a ___ decision to sell the shares before the market fell.",
+          "ko": "시장이 떨어지기 전에 그 주식을 판 것은 **슬기로운** 결정이었음이 드러났다.",
+          "answer": "sagacious",
+          "alts": [
+            {
+              "w": "wise",
+              "t": "ok",
+              "m": "wise도 맞지만, 멀리 내다본 분별력을 칭찬하는 격식 있는 문어체 단어가 있어요."
+            },
+            {
+              "w": "lucky",
+              "t": "near",
+              "m": "lucky는 '운 좋은'이에요. 운이 아니라 앞을 내다본 판단력을 칭찬하는 단어는요?"
+            },
+            {
+              "w": "shrewd",
+              "t": "ok",
+              "m": "shrewd도 맞아요. 다만 실리에 밝다기보다 멀리 내다본 분별력을 칭찬하는 문어체 단어가 있어요."
+            }
+          ]
+        }
+      ],
+      "nuance": "경험과 통찰에서 나온 '깊고 예리한 판단력이 있는'. wise의 격식 있는 문어체. astute·shrewd는 실리에 밝다는 쪽, sagacious는 멀리 내다보는 분별력. 명사는 sagacity.",
+      "etym": {
+        "parts": [
+          {
+            "t": "sag",
+            "m": "날카롭게 알아채다",
+            "root": true
+          },
+          {
+            "t": "-acious",
+            "m": "~하는 성질의"
+          }
+        ],
+        "text": "라틴어 sagire 는 '예리하게 알아채다'라는 뜻이었어요. 여기서 나온 sagax 는 본래 사냥개처럼 냄새를 잘 맡는다는 말이었고, 사람에게 쓰여 '눈치와 판단이 날카로운'이 됐어요. 영어 sagacious 도 '현명한, 슬기로운'을 뜻해요. seek(찾다)와 먼 뿌리가 같고, 현자를 뜻하는 sage 는 뿌리가 다른 말이에요."
+      },
+      "ipa": "/səˈɡeɪʃəs/",
+      "def": "having keen judgment and foresight; wise",
+      "forms": [
+        "sagaciously (부사)",
+        "sagacity (명사)"
+      ]
+    },
+    {
+      "id": "abhor",
+      "word": "abhor",
+      "pos": "v",
+      "level": 27,
+      "meanings": [
+        "혐오하다, 몹시 싫어하다"
+      ],
+      "sentences": [
+        {
+          "en": "Like most people, I ___ any form of cruelty to animals.",
+          "ko": "대부분의 사람들처럼 나도 어떤 형태의 동물 학대든 **혐오한다**.",
+          "answer": "abhor",
+          "ctx": "동물 보호 서명에 참여하며",
+          "note": "도덕적으로 용납할 수 없어 몹시 싫다는 뜻",
+          "alts": [
+            {
+              "w": "hate",
+              "t": "ok",
+              "m": "hate도 맞지만, 도덕적으로 역겨워 치를 떤다는 격식 있는 단어가 있어요."
+            },
+            {
+              "w": "despise",
+              "t": "near",
+              "m": "despise는 '깔보며 경멸하다'예요. 역겨워서 몸서리치게 싫어하는 건요?"
+            },
+            {
+              "w": "detest",
+              "t": "ok",
+              "m": "detest도 맞지만, 도덕적으로 용납 못 해 몸서리친다는 느낌의 격식 있는 단어가 있어요."
+            }
+          ]
+        },
+        {
+          "en": "She ___ violence and refused to watch the film.",
+          "ko": "그녀는 폭력을 **몹시 싫어해서** 그 영화를 보지 않겠다고 했다.",
+          "answer": "abhorred",
+          "alts": [
+            {
+              "w": "hated",
+              "t": "ok",
+              "m": "hated도 맞지만, 도덕적으로 용납 못 해 치를 떨었다는 격식 있는 단어가 있어요."
+            },
+            {
+              "w": "feared",
+              "t": "near",
+              "m": "feared는 '두려워했다'예요. 무서운 게 아니라 역겨워서 싫어한 거예요."
+            },
+            {
+              "w": "loathed",
+              "t": "ok",
+              "m": "loathed도 맞아요. 다만 옳지 않다고 여겨 몸서리쳤다는 느낌이 뚜렷한 격식어가 있어요."
+            }
+          ]
+        }
+      ],
+      "nuance": "도덕적으로 용납할 수 없어 '역겨워하며 싫어하다'. hate보다 훨씬 강하고 격식 있는 말이며 진행형으로 쓰지 않는다. 형용사는 abhorrent(혐오스러운). 'Nature abhors a vacuum.'으로 유명하다.",
+      "etym": {
+        "parts": [
+          {
+            "t": "ab-",
+            "m": "떨어져"
+          },
+          {
+            "t": "hor",
+            "m": "몸서리치다",
+            "root": true
+          }
+        ],
+        "text": "라틴어 abhorrere 는 ab-(떨어져)와 horrere(털이 곤두서다, 몸서리치다)가 합쳐진 말로, 소름이 끼쳐 뒤로 물러선다는 뜻이었어요. 그래서 그냥 싫은 정도가 아니라 '몸서리치게 싫어하다, 혐오하다'를 뜻해요. horror(공포), horrible(끔찍한)과 어근이 같아요."
+      },
+      "ipa": "/æbˈhɔːr/",
+      "def": "to find something morally disgusting and hate it deeply",
+      "forms": [
+        "abhorred (과거·과거분사)",
+        "abhorring (현재분사)",
+        "abhorrent (형용사)"
+      ]
+    },
+    {
+      "id": "cajole",
+      "word": "cajole",
+      "pos": "v",
+      "level": 27,
+      "meanings": [
+        "구슬리다, 감언이설로 꾀다"
+      ],
+      "sentences": [
+        {
+          "en": "He tried to ___ his sister into lending him her car.",
+          "ko": "그는 차를 빌려 달라고 여동생을 **구슬리려** 했다.",
+          "answer": "cajole",
+          "ctx": "주말에 차가 필요해서",
+          "note": "듣기 좋은 말로 살살 달래 하게 만든다는 뜻",
+          "alts": [
+            {
+              "w": "coax",
+              "t": "ok",
+              "m": "coax도 맞지만, 달콤한 말과 아첨으로 살살 꾄다는 느낌의 단어가 있어요."
+            },
+            {
+              "w": "persuade",
+              "t": "ok",
+              "m": "persuade도 맞지만, 듣기 좋은 말로 살살 달랜다는 뜻이 담긴 단어가 있어요."
+            },
+            {
+              "w": "force",
+              "t": "near",
+              "m": "force는 '억지로 시키다'예요. 반대로 듣기 좋은 말로 살살 달래는 건요?"
+            }
+          ]
+        },
+        {
+          "en": "The children ___ their grandfather into telling one more story.",
+          "ko": "아이들은 할아버지를 **살살 졸라** 이야기를 하나 더 하게 만들었다.",
+          "answer": "cajoled",
+          "alts": [
+            {
+              "w": "coaxed",
+              "t": "ok",
+              "m": "coaxed도 맞지만, 애교와 듣기 좋은 말을 늘어놓았다는 느낌의 단어가 있어요."
+            },
+            {
+              "w": "pushed",
+              "t": "near",
+              "m": "pushed는 '몰아붙였다'예요. 압박이 아니라 듣기 좋은 말로 달랬다는 단어는요?"
+            },
+            {
+              "w": "begged",
+              "t": "wrong",
+              "m": "begged 뒤에는 'to + 동사'가 와요. into와 함께 써서 살살 달랬다는 단어는요?"
+            }
+          ]
+        }
+      ],
+      "nuance": "듣기 좋은 말·아첨·애교로 '살살 달래서 하게 만들다'. 'cajole A into -ing' 꼴. persuade는 이유를 들어 설득하는 것, coax는 부드럽게 달래는 것, cajole은 감언이설의 느낌이 더해진다.",
+      "etym": {
+        "parts": [
+          {
+            "t": "cajole",
+            "m": "달콤한 말로 꾀다",
+            "root": true
+          }
+        ],
+        "text": "프랑스어 cajoler(달콤한 말로 꾀다)에서 온 말이에요. 그 앞의 기원은 분명하지 않지만, 어치처럼 재잘거린다는 뜻의 옛말이 새장(cage)에 꾀어 넣는다는 말과 섞였다고 보는 견해가 많아요. 그렇다면 새가 지저귀듯 듣기 좋은 말을 늘어놓아 꾀어 들인다는 데서 '구슬리다, 꾀다'가 된 셈이에요."
+      },
+      "ipa": "/kəˈdʒoʊl/",
+      "def": "to persuade someone gently with kind words or flattery",
+      "forms": [
+        "cajoled (과거·과거분사)",
+        "cajoling (현재분사)",
+        "cajolery (명사)"
+      ]
     }
   ]
 }

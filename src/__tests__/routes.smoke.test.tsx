@@ -14,6 +14,8 @@ import { DEFAULT_SETTINGS } from '../lib/settings';
 const dataModules = import.meta.glob<{ default: unknown }>('../../public/data/**/*.json', { eager: true });
 const byPath = new Map<string, unknown>();
 for (const [path, mod] of Object.entries(dataModules)) byPath.set(path.replace(/^.*\/public\/data\//, ''), mod.default);
+/** 팩에 든 낱말 수의 합 — 동기화가 끝났는지 볼 때 쓴다 (팩이 늘어도 고칠 필요가 없게 센다) */
+const TOTAL_WORDS = [...byPath].reduce((n, [path, data]) => n + (/^words\/level-\d+\.json$/.test(path) ? (data as { words: unknown[] }).words.length : 0), 0);
 
 const ROUTES = [
   '#/',
@@ -91,9 +93,9 @@ afterEach(() => cleanup());
 
 describe('routes smoke', () => {
   it('renders every main screen without a React error', async () => {
-    // 먼저 한 번 띄워 콘텐츠 동기화를 끝낸다 (단어 300 + 문법·발음 데이터)
+    // 먼저 한 번 띄워 콘텐츠 동기화를 끝낸다 (단어 전부 + 문법·발음 데이터)
     const first = render(<App />);
-    await waitFor(async () => expect(await db.words.count()).toBe(300), { timeout: 15_000 });
+    await waitFor(async () => expect(await db.words.count()).toBe(TOTAL_WORDS), { timeout: 15_000 });
     await waitFor(async () => expect(await db.gsentences.count()).toBeGreaterThan(0), { timeout: 15_000 });
     first.unmount();
 

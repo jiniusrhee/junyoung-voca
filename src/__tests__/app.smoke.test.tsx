@@ -13,6 +13,8 @@ const packs = Object.entries(packModules).map(([path, mod]) => ({
   file: path.split('/').pop() ?? path,
   words: mod.default.words,
 }));
+/** 팩에 든 낱말 수의 합 — 동기화가 끝났는지 볼 때 쓴다 (팩이 늘어도 고칠 필요가 없게 센다) */
+const TOTAL_WORDS = packs.reduce((n, p) => n + p.words.length, 0);
 
 beforeAll(() => {
   vi.stubGlobal(
@@ -98,7 +100,7 @@ describe('app smoke', () => {
     render(<App />);
 
     const start = await screen.findByRole('button', { name: '레벨 테스트 시작' }, { timeout: 10_000 });
-    await waitFor(async () => expect(await db.words.count()).toBe(300), { timeout: 10_000 });
+    await waitFor(async () => expect(await db.words.count()).toBe(TOTAL_WORDS), { timeout: 10_000 });
     await act(async () => {
       fireEvent.click(start);
     });

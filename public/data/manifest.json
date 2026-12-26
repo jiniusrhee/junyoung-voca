@@ -1,5 +1,5 @@
 {
-  "totalWords": 300,
+  "totalWords": 460,
   "packs": [
     {
       "file": "level-01.json",
@@ -211,32 +211,32 @@
     },
     {
       "file": "level-27.json",
-      "hash": "f8ee36bcb92c",
-      "count": 10,
+      "hash": "cc1084f557ad",
+      "count": 50,
       "levels": [
         27
       ]
     },
     {
       "file": "level-28.json",
-      "hash": "c1089f179660",
-      "count": 10,
+      "hash": "85e426eb3fb4",
+      "count": 50,
       "levels": [
         28
       ]
     },
     {
       "file": "level-29.json",
-      "hash": "6d36430acc92",
-      "count": 10,
+      "hash": "e39012e98cc7",
+      "count": 50,
       "levels": [
         29
       ]
     },
     {
       "file": "level-30.json",
-      "hash": "0916487e3c8d",
-      "count": 10,
+      "hash": "496c554b7963",
+      "count": 50,
       "levels": [
         30
       ]
@@ -291,7 +291,7 @@
     },
     {
       "file": "la-neighbors.json",
-      "hash": "bd846e870d46"
+      "hash": "c46ef19059cd"
     },
     {
       "file": "london-homestay.json",
