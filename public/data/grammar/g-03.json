@@ -3,6 +3,7 @@
     {
       "id": "participle-adj", "level": "21-1", "title": "감정을 나타내는 분사 (-ing vs -ed)", "category": "분사",
       "lesson": {
+        "key": "감정 분사",
         "summary": "감정을 불러일으키는 쪽은 -ing, 감정을 느끼는 쪽은 -ed를 써요.",
         "blocks": [
           { "t": "p", "text": "지루한 수업이 끝나고 친구한테 'I was so boring.'이라고 말한 적 있나요? 안타깝게도 이 말은 '나 너무 재미없는 사람이었어'라는 뜻이 돼요. 왜 그런지 같이 알아봐요." },
@@ -23,6 +24,7 @@
     {
       "id": "participle-modifier", "level": "21-2", "title": "명사를 꾸며주는 분사", "category": "분사",
       "lesson": {
+        "key": "분사",
         "summary": "-ing는 '~하고 있는', p.p.는 '~된'이라는 뜻으로 명사를 꾸며요.",
         "blocks": [
           { "t": "p", "text": "'자고 있는 아기', '깨진 유리'처럼 우리말에서는 동사로 명사를 꾸미는 일이 정말 많죠? 영어에서는 이럴 때 분사를 써요. 동사에 -ing나 -ed를 붙여서 형용사처럼 쓰는 거예요." },
@@ -43,6 +45,7 @@
     {
       "id": "participle-clause", "level": "22-1", "title": "분사구문", "category": "분사",
       "lesson": {
+        "key": "분사구문",
         "summary": "접속사와 주어를 빼고 동사를 -ing로 바꾸면 문장이 짧고 매끄러워져요.",
         "blocks": [
           { "t": "p", "text": "'책을 읽으면서 벤치에 앉아 있었어'를 영어로 하면 while이나 and가 꼭 필요할 것 같죠? 그런데 원어민은 이걸 훨씬 짧게 말해요. 바로 분사구문 덕분이에요." },
@@ -63,6 +66,7 @@
     {
       "id": "relative-who-which", "level": "23-1", "title": "관계대명사 who, which, that", "category": "관계사",
       "lesson": {
+        "key": "관계대명사",
         "summary": "명사 뒤에 문장으로 설명을 붙일 때 사람은 who, 사물은 which, 둘 다 that을 써요.",
         "blocks": [
           { "t": "p", "text": "'캐나다에 사는 친구'처럼 명사 앞에 긴 설명을 붙이는 건 우리말에선 자연스럽죠. 그런데 영어는 순서가 반대예요. 명사를 먼저 말하고, 설명은 그 뒤에 붙여요. 이때 다리 역할을 하는 게 관계대명사예요." },
@@ -82,6 +86,7 @@
     {
       "id": "relative-what", "level": "23-2", "title": "관계대명사 what", "category": "관계사",
       "lesson": {
+        "key": "관계대명사 what",
         "summary": "what은 '~하는 것'이라는 뜻으로, 선행사를 자기 안에 품고 있는 관계대명사예요.",
         "blocks": [
           { "t": "p", "text": "'내가 필요한 건 휴가야'에서 '~한 것'은 영어로 어떻게 말할까요? the thing that I need라고 해도 되지만, 이걸 한 단어로 줄인 게 바로 **what**이에요." },
@@ -100,6 +105,7 @@
     {
       "id": "relative-adverb", "level": "24-1", "title": "관계부사 where, when, why", "category": "관계사",
       "lesson": {
+        "key": "관계부사",
         "summary": "장소는 where, 시간은 when, 이유는 why로 명사 뒤에 완전한 문장을 붙여요.",
         "blocks": [
           { "t": "p", "text": "'우리가 처음 만난 카페'를 영어로 말할 때 which를 써야 할까요, where를 써야 할까요? 정답은 where예요. 뒤에 오는 문장에서 빠진 게 '장소'이기 때문이에요." },
@@ -119,6 +125,7 @@
     {
       "id": "comparative", "level": "25-1", "title": "비교급", "category": "비교",
       "lesson": {
+        "key": "비교급",
         "summary": "둘을 비교할 땐 -er나 more로 '더 ~한'을 만들고 than으로 비교 대상을 이어요.",
         "blocks": [
           { "t": "p", "text": "키, 가격, 날씨처럼 둘 중 어느 쪽이 더한지 말할 일이 하루에도 몇 번씩 있죠? 영어에서는 형용사나 부사의 모양을 바꿔서 '더 ~한'을 표현해요." },
@@ -139,6 +146,7 @@
     {
       "id": "superlative", "level": "25-2", "title": "최상급", "category": "비교",
       "lesson": {
+        "key": "최상급",
         "summary": "셋 이상 중에서 '가장 ~한'을 말할 땐 the + -est 또는 the most를 써요.",
         "blocks": [
           { "t": "p", "text": "'우리 반에서 제일 똑똑한 애', '내 인생 최고의 피자'처럼 최고를 말하고 싶을 때가 있죠. 이럴 때 쓰는 게 최상급이에요." },
@@ -158,6 +166,7 @@
     {
       "id": "as-as", "level": "25-3", "title": "as ~ as 원급 비교", "category": "비교",
       "lesson": {
+        "key": "원급 비교",
         "summary": "as + 원래 모양 + as는 '~만큼 ~한'이라는 뜻으로 둘이 비슷하다는 걸 말해요.",
         "blocks": [
           { "t": "p", "text": "비교한다고 꼭 누가 더 크다고 말해야 하는 건 아니에요. '엄마만큼 키가 커'처럼 둘이 비슷하다고 말할 때는 as ~ as를 써요." },
@@ -177,6 +186,7 @@
     {
       "id": "conditional-2", "level": "26-1", "title": "가정법 과거", "category": "가정법",
       "lesson": {
+        "key": "가정법 과거",
         "summary": "지금 현실과 반대되는 상상은 'if + 과거형, would + 동사원형'으로 말해요.",
         "blocks": [
           { "t": "p", "text": "'시간만 있으면 여행 더 다닐 텐데...' 이런 말 자주 하죠? 실제로는 시간이 없다는 얘기예요. 이렇게 지금 현실과 반대되는 상상을 할 때 쓰는 게 가정법 과거예요." },
@@ -197,6 +207,7 @@
     {
       "id": "conditional-3", "level": "26-2", "title": "가정법 과거완료", "category": "가정법",
       "lesson": {
+        "key": "가정법 과거완료",
         "summary": "과거 사실과 반대되는 상상은 'if + had p.p., would have p.p.'로 말해요.",
         "blocks": [
           { "t": "p", "text": "'그때 알았더라면 전화했을 텐데.' 이미 지나간 일을 두고 아쉬워할 때가 있죠. 과거에 일어나지 않은 일을 상상할 때는 시제를 한 번 더 뒤로 보내요." },
@@ -215,6 +226,7 @@
     {
       "id": "i-wish", "level": "27-1", "title": "I wish 가정법", "category": "가정법",
       "lesson": {
+        "key": "I wish",
         "summary": "I wish 뒤에 과거형을 쓰면 지금에 대한 아쉬움, had p.p.를 쓰면 과거에 대한 후회예요.",
         "blocks": [
           { "t": "p", "text": "'프랑스어 할 줄 알면 좋을 텐데', '그 말 하지 말걸'. 이루어지지 않은 바람이나 후회를 말할 때 영어에서는 I wish를 써요." },
@@ -235,6 +247,7 @@
     {
       "id": "as-if", "level": "27-2", "title": "as if 가정법", "category": "가정법",
       "lesson": {
+        "key": "as if",
         "summary": "as if 뒤에 가정법을 쓰면 '실제로는 아니지만 마치 ~인 것처럼'이라는 뜻이 돼요.",
         "blocks": [
           { "t": "p", "text": "다 아는 척하는 친구, 주변에 한 명쯤 있죠? 실제로는 모르면서 다 아는 것처럼 말할 때 영어로는 as if를 써요." },
@@ -254,6 +267,7 @@
     {
       "id": "time-reason-conj", "level": "28-1", "title": "시간과 이유의 접속사", "category": "접속사",
       "lesson": {
+        "key": "접속사",
         "summary": "when, while, until, because, since 같은 접속사로 두 문장을 시간과 이유로 이어요.",
         "blocks": [
           { "t": "p", "text": "'집에 도착하면 전화해', '감기 걸려서 집에 있었어'. 이렇게 두 가지 일을 시간 순서나 원인으로 묶을 때 접속사가 필요해요." },
@@ -274,6 +288,7 @@
     {
       "id": "although", "level": "28-2", "title": "양보의 접속사 although, even though", "category": "접속사",
       "lesson": {
+        "key": "양보의 접속사",
         "summary": "although와 even though는 '~이지만, ~인데도'라는 뜻으로 예상과 다른 결과를 이어요.",
         "blocks": [
           { "t": "p", "text": "아파도 출근하고, 슬퍼도 웃을 때가 있죠. 이렇게 예상과 반대되는 일을 한 문장으로 말할 때 although를 써요." },
@@ -293,6 +308,7 @@
     {
       "id": "so-that", "level": "28-3", "title": "so ~ that과 so that", "category": "접속사",
       "lesson": {
+        "key": "so ~ that · so that",
         "summary": "so + 형용사 + that은 '너무 ~해서 ~하다'(결과), so that은 '~하도록'(목적)이에요.",
         "blocks": [
           { "t": "p", "text": "so와 that이 붙어 다니는데 뜻이 두 가지라서 헷갈렸던 적 있나요? 둘 사이에 형용사가 끼어 있느냐 없느냐만 보면 쉽게 구별돼요." },
@@ -312,6 +328,7 @@
     {
       "id": "it-that-emphasis", "level": "29-1", "title": "It ~ that 강조 구문", "category": "특수 구문",
       "lesson": {
+        "key": "강조 구문",
         "summary": "It is/was와 that 사이에 강조하고 싶은 말을 넣으면 '바로 ~가'라는 느낌이 돼요.",
         "blocks": [
           { "t": "p", "text": "'창문 깬 건 내가 아니라 민수야!' 이렇게 특정 부분을 콕 집어 말하고 싶을 때, 영어에는 강조 전용 틀이 있어요. 바로 It ~ that 구문이에요." },
@@ -330,6 +347,7 @@
     {
       "id": "inversion", "level": "29-2", "title": "부정어 도치", "category": "특수 구문",
       "lesson": {
+        "key": "도치",
         "summary": "never, rarely, little 같은 부정어를 문장 맨 앞에 두면 주어와 동사의 순서가 뒤바뀌어요.",
         "blocks": [
           { "t": "p", "text": "영화 대사나 연설에서 'Never have I seen ~' 같은 문장 들어 본 적 있나요? 평범하게 I have never seen이라고 해도 되는데 왜 순서를 바꿨을까요? 바로 ==강조==하고 싶어서예요." },
@@ -349,6 +367,7 @@
     {
       "id": "reported-speech", "level": "30-1", "title": "간접화법", "category": "특수 구문",
       "lesson": {
+        "key": "간접화법",
         "summary": "남의 말을 전할 땐 따옴표 없이 시제와 대명사를 내 입장에 맞게 바꿔요.",
         "blocks": [
           { "t": "p", "text": "'걔가 피곤하다고 했어'처럼 남의 말을 옮기는 일, 정말 자주 하죠? 들은 말을 그대로 옮기면 직접화법, 내 말로 바꿔서 전하면 간접화법이에요." },
@@ -369,6 +388,7 @@
     {
       "id": "not-only", "level": "30-2", "title": "not only A but also B", "category": "특수 구문",
       "lesson": {
+        "key": "not only ~ but also",
         "summary": "not only A but also B는 'A뿐만 아니라 B도'라는 뜻이고, A와 B는 같은 모양으로 맞춰요.",
         "blocks": [
           { "t": "p", "text": "친구를 칭찬할 때 '똑똑하고 친절해'라고 해도 되지만, '똑똑할 뿐만 아니라 친절하기까지 해'라고 하면 훨씬 힘이 실리죠. 영어에서는 not only A but also B로 이 느낌을 살려요." },

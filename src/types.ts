@@ -173,7 +173,8 @@ export interface GrammarTopic {
   levelNum: number;
   title: string;
   category: string;
-  lesson: { summary: string; blocks: LessonBlock[] };
+  /** key: 요약 카드의 회색 머리말(그 주제의 문법 용어, 20자 이하) */
+  lesson: { summary: string; key?: string; blocks: LessonBlock[] };
   pack: string;
   order: number;
 }

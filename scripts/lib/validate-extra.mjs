@@ -58,6 +58,7 @@ export function validateGrammar(packs) {
           if (b.t === 'chunks' && (!Array.isArray(b.parts) || b.parts.length < 2)) errors.push(`${bat}: chunks.parts는 2개 이상`);
         });
       if (typeof l?.summary !== 'string' || !l.summary) errors.push(`${at}: lesson.summary 누락`);
+      if (l?.key !== undefined && (typeof l.key !== 'string' || !l.key || l.key.length > 20)) errors.push(`${at}: lesson.key 는 20자 이하의 글`);
     }
   }
   for (const { file, data } of parsed) {

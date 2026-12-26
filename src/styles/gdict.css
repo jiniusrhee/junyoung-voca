@@ -1,0 +1,644 @@
+/* 문법 사전(문법 & 문장 검색) · 문법 설명 화면 — 말해보카 1.2.445 실측(2026-12-26, ref/flip/u1226/r26_gdict* · r26_gl*). 선택자는 #root .gd2 …, 새 클래스는 gd2-
+   수치는 기기 px(1080 폭)를 3 으로 나눈 CSS px. 글자 크기: 'MB UI' 선언 = 기기 px / 3 / 0.90625. */
+
+#root .gd2 {
+  min-height: 100vh;
+  padding-bottom: 80px;
+  background: #121212;
+}
+#root .gd2 .vs-head {
+  position: sticky;
+  top: 0;
+  z-index: 6;
+}
+
+/* ---- 탭: 222 ~ 367(145 = 48.333), 아래 바탕 줄 2px #313236(365 ~ 366), 고른 쪽 절반에 4px #9e92e2(363 ~ 366) ---- */
+#root .gd2 .gd2-tabs {
+  position: sticky;
+  top: 43.333px;
+  z-index: 5;
+  display: flex;
+  box-sizing: border-box;
+  height: 48.333px;
+  background: #121212;
+}
+#root .gd2 .gd2-tabs::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 0.667px;
+  background: #313236;
+}
+#root .gd2 .gd2-tabs button {
+  position: relative;
+  flex: 1;
+  height: 100%;
+  padding: 0;
+  font-size: 14.667px;
+  line-height: 20px;
+  font-weight: 400;
+  color: #676d77;
+}
+#root .gd2 .gd2-tabs button.active {
+  font-weight: 700;
+  color: #9e92e2;
+}
+#root .gd2 .gd2-tabs button.active::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  height: 1.334px;
+  background: #9e92e2;
+}
+
+/* ---- 분류 카드: x 30 ~ 1049, 첫 카드 위 끝 397(탭 아래 끝에서 30), 카드 사이 15, 모서리 15 (위 두 모서리를 줄마다 덮임으로 읽음 — 14 면 0.9 안쪽)
+   왼쪽 칸 354(#202224) · 틈 3 · 오른쪽 칸(#202122). 줄 = 칸 165.5 + 3 줄(#121212) → 간격 168.5 ---- */
+#root .gd2 .gd2-cards {
+  padding: 10px 10px 0;
+}
+#root .gd2 .gd2-card {
+  display: grid;
+  grid-template-columns: 118px 1fr;
+  column-gap: 1px;
+  margin-bottom: 5px;
+  border-radius: 5px;
+  overflow: clip;
+  background: #121212;
+}
+#root .gd2 .gd2-cat {
+  background: #202224;
+}
+/* 분류 이름은 카드가 탭 밑으로 스크롤되는 동안 그 카드의 보이는 위 끝에 붙어 있다 (r26_gdict_s1: 잉크 위 끝 = 탭 아래 끝 + 49) */
+#root .gd2 .gd2-cat b {
+  position: sticky;
+  top: 91.667px;
+  display: block;
+  /* 잉크 x 60 ~ 249 · y 446 ~ 483 (카드 위 끝 + 49) — 우리 40/1080 은 188 폭 */
+  padding: 12.333px 0 0 10px;
+  font-size: 14.712px;
+  line-height: 20px;
+  font-weight: 700;
+  color: #d6d6d6;
+}
+#root .gd2 .gd2-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+#root .gd2 .gd2-row {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: 55.167px;
+  /* 두 줄 제목(r26_gdict_s1 '목적격 보어로 … / 경우')은 줄 사이 75, 칸 241: 위 41 + 줄 75 x n + 아래 49.5 (한 줄 = 165.5) */
+  padding: 13.667px 15.5px 16.5px 9.833px;
+  background: #202122;
+  color: #a9a9a9;
+  text-decoration: none;
+}
+/* 'be동사로 문장 만들기' 잉크 324 폭(x 419 ~ 742) · '명령문' 98 — fontmatch 도 37.5/1080 을 골랐다(38 이면 328 폭) */
+#root .gd2 .gd2-rt {
+  flex: 1;
+  min-width: 0;
+  font-size: 13.793px;
+  line-height: 25px;
+}
+/* '목록으로' 로 돌아온 주제 (r26_gl_list): 보라 굵은 글 */
+#root .gd2 .gd2-row.sel {
+  /* 칸 바탕도 한 단계 밝다: #202224 (다른 줄은 #202122 — r26_gl_list 의 칸 397 ~ 562 전체) */
+  background: #202224;
+  color: #9e92e2;
+}
+#root .gd2 .gd2-row.sel .gd2-rt {
+  font-weight: 700;
+}
+/* 꺾쇠는 칸 가운데 그대로 (잉크 y 465 ~ 493) — 위아래 padding 의 차(8.5/1080)의 반을 되돌린다 */
+#root .gd2 .gd2-chev {
+  flex: none;
+  position: relative;
+  top: 1.417px;
+  margin-left: 8px;
+  color: #afadbb;
+}
+
+/* ---- 문법 검색 줄: 2458 ~ 2589(44), 왼 · 위 · 아래 3px #6e66e0, 칸 #202122, 안내 글 #808080(잉크 x 36 ~), '확인' 칸 177 폭 #6e66e0 ---- */
+/* 폰(12-26): 실제 화면의 맨 아래 한 줄(y 2590)은 바탕색이다 — 아래에 붙는 줄 · 시트는 2589 에서 끝난다(우리 웹 영역은 2590 까지) → 1/1080 띄운다 */
+#root .gd2 .gd2-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0.334px;
+  /* 줄 아래의 한 줄(y 2590)은 바탕색 — 뒤의 카드가 비치지 않게 덮는다 */
+  box-shadow: 0 1px 0 #121212;
+  z-index: 8;
+  display: flex;
+  box-sizing: border-box;
+  height: 44px;
+  border: 1px solid #6e66e0;
+  border-right: 0;
+  background: #202122;
+}
+#root .gd2 .gd2-bar input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  /* 안내 글 잉크 x 36 ~ 420 · y 2508 ~ 2543 (낱자 '검' 36 ~ 64 · '주세요.' 307 ~ 420 — 384 폭이라 40/1080. 38 이면 363 폭) */
+  padding: 0.667px 0 0 10.333px;
+  border: 0;
+  outline: 0;
+  background: none;
+  font-size: 14.712px;
+  color: #d6d6d6;
+  caret-color: #80cbc4;
+}
+#root .gd2 .gd2-bar input::placeholder {
+  color: #808080;
+}
+#root .gd2 .gd2-bar button {
+  flex: none;
+  width: 59px;
+  height: 100%;
+  padding: 0;
+  background: #6e66e0;
+  /* '확인' 41/1080 굵게 (fontmatch), 잉크 x 954 ~ 1023 · y 2505 ~ 2542 */
+  font-size: 15.08px;
+  font-weight: 700;
+  color: #fff;
+}
+
+/* ---- 문장 검색의 빈 상자: 단어 검색의 '결과 없음' 상자(.d2-none-box)와 같은 자리 · 테 (x 32 ~ 1047, y 401 ~ 600), 안은 돋보기 + 두 줄 ---- */
+/* 실제 상자 x 32.5 ~ 1047, y 401.5 ~ 600 (탭 아래 끝 + 34.5). 돋보기 잉크 x 233 ~ 311 · y 464 ~ 540, 글 x 376 ~ */
+#root .gd2 .gd2-sempty {
+  flex-direction: row;
+  justify-content: flex-start;
+  align-items: center;
+  margin: 11.5px 10.833px 0;
+  padding: 0 0 0 66.333px;
+  /* 모서리는 단어 검색의 상자(26/1080)보다 크다: 바깥 경계를 줄 · 칸마다 읽어 41/1080 (곧은 변까지 위 44 · 왼쪽 44) */
+  border-radius: 13.667px;
+  gap: 21px;
+}
+#root .gd2 .gd2-mag {
+  flex: none;
+  color: #54595d;
+}
+/* 글 40/1080 보통(fontmatch '단어들'), 줄 사이 62, 기준선 485.7 · 547.7, '영어 단어들' 만 #d6d6d6 */
+#root .gd2 .gd2-sempty p {
+  position: relative;
+  top: 1px;
+  margin: 0;
+  padding: 0;
+  font-size: 14.712px;
+  line-height: 20.667px;
+  color: #70777c;
+}
+#root .gd2 .gd2-sempty p b {
+  font-weight: 400;
+  color: #d6d6d6;
+}
+#root .gd2 .gd2-sres {
+  margin: 0;
+  padding: 6px 16px;
+  list-style: none;
+}
+#root .gd2 .gd2-sres a {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 0;
+  border-bottom: 0.667px solid #25282b;
+  color: #d6d6d6;
+  text-decoration: none;
+}
+
+/* ================= 문법 설명 화면 ================= */
+#root .gd2-lesson .gd2-art {
+  padding: 0 0 20px;
+}
+/* 꼬리표: x 409 ~ 670 · y 571 ~ 661 (262 x 91, 알약) #2b3746, 글 #6098e4 굵게 43/1080 (잉크 x 439 ~ 640 · y 594 ~ 634) */
+#root .gd2-lesson .gd2-top {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* 꼬리표 위 끝 571 = 탭 아래 끝 + 204 */
+  padding-top: 68px;
+}
+#root .gd2-lesson .gd2-chip {
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  height: 30.333px;
+  padding: 0 10px 1.333px;
+  border-radius: 15.167px;
+  background: #2b3746;
+  font-size: 15.816px;
+  line-height: 20px;
+  font-weight: 700;
+  color: #6098e4;
+}
+/* 제목: 잉크 x 291 ~ 787 (497 폭 → 58/1080) · y 708 ~ 763, 굵게 #d6d6d6 */
+#root .gd2-lesson .gd2-title {
+  margin: 10.667px 0 0;
+  /* 실제 제목의 띄어쓰기는 우리 글꼴보다 3/1080 좁다 (낱말 사이 잉크 틈 12 · 14 — 우리 15 · 17. 39/1080 의 시트 제목은 같다) */
+  word-spacing: -1px;
+  font-size: 21.333px;
+  line-height: 28px;
+  font-weight: 700;
+  color: #d6d6d6;
+  text-align: center;
+}
+/* 한 줄 요약 카드: x 60 ~ 1019, y 919 ~ 1414, 테 3px #262628, 모서리 36, 위 끝 12px 금빛 띠 #77663a, 왼쪽 위 꼬리표 x 60 ~ 249 · y 919 ~ 1002 */
+#root .gd2-lesson .gd2-sum {
+  position: relative;
+  align-self: stretch;
+  box-sizing: border-box;
+  /* 글 첫 줄 잉크 1113(카드 위 끝 + 194) · 왼쪽 x 113, 마지막 줄 잉크 아래 끝에서 카드 아래 끝까지 65 */
+  margin: 47px 20px 0;
+  /* 왼쪽: 굵은 영문자 b 로 시작하는 줄이 x 113, 한글로 시작하는 줄이 111 ~ 112 (폰에서 다시 잼 — 한글 줄을 113 에 두면 2 오른쪽이다) */
+  padding: 61.333px 25.667px 17.333px 17px;
+}
+/* 테(3/1080)는 사방 같은 회색, 모서리 36/1080 (아래 · 위 모서리를 줄마다 덮임으로 읽어 맞춤 — 30 이면 5 안쪽으로 빗나간다) */
+#root .gd2-lesson .gd2-sum::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  border: 1px solid #262628;
+  border-radius: 12px;
+  pointer-events: none;
+}
+/* 위 끝의 금빛 띠(12/1080)는 카드 모양을 위 4 만 남겨 자른 판: 바깥 곡선을 따라 돌고, 아래로 테의 모서리 쪽에 금빛이 번지지 않는다(border-top 으로 그리면 번졌다) */
+#root .gd2-lesson .gd2-sum::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+  background: #77663a;
+  clip-path: inset(0 0 calc(100% - 4px) 0);
+  pointer-events: none;
+}
+/* 꼬리표는 왼쪽 테 안쪽(x 63)부터 249 까지, 위 끝부터 아래 경계 1003.0 까지(84). 오른쪽 아래 모서리 36/1080 (경계를 줄마다 덮임으로 읽어 맞춤) */
+#root .gd2-lesson .gd2-sum-tag {
+  position: absolute;
+  left: 1px;
+  top: 0;
+  z-index: 1;
+  box-sizing: border-box;
+  width: 62.333px;
+  height: 28px;
+  /* 왼쪽 위도 36/1080 — 왼쪽 끝 곡선이 띠 아래(+12 ~ +36)에서 실제와 0.6 안으로 같다 */
+  border-top-left-radius: 12px;
+  /* 글 '한 줄 요약' 32/1080 굵게, 잉크 x 91 ~ 219 · y 943 ~ 973 */
+  padding: 5.667px 0 0 9.333px;
+  border-bottom-right-radius: 12px;
+  background: #77663a;
+  font-size: 11.77px;
+  line-height: 16px;
+  font-weight: 700;
+  color: #fff;
+}
+/* 회색 머리말(그 주제의 문법 용어): 실제 'be동사' 잉크 x 113 ~ 221 · y 1034 ~ 1069, 굵은 38/1080 · #6f6f6f, 글 첫 줄(1113)보다 79 위 */
+#root .gd2-lesson .gd2-sum.keyed {
+  padding-top: 35px;
+}
+#root .gd2-lesson .gd2-sum-key {
+  display: block;
+  margin: 0 0 7px;
+  font-size: 13.977px;
+  line-height: 19.333px;
+  font-weight: 700;
+  color: #6f6f6f;
+}
+#root .gd2-lesson .gd2-sum p {
+  margin: 0;
+  font-size: 13.977px;
+  line-height: 19.333px;
+  color: #d6d6d6;
+}
+/* 실제 요약 카드의 강조 낱말은 주황 #cda24e (r26_glesson 첫 줄) */
+#root .gd2-lesson .gd2-sum p b {
+  font-weight: 700;
+  color: #cda24e;
+}
+
+/* 소제목: 번호 칸 x 60 ~ 134 · y 1586 ~ 1660 (75 정사각), 글 굵게 x 171 ~ */
+#root .gd2-lesson .gd2-h {
+  display: flex;
+  align-items: center;
+  gap: 12.333px;
+  margin: 0;
+  padding: 0 20px;
+}
+#root .gd2-lesson .gd2-sec + .gd2-sec .gd2-h,
+#root .gd2-lesson .gd2-sec:first-child + .gd2-sec .gd2-h {
+  margin-top: 30px;
+}
+#root .gd2-lesson .gd2-hn {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 25px;
+  height: 25px;
+  /* 번호 칸 #384e6b, 모서리 18/1080(줄마다 덮임으로 읽음). 번호 '1' 잉크 = 칸 위 끝 + 21 ~ 49 (우리 +22 ~ 49) */
+  border-radius: 6px;
+  background: #384e6b;
+  font-size: 14.712px;
+  font-weight: 700;
+  color: #fff;
+}
+/* 글 48/1080 굵게(fontmatch '만들기' 48.5) — 기준선 = 번호 칸 위 끝 + 47.5 (가운데 맞춤이면 +52 라 4.5 올린다) */
+#root .gd2-lesson .gd2-ht {
+  position: relative;
+  top: -1.5px;
+  font-size: 17.655px;
+  line-height: 24px;
+  font-weight: 700;
+  color: #d6d6d6;
+}
+/* 소제목의 번호 칸 아래 끝에서 첫 문단 잉크까지 105 (1660 → 1765). 0 구역 본문(실제에는 없다 — 우리 글)은 요약 카드 아래 30 */
+#root .gd2-lesson .gd2-body {
+  padding: 27px 23px 0;
+}
+#root .gd2-lesson .gd2-sec:first-child .gd2-body {
+  padding-top: 30px;
+}
+/* 본문: 43/1080 (fontmatch '오늘') #d6d6d6, 줄 사이 87(29), 문단 사이 +29, 왼쪽 잉크 x 69 */
+#root .gd2-lesson .lesson-p {
+  margin: 0 0 9.667px;
+  font-size: 15.816px;
+  line-height: 29px;
+  color: #d6d6d6;
+}
+/* 굵은 글도 같은 #d6d6d6 (실제 "'나는 행복해'라…") */
+#root .gd2-lesson .lesson-p b {
+  color: #d6d6d6;
+}
+/* ==강조== : 실제 문단의 강조 = 옅은 금빛 띠 #494229 (48/1080 높이) + 글색 밑줄 3/1080 */
+#root .gd2-lesson .gd2-hl {
+  padding: 0;
+  /* 띠는 글자 칸(56)보다 짧다: 잉크 위 끝 − 1 ~ 밑줄 아래 끝 + 7 (실제 2201 ~ 2248) */
+  background: linear-gradient(transparent 2.333px, #494229 2.333px, #494229 calc(100% - 0.333px), transparent calc(100% - 0.333px));
+  color: inherit;
+  font-weight: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: #d6d6d6;
+}
+/* 예문 카드: x 60 ~ 1019(320) · 한 줄일 때 높이 264(88), #2e2e2f, 모서리 36(12).
+   앞 문단 잉크 아래 끝 → 카드 위 끝 111, 카드 아래 끝 → 다음 문단 잉크 위 끝 135 */
+#root .gd2-lesson .gd2-ex {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: 88px;
+  margin: 29.167px -3px 37.167px;
+  padding: 15.667px 12px 15.667px 0;
+  border-radius: 12px;
+  background: #2e2e2f;
+}
+/* 그림 칸 x 60 ~ 315 (85) — 실제 그림의 가운데 x ≈ 180 */
+#root .gd2-lesson .gd2-exav {
+  flex: none;
+  display: flex;
+  justify-content: center;
+  width: 85px;
+}
+/* 말풍선: x 315 ~ 983, 한 줄일 때 1126 ~ 1295(56.667) #121212, 모서리 24(8). 글 왼쪽 = 말풍선 + 53 */
+#root .gd2-lesson .gd2-exb {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  box-sizing: border-box;
+  min-height: 56.667px;
+  padding: 9px 12px 9px 17px;
+  border-radius: 8px;
+  background: #121212;
+  text-align: left;
+}
+/* 꼬리: 말풍선 왼쪽 가운데, 높이 46 · 22 튀어나옴, 끝이 둥글다 */
+#root .gd2-lesson .gd2-exb::before {
+  content: '';
+  position: absolute;
+  left: -5.65px;
+  /* 실제 끝 y = 말풍선 가운데 − 3 */
+  top: calc(50% - 1px);
+  width: 11.3px;
+  height: 11.3px;
+  border-radius: 2px;
+  background: #121212;
+  transform: translateY(-50%) rotate(45deg);
+}
+/* 실제 말풍선의 글은 굵은 #d6d6d6, 강조 낱말은 꼬리표와 같은 파랑 #6098e4 (바탕 없음) */
+#root .gd2-lesson .gd2-exen {
+  position: relative;
+  font-family: var(--font-sent);
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 700;
+  color: #d6d6d6;
+}
+#root .gd2-lesson .gd2-exen em {
+  font-style: normal;
+  color: #6098e4;
+}
+#root .gd2-lesson .gd2-exko {
+  position: relative;
+  font-size: 12.874px;
+  line-height: 18px;
+  color: #8b8e93;
+}
+#root .gd2-lesson .gd2-sents {
+  padding: 24px 23px 0;
+}
+#root .gd2-lesson .gd2-sents-h {
+  margin: 0 0 6px;
+  font-size: 15.448px;
+  font-weight: 700;
+  color: #d6d6d6;
+}
+
+/* ---- 아래 줄: 2389 ~ 2589 (201 = 67), #242629. 진행 줄 2413 ~ 2418(위에서 24, 두께 6), 양 끝 24 · 조각 사이 9, 읽은 곳 #9e92e2 · 나머지 #34383c
+   아래로 읽는 동안(r26_glesson2)은 126 내려가 진행 줄만 남는다 ---- */
+#root .gd2-lesson .gd2-foot {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0.334px;
+  box-shadow: 0 1px 0 #121212;
+  z-index: 8;
+  height: 67px;
+  background: #242629;
+  transition: transform 0.2s ease;
+}
+#root .gd2-lesson .gd2-foot.down {
+  transform: translateY(42px);
+}
+#root .gd2-lesson .gd2-prog {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  top: 8px;
+  display: flex;
+  gap: 3px;
+  height: 2px;
+}
+#root .gd2-lesson .gd2-seg {
+  position: relative;
+  flex-basis: 0;
+  min-width: 0.334px;
+  background: #34383c;
+}
+#root .gd2-lesson .gd2-seg i {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  background: #9e92e2;
+}
+#root .gd2-lesson .gd2-foot-row {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 24px;
+}
+/* '0.' 잉크 x 63 ~ 90, 이름 x 106 ~ 428 #d6d6d6 (목록 줄과 같은 38/1080), '>' x 457 ~ 469 #7d7e80 */
+#root .gd2-lesson .gd2-cur {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  max-width: 230px;
+  padding: 0 0 0 20.667px;
+  /* 37.5/1080 (fontmatch '만들기', 목록 줄과 같다) */
+  font-size: 13.793px;
+  line-height: 20px;
+  color: #d6d6d6;
+}
+#root .gd2-lesson .gd2-cur-n {
+  flex: none;
+  margin-right: 4px;
+}
+#root .gd2-lesson .gd2-cur-t {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+#root .gd2-lesson .gd2-chevs {
+  flex: none;
+  position: relative;
+  top: 0.5px;
+  margin-left: 7.667px;
+  color: #7d7e80;
+}
+/* ☰ x 824 ~ 868 #c4c3cb, '목록으로' x 893 ~ 1018 #a4a4ac */
+#root .gd2-lesson .gd2-tolist {
+  display: flex;
+  align-items: center;
+  gap: 8.333px;
+  padding: 0 20.333px 0 0;
+  /* '목록으로' 는 굵게 35/1080 (fontmatch NBGB 35 ~ 35.5), 기준선 2508.6 */
+  font-size: 12.874px;
+  line-height: 20px;
+  font-weight: 700;
+  color: #a4a4ac;
+}
+#root .gd2-lesson .gd2-tolist span {
+  position: relative;
+  top: 0.334px;
+}
+/* ☰ 잉크 y 2481 ~ 2522 */
+#root .gd2-lesson .gd2-menu {
+  position: relative;
+  top: 1.333px;
+  color: #c4c3cb;
+}
+
+/* ---- 구역 시트 (r26_gl_sect): 뒤를 어둡게 하지 않는다. 1893 ~ 2589 #242629, 제목 가운데(잉크 y 1949 ~ 1985), × x 1003 ~ 1042,
+   나눔 줄 3px #34383c (2048 ~ 2050), 줄 간격 147(49), 지금 구역은 #9e92e2 ---- */
+#root .gd2 .gd2-sdim {
+  background: transparent;
+}
+#root .gd2 .gd2-sheet {
+  box-sizing: border-box;
+  width: 100%;
+  margin-bottom: 0.334px;
+  padding-bottom: 18px;
+  /* 위 두 모서리는 납작한 곡선: 위 끝 줄부터 덮임으로 읽은 들어감 12 · 7 · 3.8 · 1.3 · 0 (우리 12.9 · 6.6 · 3.0 · 1.0 · 0.2) */
+  border-radius: 7px 7px 0 0 / 1.667px 1.667px 0 0;
+  background: #242629;
+}
+#root .gd2 .gd2-sheet-head {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  height: 52.333px;
+  border-bottom: 1px solid #34383c;
+}
+/* 제목 잉크 x 371 ~ 706 (336 폭 → 39/1080 굵게; 38 이면 327) · y 1949 ~ 1985 */
+#root .gd2 .gd2-sheet-head b {
+  /* 칸 가운데보다 2.5/1080 위 (잉크 y 1949 ~ 1984 — 실제 1949 ~ 1985, 한글은 아래 끝을 믿는다) */
+  position: relative;
+  top: -0.833px;
+  font-size: 14.344px;
+  line-height: 20px;
+  font-weight: 700;
+  color: #d6d6d6;
+}
+#root .gd2 .gd2-sheet-x {
+  position: absolute;
+  right: 12.333px;
+  top: 20px;
+  display: flex;
+  padding: 0;
+  color: #b0adbb;
+}
+#root .gd2 .gd2-sheet-rows {
+  margin: 0;
+  padding: 15.5px 0 0;
+  list-style: none;
+}
+#root .gd2 .gd2-sheet-rows button {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 49px;
+  padding: 0 16px;
+  font-size: 13.977px;
+  line-height: 20px;
+  color: #d6d6d6;
+  text-align: left;
+}
+#root .gd2 .gd2-sheet-rows button.on {
+  color: #9e92e2;
+}
+
+/* 문장 검색의 떠 있는 ×: 단어 검색보다 20/1080 왼쪽 (실제 원 x 925 ~ 1026, 가운데 975.5 · y 2284.5) */
+#root .gd2 .d2-float-x {
+  right: 17.667px;
+  /* 아래 줄의 위 끝(2379)에서 원 아래 끝까지 44 — 단어 검색보다 2/1080 위 (실제 원 y 2234 ~ 2335) */
+  bottom: 85px;
+}
+
+/* 문장 검색의 아래 줄(자판이 내려간 모양): 안내 글이 단어 검색의 줄보다 2/1080 위 · 1 오른쪽 (실제 r26_gdict_sent2 잉크 x 173 · 296 · 457, y 2437 ~ 2475 — 단어 검색은 2439 ~ 2477) */
+#root .gd2:not(.typing) .d2-bar input:placeholder-shown {
+  margin-top: -4.5px;
+  padding-left: 0.333px;
+}

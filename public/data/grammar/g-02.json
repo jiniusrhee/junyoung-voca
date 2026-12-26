@@ -3,6 +3,7 @@
     {
       "id": "future", "level": "11-1", "title": "미래 표현 will과 be going to", "category": "시제",
       "lesson": {
+        "key": "will · be going to",
         "summary": "will은 말하는 순간 정한 일이나 생각에 따른 예측에, be going to는 미리 세운 계획이나 근거가 보이는 예측에 써요.",
         "blocks": [
           { "t": "p", "text": "친구가 낑낑대며 상자를 옮기고 있을 때 '내가 들어 줄게!'는 영어로 뭐라고 할까요? 미래를 말하는 방법은 크게 두 가지, **will**과 **be going to**예요. 둘 다 '~할 거야'로 옮기지만 속뜻이 조금 달라요." },
@@ -23,6 +24,7 @@
     {
       "id": "perfect-experience", "level": "11-2", "title": "현재완료 - 경험", "category": "시제",
       "lesson": {
+        "key": "현재완료 (경험)",
         "summary": "have(has) + 과거분사로 지금까지 살면서 '~해 본 적 있다'는 경험을 말해요.",
         "blocks": [
           { "t": "p", "text": "'너 스시 먹어 본 적 있어?'는 영어로 어떻게 물을까요? 어제나 작년처럼 딱 정해진 때가 아니라 ==지금까지 살면서== 해 본 일을 말할 때 영어는 **현재완료**를 써요." },
@@ -42,6 +44,7 @@
     {
       "id": "perfect-continuation", "level": "12-1", "title": "현재완료 - 계속 (for, since)", "category": "시제",
       "lesson": {
+        "key": "현재완료 (계속)",
         "summary": "과거에 시작한 상태가 지금까지 이어질 때 현재완료를 쓰고, 기간은 for, 시작점은 since로 나타내요.",
         "blocks": [
           { "t": "p", "text": "'나 여기 산 지 5년 됐어.' 이 말은 5년 전에 살기 시작해서 ==지금도 계속== 살고 있다는 뜻이죠. 이렇게 과거부터 현재까지 쭉 이어지는 일을 말할 때도 현재완료를 써요." },
@@ -61,6 +64,7 @@
     {
       "id": "perfect-completion", "level": "12-2", "title": "현재완료 - 완료 (already, yet, just)", "category": "시제",
       "lesson": {
+        "key": "현재완료 (완료)",
         "summary": "어떤 일이 지금 기준으로 끝났는지 말할 때 현재완료를 쓰고, just, already, yet으로 느낌을 더해요.",
         "blocks": [
           { "t": "p", "text": "친구가 '밥 먹었어?' 하고 물으면 '응, 방금 먹었어'나 '아직 안 먹었어'라고 대답하죠. 이렇게 어떤 일이 ==지금 시점에서 끝났는지 아닌지==를 말할 때 현재완료가 딱이에요." },
@@ -79,6 +83,7 @@
     {
       "id": "past-perfect", "level": "13-1", "title": "과거완료", "category": "시제",
       "lesson": {
+        "key": "과거완료",
         "summary": "과거의 어떤 시점보다 더 먼저 일어난 일은 had + 과거분사로 나타내요.",
         "blocks": [
           { "t": "p", "text": "'역에 도착했을 때 기차는 이미 떠나고 없었어.' 이 문장에는 과거가 두 개 있어요. 내가 도착한 일, 그리고 그보다 ==더 먼저== 기차가 떠난 일이요. 이렇게 과거보다 더 과거를 말할 때 **과거완료**를 써요." },
@@ -97,6 +102,7 @@
     {
       "id": "perfect-progressive", "level": "13-2", "title": "현재완료진행형", "category": "시제",
       "lesson": {
+        "key": "현재완료진행형",
         "summary": "과거에 시작해 지금까지 계속하고 있는 동작은 have(has) been + -ing로 나타내요.",
         "blocks": [
           { "t": "p", "text": "카페에서 친구를 한 시간째 기다리는 중이라면 뭐라고 할까요? '기다리는 중'이라는 진행 느낌과 '한 시간 전부터 지금까지'라는 계속 느낌을 한 번에 담아야 해요. 이럴 때 **현재완료진행형**이 나서요." },
@@ -115,6 +121,7 @@
     {
       "id": "can-could", "level": "14-1", "title": "can과 could", "category": "조동사",
       "lesson": {
+        "key": "can · could",
         "summary": "can은 능력, 허락, 부탁에 쓰고, could는 can의 과거이자 더 공손한 부탁 표현이에요.",
         "blocks": [
           { "t": "p", "text": "'나 수영할 수 있어', '이거 써도 돼?', '창문 좀 열어 줄래?' 이 세 문장에 모두 쓰이는 조동사가 바로 **can**이에요. 그리고 can의 과거형이면서 한결 공손한 버전이 **could**예요." },
@@ -133,6 +140,7 @@
     {
       "id": "must-have-to", "level": "14-2", "title": "must와 have to", "category": "조동사",
       "lesson": {
+        "key": "must · have to",
         "summary": "must와 have to는 둘 다 '~해야 한다'지만, must not(금지)과 don't have to(불필요)는 뜻이 완전히 달라요.",
         "blocks": [
           { "t": "p", "text": "'숙제 해야 돼'와 '숙제 안 해도 돼'. 우리말로는 비슷해 보여도 영어로는 전혀 다른 조합이 필요해요. 오늘은 의무를 나타내는 **must**와 **have to**를 정리해 봐요." },
@@ -152,6 +160,7 @@
     {
       "id": "should-had-better", "level": "15-1", "title": "should와 had better", "category": "조동사",
       "lesson": {
+        "key": "should · had better",
         "summary": "should는 '~하는 게 좋겠어'라는 부드러운 조언, had better는 '안 그러면 곤란해'라는 강한 경고예요.",
         "blocks": [
           { "t": "p", "text": "감기 걸린 친구에게 '오늘은 좀 쉬는 게 좋겠다'라고 말하고 싶을 땐 **should**를 써요. 그런데 '너 지금 안 가면 진짜 큰일 나'처럼 센 경고를 하고 싶다면? 그땐 **had better**가 나설 차례예요." },
@@ -170,6 +179,7 @@
     {
       "id": "may-might", "level": "15-2", "title": "추측의 may와 might", "category": "조동사",
       "lesson": {
+        "key": "may · might",
         "summary": "may와 might는 '~일지도 몰라'라는 추측에 쓰고, might가 조금 더 자신 없는 느낌이에요.",
         "blocks": [
           { "t": "p", "text": "'내일 비 올지도 몰라', '걔 지금 집에 있을 수도 있어.' 확신은 없지만 그럴 가능성이 있을 때, 영어에서는 **may**와 **might**를 써요." },
@@ -189,6 +199,7 @@
     {
       "id": "used-to", "level": "15-3", "title": "used to와 would", "category": "조동사",
       "lesson": {
+        "key": "used to · would",
         "summary": "used to와 would는 '예전엔 ~하곤 했다'는 과거 습관을 말하고, 지금은 아닌 과거의 상태에는 used to만 써요.",
         "blocks": [
           { "t": "p", "text": "'나 어릴 때 이 동네 살았었어. 지금은 아니지만.' 이렇게 예전엔 그랬는데 지금은 아닌 일을 말할 때 딱 맞는 표현이 있어요. 바로 **used to**예요." },
@@ -208,6 +219,7 @@
     {
       "id": "to-inf-noun", "level": "16-1", "title": "to부정사 - 명사적 용법", "category": "to부정사와 동명사",
       "lesson": {
+        "key": "to부정사",
         "summary": "to + 동사원형은 '~하는 것'이라는 명사가 되어 목적어, 보어, 주어 자리에 들어가요.",
         "blocks": [
           { "t": "p", "text": "'나 여행하고 싶어'에서 '여행하는 것'을 영어 문장에 어떻게 넣을까요? 동사 travel을 명사처럼 쓰고 싶으면 앞에 **to**를 붙이면 돼요. 이렇게 to + 동사원형이 '~하는 것'이 되는 걸 **명사적 용법**이라고 해요." },
@@ -227,6 +239,7 @@
     {
       "id": "to-inf-it", "level": "16-2", "title": "to부정사 - 가주어 it과 가목적어 it", "category": "to부정사와 동명사",
       "lesson": {
+        "key": "가주어 · 가목적어 it",
         "summary": "주어나 목적어 자리의 to부정사가 길면 그 자리에 it을 두고 진짜 내용은 뒤로 보내요.",
         "blocks": [
           { "t": "p", "text": "To speak English every day is hard.라고 해도 틀린 건 아니지만, 주어가 너무 길어서 머리가 무거워 보여요. 영어는 이런 걸 싫어해서 앞에 ==it==을 세워 두고 진짜 주어는 문장 뒤로 보내요." },
@@ -247,6 +260,7 @@
     {
       "id": "to-inf-adj-adv", "level": "17-1", "title": "to부정사 - 형용사적, 부사적 용법", "category": "to부정사와 동명사",
       "lesson": {
+        "key": "to부정사",
         "summary": "to부정사는 명사 뒤에서 '~할'이라고 꾸미기도 하고, '~하려고, ~해서'라는 목적이나 감정의 이유를 나타내기도 해요.",
         "blocks": [
           { "t": "p", "text": "'마실 것 좀 줄까?', '건강해지려고 운동해.' 두 문장 모두 to부정사로 말할 수 있어요. 앞의 건 명사를 꾸미는 **형용사적 용법**, 뒤의 건 목적이나 이유를 덧붙이는 **부사적 용법**이에요." },
@@ -267,6 +281,7 @@
     {
       "id": "gerund", "level": "17-2", "title": "동명사 - 주어와 목적어", "category": "to부정사와 동명사",
       "lesson": {
+        "key": "동명사",
         "summary": "동사에 -ing를 붙인 동명사는 '~하는 것'이라는 명사가 되어 주어, 목적어, 전치사 뒤 자리에 들어가요.",
         "blocks": [
           { "t": "p", "text": "'수영은 좋은 운동이야.'를 Swim is good exercise.라고 하면 틀려요. 동사 swim은 그대로 주어가 될 수 없거든요. 이때 동사 끝에 -ing를 붙여 **동명사**로 만들면 명사처럼 쓸 수 있어요." },
@@ -286,6 +301,7 @@
     {
       "id": "to-vs-ing", "level": "18-1", "title": "to부정사를 쓰는 동사 VS. 동명사를 쓰는 동사", "category": "to부정사와 동명사",
       "lesson": {
+        "key": "to부정사와 동명사",
         "summary": "앞으로 할 일을 바라보는 동사는 to부정사를, 이미 하고 있거나 해 본 일을 다루는 동사는 동명사를 목적어로 써요.",
         "blocks": [
           { "t": "p", "text": "I enjoy to swim.과 I enjoy swimming. 둘 중 뭐가 맞을까요? 정답은 swimming이에요. 영어 동사들은 목적어로 to부정사를 좋아하는지, 동명사를 좋아하는지 저마다 취향이 정해져 있어요." },
@@ -306,6 +322,7 @@
     {
       "id": "too-enough", "level": "18-2", "title": "too ~ to와 enough to", "category": "to부정사와 동명사",
       "lesson": {
+        "key": "too ~ to · enough to",
         "summary": "too ~ to는 '너무 ~해서 할 수 없다', ~ enough to는 '~할 만큼 충분히 ~하다'라는 뜻이에요.",
         "blocks": [
           { "t": "p", "text": "'너무 피곤해서 운전 못 하겠어.' 이걸 so tired that I can't drive처럼 길게 말할 수도 있지만, 훨씬 짧게 말하는 방법이 있어요. 바로 **too ~ to**예요." },
@@ -325,6 +342,7 @@
     {
       "id": "passive", "level": "19-1", "title": "수동태의 기본", "category": "수동태",
       "lesson": {
+        "key": "수동태",
         "summary": "행동을 받는 쪽을 주어로 세우면 be동사 + 과거분사로 '~되다, ~당하다'를 나타내요.",
         "blocks": [
           { "t": "p", "text": "'이 다리는 1990년에 지어졌어.' 누가 지었는지보다 다리 자체가 궁금할 때가 있죠. 이렇게 행동을 ==받는 쪽==을 주인공으로 세우고 싶을 때 **수동태**를 써요." },
@@ -343,6 +361,7 @@
     {
       "id": "passive-modal", "level": "19-2", "title": "조동사가 있는 수동태", "category": "수동태",
       "lesson": {
+        "key": "조동사의 수동태",
         "summary": "조동사가 있는 수동태는 조동사 + be + 과거분사 순서로 써요.",
         "blocks": [
           { "t": "p", "text": "'이 일은 오늘까지 끝내져야 해.' 일은 스스로 끝나는 게 아니라 누군가가 끝내 주는 거죠. 그럼 must 같은 조동사와 수동태가 만나면 모양이 어떻게 될까요?" },
@@ -361,6 +380,7 @@
     {
       "id": "passive-prep", "level": "20-1", "title": "by 이외의 전치사를 쓰는 수동태", "category": "수동태",
       "lesson": {
+        "key": "수동태의 전치사",
         "summary": "수동태라고 늘 by를 쓰는 건 아니에요. interested in, covered with처럼 짝이 정해진 전치사가 있어요.",
         "blocks": [
           { "t": "p", "text": "'나 음악에 관심 있어.'를 I'm interested by music.이라고 할까요? 아니에요. ==I'm interested in music.==이 맞아요. 수동태 모양이지만 by 대신 다른 전치사와 짝을 이루는 표현들이 있거든요." },
