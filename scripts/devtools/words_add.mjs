@@ -4,6 +4,8 @@
 //   node scripts/devtools/words_add.mjs <조각.json>           검사에 통과하면 level-XX.json 의 끝에 얹는다
 //   node scripts/devtools/words_add.mjs --roots               지금 팩에 든 어원 조각(t · m · 어근인지 · 쓰인 낱말)
 //   node scripts/devtools/words_add.mjs --lint <레벨>          이미 팩에 든 그 레벨의 낱말을 새 낱말 규칙으로 다시 검사
+//   node scripts/devtools/words_add.mjs --ids [레벨부터]       팩에 든 낱말을 레벨마다 한 줄씩(낱말 · 품사 · 첫 뜻) — 뜻이 가까운 낱말을 alts 에 넣을 때 본다
+//   node scripts/devtools/words_add.mjs --uses <낱말>          그 낱말이 정답 · alts 로 쓰인 문장(레벨 · 표제어 · 문장) — 닮은 문장 · 서로 받아 주는지 볼 때
 // 조각 파일은 { "words": [ … ] } 꼴이고 낱말마다 level 이 들어 있어야 한다(CONTENT.md 의 규칙 + 아래의 '새 낱말 규칙').
 // 새 낱말 규칙: 문장 2개 · 문장마다 alts 2 ~ 3개 · ko 의 강조 한 쌍 · nuance · etym · ipa · def · forms 가 모두 있어야 하고,
 //   alts 의 설명(m)에 정답 낱말을 쓰지 않는다.
@@ -71,6 +73,32 @@ if (args[0] === '--roots') {
     }
   }
   [...seen.entries()].sort().forEach(([k, ws]) => console.log(`${k}\t${ws.join(', ')}`));
+  process.exit(0);
+}
+
+if (args[0] === '--ids') {
+  const from = Number(args[1]) || 1;
+  for (const { text } of loadPacks(dir)) {
+    const ws = JSON.parse(text).words;
+    if (!ws.length || ws[0].level < from) continue;
+    console.log(`L${ws[0].level}: ${ws.map((w) => `${w.word}(${w.pos}) ${w.meanings[0]}`).join(' | ')}`);
+  }
+  process.exit(0);
+}
+
+if (args[0] === '--uses') {
+  const q = String(args[1] ?? '').toLowerCase();
+  const stem = q.replace(/(e|es|ed|ing|s|y|ies)$/, '');
+  const hit = (x) => x.toLowerCase() === q || (stem.length >= 4 && x.toLowerCase().startsWith(stem));
+  for (const { text } of loadPacks(dir)) {
+    for (const w of JSON.parse(text).words) {
+      w.sentences.forEach((sn, i) => {
+        const asAnswer = hit(sn.answer) || hit(w.word);
+        const alt = (sn.alts ?? []).find((x) => hit(x.w));
+        if (asAnswer || alt) console.log(`L${w.level} ${w.word} #${i + 1} ${asAnswer ? '[정답]' : `[alt ${alt.w}: ${alt.t}]`} ${sn.en.replace('___', `(${sn.answer})`)}`);
+      });
+    }
+  }
   process.exit(0);
 }
 
