@@ -6,6 +6,8 @@
 //   node scripts/devtools/grammar_add.mjs <조각.json>              검사에 통과하면 얹는다
 //   node scripts/devtools/grammar_add.mjs --lint <g-XX.json>      그 파일을 새 문장 규칙으로 다시 검사(주제마다 8번째 문장부터, 새 주제 파일은 전부)
 //   node scripts/devtools/grammar_add.mjs --format [g-XX.json]    문법 파일을 정해진 줄 모양으로 다시 쓴다(내용은 그대로 — 손으로 고친 뒤에 돌린다. 여럿이 같이 일할 때는 제 파일만)
+//   node scripts/devtools/grammar_add.mjs --patch <덧댐.json> [--check]   이미 있는 문장을 고친다
+//       [{ "id", "en"?, "ko"?, "distractors"?, "alts"?(통째로 바꿈 · [] 이면 지움), "addAlts"?([{ en, note }] 를 덧붙임) }]
 // 조각 파일: { "file": "g-04.json", "topics": [ … ], "sentences": [ … ] }
 //   - sentences 만 있으면 file 은 없어도 된다: 문장은 그 주제가 든 파일에, 같은 주제의 마지막 문장 뒤에 들어간다.
 //   - topics 가 있으면 file 이 있어야 한다(없는 파일이면 새로 만든다). 새 주제의 문장도 그 파일에 들어간다.
@@ -78,7 +80,8 @@ export function formatPack(data) {
 }
 
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
-const readPacks = () => loadDir(dir).map(({ file, text }) => ({ file, text, data: JSON.parse(text) }));
+// 줄 끝은 LF 로 보고 견준다(git 이 작업 폴더의 파일을 CRLF 로 바꿔 놓아도 '줄 모양이 다름' 이 뜨지 않게)
+const readPacks = () => loadDir(dir).map(({ file, text }) => ({ file, text: text.replace(/\r\n/g, '\n'), data: JSON.parse(text) }));
 function writePack(file, data) {
   const text = formatPack(data);
   if (!same(JSON.parse(text), data)) throw new Error(`${file}: 다시 읽은 내용이 다름`);
@@ -219,6 +222,65 @@ if (args[0] === '--lint') {
   errors.forEach((e) => console.log(`오류 ${e}`));
   console.log(`${p.file}: 문장 ${checked}개를 봄 · 오류 ${errors.length} · 주의 ${warnings.length}`);
   process.exit(errors.length ? 1 : 0);
+}
+
+if (args[0] === '--patch') {
+  // 이미 있는 문장을 고친다: [{ "id", "en"?, "ko"?, "distractors"?, "alts"?(통째로 바꿈), "addAlts"?(덧붙임) }]
+  const packs = readPacks();
+  const list = JSON.parse(readFileSync(args[1], 'utf8'));
+  const errors = [];
+  const touched = new Set();
+  const byId = new Map(packs.flatMap((p) => p.data.sentences.map((s) => [s.id, { s, p }])));
+  for (const [i, e] of list.entries()) {
+    const at = `#${i + 1} ${e?.id}`;
+    const hit = byId.get(e?.id);
+    if (!hit) {
+      errors.push(`${at}: 그런 문장이 없음`);
+      continue;
+    }
+    const bad = Object.keys(e).filter((k) => !['id', 'en', 'ko', 'distractors', 'alts', 'addAlts'].includes(k));
+    if (bad.length) errors.push(`${at}: 모르는 열쇠 (${bad.join(', ')})`);
+    const { s, p } = hit;
+    const before = JSON.stringify(s);
+    if (typeof e.en === 'string') s.en = e.en;
+    if (typeof e.ko === 'string') s.ko = e.ko;
+    if (Array.isArray(e.distractors)) s.distractors = e.distractors;
+    // 열쇠의 차례는 id · topic · ko · en · distractors · alts 그대로 둔다
+    if (Array.isArray(e.alts)) {
+      delete s.alts;
+      if (e.alts.length) s.alts = e.alts;
+    }
+    for (const a of e.addAlts ?? []) {
+      if ((s.alts ?? []).some((x) => key(x.en) === key(a.en))) errors.push(`${at}: 이미 있는 다른 답 — ${a.en}`);
+      else s.alts = [...(s.alts ?? []), a];
+    }
+    for (const [k, a] of (s.alts ?? []).entries()) {
+      if (typeof a?.en !== 'string' || typeof a?.note !== 'string') errors.push(`${at} alt#${k + 1}: en · note 가 있어야 함`);
+      else if (!polite(a.note)) errors.push(`${at} alt#${k + 1}: 설명은 해요체 문장으로 끝낸다`);
+      if (typeof a?.en === 'string' && key(a.en) === key(s.en)) errors.push(`${at} alt#${k + 1}: 정답과 같은 문장`);
+      if (typeof a?.en === 'string' && tokenize(a.en)?.end !== tokenize(s.en)?.end) errors.push(`${at} alt#${k + 1}: 끝 문장부호가 정답과 다름`);
+    }
+    if (new Set((s.distractors ?? []).map((d) => String(d).toLowerCase())).size !== (s.distractors ?? []).length) errors.push(`${at}: 보기가 겹침`);
+    if (typeof e.en === 'string') {
+      const dup = [...byId.values()].find((o) => o.s.id !== s.id && key(o.s.en) === key(s.en));
+      if (dup) errors.push(`${at}: 같은 영어 문장이 이미 있음 (${dup.s.id})`);
+    }
+    if (JSON.stringify(s) === before) errors.push(`${at}: 바뀌는 것이 없음`);
+    else touched.add(p.file);
+  }
+  const res = validateGrammar(packs.map((p) => ({ file: p.file, text: JSON.stringify(p.data) })));
+  errors.push(...res.errors);
+  errors.forEach((x) => console.log(`오류 ${x}`));
+  if (errors.length) {
+    console.log(`오류 ${errors.length}개 — 얹지 않음`);
+    process.exit(1);
+  }
+  if (args.includes('--check')) console.log(`검사 통과: 문장 ${list.length}개를 고칠 수 있음 (${[...touched].join(', ')})`);
+  else {
+    for (const p of packs) if (touched.has(p.file)) writePack(p.file, p.data);
+    console.log(`문장 ${list.length}개를 고침 (${[...touched].join(', ')})`);
+  }
+  process.exit(0);
 }
 
 const file = args.find((a) => !a.startsWith('--'));

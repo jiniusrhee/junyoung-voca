@@ -245,15 +245,19 @@
   "grammar": [
     {
       "file": "g-01.json",
-      "hash": "b8c960ffffd0"
+      "hash": "3e12a3b586cf"
     },
     {
       "file": "g-02.json",
-      "hash": "0590b2a4e004"
+      "hash": "6323d86e0605"
     },
     {
       "file": "g-03.json",
-      "hash": "6109afdda973"
+      "hash": "de5f805da21c"
+    },
+    {
+      "file": "g-04.json",
+      "hash": "c541ef0b847c"
     }
   ],
   "pairs": [

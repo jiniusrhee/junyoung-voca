@@ -68,6 +68,17 @@
 4. `npm test`와 `npm run build`로 매니페스트 재생성과 빌드가 되는지 확인한다.
 5. 커밋 메시지에 추가한 레벨과 개수를 적고 push. 배포되면 폰에서 앱을 열 때 자동으로 새 팩을 받는다.
 
+## 문법 (`public/data/grammar/g-XX.json`)
+
+- `{ topics: [{ id, level('N-M'), title, category, lesson{ key, summary, blocks[] } }], sentences: [{ id('<주제>-NN'), topic, ko, en, distractors[], alts?[{ en, note }] }] }`
+- **문장은 그 주제가 든 파일에 넣는다**(앱이 파일마다 주제의 레벨을 읽는다 — 다른 파일에 두면 레벨 1 로 떨어진다). 새 주제는 새 파일(`g-05.json` …)에 주제 10개쯤씩.
+- 새 문장 · 새 주제는 조각 파일로 써서 `node scripts/devtools/grammar_add.mjs <조각.json> --check` → `--check` 없이 얹는다(`--topics`: 주제 표, `--show <주제>`: 설명글과 지금 있는 문장). 이미 있는 문장을 고칠 때는 `--patch <덧댐.json>`(보기 바꾸기 · 다른 답 덧붙이기). 파일의 줄 모양은 도구가 맞춘다 — 손으로 고쳤으면 `--format`.
+- 문장 규칙: 낱말 4 ~ 12개 · 숫자는 글자로 · 문장 중간에 쉼표 등 문장부호 없음 · 보기(distractors) 2 ~ 3개. 문장 첫 낱말은 카드에서 소문자가 되므로 사람 · 곳 이름으로 시작하려면 `src/lib/grammar.ts` 의 `PROPER_FIRST` 에 든 이름만, 요일 · 달 이름은 첫머리에 두지 않는다. 보기도 소문자로 쓴다(대문자 보기는 혼자 튄다).
+- **보기 낱말로 다른 맞는 문장이 만들어지면 안 된다.** 만들어지면 보기를 바꾸거나 그 문장을 alts 에 넣는다(설명은 해요체). 카드를 다 쓰는 다른 어순(앞으로 보낸 if · when · although 절, 때를 나타내는 구, 분사구문, that · when 을 뺀 꼴)은 alts 로 받아 준다 — 맞는 영어를 오답으로 치는 것이 이 모드에서 가장 나쁜 흠이다.
+  한국어 문장이 가리키는 뜻과 다른 문장(시제 · 수가 바뀐 것, 비교 대상이 뒤바뀐 것), 카드를 남기는 답은 받지 않는다.
+- 설명글(lesson): `key`(요약 카드의 머리말 = 문법 용어, 20자 이하) · `summary`(해요체 한 문장) · `blocks`(p · h · ex{en, ko, hl} · chunks{parts[{text, label}]} · tip, 8 ~ 16개, 첫 블록은 p). `==…==` 는 형광 강조, `**…**` 는 굵게. 모두 직접 쓴 글이고, 지역 · 격식에 따라 갈리는 용법은 단정하지 않게 쓴다.
+- 늘릴 때는 낱말과 같은 방식(파일마다 쓰는 에이전트 → 따로 검증하는 에이전트, 둘씩). 검증은 주제마다 닮은 틀 · 설명글의 예문과 닮은 문장 · 빠진 다른 답 · 한국어가 주어를 감춘 곳을 본다.
+
 ## 표현 코스 (`public/data/expr/<course>.json`)
 
 - `{ id, title, group, stars(1~3), icon('cup'|'plane'), order, patterns[], items[] }`
