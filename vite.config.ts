@@ -3,7 +3,7 @@ import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
 
 import pkg from './package.json';
-import { UPDATES } from './src/updates';
+import { UPDATES } from './src/updates.ts';
 
 /** 네이티브(APK) 빌드는 루트에서 서빙되므로 base 가 '/' (CAP_BUILD=1 npm run build) */
 const BASE = process.env.CAP_BUILD ? '/' : '/junyoung-voca/';
