@@ -444,6 +444,12 @@ Vite + React + TypeScript, Dexie(IndexedDB), ts-fsrs(복습 스케줄), vite-plu
   이제 **읽을 때마다** 늘린다 — `lib/imported.ts` 의 `getImported(now)` → `withAssumedStreak`: `settings.realAppUntil` 이 비어 있으면(말해보카와 함께 쓰는 중 — 기본) 이 앱에 기록이 없는 날도 그 앱에서 공부한 것으로 보고 어제까지,
   날짜가 있으면 그날까지만. 오늘은 늘리지 않는다. 저장된 그대로의 기록은 `getImportedRaw()`. 스위치는 설정 > 계정 관리 > '말해보카 기록'(끄면 `realAppUntil` = 어제).
   사용자가 이 앱으로 완전히 옮겼다고 하면 그 스위치를 끄라고 알릴 것(켜 둔 채로는 연속 학습이 끊기지 않는다).
+- 날이 바뀔 때(0.3.34): 폰에서는 앱을 끄지 않고 이튿날 다시 여는 일이 보통인데, 기록이 바뀌지 않으면 조회가 다시 돌지 않아 홈이 어제 모습으로 남았다.
+  `lib/studyDay.ts` 의 `useStudyDay()`(화면이 다시 보일 때 · 초점 · 다음 04:00 · 앱 resume 의 `checkStudyDay`)가 학습일을 알리고, `useCachedQuery` 가 날을 deps 에 넣어 다시 조회한다.
+  **오늘 · 어제를 따지는 새 조회는 `useCachedQuery` 로 쓸 것**(`useLiveQuery(…, [])` 는 날이 바뀌어도 다시 돌지 않는다).
+  설치형 앱(Capacitor WebView)에서도 앱이 앞으로 돌아올 때 `visibilitychange` 가 온다 — 플립의 0.3.32 가 30분 뒤 돌아왔을 때 새 버전 창(0.3.32 → 0.3.34)을 띄우는 것으로 확인했다.
+- '매일 실제로 쓰는 흐름' 점검(01-02, 헤드리스 새 프로필): 오늘의 어휘를 29문제(셋에 하나는 정답 보기) 풀어 20/20 → '학습 완료' → "510 연속 학습!" → 홈(100% · 추가 어휘 · 오늘 막대)까지 이어짐,
+  핸즈프리는 가짜 음성 엔진(`localStorage.fakeSpeech`, 스크래치의 `hf_run.js` 방식: 조용함 · 오답 · yes · 잡음 · 정답 → 자동 넘김)으로 여덟 카드 동안 겹치거나 멈춘 듣기가 없었다. 옮겨온 기록으로 이미 아는 낱말은 780 가운데 97(레벨 29 · 30 은 3개뿐).
 - 헤드리스 프로필 `chrome-sk` 는 IndexedDB 파일이 깨졌다(`NotReadableError: Data lost due to missing file` — 홈이 통째로 빔). 새 프로필 `chrome-0102` 를 쓴다(처음 열면 `shot.mjs` 가 레벨 30 으로 온보딩을 넘기고 앱이 기록을 들여온다).
 - 이날 플립의 무선 연결은 30초쯤마다 'offline' 이 됐다: 명령마다 `adb disconnect` → `adb connect` 로 다시 붙이는 도우미(`on`)로 짧은 명령 · 캡처는 됐지만 `adb reverse` · `forward` 는 끊길 때마다 사라져 디버그 앱으로 맞대는 일은 하지 못했다.
   스크래치의 `tools/` 가 지워져 `w.sh` 의 `T` 는 낡았다 — `scripts/devtools/cap.py`(→ `scripts/devtools/out/phone/`) · `tw.py` · `ev.mjs` 를 직접 쓴다.
