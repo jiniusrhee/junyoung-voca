@@ -374,6 +374,11 @@ export interface Settings {
   homeTabs?: StudyMode[];
   /** 왼손 사용자 모드: 홈의 모드 탭 기둥을 카드 왼쪽에 둔다 (설정 > 즐겨찾기 > 위치 설정) */
   leftHanded?: boolean;
+  /**
+   * 말해보카를 같이 쓰는 동안에는 비워 둔다: 이 앱에 기록이 없는 날도 그 앱에서 공부한 것으로 보고 옮겨온 연속 학습을 어제까지 이어 센다.
+   * 날짜가 있으면 그날까지만 그렇게 본다(이 앱으로 완전히 옮긴 날의 전날 — 설정 > 계정 관리에서 끈 날).
+   */
+  realAppUntil?: string | null;
   exprGoal: number;
   exprCourse: string | null;
   talkGoal: number;

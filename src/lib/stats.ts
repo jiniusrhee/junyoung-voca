@@ -172,7 +172,7 @@ export async function grantRepairPen(streak: number): Promise<void> {
 
 export async function computeStreak(now: Date = new Date()): Promise<number> {
   const rows = await db.daily.toArray();
-  const range = importedRange(await getImported());
+  const range = importedRange(await getImported(now));
   const repaired = await getRepairedDays();
   // 옮겨온 날은 옮겨온 연속 학습 구간(range)으로만 센다 — 말해보카의 수와 어긋나지 않게 (그 앱은 475일, 달력의 표시는 476칸)
   const totals = new Map(rows.map((r) => [r.date, localTotal(r)]));

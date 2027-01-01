@@ -8,8 +8,9 @@ import VocabSettings from '../components/VocabSettings';
 import { db } from '../db';
 import { exportBackup, importBackup, resetAll } from '../lib/backup';
 import { syncContent } from '../lib/content';
-import { getImported, importedRange } from '../lib/imported';
+import { getImported, getImportedRaw, importedRange } from '../lib/imported';
 import { saveSettings, useSettings } from '../lib/settings';
+import { shiftDate, studyDateOf } from '../lib/time';
 
 /** 말해보카 설정: /settings (메뉴), /settings/vocab (어휘 학습), /settings/data (데이터) */
 export default function Settings() {
@@ -152,6 +153,8 @@ function DataSettings({ onBack }: { onBack: () => void }) {
   const [msg, setMsg] = useState<string | null>(null);
   const packs = useLiveQuery(() => db.packs.toArray(), []);
   const wordCount = useLiveQuery(() => db.words.count(), []);
+  const s = useSettings();
+  const imp = useLiveQuery(() => getImportedRaw(), []);
 
   const onImport = async (f: File | undefined) => {
     if (!f) return;
@@ -222,6 +225,24 @@ function DataSettings({ onBack }: { onBack: () => void }) {
         {busy && <p className="vs-msg">{busy}</p>}
         {msg && <p className="vs-msg">{msg}</p>}
       </section>
+      {imp?.streak && imp.streak.days > 0 && (
+        <section className="vs-sec">
+          <h3>말해보카 기록</h3>
+          <label className="vs-row toggle-row">
+            <span>말해보카와 함께 쓰는 중</span>
+            <input
+              type="checkbox"
+              checked={!s?.realAppUntil}
+              onChange={(e) => void saveSettings({ realAppUntil: e.target.checked ? null : shiftDate(studyDateOf(new Date()), -1) })}
+            />
+            <span className="toggle" />
+          </label>
+          <p className="vs-help-box">
+            옮겨온 기록은 {imp.asOf.replace(/-/g, '.')} 까지예요. 켜 두면 그 뒤로 이 앱에서 공부하지 않은 날도 말해보카에서 공부한 것으로 보고 연속 학습을 이어서 세요. 이 앱으로 완전히 옮긴
+            뒤에는 꺼 주세요. 끈 날부터는 이 앱에서 공부한 날만 세요.
+          </p>
+        </section>
+      )}
       <section className="vs-sec">
         <h3>학습 관리</h3>
         <button className="vs-row danger" onClick={() => void onReset()}>

@@ -49,12 +49,12 @@ describe('옮겨온 날짜별 기록', () => {
   });
 
   it('하루 기록에 넣고, 다시 들여와도 두 번 더해지지 않는다', async () => {
-    await applyImported(prog, NOW);
+    await applyImported(prog);
     let rows = await db.daily.orderBy('date').toArray();
     expect(rows.map((r) => r.date)).toEqual(['2026-11-24', '2026-11-25', '2026-11-26', '2026-11-27']);
     expect(rows[0].total).toBe(20);
     expect(rows[0].imp?.total).toBe(20);
-    await applyImported(prog, NOW);
+    await applyImported(prog);
     rows = await db.daily.orderBy('date').toArray();
     expect(rows.map((r) => r.total)).toEqual([20, 20, 20, 20]);
     expect([...(await getRepairedDays())]).toEqual(['2026-11-23']);
@@ -91,17 +91,17 @@ describe('옮겨온 날짜별 기록', () => {
   });
 
   it('연속 학습은 옮겨온 구간의 수를 그대로 따른다', async () => {
-    await applyImported(prog, NOW);
+    await applyImported(prog);
     // 달력에는 11-24 도 표시가 있지만(4칸) 그 앱의 연속 학습일은 3이다
     expect(await computeStreak(NOW)).toBe(3);
     await db.daily.put({ date: '2026-11-28', total: 5, newWords: 5, reviews: 0, correct: 5, timeMs: 1000 });
     expect(await computeStreak(NOW)).toBe(4);
   });
 
-  it('새 기록을 받은 날까지 비는 날은 그 앱에서 공부한 것으로 이어 준다', async () => {
-    await applyImported({ ...prog, asOf: '2026-11-20', streak: { days: 1, asOf: '2026-11-19' }, days: {} }, new Date('2026-11-20T12:00:00'));
+  it('기록일 뒤로 비는 날은 그 앱에서 공부한 것으로 이어 준다', async () => {
+    await applyImported({ ...prog, asOf: '2026-11-20', streak: { days: 1, asOf: '2026-11-19' }, days: {} });
     // 12-02 에 새 기록(11-27 까지 3일)을 받았다 → 12-01 까지 이어진 것으로 본다
-    await applyImported(prog, new Date('2026-12-02T12:00:00'));
+    await applyImported(prog);
     expect(await computeStreak(new Date('2026-12-02T12:00:00'))).toBe(7);
   });
 

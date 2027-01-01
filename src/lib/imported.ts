@@ -6,9 +6,31 @@ import { shiftDate, studyDateOf } from './time';
 
 const KEY = 'imported';
 
-/** 말해보카에서 옮겨온 기록 */
-export async function getImported(): Promise<ImportedProgress | null> {
+/** 저장된 그대로의 옮겨온 기록 (연속 학습 구간을 늘리지 않은 것) */
+export async function getImportedRaw(): Promise<ImportedProgress | null> {
   return ((await db.kv.get(KEY))?.value as ImportedProgress | undefined) ?? null;
+}
+
+/**
+ * 옮겨온 기록은 어느 하루의 사진이라, 말해보카에서 계속 공부하고 있어도 이 앱에서는 이튿날부터 연속 학습이 끊긴 것으로 보였다(홈의 '연속 학습 0일').
+ * 그 앱을 같이 쓰는 동안(until 이 비어 있음)에는 이 앱에 기록이 없는 날도 그 앱에서 공부한 것으로 보고 구간을 어제까지 늘린다.
+ * until 에 날짜가 있으면 그날까지만 늘린다. 오늘은 늘리지 않는다(오늘 몫은 이 앱에서 풀어야 센다).
+ */
+export function withAssumedStreak(p: ImportedProgress, until: string | null | undefined, now: Date = new Date()): ImportedProgress {
+  if (!p.streak || p.streak.days <= 0) return p;
+  const yesterday = shiftDate(studyDateOf(now), -1);
+  const to = until && until < yesterday ? until : yesterday;
+  if (to <= p.streak.asOf) return p;
+  const gap = Math.round((Date.parse(to) - Date.parse(p.streak.asOf)) / 86_400_000);
+  return { ...p, streak: { days: p.streak.days + gap, asOf: to } };
+}
+
+/** 말해보카에서 옮겨온 기록 (연속 학습 구간은 withAssumedStreak 으로 늘린 것) */
+export async function getImported(now: Date = new Date()): Promise<ImportedProgress | null> {
+  const raw = await getImportedRaw();
+  if (!raw) return null;
+  const until = ((await db.kv.get('settings'))?.value as Partial<Settings> | undefined)?.realAppUntil;
+  return withAssumedStreak(raw, until, now);
 }
 
 export interface DayRange {
@@ -138,7 +160,7 @@ export async function applyImportedDays(p: ImportedProgress): Promise<number> {
 
 /** 들여온 '학습한 단어' 중 이 앱에 있는 단어를 아는 단어 카드로 만든다 (이미 카드가 있으면 건드리지 않음) */
 export async function applyImportedKnown(p?: ImportedProgress | null): Promise<number> {
-  const data = p ?? (await getImported());
+  const data = p ?? (await getImportedRaw());
   if (!data?.learnedWords?.length) return 0;
   const known = new Set(data.learnedWords.map(norm));
   const words = await db.words.toArray();
@@ -150,18 +172,9 @@ export async function applyImportedKnown(p?: ImportedProgress | null): Promise<n
 }
 
 /** 새 progress.json 을 받았을 때 한 번 적용: 레벨, 아는 단어 */
-export async function applyImported(data: ImportedProgress, now: Date = new Date()): Promise<void> {
-  // 새 기록을 처음 받을 때 기록일(asOf)이 어제보다 이전이면, 그 사이에도 말해보카에서 매일 공부한 것으로 보고 연속 학습을 어제까지 이어 준다
-  // (앱을 여는 날까지 기록이 끊기지 않게). 같은 기록을 다시 적용할 때는 손대지 않는다.
-  const prev = (await db.kv.get(KEY))?.value as ImportedProgress | undefined;
-  const first = prev == null || prev.asOf < data.asOf;
-  if (first && data.streak && data.streak.days > 0) {
-    const yesterday = shiftDate(studyDateOf(now), -1);
-    if (data.streak.asOf < yesterday) {
-      const gap = Math.round((Date.parse(yesterday) - Date.parse(data.streak.asOf)) / 86_400_000);
-      data = { ...data, streak: { days: data.streak.days + gap, asOf: yesterday } };
-    }
-  }
+export async function applyImported(data: ImportedProgress): Promise<void> {
+  // 기록은 받은 그대로 둔다. 기록일 뒤의 날들을 이어 세는 것은 읽을 때(getImported → withAssumedStreak) 한다
+  // — 예전에는 처음 받는 날 한 번만 어제까지 늘려 적어 두어서, 그 뒤로 이 앱을 열지 않은 날마다 끊긴 것으로 보였다.
   await db.kv.put({ key: KEY, value: data });
   const patch: Partial<Settings> = {};
   if (data.levels?.vocab) patch.level = data.levels.vocab;
