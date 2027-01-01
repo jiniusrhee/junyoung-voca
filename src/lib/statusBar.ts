@@ -96,8 +96,18 @@ let overlay = false;
 /** 상태바를 칠한다. lightText: 막대 위 시계·아이콘을 밝게(어두운 배경용) */
 export function setStatusBar(color: string, lightText: boolean): void {
   lastStatus = { color, lightText };
-  if (!Capacitor.isNativePlatform() || overlay) return;
+  if (!Capacitor.isNativePlatform()) {
+    paintThemeMeta(color);
+    return;
+  }
+  if (overlay) return;
   paintStatus(color, lightText);
+}
+/** 웹앱(크롬으로 설치한 것)에서는 theme-color 가 상태바 색이다 — 화면마다 설치형 앱과 같은 색이 되게 따라 바꾼다 */
+function paintThemeMeta(color: string): void {
+  if (typeof document === 'undefined') return;
+  const m = document.querySelector('meta[name="theme-color"]');
+  if (m && m.getAttribute('content') !== color) m.setAttribute('content', color);
 }
 function paintStatus(color: string, lightText: boolean): void {
   void import('@capacitor/status-bar').then(({ StatusBar, Style }) => {

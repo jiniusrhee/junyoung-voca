@@ -35,8 +35,10 @@ export default defineConfig({
         scope: BASE,
         display: 'standalone',
         orientation: 'portrait',
-        background_color: '#f4f5f9',
-        theme_color: '#7c5cf5',
+        // 웹앱의 아래쪽 내비게이션 막대는 theme_color 로 칠해진다(플립에서 보라색 띠로 보였다, 2027-01-02) → 다크 테마의 탭 막대 색.
+        // 위쪽 상태바는 화면이 theme-color 메타를 바꿔 칠한다(lib/statusBar.ts). background_color 는 켤 때의 바탕(다크 테마의 화면 바탕)
+        background_color: '#121212',
+        theme_color: '#202122',
         icons: [
           { src: 'icons/icon-192.png', sizes: '192x192', type: 'image/png' },
           { src: 'icons/icon-512.png', sizes: '512x512', type: 'image/png' },

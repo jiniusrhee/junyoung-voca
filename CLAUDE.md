@@ -442,3 +442,4 @@ Vite + React + TypeScript, Dexie(IndexedDB), ts-fsrs(복습 스케줄), vite-plu
   그래서 기록(progress.json)은 아직 12-07 에서 멈춰 있고 우리 홈은 '연속 학습 0일' 이다 — 실제 앱을 쓸 수 있게 되면 `update_progress.py` 로 12-08 부터를 얹는다.
 - 이날 플립의 무선 연결은 30초쯤마다 'offline' 이 됐다: 명령마다 `adb disconnect` → `adb connect` 로 다시 붙이는 도우미(`on`)로 짧은 명령 · 캡처는 됐지만 `adb reverse` · `forward` 는 끊길 때마다 사라져 디버그 앱으로 맞대는 일은 하지 못했다.
   스크래치의 `tools/` 가 지워져 `w.sh` 의 `T` 는 낡았다 — `scripts/devtools/cap.py`(→ `scripts/devtools/out/phone/`) · `tw.py` · `ev.mjs` 를 직접 쓴다.
+- 웹앱의 막대 색(01-02): 아래쪽 내비게이션 막대는 **매니페스트의 theme_color**(전에는 보라 #7c5cf5 — 플립 캡처에서 띠로 보였다 → 다크 탭 막대 색 #202122), 위쪽 상태바는 **theme-color 메타**라서 `setStatusBar` 가 웹에서는 그 메타를 바꾼다(퀴즈 #bce4e0 · 통계 #202122 · 홈 #121212 — 설치형과 같은 색). 매니페스트가 바뀐 것은 크롬이 웹앱을 다시 만들 때(하루쯤 뒤 · 다시 설치) 적용된다.
