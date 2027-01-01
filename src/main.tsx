@@ -33,6 +33,7 @@ import './styles/streak.css';
 import './styles/radiodlg.css';
 import { installNativeBack } from './lib/nativeBack';
 import { reassertBars, setStatusBar } from './lib/statusBar';
+import { checkStudyDay } from './lib/studyDay';
 
 // 안드로이드 앱: 상태바를 WebView 위에 겹치지 않게, 어두운 배경
 import('@capacitor/core').then(({ Capacitor }) => {
@@ -43,7 +44,13 @@ import('@capacitor/core').then(({ Capacitor }) => {
   });
   // 스플래시가 걷히며 막대 색이 테마 값으로 되돌아가므로 켠 직후 몇 번, 그리고 앱으로 돌아올 때마다 다시 칠한다
   for (const ms of [300, 900, 2000, 4000]) window.setTimeout(reassertBars, ms);
-  void import('@capacitor/app').then(({ App }) => void App.addListener('resume', reassertBars));
+  void import('@capacitor/app').then(
+    ({ App }) =>
+      void App.addListener('resume', () => {
+        reassertBars();
+        checkStudyDay();
+      }),
+  );
 });
 
 void installNativeBack();

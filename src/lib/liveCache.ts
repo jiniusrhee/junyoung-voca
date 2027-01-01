@@ -1,6 +1,7 @@
 import { liveQuery } from 'dexie';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useSyncExternalStore } from 'react';
+import { useStudyDay } from './studyDay';
 
 /**
  * 화면을 다시 열 때 한두 프레임 비어 보이지 않게 하는 조회 도우미.
@@ -48,15 +49,17 @@ const last = new Map<string, unknown>();
 /**
  * useLiveQuery 와 같지만 새 결과가 올 때까지 지난번 결과를 돌려준다. 계산이 무거워 계속 구독해 두기 아까운 조회에 쓴다.
  * key 에는 결과를 가르는 값(예: 모드)을 넣는다.
+ * 날(04:00 경계)이 바뀌면 다시 조회한다 — 오늘 · 어제를 따지는 조회(연속 학습, 오늘의 정답률 …)가 앱을 켜 둔 채 이튿날이 돼도 맞게.
  */
 export function useCachedQuery<T>(key: string, fn: () => Promise<T> | T, deps: unknown[] = []): T | undefined {
+  const day = useStudyDay();
   return useLiveQuery(
     async () => {
       const r = await fn();
       last.set(key, r);
       return r;
     },
-    deps,
+    [...deps, day],
     last.get(key) as T | undefined,
   );
 }
