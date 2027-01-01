@@ -1,5 +1,5 @@
 {
-  "totalWords": 620,
+  "totalWords": 700,
   "packs": [
     {
       "file": "level-01.json",
@@ -171,7 +171,7 @@
     },
     {
       "file": "level-22.json",
-      "hash": "e7e1fd7a5305",
+      "hash": "1eb95f73390e",
       "count": 10,
       "levels": [
         22
@@ -195,7 +195,7 @@
     },
     {
       "file": "level-25.json",
-      "hash": "58c6f208107a",
+      "hash": "565ac31b0c5a",
       "count": 50,
       "levels": [
         25
@@ -219,7 +219,7 @@
     },
     {
       "file": "level-28.json",
-      "hash": "6d60dd975557",
+      "hash": "5d00fe171067",
       "count": 50,
       "levels": [
         28
@@ -227,16 +227,16 @@
     },
     {
       "file": "level-29.json",
-      "hash": "6eae8e0c2ba7",
-      "count": 90,
+      "hash": "8725ee3182e8",
+      "count": 130,
       "levels": [
         29
       ]
     },
     {
       "file": "level-30.json",
-      "hash": "27b1aca3dbb9",
-      "count": 90,
+      "hash": "046dbc4c750d",
+      "count": 130,
       "levels": [
         30
       ]
