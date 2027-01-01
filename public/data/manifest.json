@@ -1,5 +1,5 @@
 {
-  "totalWords": 700,
+  "totalWords": 780,
   "packs": [
     {
       "file": "level-01.json",
@@ -179,7 +179,7 @@
     },
     {
       "file": "level-23.json",
-      "hash": "6322b7876844",
+      "hash": "627ec06c9e5f",
       "count": 10,
       "levels": [
         23
@@ -195,7 +195,7 @@
     },
     {
       "file": "level-25.json",
-      "hash": "565ac31b0c5a",
+      "hash": "f2c70fe6e656",
       "count": 50,
       "levels": [
         25
@@ -203,7 +203,7 @@
     },
     {
       "file": "level-26.json",
-      "hash": "426e98a289d9",
+      "hash": "6ac3d1cb89dc",
       "count": 50,
       "levels": [
         26
@@ -211,7 +211,7 @@
     },
     {
       "file": "level-27.json",
-      "hash": "bbce1ff62331",
+      "hash": "0952fcc02649",
       "count": 50,
       "levels": [
         27
@@ -219,7 +219,7 @@
     },
     {
       "file": "level-28.json",
-      "hash": "5d00fe171067",
+      "hash": "7a957b971ff9",
       "count": 50,
       "levels": [
         28
@@ -227,16 +227,16 @@
     },
     {
       "file": "level-29.json",
-      "hash": "8725ee3182e8",
-      "count": 130,
+      "hash": "df9e081671b3",
+      "count": 170,
       "levels": [
         29
       ]
     },
     {
       "file": "level-30.json",
-      "hash": "046dbc4c750d",
-      "count": 130,
+      "hash": "31bff00cea73",
+      "count": 170,
       "levels": [
         30
       ]

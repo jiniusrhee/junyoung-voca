@@ -3,6 +3,7 @@ import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
 
 import pkg from './package.json';
+import { UPDATES } from './src/updates';
 
 /** 네이티브(APK) 빌드는 루트에서 서빙되므로 base 가 '/' (CAP_BUILD=1 npm run build) */
 const BASE = process.env.CAP_BUILD ? '/' : '/junyoung-voca/';
@@ -13,6 +14,13 @@ export default defineConfig({
   define: { __APP_VERSION__: JSON.stringify(pkg.version), __APP_VERSION_CODE__: JSON.stringify(pkg.version.split('.').map(Number).reduce((acc: number, n: number, i: number) => acc + n * [10000, 100, 1][i], 0)) },
   plugins: [
     react(),
+    {
+      // 웹앱이 '배포된 버전'을 알 수 있게 version.json 을 같이 낸다(lib/appUpdate.ts 의 checkWebUpdate). 서비스 워커의 미리 받기 목록에는 들지 않는다(json 은 빠져 있다)
+      name: 'emit-version-json',
+      generateBundle() {
+        this.emitFile({ type: 'asset', fileName: 'version.json', source: JSON.stringify({ version: pkg.version, notes: UPDATES[0]?.text ?? '' }) });
+      },
+    },
     VitePWA({
       // 앱(APK)은 자산을 내장하므로 서비스 워커가 필요 없다
       disable: !!process.env.CAP_BUILD,

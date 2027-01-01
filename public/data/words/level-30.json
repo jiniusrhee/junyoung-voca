@@ -1155,6 +1155,11 @@
               "w": "bitter",
               "t": "near",
               "m": "bitter는 '쓰라린, 원망하는'이에요. 뜻대로 안 돼 아이처럼 삐친 모습을 말하는 단어는요?"
+            },
+            {
+              "w": "fractious",
+              "t": "near",
+              "m": "fractious는 사람이나 집단이 '짜증을 잘 내는, 다루기 힘든'이에요. 토라진 몸짓에 어울리는 말은요?"
             }
           ]
         },
@@ -1465,6 +1470,16 @@
               "w": "generous",
               "t": "wrong",
               "m": "generous는 '후한'이라는 칭찬이에요. 무책임하게 펑펑 쓴다는 비판의 단어는요?"
+            },
+            {
+              "w": "dissolute",
+              "t": "near",
+              "m": "dissolute는 행실이 '방탕한'이에요. 돈을 헤프게 쓴다는 뜻의 단어는요?"
+            },
+            {
+              "w": "licentious",
+              "t": "wrong",
+              "m": "licentious는 성적으로 '방종한'이에요. 돈을 헤프게 쓴다는 뜻의 단어는요?"
             }
           ]
         },
@@ -1488,6 +1503,16 @@
               "w": "careless",
               "t": "near",
               "m": "careless는 '부주의한'이에요. 자원을 헤프게 마구 쓴다는 단어는요?"
+            },
+            {
+              "w": "dissolute",
+              "t": "wrong",
+              "m": "dissolute는 사람의 행실이 '방탕한'이에요. 자원을 헤프게 쓴다는 뜻의 단어는요?"
+            },
+            {
+              "w": "licentious",
+              "t": "wrong",
+              "m": "licentious는 성적으로 '방종한'이에요. 자원을 헤프게 쓴다는 뜻의 단어는요?"
             }
           ]
         }
@@ -8666,6 +8691,11 @@
               "w": "railing",
               "t": "ok",
               "m": "railing도 맞아요. 벼락 치듯 격하게 성토한다는, ful-로 시작하는 격식체 단어가 있어요."
+            },
+            {
+              "w": "inveighing",
+              "t": "wrong",
+              "m": "inveighing은 뒤에 against 가 와야 해요. about 과 함께 '호통치다'로 쓰는 단어는요?"
             }
           ]
         }
@@ -10563,6 +10593,3304 @@
       "forms": [
         "venally (부사)",
         "venality (명사)"
+      ]
+    },
+    {
+      "id": "abnegate",
+      "word": "abnegate",
+      "pos": "v",
+      "level": 30,
+      "meanings": [
+        "(욕구·권리를) 버리다, 포기하다",
+        "스스로 끊다, 자제하다"
+      ],
+      "sentences": [
+        {
+          "en": "New parents soon learn to ___ their own comfort for the baby's sake.",
+          "ko": "초보 부모는 아기를 위해 제 편안함을 **버리는** 법을 곧 배운다.",
+          "answer": "abnegate",
+          "ctx": "육아의 현실을 말하며",
+          "note": "원하는 것을 스스로 내려놓음",
+          "alts": [
+            {
+              "w": "renounce",
+              "t": "ok",
+              "m": "renounce도 맞아요. '떨어져 + 부정하다'라는 어원의, ab-로 시작하는 격식체 동사가 있어요."
+            },
+            {
+              "w": "sacrifice",
+              "t": "ok",
+              "m": "sacrifice도 맞아요. 욕구를 스스로 부정하고 내려놓는다는, ab-로 시작하는 동사가 있어요."
+            },
+            {
+              "w": "abrogate",
+              "t": "wrong",
+              "m": "abrogate는 법·협정을 '폐지하다'예요. 철자가 비슷한, 욕구를 스스로 버린다는 동사는요?"
+            }
+          ]
+        },
+        {
+          "en": "The firefighters ___ their right to strike, saying public safety must come first.",
+          "ko": "소방관들은 시민 안전이 먼저라며 파업할 권리를 스스로 **포기했다**.",
+          "answer": "abnegated",
+          "ctx": "노조 성명에서",
+          "alts": [
+            {
+              "w": "relinquished",
+              "t": "ok",
+              "m": "relinquished도 맞아요. 제 권리를 스스로 '아니라고' 밀어낸다는, ab-로 시작하는 동사가 있어요."
+            },
+            {
+              "w": "waived",
+              "t": "ok",
+              "m": "waived도 맞아요. 가진 권리를 스스로 부정하고 내려놓는다는, abn-으로 시작하는 격식체 동사가 있어요."
+            },
+            {
+              "w": "abrogated",
+              "t": "wrong",
+              "m": "abrogated는 법·협정을 없애는 '폐지했다'예요. 철자가 비슷한, 제 권리를 스스로 내려놓는다는 동사는요?"
+            }
+          ]
+        }
+      ],
+      "nuance": "원하는 것이나 가진 권리를 '스스로 부정하고 내려놓다'. renounce보다 격식 있고 드물며 자기희생의 느낌이 강하다('abnegate one's desires/power'). abrogate(법을 폐지하다)와 혼동 주의. 명사 abnegation이 더 자주 쓰인다.",
+      "etym": {
+        "parts": [
+          {
+            "t": "ab-",
+            "m": "떨어져"
+          },
+          {
+            "t": "neg",
+            "m": "부정하다",
+            "root": true
+          },
+          {
+            "t": "-ate",
+            "m": "~하다"
+          }
+        ],
+        "text": "라틴어 abnegare 는 ab-(떨어져)와 negare(부정하다, 아니라고 하다)가 합쳐진 말이에요. '아니라고 하며 밀어내다'에서 자기 욕구나 권리를 '스스로 거부하고 버리다'가 됐어요. negative, deny 와 뿌리가 같아요."
+      },
+      "ipa": "/ˈæbnɪɡeɪt/",
+      "def": "to give up or deny yourself something you want or have a right to",
+      "forms": [
+        "abnegated (과거·과거분사)",
+        "abnegating (현재분사)",
+        "abnegation (명사)"
+      ]
+    },
+    {
+      "id": "apostate",
+      "word": "apostate",
+      "pos": "n",
+      "level": 30,
+      "meanings": [
+        "배교자, 변절자",
+        "(신념·당을) 저버린 사람"
+      ],
+      "sentences": [
+        {
+          "en": "To loyal members, she became a hated ___ the day she left the party.",
+          "ko": "충성 당원들에게 그녀는 탈당한 날부터 미움받는 **변절자**가 됐다.",
+          "answer": "apostate",
+          "ctx": "탈당 뒤의 분위기",
+          "note": "믿음·신념을 버리고 떠난 사람",
+          "alts": [
+            {
+              "w": "renegade",
+              "t": "ok",
+              "m": "renegade도 맞아요. '떨어져 나와 선 사람'이라는 그리스어 어원의, ap-로 시작하는 단어가 있어요."
+            },
+            {
+              "w": "turncoat",
+              "t": "ok",
+              "m": "turncoat도 맞아요. 본래 종교를 버린 사람을 가리키던, ap-로 시작하는 격식체 단어가 있어요."
+            },
+            {
+              "w": "traitor",
+              "t": "ok",
+              "m": "traitor도 맞아요. 믿음·신념을 버리고 떠난 사람을 콕 집어 가리키는, ap-로 시작하는 격식체 단어가 있어요."
+            }
+          ]
+        },
+        {
+          "en": "The regime punished ___ who publicly abandoned the state religion.",
+          "ko": "그 정권은 국교를 공개적으로 버린 **배교자들**을 처벌했다.",
+          "answer": "apostates",
+          "ctx": "역사 수업에서",
+          "alts": [
+            {
+              "w": "renegades",
+              "t": "ok",
+              "m": "renegades도 맞아요. 특히 종교를 버린 사람을 가리키는 격식체로, ap-로 시작하는 단어가 있어요."
+            },
+            {
+              "w": "heretics",
+              "t": "near",
+              "m": "heretics는 교리를 달리 풀이하는 '이단자들'이에요. 종교 자체를 버린 사람들은요?"
+            },
+            {
+              "w": "apostles",
+              "t": "wrong",
+              "m": "apostles는 믿음을 전하는 '사도들'이라 정반대예요. 철자가 닮은, 믿음을 버린 사람들은요?"
+            },
+            {
+              "w": "traitors",
+              "t": "ok",
+              "m": "traitors도 맞아요. 신앙이나 신념을 저버린 사람이라는, a로 시작하는 단어가 있어요."
+            },
+            {
+              "w": "turncoats",
+              "t": "ok",
+              "m": "turncoats도 맞아요. 믿음을 버리고 돌아선 사람이라는, a로 시작하는 격식체 단어가 있어요."
+            }
+          ]
+        }
+      ],
+      "nuance": "종교·정당·신념을 '버리고 떠난 사람'. heretic은 안에 남아 교리를 달리 주장하는 이단자이고, renegade·turncoat은 편을 바꾼 배신자라는 비난이 더 세다. 남은 사람들의 눈으로 본 말이라 대개 비난조이며, 그 행위는 apostasy라고 한다.",
+      "etym": {
+        "parts": [
+          {
+            "t": "apo-",
+            "m": "떨어져"
+          },
+          {
+            "t": "st",
+            "m": "서다",
+            "root": true
+          },
+          {
+            "t": "-ate",
+            "m": "~하는 사람"
+          }
+        ],
+        "text": "그리스어 apostatēs 는 apo-(떨어져)와 histanai(서다)의 어간 sta- 에 사람을 뜻하는 -tēs 가 붙은 말이에요. '떨어져 나와 선 사람', 곧 무리를 이탈한 사람에서 '믿음을 버린 사람'이 됐어요."
+      },
+      "ipa": "/əˈpɑːsteɪt/",
+      "def": "a person who abandons a religion, party or cause they once belonged to",
+      "forms": [
+        "apostates (복수)",
+        "apostasy (명사)"
+      ]
+    },
+    {
+      "id": "arrogate",
+      "word": "arrogate",
+      "pos": "v",
+      "level": 30,
+      "meanings": [
+        "(권리·권한을) 부당하게 차지하다",
+        "제멋대로 가로채다"
+      ],
+      "sentences": [
+        {
+          "en": "No manager should ___ to himself the right to read employees' mail.",
+          "ko": "어떤 관리자도 직원 우편을 읽을 권리를 제멋대로 **차지해서는** 안 된다.",
+          "answer": "arrogate",
+          "ctx": "사내 감시 논란에서",
+          "note": "자격 없이 제 것이라 주장함",
+          "alts": [
+            {
+              "w": "appropriate",
+              "t": "ok",
+              "m": "appropriate도 맞아요. '자기에게 달라고 요구하다'라는 어원의, ar-로 시작하는 동사가 있어요."
+            },
+            {
+              "w": "usurp",
+              "t": "near",
+              "m": "usurp는 남의 자리·권력을 빼앗는 거라 'to himself'와 쓰지 않아요. 제 것인 양 차지한다는 동사는요?"
+            },
+            {
+              "w": "abrogate",
+              "t": "wrong",
+              "m": "abrogate는 법·권리를 '폐지하다'예요. 철자가 비슷한, 권리를 제 것이라 우긴다는 동사는요?"
+            }
+          ]
+        },
+        {
+          "en": "The committee has ___ powers that belong to the whole assembly.",
+          "ko": "그 위원회는 총회 전체에 속한 권한을 **가로챘다**.",
+          "answer": "arrogated",
+          "ctx": "학생회 회의록에서",
+          "alts": [
+            {
+              "w": "usurped",
+              "t": "ok",
+              "m": "usurped도 맞아요. 자격 없이 제 것이라 주장한다는 뜻의, ar-로 시작하는 격식체 동사가 있어요."
+            },
+            {
+              "w": "seized",
+              "t": "ok",
+              "m": "seized도 맞아요. 제멋대로 제 몫이라 우긴다는 느낌이 담긴, ar-로 시작하는 동사가 있어요."
+            },
+            {
+              "w": "assumed",
+              "t": "near",
+              "m": "assumed는 그냥 '떠맡았다'는 중립적인 말이에요. 자격 없이 가로챘다는 비난이 담긴 동사는요?"
+            }
+          ]
+        }
+      ],
+      "nuance": "권리·권한·공로를 '자격도 없이 제 것이라 주장하거나 차지하다'. 'arrogate (to oneself) the right/power'가 대표 구조다. usurp는 남의 자리·권력을 실제로 빼앗는 쪽이고, abrogate(폐지하다)는 철자만 닮은 다른 말이다. arrogant와 뿌리가 같다.",
+      "etym": {
+        "parts": [
+          {
+            "t": "ar-",
+            "m": "~에게"
+          },
+          {
+            "t": "rog",
+            "m": "청하다, 묻다",
+            "root": true
+          },
+          {
+            "t": "-ate",
+            "m": "~하다"
+          }
+        ],
+        "text": "라틴어 arrogare 는 ad-(~에게)가 r 앞에서 ar- 로 바뀐 것과 rogare(청하다, 묻다)가 합쳐진 말이에요. '자기에게 달라고 요구하다'에서 '자격 없이 제 것이라 주장하다'가 됐어요. arrogant(거만한)도 여기서 나왔어요."
+      },
+      "ipa": "/ˈærəɡeɪt/",
+      "def": "to take a right or power for yourself as if it were yours, with no real claim to it",
+      "forms": [
+        "arrogated (과거·과거분사)",
+        "arrogating (현재분사)",
+        "arrogation (명사)"
+      ]
+    },
+    {
+      "id": "captious",
+      "word": "captious",
+      "pos": "adj",
+      "level": 30,
+      "meanings": [
+        "트집 잡기 좋아하는, 흠을 들추는",
+        "(질문이) 꼬투리를 잡으려는"
+      ],
+      "sentences": [
+        {
+          "en": "My ___ uncle finds a flaw in every gift, however carefully we choose it.",
+          "ko": "**트집 잡기 좋아하는** 삼촌은 아무리 공들여 고른 선물에서도 흠을 찾아낸다.",
+          "answer": "captious",
+          "ctx": "명절 선물을 고르며",
+          "note": "사소한 흠을 일일이 들춤",
+          "alts": [
+            {
+              "w": "carping",
+              "t": "ok",
+              "m": "carping도 맞아요. 말꼬리를 '붙잡으려는'이라는 어원의, cap-으로 시작하는 단어가 있어요."
+            },
+            {
+              "w": "critical",
+              "t": "ok",
+              "m": "critical도 맞아요. 사소한 흠까지 들춘다는 뜻의 격식체로, cap-으로 시작하는 단어가 있어요."
+            },
+            {
+              "w": "querulous",
+              "t": "near",
+              "m": "querulous는 제 처지를 '투덜대는' 거예요. 남의 흠을 하나하나 들춘다는 단어는요?"
+            }
+          ]
+        },
+        {
+          "en": "The lawyer wore the witness down with ___ questions about tiny details.",
+          "ko": "변호사는 자잘한 데를 **꼬투리 잡는** 질문으로 증인을 지치게 했다.",
+          "answer": "captious",
+          "ctx": "반대 신문에서",
+          "alts": [
+            {
+              "w": "nitpicking",
+              "t": "ok",
+              "m": "nitpicking도 맞아요. 걸고넘어지려는 의도가 담긴 격식체로, cap-으로 시작하는 단어가 있어요."
+            },
+            {
+              "w": "pedantic",
+              "t": "near",
+              "m": "pedantic은 규칙·지식을 따지며 아는 체하는 거예요. 꼬투리를 잡아 걸려들게 하려는 질문은요?"
+            },
+            {
+              "w": "capricious",
+              "t": "wrong",
+              "m": "capricious는 '변덕스러운'이에요. 철자가 비슷한, 트집을 잡으려 든다는 단어는요?"
+            }
+          ]
+        }
+      ],
+      "nuance": "사소한 흠을 찾아내 '트집 잡기를 좋아하는'. 사람뿐 아니라 상대를 걸려들게 하려는 질문·반론에도 쓴다('captious questions/objections'). pedantic은 규칙·지식을 따지는 쪽, querulous는 투덜대는 쪽. 동사 cavil과 뜻이 통하고 capricious(변덕스러운)와는 철자만 닮았다.",
+      "etym": {
+        "parts": [
+          {
+            "t": "capt",
+            "m": "붙잡다",
+            "root": true
+          },
+          {
+            "t": "-ious",
+            "m": "~한"
+          }
+        ],
+        "text": "라틴어 captiosus(속임수의, 덫을 놓는)에서 왔어요. capere(잡다)에서 나온 captio 가 '붙잡기, 속임수'라는 뜻이었어요. 말꼬리를 '붙잡으려는'이라는 데서 '트집을 잡는'이 됐어요. capture 와 뿌리가 같아요."
+      },
+      "ipa": "/ˈkæpʃəs/",
+      "def": "always looking for small mistakes to complain about or argue over",
+      "forms": [
+        "captiously (부사)",
+        "captiousness (명사)"
+      ]
+    },
+    {
+      "id": "chary",
+      "word": "chary",
+      "pos": "adj",
+      "level": 30,
+      "meanings": [
+        "조심스러운, 꺼리는",
+        "(주기를) 아끼는"
+      ],
+      "sentences": [
+        {
+          "en": "After two bad landlords, we are ___ of signing another long lease.",
+          "ko": "집주인에게 두 번 데이고 나니 장기 계약을 또 하기가 **꺼려진다**.",
+          "answer": "chary",
+          "ctx": "이사할 집을 알아보며",
+          "note": "손해 볼까 봐 선뜻 나서지 않음",
+          "alts": [
+            {
+              "w": "wary",
+              "t": "ok",
+              "m": "wary도 맞아요. 옛 영어의 '근심'에서 온, ch-로 시작하는 다섯 글자 단어가 있어요."
+            },
+            {
+              "w": "leery",
+              "t": "ok",
+              "m": "leery도 맞아요. 걱정돼서 선뜻 하지 않는다는 격식체로, ch-로 시작하는 단어가 있어요."
+            },
+            {
+              "w": "cautious",
+              "t": "ok",
+              "m": "cautious도 통해요. 'of + 동명사'와 짝을 이루는 예스러운 말로, ch-로 시작하는 단어가 있어요."
+            }
+          ]
+        },
+        {
+          "en": "Our coach is ___ of praise, so one kind word means a lot.",
+          "ko": "우리 코치는 칭찬에 **인색해서** 다정한 한마디가 큰 의미가 있다.",
+          "answer": "chary",
+          "ctx": "운동부 이야기를 하며",
+          "note": "함부로 주지 않고 아낌",
+          "alts": [
+            {
+              "w": "sparing",
+              "t": "ok",
+              "m": "sparing도 맞아요. 함부로 내주지 않고 아낀다는, ch-로 시작하는 다섯 글자 단어가 있어요."
+            },
+            {
+              "w": "wary",
+              "t": "near",
+              "m": "wary of praise는 칭찬을 '경계한다'는 뜻이 돼요. 칭찬을 잘 주지 않고 아낀다는 단어는요?"
+            },
+            {
+              "w": "stingy",
+              "t": "near",
+              "m": "stingy는 뒤에 with가 오고 돈에 인색하다는 느낌이에요. 'of praise'와 쓰는, 아낀다는 단어는요?"
+            }
+          ]
+        }
+      ],
+      "nuance": "위험이나 손해가 걱정돼 '선뜻 하지 않는'. 주로 'chary of (doing) something' 꼴로 쓰고 wary보다 격식 있고 예스럽다. 'chary of praise'처럼 '함부로 주지 않고 아끼는'이라는 뜻도 있다. cheery(명랑한)와 혼동 주의.",
+      "etym": {
+        "parts": [
+          {
+            "t": "char",
+            "m": "근심",
+            "root": true
+          },
+          {
+            "t": "-y",
+            "m": "~한"
+          }
+        ],
+        "text": "고대 영어 cearig(근심에 찬, 슬퍼하는)에서 왔고, 이 말은 cearu(근심, 걱정)에서 나왔어요. care 와 뿌리가 같아요. '걱정이 많은'이 '걱정돼서 조심하는, 선뜻 내주지 않는'으로 바뀌었어요."
+      },
+      "ipa": "/ˈtʃɛri/",
+      "def": "holding back from doing or giving something for fear of the risk or cost",
+      "forms": [
+        "charily (부사)",
+        "chariness (명사)"
+      ]
+    },
+    {
+      "id": "complaisant",
+      "word": "complaisant",
+      "pos": "adj",
+      "level": 30,
+      "meanings": [
+        "남의 뜻을 잘 따르는, 고분고분한",
+        "비위를 잘 맞추는"
+      ],
+      "sentences": [
+        {
+          "en": "Our ___ host cheerfully changed the menu for every picky guest.",
+          "ko": "**싹싹하게 맞춰 주는** 주인은 까다로운 손님마다 기꺼이 메뉴를 바꿨다.",
+          "answer": "complaisant",
+          "ctx": "저녁 모임을 떠올리며",
+          "note": "남을 기쁘게 하려고 선뜻 따름",
+          "alts": [
+            {
+              "w": "obliging",
+              "t": "ok",
+              "m": "obliging도 맞아요. '함께 기쁘게 하다'라는 프랑스어에서 온, com-으로 시작하는 단어가 있어요."
+            },
+            {
+              "w": "amenable",
+              "t": "near",
+              "m": "amenable은 제안·설득을 '잘 받아들이는'이에요. 먼저 나서서 남의 뜻을 맞춰 준다는 단어는요?"
+            },
+            {
+              "w": "complacent",
+              "t": "wrong",
+              "m": "complacent는 '현실에 안주하는'이에요. 철자가 비슷한, 남의 뜻을 잘 맞춰 준다는 단어는요?"
+            }
+          ]
+        },
+        {
+          "en": "He was too ___ to refuse, so he ended up on four committees.",
+          "ko": "그는 너무 **고분고분해서** 거절을 못 했고 결국 위원회 네 곳에 들어갔다.",
+          "answer": "complaisant",
+          "ctx": "동료를 두고",
+          "alts": [
+            {
+              "w": "accommodating",
+              "t": "ok",
+              "m": "accommodating도 맞아요. 남의 마음에 들려고 선뜻 따른다는, com-으로 시작하는 단어가 있어요."
+            },
+            {
+              "w": "compliant",
+              "t": "ok",
+              "m": "compliant도 맞아요. 기쁘게 해 주려는 마음이 담긴 프랑스어풍 단어로, -aisant로 끝나요."
+            },
+            {
+              "w": "obsequious",
+              "t": "near",
+              "m": "obsequious는 윗사람에게 굽실거리는 '비굴한'이에요. 그저 거절을 못 하고 맞춰 준다는 단어는요?"
+            }
+          ]
+        }
+      ],
+      "nuance": "남을 기쁘게 하려고 '선뜻 뜻을 맞춰 주는'. obliging·accommodating의 격식체로, 줏대 없이 따른다는 가벼운 비판이 실리기도 한다. obsequious는 비굴하게 굽실거리는 쪽. 발음·철자가 닮은 complacent(안주하는, 자기만족의)와 혼동 주의.",
+      "etym": {
+        "parts": [
+          {
+            "t": "com-",
+            "m": "함께"
+          },
+          {
+            "t": "plais",
+            "m": "기쁘게 하다",
+            "root": true
+          },
+          {
+            "t": "-ant",
+            "m": "~하는"
+          }
+        ],
+        "text": "프랑스어 complaire(남의 마음에 들게 하다)의 현재분사에서 왔어요. 라틴어 complacere 가 뿌리로, com-(함께)과 placere(기쁘게 하다)가 합쳐진 말이에요. complacent 와 같은 뿌리인데, 이쪽은 '남을' 기쁘게 하려는 태도를 가리켜요."
+      },
+      "ipa": "/kəmˈpleɪsənt/",
+      "def": "ready to go along with what other people want in order to please them",
+      "forms": [
+        "complaisantly (부사)",
+        "complaisance (명사)"
+      ]
+    },
+    {
+      "id": "concomitant",
+      "word": "concomitant",
+      "pos": "adj",
+      "level": 30,
+      "meanings": [
+        "수반되는, 딸려 오는",
+        "함께 일어나는"
+      ],
+      "sentences": [
+        {
+          "en": "The new factory brought jobs and the ___ problems of noise and traffic.",
+          "ko": "새 공장은 일자리와 함께 그에 **따르는** 소음·교통 문제를 가져왔다.",
+          "answer": "concomitant",
+          "ctx": "지역 개발 기사에서",
+          "note": "어떤 일에 딸려 함께 생김",
+          "alts": [
+            {
+              "w": "attendant",
+              "t": "ok",
+              "m": "attendant도 맞아요. '길동무처럼 따라붙는'이라는 어원의, con-으로 시작하는 격식체 단어가 있어요."
+            },
+            {
+              "w": "accompanying",
+              "t": "ok",
+              "m": "accompanying도 맞아요. 어떤 일에 딸려 함께 온다는 학술어로, con-으로 시작하는 단어가 있어요."
+            },
+            {
+              "w": "commensurate",
+              "t": "near",
+              "m": "commensurate는 크기·정도가 '걸맞은'이에요. 그저 딸려서 함께 생긴다는 단어는요?"
+            }
+          ]
+        },
+        {
+          "en": "Loss of appetite is often ___ with prolonged stress.",
+          "ko": "식욕 부진은 흔히 오랜 스트레스와 **함께 나타난다**.",
+          "answer": "concomitant",
+          "ctx": "건강 칼럼에서",
+          "alts": [
+            {
+              "w": "associated",
+              "t": "ok",
+              "m": "associated도 맞아요. 함께 나타난다는 뜻의 학술어로, con-으로 시작해 -ant로 끝나는 단어가 있어요."
+            },
+            {
+              "w": "concurrent",
+              "t": "ok",
+              "m": "concurrent도 통해요. '동행하는'이라는 어원의, conc-로 시작하는 또 다른 단어가 있어요."
+            },
+            {
+              "w": "consistent",
+              "t": "near",
+              "m": "consistent with는 '~와 모순되지 않는'이에요. 함께 나타난다는 뜻의 단어는요?"
+            }
+          ]
+        }
+      ],
+      "nuance": "어떤 일에 '딸려서 함께 일어나는'. 'a concomitant increase/risk', 'concomitant with'로 쓰는 격식·학술체다. simultaneous는 단지 때가 같은 것, commensurate는 크기가 걸맞은 것. 명사로 'a concomitant of'(~에 따르는 것)도 쓴다.",
+      "etym": {
+        "parts": [
+          {
+            "t": "con-",
+            "m": "함께"
+          },
+          {
+            "t": "comit",
+            "m": "동행하다",
+            "root": true
+          },
+          {
+            "t": "-ant",
+            "m": "~하는"
+          }
+        ],
+        "text": "라틴어 concomitari(함께 따라가다)의 현재분사에서 왔어요. con-(함께)과 comes(길동무)에서 나온 comitari(동행하다)가 합쳐졌어요. '길동무처럼 따라붙는'이라는 데서 '수반되는'이 됐어요. count(백작)도 comes 에서 왔어요."
+      },
+      "ipa": "/kənˈkɑːmɪtənt/",
+      "def": "happening together with something else, often as a result of it",
+      "forms": [
+        "concomitantly (부사)",
+        "concomitance (명사)"
+      ]
+    },
+    {
+      "id": "cynosure",
+      "word": "cynosure",
+      "pos": "n",
+      "level": 30,
+      "meanings": [
+        "관심의 초점, 주목의 대상",
+        "길잡이"
+      ],
+      "sentences": [
+        {
+          "en": "In her scarlet gown, the singer was the ___ of all eyes.",
+          "ko": "진홍색 드레스를 입은 그 가수는 모든 시선의 **초점**이었다.",
+          "answer": "cynosure",
+          "ctx": "시상식장에서",
+          "note": "모두가 감탄하며 눈길을 모음",
+          "alts": [
+            {
+              "w": "focus",
+              "t": "ok",
+              "m": "focus도 맞아요. '개의 꼬리'라는 별자리 이름에서 온, cy-로 시작하는 단어가 있어요."
+            },
+            {
+              "w": "center",
+              "t": "ok",
+              "m": "center도 맞아요. 길잡이 별처럼 눈길을 모은다는, cy-로 시작하는 문어체 단어가 있어요."
+            },
+            {
+              "w": "paragon",
+              "t": "near",
+              "m": "paragon은 본받을 '모범'이에요. 모두의 눈길이 쏠리는 대상을 뜻하는 단어는요?"
+            }
+          ]
+        },
+        {
+          "en": "The restored clock tower has become the ___ of the old town.",
+          "ko": "복원된 시계탑은 구시가지에서 **이목을 끄는 명물**이 됐다.",
+          "answer": "cynosure",
+          "ctx": "여행 안내서에서",
+          "alts": [
+            {
+              "w": "centerpiece",
+              "t": "ok",
+              "m": "centerpiece도 맞아요. 뱃사람들이 올려다보던 별에서 온, cy-로 시작하는 단어가 있어요."
+            },
+            {
+              "w": "highlight",
+              "t": "ok",
+              "m": "highlight도 통해요. 모두가 바라보는 대상이라는 뜻의 문어체로, cy-로 시작하는 단어가 있어요."
+            },
+            {
+              "w": "sinecure",
+              "t": "wrong",
+              "m": "sinecure는 일 없이 보수만 받는 '한직'이에요. 철자가 닮은, 눈길이 쏠리는 대상은요?"
+            }
+          ]
+        }
+      ],
+      "nuance": "모두의 눈길과 감탄이 쏠리는 '주목의 대상'. 'the cynosure of all eyes'로 가장 자주 쓰는 문어체다. center of attention의 격식 표현이고 paragon(모범)·pinnacle(정점)과는 다르다. 본래 작은곰자리와 북극성을 가리켜서 '길잡이'라는 뜻도 있다.",
+      "etym": {
+        "parts": [
+          {
+            "t": "cynos",
+            "m": "개의",
+            "root": true
+          },
+          {
+            "t": "ure",
+            "m": "꼬리"
+          }
+        ],
+        "text": "그리스어 kynosoura 는 kynos(개의)와 oura(꼬리)가 합쳐진 '개의 꼬리'로, 북극성이 든 작은곰자리를 부르던 이름이에요. 뱃사람들이 길잡이로 올려다보던 별이라는 데서 '모두의 눈길이 쏠리는 대상'이 됐어요."
+      },
+      "ipa": "/ˈsaɪnəʃʊr/",
+      "def": "someone or something that everybody present looks at and admires",
+      "forms": [
+        "cynosures (복수)"
+      ]
+    },
+    {
+      "id": "desuetude",
+      "word": "desuetude",
+      "pos": "n",
+      "level": 30,
+      "meanings": [
+        "쓰이지 않게 됨, 폐용",
+        "(법·관습의) 사문화"
+      ],
+      "sentences": [
+        {
+          "en": "The custom of sending handwritten thank-you notes has fallen into ___.",
+          "ko": "손으로 쓴 감사 편지를 보내는 관습은 이제 **쓰이지 않게** 됐다.",
+          "answer": "desuetude",
+          "ctx": "예절의 변화를 말하며",
+          "note": "오래 쓰지 않아 잊힌 상태",
+          "alts": [
+            {
+              "w": "disuse",
+              "t": "ok",
+              "m": "disuse도 맞아요. '익숙함에서 멀어짐'이라는 어원의, de-로 시작하는 격식체 명사가 있어요."
+            },
+            {
+              "w": "abeyance",
+              "t": "ok",
+              "m": "abeyance도 통해요. 쓰는 습관이 아예 끊겼다는 뜻의, de-로 시작하는 아홉 글자 명사가 있어요."
+            },
+            {
+              "w": "disrepair",
+              "t": "near",
+              "m": "disrepair는 건물·기계가 '낡아 망가진 상태'예요. 관습·법이 쓰이지 않게 된 상태는요?"
+            }
+          ]
+        },
+        {
+          "en": "Though never repealed, the old statute lost its force through long ___.",
+          "ko": "그 옛 법령은 폐지된 적은 없지만 오랜 **사문화**로 효력을 잃었다.",
+          "answer": "desuetude",
+          "ctx": "법학 강의에서",
+          "alts": [
+            {
+              "w": "neglect",
+              "t": "ok",
+              "m": "neglect도 통해요. 오래 쓰이지 않았다는 뜻의 법률·격식 용어로, de-로 시작하는 명사가 있어요."
+            },
+            {
+              "w": "obsolescence",
+              "t": "near",
+              "m": "obsolescence는 낡아서 '구식이 됨'이에요. 쓰는 일이 끊겼다는 뜻의 명사는요?"
+            },
+            {
+              "w": "abolition",
+              "t": "wrong",
+              "m": "abolition은 일부러 없애는 '폐지'라 앞말과 모순돼요. 그냥 쓰이지 않게 된 상태는요?"
+            },
+            {
+              "w": "abeyance",
+              "t": "near",
+              "m": "abeyance는 잠시 멈춰 둔 '보류' 상태예요. 오래 쓰이지 않아 효력을 잃는 것을 가리키는 말은요?"
+            }
+          ]
+        }
+      ],
+      "nuance": "관습·법·제도가 '오래 쓰이지 않아 쓰임이나 효력을 잃은 상태'. 거의 'fall into desuetude'로 쓰는 아주 격식 있는 말이고, 법학에서는 쓰이지 않아 효력을 잃는 '사문화'를 가리킨다. 일상어는 disuse다.",
+      "etym": {
+        "parts": [
+          {
+            "t": "de-",
+            "m": "반대로"
+          },
+          {
+            "t": "suet",
+            "m": "익숙해지다",
+            "root": true
+          },
+          {
+            "t": "-ude",
+            "m": "~한 상태"
+          }
+        ],
+        "text": "라틴어 desuetudo 는 desuescere(익숙함을 잃다)에서 나왔어요. de-(반대로)와 suescere(익숙해지다)가 합쳐진 말이에요. '익숙하던 것에서 멀어진 상태'가 '쓰이지 않게 됨'이 됐어요. custom(관습)도 suescere 에서 왔어요."
+      },
+      "ipa": "/ˈdɛswɪtuːd/",
+      "def": "the state of no longer being used or practiced",
+      "forms": []
+    },
+    {
+      "id": "disquisition",
+      "word": "disquisition",
+      "pos": "n",
+      "level": 30,
+      "meanings": [
+        "(길고 자세한) 논고, 논문",
+        "장황한 설명"
+      ],
+      "sentences": [
+        {
+          "en": "I asked about the wine and got a long, earnest ___ on soil types.",
+          "ko": "와인에 대해 물었더니 토양 종류에 관한 길고 진지한 **강론**이 돌아왔다.",
+          "answer": "disquisition",
+          "ctx": "와인 가게에서",
+          "note": "한 주제를 길고 자세히 논함",
+          "alts": [
+            {
+              "w": "lecture",
+              "t": "ok",
+              "m": "lecture도 맞아요. '샅샅이 캐묻다'라는 어원의, disq-로 시작하는 격식체 명사가 있어요."
+            },
+            {
+              "w": "discourse",
+              "t": "ok",
+              "m": "discourse도 맞아요. 한 주제를 길게 파고든 글·말을 뜻하는, disq-로 시작하는 단어가 있어요."
+            },
+            {
+              "w": "diatribe",
+              "t": "near",
+              "m": "diatribe는 화를 내며 퍼붓는 '비난'이에요. 그저 길고 자세하게 논한다는 명사는요?"
+            }
+          ]
+        },
+        {
+          "en": "His letters are full of learned ___ on law and history.",
+          "ko": "그의 편지에는 법과 역사에 대한 학구적인 **논고**가 가득하다.",
+          "answer": "disquisitions",
+          "ctx": "옛 학자의 서간집",
+          "alts": [
+            {
+              "w": "treatises",
+              "t": "ok",
+              "m": "treatises도 맞아요. 꼼꼼한 탐구를 길게 풀어 쓴 글이라는, disq-로 시작하는 단어가 있어요."
+            },
+            {
+              "w": "digressions",
+              "t": "near",
+              "m": "digressions는 본론에서 벗어난 '여담'이에요. 한 주제를 깊이 논한 글은요?"
+            },
+            {
+              "w": "inquisitions",
+              "t": "wrong",
+              "m": "inquisitions는 가혹한 '심문'이에요. 뿌리가 같고 철자가 닮은, 길고 자세한 논고는요?"
+            }
+          ]
+        }
+      ],
+      "nuance": "한 주제를 '길고 자세하게 논한 글이나 말'. 'a disquisition on ~'으로 쓰며, 일상에서는 지나치게 길고 학구적인 설명을 살짝 비꼴 때 쓴다. diatribe·harangue는 화난 비난·훈계, treatise는 체계를 갖춘 학술 논문. inquisition(심문)과 혼동 주의.",
+      "etym": {
+        "parts": [
+          {
+            "t": "dis-",
+            "m": "사방으로"
+          },
+          {
+            "t": "quisit",
+            "m": "찾다, 묻다",
+            "root": true
+          },
+          {
+            "t": "-ion",
+            "m": "~하는 것"
+          }
+        ],
+        "text": "라틴어 disquisitio(조사, 탐구)에서 왔어요. dis-(사방으로)와 quaerere(찾다, 묻다)가 합쳐진 disquirere 는 '샅샅이 캐묻다'라는 뜻이었어요. '꼼꼼한 탐구'가 그 결과를 길게 풀어 쓴 '논고'가 됐어요. question, inquire 와 뿌리가 같아요."
+      },
+      "ipa": "/ˌdɪskwɪˈzɪʃən/",
+      "def": "a long, detailed piece of writing or speech on one subject",
+      "forms": [
+        "disquisitions (복수)"
+      ]
+    },
+    {
+      "id": "doggerel",
+      "word": "doggerel",
+      "pos": "n",
+      "level": 30,
+      "meanings": [
+        "엉터리 시, 조잡한 운문",
+        "(우스꽝스러운) 서툰 시"
+      ],
+      "sentences": [
+        {
+          "en": "The birthday card had four lines of cheerful ___ about getting old.",
+          "ko": "생일 카드에는 나이 듦을 놀리는 명랑한 **엉터리 시**가 네 줄 적혀 있었다.",
+          "answer": "doggerel",
+          "ctx": "카드를 열어 보고",
+          "note": "운만 맞춘 서툴고 우스운 시",
+          "alts": [
+            {
+              "w": "verse",
+              "t": "ok",
+              "m": "verse도 맞아요. 그중에서도 서툴고 우스운 것만 가리키는, dog-로 시작하는 단어가 있어요."
+            },
+            {
+              "w": "rhyme",
+              "t": "ok",
+              "m": "rhyme도 맞아요. 운만 억지로 맞춘 조잡한 시를 가리키는, dog-로 시작하는 단어가 있어요."
+            },
+            {
+              "w": "drivel",
+              "t": "near",
+              "m": "drivel은 그냥 '헛소리'예요. 운을 맞춘 서툰 시를 콕 집어 가리키는 단어는요?"
+            }
+          ]
+        },
+        {
+          "en": "The poet dismissed his own early work as mere ___.",
+          "ko": "그 시인은 자신의 초기작을 한낱 **엉터리 시**라고 깎아내렸다.",
+          "answer": "doggerel",
+          "ctx": "시인의 회고록에서",
+          "alts": [
+            {
+              "w": "rubbish",
+              "t": "near",
+              "m": "rubbish는 그냥 '쓰레기 같은 것'이에요. 서툰 시를 콕 집어 가리키는 단어는요?"
+            },
+            {
+              "w": "bathos",
+              "t": "near",
+              "m": "bathos는 숭고하다가 갑자기 시시해지는 '점강'이에요. 조잡한 시 자체를 가리키는 단어는요?"
+            },
+            {
+              "w": "platitudes",
+              "t": "wrong",
+              "m": "platitudes는 '진부한 말'이에요. 운율만 맞춘 조잡한 시를 가리키는 단어는요?"
+            }
+          ]
+        }
+      ],
+      "nuance": "운율과 각운만 억지로 맞춘 '서툴고 우스꽝스러운 시'. 셀 수 없는 명사로 'a piece of doggerel', 'mere doggerel'처럼 쓴다. 일부러 웃기려고 쓴 가벼운 시에도, 못 쓴 시를 깎아내릴 때도 쓴다. light verse는 잘 쓴 익살 시라 다르다.",
+      "etym": {
+        "parts": [
+          {
+            "t": "dog",
+            "m": "개",
+            "root": true
+          },
+          {
+            "t": "-erel",
+            "m": "하찮은 것"
+          }
+        ],
+        "text": "14세기 영어에 처음 나타난 말로 정확한 기원은 확실하지 않아요. dog(개)에 얕잡는 느낌의 -erel 이 붙었다고 보는 견해가 많아요. 형편없는 것에 dog 을 붙이던 옛 습관과 통해서, '개에게나 어울릴 시'쯤 되는 말이에요."
+      },
+      "ipa": "/ˈdɔːɡərəl/",
+      "def": "clumsy, often comic verse with forced rhymes and little literary value",
+      "forms": []
+    },
+    {
+      "id": "effulgent",
+      "word": "effulgent",
+      "pos": "adj",
+      "level": 30,
+      "meanings": [
+        "눈부시게 빛나는, 찬란한",
+        "(표정이) 환한"
+      ],
+      "sentences": [
+        {
+          "en": "The ___ morning sun turned the snowy field into a sheet of light.",
+          "ko": "**찬란한** 아침 해가 눈 덮인 들판을 빛의 장막으로 바꿔 놓았다.",
+          "answer": "effulgent",
+          "ctx": "겨울 산장의 아침",
+          "note": "빛을 쏟아 내듯 눈부심",
+          "alts": [
+            {
+              "w": "radiant",
+              "t": "ok",
+              "m": "radiant도 맞아요. '밖으로 빛을 내뿜는'이라는 어원의, ef-로 시작하는 문어체 단어가 있어요."
+            },
+            {
+              "w": "brilliant",
+              "t": "ok",
+              "m": "brilliant도 맞아요. 빛이 넘쳐흐른다는 느낌의 문어체로, ef-로 시작하는 단어가 있어요."
+            },
+            {
+              "w": "dazzling",
+              "t": "ok",
+              "m": "dazzling도 맞아요. 눈이 부시도록 빛을 쏟아 낸다는 문어체로, ef-로 시작하는 단어가 있어요."
+            }
+          ]
+        },
+        {
+          "en": "The bride's ___ smile seemed to light up the whole room.",
+          "ko": "신부의 **환한** 미소가 방 전체를 밝히는 듯했다.",
+          "answer": "effulgent",
+          "ctx": "결혼식장에서",
+          "alts": [
+            {
+              "w": "beaming",
+              "t": "ok",
+              "m": "beaming도 맞아요. 번쩍이는 빛(fulg)이 들어 있는 문어체로, ef-로 시작하는 단어가 있어요."
+            },
+            {
+              "w": "glowing",
+              "t": "ok",
+              "m": "glowing도 맞아요. 빛을 내뿜듯 환하다는 뜻의 문어체로, ef-로 시작하는 단어가 있어요."
+            },
+            {
+              "w": "beatific",
+              "t": "near",
+              "m": "beatific은 더없이 평온하고 행복한 미소예요. 빛이 나듯 환하다는 단어는요?"
+            }
+          ]
+        }
+      ],
+      "nuance": "빛을 쏟아 내듯 '눈부시게 빛나는'. radiant·brilliant의 문어체로 해·달·보석 같은 빛과, 기쁨으로 환한 표정('an effulgent smile')에 쓴다. refulgent도 비슷한 말. effusive(감정을 쏟아 내는)와 혼동 주의. 명사는 effulgence.",
+      "etym": {
+        "parts": [
+          {
+            "t": "ef-",
+            "m": "밖으로"
+          },
+          {
+            "t": "fulg",
+            "m": "빛나다",
+            "root": true
+          },
+          {
+            "t": "-ent",
+            "m": "~하는"
+          }
+        ],
+        "text": "라틴어 effulgere 의 현재분사에서 왔어요. ex-(밖으로)가 f 앞에서 ef- 로 바뀐 것과 fulgere(빛나다, 번쩍이다)가 합쳐진 말이에요. '빛을 밖으로 내뿜는'이 '눈부시게 빛나는'이 됐어요. fulminate 의 fulmen(번개)도 같은 뿌리예요."
+      },
+      "ipa": "/ɪˈfʌldʒənt/",
+      "def": "pouring out bright light, or glowing with joy",
+      "forms": [
+        "effulgently (부사)",
+        "effulgence (명사)"
+      ]
+    },
+    {
+      "id": "emollient",
+      "word": "emollient",
+      "pos": "adj",
+      "level": 30,
+      "meanings": [
+        "(말·태도가) 달래는, 누그러뜨리는",
+        "(피부를) 부드럽게 하는"
+      ],
+      "sentences": [
+        {
+          "en": "The minister's ___ reply did little to calm the furious farmers.",
+          "ko": "장관의 **달래는** 답변은 성난 농민들을 진정시키는 데 별 소용이 없었다.",
+          "answer": "emollient",
+          "ctx": "농가 보상 논란에서",
+          "note": "화를 누그러뜨리려는 부드러움",
+          "alts": [
+            {
+              "w": "soothing",
+              "t": "ok",
+              "m": "soothing도 맞아요. '부드럽게 하다'라는 어원의, em-으로 시작하는 격식체 단어가 있어요."
+            },
+            {
+              "w": "conciliatory",
+              "t": "ok",
+              "m": "conciliatory도 맞아요. 본래 피부 연고에 쓰던, em-으로 시작하는 단어가 있어요."
+            },
+            {
+              "w": "anodyne",
+              "t": "near",
+              "m": "anodyne은 자극이 없어 '무난한'이에요. 상대의 화를 달래려는 부드러움을 뜻하는 단어는요?"
+            }
+          ]
+        },
+        {
+          "en": "This ___ lotion keeps dry skin from cracking in cold weather.",
+          "ko": "이 **보습** 로션은 추운 날 건조한 피부가 트지 않게 해 준다.",
+          "answer": "emollient",
+          "ctx": "약국에서 설명을 듣고",
+          "note": "피부를 부드럽고 촉촉하게 함",
+          "alts": [
+            {
+              "w": "moisturizing",
+              "t": "ok",
+              "m": "moisturizing도 맞아요. 피부를 부드럽게 한다는 뜻의 전문 용어로, em-으로 시작하는 단어가 있어요."
+            },
+            {
+              "w": "softening",
+              "t": "ok",
+              "m": "softening도 맞아요. 바로 그 '부드럽게 하는'이라는 라틴어에서 온, em-으로 시작하는 단어가 있어요."
+            },
+            {
+              "w": "abrasive",
+              "t": "wrong",
+              "m": "abrasive는 '문질러 깎는, 거친'이라 정반대예요. 피부를 부드럽게 한다는 단어는요?"
+            }
+          ]
+        }
+      ],
+      "nuance": "본래 피부를 '부드럽게 하는'(emollient cream)이고, 비유적으로 화난 상대를 '달래고 누그러뜨리는' 말·태도에 쓴다('an emollient tone'). conciliatory보다 부드럽게 어르는 느낌이고, anodyne은 그저 무난하다는 뜻이다. 명사로는 피부 연화제를 가리킨다.",
+      "etym": {
+        "parts": [
+          {
+            "t": "e-",
+            "m": "밖으로"
+          },
+          {
+            "t": "moll",
+            "m": "부드러운",
+            "root": true
+          },
+          {
+            "t": "-ient",
+            "m": "~하는"
+          }
+        ],
+        "text": "라틴어 emollire 의 현재분사에서 왔어요. ex-(밖으로, 여기서는 '완전히'라는 강조)와 mollis(부드러운)에서 나온 mollire(부드럽게 하다)가 합쳐졌어요. 피부를 부드럽게 하는 약에서 '마음을 누그러뜨리는'으로 넓어졌어요. mollify 와 뿌리가 같아요."
+      },
+      "ipa": "/ɪˈmɑːliənt/",
+      "def": "making skin softer, or making an angry person or tense situation calmer",
+      "forms": [
+        "emollient (명사: 연화제)"
+      ]
+    },
+    {
+      "id": "expiate",
+      "word": "expiate",
+      "pos": "v",
+      "level": 30,
+      "meanings": [
+        "속죄하다, (죄를) 씻다",
+        "(잘못의) 대가를 치르다"
+      ],
+      "sentences": [
+        {
+          "en": "She hoped that years of honest work would ___ her guilt in the fraud.",
+          "ko": "그녀는 여러 해의 정직한 노동이 사기에 가담한 죄를 **씻어 주길** 바랐다.",
+          "answer": "expiate",
+          "ctx": "출소한 뒤의 다짐",
+          "note": "대가를 치러 죄를 씻음",
+          "alts": [
+            {
+              "w": "atone",
+              "t": "near",
+              "m": "atone은 뒤에 for가 있어야 해요. 목적어를 바로 받는, ex-로 시작하는 속죄의 동사는요?"
+            },
+            {
+              "w": "absolve",
+              "t": "near",
+              "m": "absolve는 남이 죄를 '면해 주는' 거예요. 스스로 대가를 치러 죄를 씻는다는 동사는요?"
+            },
+            {
+              "w": "expunge",
+              "t": "wrong",
+              "m": "expunge는 기록에서 '지워 없애다'예요. 대가를 치러 죄를 갚는다는 동사는요?"
+            }
+          ]
+        },
+        {
+          "en": "He believed his crime could only be ___ by a lifetime of service.",
+          "ko": "그는 자신의 죄가 평생의 봉사로만 **씻길** 수 있다고 믿었다.",
+          "answer": "expiated",
+          "ctx": "소설 속 인물을 두고",
+          "alts": [
+            {
+              "w": "atoned",
+              "t": "near",
+              "m": "atoned는 'atoned for'로 써야 해서 여기엔 안 맞아요. 목적어를 바로 받는 속죄의 동사는요?"
+            },
+            {
+              "w": "pardoned",
+              "t": "near",
+              "m": "pardoned는 남이 '사면해 주는' 거예요. 스스로 갚아서 죄를 씻는다는 동사는요?"
+            },
+            {
+              "w": "expatiated",
+              "t": "wrong",
+              "m": "expatiated는 '길게 늘어놓았다'는 뜻이에요. 철자가 닮은, 죄를 씻는다는 동사는요?"
+            }
+          ]
+        }
+      ],
+      "nuance": "죄·잘못을 '대가를 치러 씻다'. atone은 'atone for a sin'처럼 for가 필요하고, 이 단어는 'expiate a sin/crime/guilt'로 목적어를 바로 받는 격식·종교적인 말이다. absolve는 남이 죄를 면해 주는 것. expatiate(길게 늘어놓다)와 혼동 주의.",
+      "etym": {
+        "parts": [
+          {
+            "t": "ex-",
+            "m": "끝까지"
+          },
+          {
+            "t": "pi",
+            "m": "경건한",
+            "root": true
+          },
+          {
+            "t": "-ate",
+            "m": "~하다"
+          }
+        ],
+        "text": "라틴어 expiare 는 ex-(끝까지, 완전히)와 piare(신의 노여움을 풀다, 속죄하다)가 합쳐진 말이에요. piare 는 pius(경건한)에서 나왔어요. '제물을 바쳐 완전히 씻다'에서 '죗값을 치르다'가 됐어요. pious, piety 와 뿌리가 같아요."
+      },
+      "ipa": "/ˈɛkspieɪt/",
+      "def": "to make up for a sin or wrong by suffering or doing something good",
+      "forms": [
+        "expiated (과거·과거분사)",
+        "expiating (현재분사)",
+        "expiation (명사)"
+      ]
+    },
+    {
+      "id": "expurgate",
+      "word": "expurgate",
+      "pos": "v",
+      "level": 30,
+      "meanings": [
+        "(글에서 거북한 부분을) 삭제하다",
+        "검열해 잘라 내다"
+      ],
+      "sentences": [
+        {
+          "en": "Please do not ___ my memoir; print every rude word as I wrote it.",
+          "ko": "제 회고록의 거북한 대목을 **삭제하지** 마세요. 험한 말도 그대로 실어 주세요.",
+          "answer": "expurgate",
+          "ctx": "작가가 편집자에게",
+          "note": "거북한 대목만 골라 잘라 냄",
+          "alts": [
+            {
+              "w": "bowdlerize",
+              "t": "ok",
+              "m": "bowdlerize도 맞아요. '깨끗이 씻어 내다'라는 라틴어에서 온, ex-로 시작하는 동사가 있어요."
+            },
+            {
+              "w": "censor",
+              "t": "ok",
+              "m": "censor도 맞아요. 거북한 대목을 솎아 낸다는 뜻의 격식체로, ex-로 시작하는 동사가 있어요."
+            },
+            {
+              "w": "abridge",
+              "t": "near",
+              "m": "abridge는 길이를 줄이려고 '축약하다'예요. 거북한 대목을 골라 없앤다는 동사는요?"
+            }
+          ]
+        },
+        {
+          "en": "Only the ___ edition, with the love letters removed, was sold in shops.",
+          "ko": "연애편지가 빠진 **검열 삭제**판만 서점에서 팔렸다.",
+          "answer": "expurgated",
+          "ctx": "작가 전기에서",
+          "alts": [
+            {
+              "w": "censored",
+              "t": "ok",
+              "m": "censored도 맞아요. '삭제판'을 가리킬 때 굳어진 말로, ex-로 시작하는 단어가 있어요."
+            },
+            {
+              "w": "abridged",
+              "t": "near",
+              "m": "abridged는 분량을 줄인 '축약판'이에요. 거북한 대목을 골라 뺐다는 단어는요?"
+            },
+            {
+              "w": "expunged",
+              "t": "wrong",
+              "m": "expunged는 지워 없앤 '기록·글귀'에 써요. 책을 손봐 거북한 곳을 뺐다는 단어는요?"
+            }
+          ]
+        }
+      ],
+      "nuance": "책·글·영상에서 '부적절하다고 본 부분만 골라 삭제하다'. 'an expurgated edition'(삭제판)으로 자주 쓰고 반대는 unexpurgated(무삭제의). bowdlerize는 그렇게 해서 작품을 망쳤다는 비난이 더 세고, abridge는 그저 줄이는 것, expunge는 기록에서 지우는 것이다.",
+      "etym": {
+        "parts": [
+          {
+            "t": "ex-",
+            "m": "밖으로"
+          },
+          {
+            "t": "purg",
+            "m": "깨끗이 하다",
+            "root": true
+          },
+          {
+            "t": "-ate",
+            "m": "~하다"
+          }
+        ],
+        "text": "라틴어 expurgare 는 ex-(밖으로)와 purgare(깨끗이 하다)가 합쳐진 말이에요. '더러운 것을 밖으로 씻어 내다'에서 글의 '거북한 부분을 솎아 내다'가 됐어요. purge(숙청하다), pure 와 뿌리가 같아요."
+      },
+      "ipa": "/ˈɛkspɚɡeɪt/",
+      "def": "to cut out the parts of a book or film that someone finds too rude or shocking",
+      "forms": [
+        "expurgated (과거·과거분사)",
+        "expurgating (현재분사)",
+        "expurgation (명사)"
+      ]
+    },
+    {
+      "id": "fractious",
+      "word": "fractious",
+      "pos": "adj",
+      "level": 30,
+      "meanings": [
+        "짜증을 잘 내는, 칭얼대는",
+        "(집단이) 말썽 많은, 다루기 힘든"
+      ],
+      "sentences": [
+        {
+          "en": "Six hours in the back seat had left the children hungry and ___.",
+          "ko": "뒷좌석에서 여섯 시간을 보낸 아이들은 배고프고 **짜증이 나** 있었다.",
+          "answer": "fractious",
+          "ctx": "장거리 운전 중에",
+          "note": "지쳐서 칭얼대고 말을 안 들음",
+          "alts": [
+            {
+              "w": "irritable",
+              "t": "ok",
+              "m": "irritable도 맞아요. '깨뜨리다'라는 어원의, fr-로 시작하는 격식체 단어가 있어요."
+            },
+            {
+              "w": "cranky",
+              "t": "ok",
+              "m": "cranky도 맞아요. 칭얼대며 말을 안 듣는다는 느낌의, fr-로 시작하는 단어가 있어요."
+            },
+            {
+              "w": "petulant",
+              "t": "ok",
+              "m": "petulant도 통해요. 지쳐서 짜증을 내고 다루기 힘들다는, fr-로 시작하는 단어가 있어요."
+            }
+          ]
+        },
+        {
+          "en": "Nobody expected such a ___ coalition to last a full term.",
+          "ko": "그렇게 **말썽 많은** 연정이 임기를 다 채우리라고는 아무도 예상하지 못했다.",
+          "answer": "fractious",
+          "ctx": "정치면 기사에서",
+          "note": "서로 다투고 통제가 안 됨",
+          "alts": [
+            {
+              "w": "unruly",
+              "t": "ok",
+              "m": "unruly도 맞아요. 툭하면 다투고 깨질 듯하다는 느낌의, fr-로 시작하는 단어가 있어요."
+            },
+            {
+              "w": "quarrelsome",
+              "t": "ok",
+              "m": "quarrelsome도 맞아요. 다루기 힘든 집단에 자주 쓰는 격식체로, fr-로 시작하는 단어가 있어요."
+            },
+            {
+              "w": "recalcitrant",
+              "t": "ok",
+              "m": "recalcitrant도 통해요. 말을 안 듣는 데다 툭하면 다툰다는 느낌의, fr-로 시작하는 단어가 있어요."
+            },
+            {
+              "w": "restive",
+              "t": "ok",
+              "m": "restive도 맞아요. 다투기 좋아해 다루기 힘들다는 뜻의, f로 시작하는 단어가 있어요."
+            },
+            {
+              "w": "obstreperous",
+              "t": "ok",
+              "m": "obstreperous도 맞아요. 말썽이 많아 다루기 힘들다는 뜻의, f로 시작하는 아홉 글자 단어가 있어요."
+            }
+          ]
+        }
+      ],
+      "nuance": "아이가 지쳐서 '칭얼대고 짜증을 내는', 또는 집단이 '툭하면 다투고 통제가 안 되는'. 'a fractious child/coalition/meeting'이 전형적이다. petulant는 토라져 심술부리는 쪽, refractory·recalcitrant는 권위에 버티는 쪽. fragile(깨지기 쉬운)과는 뜻이 다르다.",
+      "etym": {
+        "parts": [
+          {
+            "t": "fract",
+            "m": "부수다",
+            "root": true
+          },
+          {
+            "t": "-ious",
+            "m": "~한"
+          }
+        ],
+        "text": "라틴어 frangere(부수다)에서 나온 fraction 이 16세기 무렵 영어에서 '불화, 다툼'이라는 뜻으로도 쓰였고, 거기에 -ous 가 붙어 만들어진 말이에요. '화합을 깨뜨리는'이 '툭하면 다투고 짜증 내는'이 됐어요. fracture, fragile 과 뿌리가 같아요."
+      },
+      "ipa": "/ˈfrækʃəs/",
+      "def": "easily upset and hard to control, like a tired child or a quarrelsome group",
+      "forms": [
+        "fractiously (부사)",
+        "fractiousness (명사)"
+      ]
+    },
+    {
+      "id": "hauteur",
+      "word": "hauteur",
+      "pos": "n",
+      "level": 30,
+      "meanings": [
+        "오만함, 거만한 태도",
+        "도도함"
+      ],
+      "sentences": [
+        {
+          "en": "She dismissed the waiter's apology with icy ___.",
+          "ko": "그녀는 종업원의 사과를 얼음장 같은 **오만함**으로 물리쳤다.",
+          "answer": "hauteur",
+          "ctx": "고급 식당에서",
+          "note": "남을 내려다보는 도도한 태도",
+          "alts": [
+            {
+              "w": "arrogance",
+              "t": "ok",
+              "m": "arrogance도 맞아요. '높은'이라는 프랑스어에서 온, h로 시작하는 일곱 글자 명사가 있어요."
+            },
+            {
+              "w": "haughtiness",
+              "t": "ok",
+              "m": "haughtiness도 맞아요. 같은 뿌리에서 나온 프랑스어풍 명사로, -eur로 끝나는 단어가 있어요."
+            },
+            {
+              "w": "hubris",
+              "t": "near",
+              "m": "hubris는 제 능력을 과신하는 '자만'이에요. 남을 내려다보는 도도한 태도는요?"
+            },
+            {
+              "w": "disdain",
+              "t": "near",
+              "m": "disdain은 '경멸'이에요. 자기가 남보다 위라는 듯한 도도한 태도를 가리키는 말은요?"
+            },
+            {
+              "w": "contempt",
+              "t": "near",
+              "m": "contempt는 '경멸'이에요. 남을 내려다보는 도도한 태도 자체를 가리키는 말은요?"
+            }
+          ]
+        },
+        {
+          "en": "Beneath the duke's ___ lay a shy man afraid of being laughed at.",
+          "ko": "공작의 **도도함** 밑에는 비웃음을 살까 두려워하는 수줍은 남자가 있었다.",
+          "answer": "hauteur",
+          "ctx": "시대극 감상평에서",
+          "alts": [
+            {
+              "w": "pride",
+              "t": "ok",
+              "m": "pride도 통해요. 스스로를 '높이' 둔다는 어원의, h로 시작하는 프랑스어풍 명사가 있어요."
+            },
+            {
+              "w": "aloofness",
+              "t": "near",
+              "m": "aloofness는 그저 거리를 두는 '냉담함'이에요. 자기가 높다고 여기는 도도한 태도는요?"
+            },
+            {
+              "w": "contempt",
+              "t": "near",
+              "m": "contempt는 상대를 하찮게 보는 '경멸'이에요. 스스로를 높이는 거만한 몸가짐은요?"
+            }
+          ]
+        }
+      ],
+      "nuance": "자기가 남보다 높다고 여기는 '도도하고 거만한 태도'. arrogance보다 문어체이고 귀족적인 차가움·몸가짐을 그릴 때 쓴다('with icy hauteur'). hubris는 능력을 과신하는 자만, contempt는 상대를 향한 경멸. 형용사는 haughty.",
+      "etym": {
+        "parts": [
+          {
+            "t": "haut",
+            "m": "높은",
+            "root": true
+          },
+          {
+            "t": "-eur",
+            "m": "~함"
+          }
+        ],
+        "text": "프랑스어 hauteur(높이, 거만함)를 그대로 들여온 말이에요. haut(높은)에 명사를 만드는 -eur 가 붙었고, haut 는 라틴어 altus(높은)에서 왔어요. '높이'가 '스스로를 높이 두는 태도'가 됐어요. haughty 와 altitude 도 같은 뿌리예요."
+      },
+      "ipa": "/hoʊˈtɝː/",
+      "def": "a proud, cold manner that shows you think you are better than others",
+      "forms": [
+        "haughty (형용사)"
+      ]
+    },
+    {
+      "id": "immure",
+      "word": "immure",
+      "pos": "v",
+      "level": 30,
+      "meanings": [
+        "가두다, 감금하다",
+        "(스스로) 틀어박히다"
+      ],
+      "sentences": [
+        {
+          "en": "The novelist would ___ himself in a cabin until each book was done.",
+          "ko": "그 소설가는 책 한 권을 끝낼 때까지 오두막에 스스로를 **가두곤** 했다.",
+          "answer": "immure",
+          "ctx": "작가의 습관을 소개하며",
+          "note": "벽 안에 넣듯 바깥과 끊음",
+          "alts": [
+            {
+              "w": "confine",
+              "t": "ok",
+              "m": "confine도 맞아요. '벽 안에 넣다'라는 어원의, im-으로 시작하는 문어체 동사가 있어요."
+            },
+            {
+              "w": "seclude",
+              "t": "ok",
+              "m": "seclude도 맞아요. 벽으로 둘러싸 가둔다는 그림의, im-으로 시작하는 동사가 있어요."
+            },
+            {
+              "w": "inure",
+              "t": "wrong",
+              "m": "inure는 힘든 것에 '익숙해지게 하다'예요. 철자가 비슷한, 벽 안에 가둔다는 동사는요?"
+            }
+          ]
+        },
+        {
+          "en": "For three years she was ___ in a remote convent, far from her friends.",
+          "ko": "3년 동안 그녀는 친구들과 떨어져 외딴 수녀원에 **갇혀** 지냈다.",
+          "answer": "immured",
+          "ctx": "역사 소설에서",
+          "alts": [
+            {
+              "w": "confined",
+              "t": "ok",
+              "m": "confined도 맞아요. 벽(mur) 안에 갇혔다는 그림의, im-으로 시작하는 문어체 단어가 있어요."
+            },
+            {
+              "w": "imprisoned",
+              "t": "ok",
+              "m": "imprisoned도 통해요. 감옥이 아니어도 벽 안에 갇힌 것을 뜻하는, imm-으로 시작하는 단어가 있어요."
+            },
+            {
+              "w": "inured",
+              "t": "wrong",
+              "m": "inured는 '익숙해진'이에요. 철자가 닮은, 벽 안에 갇혔다는 단어는요?"
+            },
+            {
+              "w": "secluded",
+              "t": "ok",
+              "m": "secluded도 맞아요. 벽 안에 가둔다는 라틴어에서 온, im-으로 시작하는 단어가 있어요."
+            },
+            {
+              "w": "sequestered",
+              "t": "ok",
+              "m": "sequestered도 맞아요. 벽 안에 가두듯 떼어 놓는다는 뜻의, im-으로 시작하는 단어가 있어요."
+            }
+          ]
+        }
+      ],
+      "nuance": "벽 안에 넣듯 '가두다'. 감옥·수도원·병실에 갇히는 것, 또는 'immure oneself in ~'으로 스스로 틀어박히는 것에 쓰는 문어체다. confine보다 바깥과 완전히 끊긴 느낌이 강하다. inure(익숙해지게 하다)와 철자가 비슷하니 주의.",
+      "etym": {
+        "parts": [
+          {
+            "t": "im-",
+            "m": "안에"
+          },
+          {
+            "t": "mur",
+            "m": "벽",
+            "root": true
+          }
+        ],
+        "text": "중세 라틴어 immurare 는 in-(안에)이 m 앞에서 im- 으로 바뀐 것과 murus(벽)가 합쳐진 말이에요. 말 그대로 '벽 안에 넣다'예요. 옛날에는 사람을 벽 속에 가둬 버리는 형벌을 가리키기도 했어요. mural(벽화)과 뿌리가 같아요."
+      },
+      "ipa": "/ɪˈmjʊr/",
+      "def": "to shut someone up inside a place, as if behind walls",
+      "forms": [
+        "immured (과거·과거분사)",
+        "immuring (현재분사)",
+        "immurement (명사)"
+      ]
+    },
+    {
+      "id": "imprecation",
+      "word": "imprecation",
+      "pos": "n",
+      "level": 30,
+      "meanings": [
+        "저주, 악담",
+        "욕설"
+      ],
+      "sentences": [
+        {
+          "en": "With a muttered ___, he kicked the flat tire and walked off.",
+          "ko": "그는 **악담**을 중얼거리며 펑크 난 타이어를 걷어차고 가 버렸다.",
+          "answer": "imprecation",
+          "ctx": "길가에 차를 세우고",
+          "note": "화가 나서 내뱉는 저주의 말",
+          "alts": [
+            {
+              "w": "curse",
+              "t": "ok",
+              "m": "curse도 맞아요. '재앙을 빌다'라는 어원의, im-으로 시작하는 격식체 명사가 있어요."
+            },
+            {
+              "w": "oath",
+              "t": "ok",
+              "m": "oath도 맞아요. 나쁜 일이 닥치라고 비는 말이라는, im-으로 시작하는 명사가 있어요."
+            },
+            {
+              "w": "invective",
+              "t": "near",
+              "m": "invective는 셀 수 없는 말로, 길게 퍼붓는 '독설'이에요. 한마디 내뱉는 저주를 뜻하는 명사는요?"
+            }
+          ]
+        },
+        {
+          "en": "The villagers called down ___ on the landlord who had evicted them.",
+          "ko": "마을 사람들은 자신들을 내쫓은 지주에게 **저주**를 퍼부었다.",
+          "answer": "imprecations",
+          "ctx": "옛이야기 속 장면",
+          "alts": [
+            {
+              "w": "curses",
+              "t": "ok",
+              "m": "curses도 맞아요. 재앙을 빌어 내린다는 뜻의 격식체로, im-으로 시작하는 명사가 있어요."
+            },
+            {
+              "w": "maledictions",
+              "t": "ok",
+              "m": "maledictions도 맞아요. '누군가를 향해 빌다'라는 어원의, im-으로 시작하는 명사가 있어요."
+            },
+            {
+              "w": "implications",
+              "t": "wrong",
+              "m": "implications는 '함축, 영향'이에요. 철자가 닮은, 저주의 말을 뜻하는 명사는요?"
+            }
+          ]
+        }
+      ],
+      "nuance": "화가 나서 내뱉는 '저주의 말'이나 욕. curse의 격식체로 'mutter an imprecation', 'call down imprecations on'처럼 쓴다. invective는 길게 퍼붓는 독설(셀 수 없음), malediction은 더 종교적인 저주. implication(함축)과 혼동 주의.",
+      "etym": {
+        "parts": [
+          {
+            "t": "im-",
+            "m": "~을 향해"
+          },
+          {
+            "t": "prec",
+            "m": "기도, 간청",
+            "root": true
+          },
+          {
+            "t": "-ation",
+            "m": "~하는 것"
+          }
+        ],
+        "text": "라틴어 imprecari 는 in-(~을 향해)이 p 앞에서 im- 으로 바뀐 것과 precari(기도하다, 빌다)가 합쳐진 말이에요. '누군가에게 재앙이 내리라고 빌다'에서 '저주, 악담'이 됐어요. pray, deprecate 와 뿌리가 같아요."
+      },
+      "ipa": "/ˌɪmprɪˈkeɪʃən/",
+      "def": "a curse or angry wish that something bad will happen to someone",
+      "forms": [
+        "imprecations (복수)",
+        "imprecate (동사)"
+      ]
+    },
+    {
+      "id": "ineluctable",
+      "word": "ineluctable",
+      "pos": "adj",
+      "level": 30,
+      "meanings": [
+        "피할 수 없는, 불가피한",
+        "벗어날 수 없는"
+      ],
+      "sentences": [
+        {
+          "en": "He felt pulled toward the family business by some ___ fate.",
+          "ko": "그는 어떤 **피할 수 없는** 운명에 이끌려 가업으로 향하는 느낌이었다.",
+          "answer": "ineluctable",
+          "ctx": "진로를 돌아보며",
+          "note": "아무리 버둥거려도 못 벗어남",
+          "alts": [
+            {
+              "w": "inescapable",
+              "t": "ok",
+              "m": "inescapable도 맞아요. '몸부림쳐도 못 빠져나오는'이라는 어원의, inel-로 시작하는 단어가 있어요."
+            },
+            {
+              "w": "inexorable",
+              "t": "ok",
+              "m": "inexorable도 통해요. 씨름해도 벗어날 수 없다는 그림의, inel-로 시작하는 문어체 단어가 있어요."
+            },
+            {
+              "w": "inevitable",
+              "t": "ok",
+              "m": "inevitable도 맞아요. 훨씬 문어적이고 운명적인 느낌의, inel-로 시작하는 단어가 있어요."
+            }
+          ]
+        },
+        {
+          "en": "The data pointed to one ___ conclusion: the glacier would vanish in decades.",
+          "ko": "자료는 **피할 수 없는** 결론을 가리켰다. 빙하는 수십 년 안에 사라진다.",
+          "answer": "ineluctable",
+          "ctx": "기후 보고서에서",
+          "alts": [
+            {
+              "w": "unavoidable",
+              "t": "ok",
+              "m": "unavoidable도 맞아요. 논리·운명에서 빠져나갈 길이 없다는, inel-로 시작하는 단어가 있어요."
+            },
+            {
+              "w": "immutable",
+              "t": "near",
+              "m": "immutable은 '변하지 않는'이에요. 달리 갈 길이 없어 피할 수 없다는 단어는요?"
+            },
+            {
+              "w": "ineffable",
+              "t": "wrong",
+              "m": "ineffable은 '말로 표현할 수 없는'이에요. 철자가 닮은, 피할 수 없다는 단어는요?"
+            }
+          ]
+        }
+      ],
+      "nuance": "아무리 저항해도 '벗어날 수 없는'. inevitable·inescapable의 아주 문어적인 말로 운명·논리·결론·쇠퇴에 쓴다('ineluctable fate/logic/conclusion'). inexorable은 멈출 수 없이 나아가는 과정 쪽. ineffable(형언할 수 없는)과 혼동 주의.",
+      "etym": {
+        "parts": [
+          {
+            "t": "in-",
+            "m": "아닌"
+          },
+          {
+            "t": "e-",
+            "m": "밖으로"
+          },
+          {
+            "t": "luct",
+            "m": "몸싸움하다",
+            "root": true
+          },
+          {
+            "t": "-able",
+            "m": "~할 수 있는"
+          }
+        ],
+        "text": "라틴어 ineluctabilis 는 in-(아닌)과 eluctari(몸부림쳐 빠져나오다)가 합쳐진 말이에요. eluctari 는 ex-(밖으로)와 luctari(몸싸움하다)로 이루어졌어요. '씨름해서 빠져나올 수 없는'이 '피할 수 없는'이 됐어요. reluctant 와 뿌리가 같아요."
+      },
+      "ipa": "/ˌɪnɪˈlʌktəbəl/",
+      "def": "impossible to avoid or escape, however hard one struggles",
+      "forms": [
+        "ineluctably (부사)",
+        "ineluctability (명사)"
+      ]
+    },
+    {
+      "id": "insouciant",
+      "word": "insouciant",
+      "pos": "adj",
+      "level": 30,
+      "meanings": [
+        "태평한, 무사태평한",
+        "아무 걱정 없는 듯한"
+      ],
+      "sentences": [
+        {
+          "en": "His ___ attitude toward deadlines drives the rest of the team crazy.",
+          "ko": "마감에 대한 그의 **태평한** 태도는 나머지 팀원들을 미치게 한다.",
+          "answer": "insouciant",
+          "ctx": "팀 프로젝트 중에",
+          "note": "걱정할 일에도 속 편함",
+          "alts": [
+            {
+              "w": "nonchalant",
+              "t": "ok",
+              "m": "nonchalant도 맞아요. '걱정하지 않는'이라는 프랑스어에서 온, ins-로 시작하는 단어가 있어요."
+            },
+            {
+              "w": "cavalier",
+              "t": "ok",
+              "m": "cavalier도 맞아요. 걱정할 일에도 속 편하다는 느낌의 프랑스어풍 단어로, ins-로 시작해요."
+            },
+            {
+              "w": "apathetic",
+              "t": "near",
+              "m": "apathetic은 의욕도 관심도 없는 '무기력한'이에요. 그저 걱정 없이 속 편하다는 단어는요?"
+            }
+          ]
+        },
+        {
+          "en": "She strolled into the final exam with ___ ease, humming a pop song.",
+          "ko": "그녀는 유행가를 흥얼거리며 **태평하게** 기말시험장에 들어섰다.",
+          "answer": "insouciant",
+          "ctx": "시험 날 아침",
+          "alts": [
+            {
+              "w": "carefree",
+              "t": "ok",
+              "m": "carefree도 맞아요. 걱정(souci)이 없다는 프랑스어에서 온, ins-로 시작하는 단어가 있어요."
+            },
+            {
+              "w": "breezy",
+              "t": "ok",
+              "m": "breezy도 통해요. 걱정할 일 앞에서도 가볍고 속 편하다는, ins-로 시작하는 단어가 있어요."
+            },
+            {
+              "w": "imperturbable",
+              "t": "near",
+              "m": "imperturbable은 압박에도 '동요하지 않는'이에요. 애초에 걱정이 없어 속 편하다는 단어는요?"
+            }
+          ]
+        }
+      ],
+      "nuance": "걱정할 만한 일에도 '속 편하고 태평한'. nonchalant와 거의 같지만 더 문어적이고 밝고 가벼운 매력이 느껴진다('insouciant charm/ease'). apathetic은 의욕이 없는 것, imperturbable은 압박에도 흔들리지 않는 것. 명사는 insouciance.",
+      "etym": {
+        "parts": [
+          {
+            "t": "in-",
+            "m": "아닌"
+          },
+          {
+            "t": "souci",
+            "m": "걱정",
+            "root": true
+          },
+          {
+            "t": "-ant",
+            "m": "~하는"
+          }
+        ],
+        "text": "프랑스어 insouciant 을 그대로 들여온 말이에요. in-(아닌)과 soucier(걱정하다)의 현재분사가 합쳐졌어요. soucier 는 라틴어 sollicitare(뒤흔들다, 불안하게 하다)에서 왔어요. '걱정하지 않는'이 '태평한'이 됐어요. solicitous 와 뿌리가 같아요."
+      },
+      "ipa": "/ɪnˈsuːsiənt/",
+      "def": "cheerfully unworried about things that would bother most people",
+      "forms": [
+        "insouciantly (부사)",
+        "insouciance (명사)"
+      ]
+    },
+    {
+      "id": "internecine",
+      "word": "internecine",
+      "pos": "adj",
+      "level": 30,
+      "meanings": [
+        "내분의, 집안싸움의",
+        "서로 죽고 죽이는"
+      ],
+      "sentences": [
+        {
+          "en": "The company lost its lead because of ___ fighting among its managers.",
+          "ko": "그 회사는 경영진 사이의 **내부** 다툼 때문에 선두 자리를 잃었다.",
+          "answer": "internecine",
+          "ctx": "업계 분석 기사에서",
+          "note": "같은 편끼리 서로 해침",
+          "alts": [
+            {
+              "w": "internal",
+              "t": "ok",
+              "m": "internal도 맞아요. 서로 상처 입히며 싸운다는 뜻이 담긴, inter-로 시작하는 격식체 단어가 있어요."
+            },
+            {
+              "w": "factional",
+              "t": "ok",
+              "m": "factional도 맞아요. '죽이다'라는 라틴어가 들어 있는, inter-로 시작하는 단어가 있어요."
+            },
+            {
+              "w": "acrimonious",
+              "t": "near",
+              "m": "acrimonious는 다툼이 '험악한'이에요. 같은 조직 안에서 서로 싸운다는 단어는요?"
+            }
+          ]
+        },
+        {
+          "en": "Decades of ___ war left both clans too weak to resist the invaders.",
+          "ko": "수십 년간 **서로 죽고 죽이는** 전쟁 끝에 두 씨족은 침략자를 막을 힘을 잃었다.",
+          "answer": "internecine",
+          "ctx": "역사 다큐멘터리에서",
+          "note": "양쪽 모두를 망가뜨림",
+          "alts": [
+            {
+              "w": "fratricidal",
+              "t": "ok",
+              "m": "fratricidal도 맞아요. 양쪽 모두를 망가뜨린다는 뜻이 담긴, inter-로 시작하는 단어가 있어요."
+            },
+            {
+              "w": "civil",
+              "t": "near",
+              "m": "civil war는 한 나라 안의 '내전'이에요. 양쪽이 함께 망가진다는 뜻이 담긴 단어는요?"
+            },
+            {
+              "w": "interminable",
+              "t": "wrong",
+              "m": "interminable은 '끝없이 이어지는'이에요. 앞부분이 같은, 서로를 망가뜨린다는 단어는요?"
+            }
+          ]
+        }
+      ],
+      "nuance": "본래 '양쪽 모두를 파멸시키는'이고, 지금은 주로 한 집단 '안에서 서로 싸우는'이라는 뜻으로 쓴다('internecine strife/feuds/warfare'). internal보다 서로 상처를 입힌다는 느낌이 강하고, 정당·회사·가문의 내분에 자주 쓴다.",
+      "etym": {
+        "parts": [
+          {
+            "t": "inter-",
+            "m": "완전히"
+          },
+          {
+            "t": "nec",
+            "m": "죽이다",
+            "root": true
+          },
+          {
+            "t": "-ine",
+            "m": "~의"
+          }
+        ],
+        "text": "라틴어 internecinus 는 necare(죽이다)에 강조의 inter- 가 붙은 internecare(몰살하다)에서 나왔어요. 본래 '끝까지 죽이는'이었는데, inter- 를 '서로'로 읽은 새뮤얼 존슨의 사전 풀이가 퍼지면서 '서로 죽이는, 내분의'가 됐어요."
+      },
+      "ipa": "/ˌɪntɚˈnɛsiːn/",
+      "def": "involving conflict inside a group that damages everyone who takes part",
+      "forms": []
+    },
+    {
+      "id": "inveigh",
+      "word": "inveigh",
+      "pos": "v",
+      "level": 30,
+      "meanings": [
+        "(~을) 맹렬히 비난하다",
+        "통렬히 성토하다"
+      ],
+      "sentences": [
+        {
+          "en": "The retired judge used his blog to ___ against careless cyclists.",
+          "ko": "은퇴한 판사는 블로그를 통해 부주의한 자전거족을 **성토했다**.",
+          "answer": "inveigh",
+          "ctx": "동네 소식지에서",
+          "note": "격한 말로 길게 몰아세움",
+          "alts": [
+            {
+              "w": "rail",
+              "t": "ok",
+              "m": "rail도 맞아요. '~을 향해 달려들다'라는 어원의, inv-로 시작하는 격식체 동사가 있어요."
+            },
+            {
+              "w": "fulminate",
+              "t": "ok",
+              "m": "fulminate도 맞아요. against와 짝을 이루는, inv-로 시작하는 일곱 글자 동사가 있어요."
+            },
+            {
+              "w": "inveigle",
+              "t": "wrong",
+              "m": "inveigle은 감언이설로 '꾀다'예요. 철자가 닮은, 격하게 비난한다는 동사는요?"
+            }
+          ]
+        },
+        {
+          "en": "My aunt is forever ___ against phones at the dinner table.",
+          "ko": "우리 이모는 식탁에서 휴대폰 쓰는 것을 노상 **성토한다**.",
+          "answer": "inveighing",
+          "ctx": "가족 모임에서",
+          "alts": [
+            {
+              "w": "railing",
+              "t": "ok",
+              "m": "railing도 맞아요. 말로 들이받는다는 어원의, inv-로 시작하는 격식체 동사가 있어요."
+            },
+            {
+              "w": "protesting",
+              "t": "near",
+              "m": "protesting은 그냥 '항의하는' 거예요. 격한 말로 길게 몰아세운다는 동사는요?"
+            },
+            {
+              "w": "denouncing",
+              "t": "near",
+              "m": "denouncing은 against 없이 목적어를 바로 받아요. against와 짝을 이루는 비난의 동사는요?"
+            }
+          ]
+        }
+      ],
+      "nuance": "격한 말로 '길게 비난을 퍼붓다'. 반드시 'inveigh against ~' 꼴로 쓰는 격식체다. rail against·fulminate against와 거의 같고, denounce·decry는 against 없이 목적어를 바로 받는다. inveigle(꾀다)과 혼동 주의. 명사 invective와 뿌리가 같다.",
+      "etym": {
+        "parts": [
+          {
+            "t": "in-",
+            "m": "~을 향해"
+          },
+          {
+            "t": "veigh",
+            "m": "실어 나르다",
+            "root": true
+          }
+        ],
+        "text": "라틴어 invehi(~에 달려들다, 말로 공격하다)에서 왔어요. in-(~을 향해)과 vehere(실어 나르다)가 합쳐진 invehere 의 수동형으로, '자신을 실어 돌진하다'라는 그림이에요. 그래서 '말로 들이받다'가 됐어요. invective, vehicle 과 뿌리가 같아요."
+      },
+      "ipa": "/ɪnˈveɪ/",
+      "def": "to attack something in angry, forceful words, usually at some length",
+      "forms": [
+        "inveighed (과거·과거분사)",
+        "inveighing (현재분사)"
+      ]
+    },
+    {
+      "id": "lacuna",
+      "word": "lacuna",
+      "pos": "n",
+      "level": 30,
+      "meanings": [
+        "빈틈, 공백",
+        "(원고·기록의) 빠진 부분"
+      ],
+      "sentences": [
+        {
+          "en": "There is a ___ of three years in the diary that nobody can explain.",
+          "ko": "그 일기에는 아무도 설명하지 못하는 3년의 **공백**이 있다.",
+          "answer": "lacuna",
+          "ctx": "작가의 유품을 살피며",
+          "note": "있어야 할 것이 빠진 자리",
+          "alts": [
+            {
+              "w": "gap",
+              "t": "ok",
+              "m": "gap도 맞아요. '웅덩이, 움푹 팬 곳'이라는 라틴어에서 온, l로 시작하는 여섯 글자 명사가 있어요."
+            },
+            {
+              "w": "hiatus",
+              "t": "ok",
+              "m": "hiatus도 통해요. 기록·지식에서 빠진 부분을 가리키는 학술어로, l로 시작하는 명사가 있어요."
+            },
+            {
+              "w": "dearth",
+              "t": "wrong",
+              "m": "dearth는 양이 모자란 '부족'이에요. 빠져서 비어 있는 자리를 뜻하는 명사는요?"
+            }
+          ]
+        },
+        {
+          "en": "Editors filled the ___ in the ancient text with their own guesses.",
+          "ko": "편집자들은 그 고문헌의 **빠진 부분들**을 자신들의 추측으로 메웠다.",
+          "answer": "lacunae",
+          "ctx": "고문헌 강의에서",
+          "alts": [
+            {
+              "w": "gaps",
+              "t": "ok",
+              "m": "gaps도 맞아요. 원고에서 빠진 대목을 가리키는 학술어로, 라틴어식 복수형을 쓰는 단어가 있어요."
+            },
+            {
+              "w": "lacunas",
+              "t": "ok",
+              "m": "lacunas도 맞는 복수형이에요. 학술 글에서는 -ae로 끝나는 라틴어식 복수형을 더 자주 써요."
+            },
+            {
+              "w": "omissions",
+              "t": "near",
+              "m": "omissions는 누군가 '빠뜨린 것'이에요. 닳거나 없어져 비어 있는 대목을 뜻하는 단어는요?"
+            }
+          ]
+        }
+      ],
+      "nuance": "있어야 할 것이 '빠져서 비어 있는 자리'. 원고·기록의 빠진 대목, 지식·법의 공백에 쓰는 학술어다('a lacuna in the law/our knowledge'). gap의 격식체이고 복수는 lacunae 또는 lacunas. dearth·paucity는 양이 모자란다는 뜻이라 다르다.",
+      "etym": {
+        "parts": [
+          {
+            "t": "lacuna",
+            "m": "웅덩이, 빈 곳",
+            "root": true
+          }
+        ],
+        "text": "라틴어 lacuna(웅덩이, 움푹 팬 곳, 빈틈)를 그대로 들여온 말이에요. lacus(호수, 못)에서 나온 말로, 물이 고이는 '움푹 팬 자리'가 글과 지식의 '빠진 자리'로 옮겨 갔어요. lake, lagoon 과 뿌리가 같아요."
+      },
+      "ipa": "/ləˈkuːnə/",
+      "def": "an empty space where something is missing, especially in a text or in knowledge",
+      "forms": [
+        "lacunae (복수)"
+      ]
+    },
+    {
+      "id": "louche",
+      "word": "louche",
+      "pos": "adj",
+      "level": 30,
+      "meanings": [
+        "수상쩍은, 평판이 나쁜",
+        "(묘하게 끌리는) 불량기 있는"
+      ],
+      "sentences": [
+        {
+          "en": "They met in a ___ bar by the docks, full of gamblers and smugglers.",
+          "ko": "그들은 도박꾼과 밀수꾼이 가득한 부둣가의 **수상쩍은** 술집에서 만났다.",
+          "answer": "louche",
+          "ctx": "범죄 영화의 첫 장면",
+          "note": "떳떳하지 못하고 어딘가 불량함",
+          "alts": [
+            {
+              "w": "seedy",
+              "t": "ok",
+              "m": "seedy도 맞아요. '사팔눈의'라는 프랑스어에서 온, l로 시작하는 여섯 글자 단어가 있어요."
+            },
+            {
+              "w": "shady",
+              "t": "ok",
+              "m": "shady도 맞아요. 불량하면서도 묘하게 끌린다는 느낌의, l로 시작하는 단어가 있어요."
+            },
+            {
+              "w": "sleazy",
+              "t": "ok",
+              "m": "sleazy도 맞아요. 질이 낮다는 데 그치지 않고 묘한 멋까지 풍기는, l로 시작하는 프랑스어풍 단어가 있어요."
+            }
+          ]
+        },
+        {
+          "en": "With his ___ charm and unpaid debts, the count fascinated the whole town.",
+          "ko": "**불량기 어린** 매력과 밀린 빚으로 그 백작은 온 마을의 관심을 끌었다.",
+          "answer": "louche",
+          "ctx": "시대 소설에서",
+          "alts": [
+            {
+              "w": "disreputable",
+              "t": "ok",
+              "m": "disreputable도 맞아요. 평판은 나빠도 어딘가 멋스럽다는 느낌의, l로 시작하는 단어가 있어요."
+            },
+            {
+              "w": "rakish",
+              "t": "ok",
+              "m": "rakish도 통해요. 떳떳하지 못하다는 뜻이 더 분명한 프랑스어풍 단어로, l로 시작해요."
+            },
+            {
+              "w": "dissolute",
+              "t": "near",
+              "m": "dissolute는 술·쾌락에 빠져 '방탕한'이에요. 떳떳하지 못한데 묘하게 끌린다는 단어는요?"
+            }
+          ]
+        }
+      ],
+      "nuance": "사람·장소가 '떳떳하지 못하고 수상쩍은'. 대개 불량하면서도 묘하게 멋스럽고 끌린다는 느낌이 곁들여진다('a louche bar', 'louche charm'). seedy·sleazy는 그냥 지저분하고 질이 낮은 것, dissolute는 방탕한 생활. 발음은 '루시'에 가깝다.",
+      "etym": {
+        "parts": [
+          {
+            "t": "louche",
+            "m": "사팔눈의",
+            "root": true
+          }
+        ],
+        "text": "프랑스어 louche(사팔눈의, 수상한)를 그대로 들여온 말이에요. 라틴어 luscus(한쪽 눈이 먼)에서 왔어요. '눈이 똑바르지 않은'이 '곧지 않은, 수상쩍은'으로 옮겨 갔고, 영어에는 19세기에 들어왔어요."
+      },
+      "ipa": "/luːʃ/",
+      "def": "not quite respectable, but often attractive in a shady sort of way",
+      "forms": []
+    },
+    {
+      "id": "minatory",
+      "word": "minatory",
+      "pos": "adj",
+      "level": 30,
+      "meanings": [
+        "위협적인, 협박하는",
+        "으름장을 놓는"
+      ],
+      "sentences": [
+        {
+          "en": "The debt collector left ___ messages on her phone every morning.",
+          "ko": "채권 추심원은 매일 아침 그녀의 전화에 **협박조** 메시지를 남겼다.",
+          "answer": "minatory",
+          "ctx": "금융 피해 상담에서",
+          "note": "해를 끼치겠다고 겁을 줌",
+          "alts": [
+            {
+              "w": "threatening",
+              "t": "ok",
+              "m": "threatening도 맞아요. '위협하다'라는 라틴어에서 온, min-으로 시작하는 격식체 단어가 있어요."
+            },
+            {
+              "w": "menacing",
+              "t": "ok",
+              "m": "menacing도 맞아요. 같은 뿌리에서 나온 격식체로, min-으로 시작해 -ory로 끝나는 단어가 있어요."
+            },
+            {
+              "w": "ominous",
+              "t": "near",
+              "m": "ominous는 나쁜 일이 닥칠 듯 '불길한'이에요. 일부러 겁을 주며 위협한다는 단어는요?"
+            }
+          ]
+        },
+        {
+          "en": "One ___ wave of the teacher's finger stopped the whispering at once.",
+          "ko": "선생님이 **으름장 놓듯** 손가락을 한 번 흔들자 속닥거림이 바로 멈췄다.",
+          "answer": "minatory",
+          "ctx": "자습 시간에",
+          "alts": [
+            {
+              "w": "warning",
+              "t": "ok",
+              "m": "warning도 맞아요. '위협하는'이라는 라틴어에서 온, min-으로 시작하는 격식체 단어가 있어요."
+            },
+            {
+              "w": "baleful",
+              "t": "near",
+              "m": "baleful은 눈빛·기운에 악의가 서린 거예요. 몸짓·말로 으름장을 놓는다는 단어는요?"
+            },
+            {
+              "w": "mandatory",
+              "t": "wrong",
+              "m": "mandatory는 '의무적인'이에요. 철자가 닮은, 위협한다는 단어는요?"
+            }
+          ]
+        }
+      ],
+      "nuance": "해를 끼치겠다는 뜻을 드러내 '위협하는'. threatening·menacing의 아주 격식 있는 말로 편지·말투·몸짓에 쓴다('a minatory tone/gesture'). ominous는 의도와 상관없이 불길한 것, baleful은 눈빛·기운에 악의가 서린 것. mandatory(의무적인)와 혼동 주의.",
+      "etym": {
+        "parts": [
+          {
+            "t": "minat",
+            "m": "위협하다",
+            "root": true
+          },
+          {
+            "t": "-ory",
+            "m": "~하는"
+          }
+        ],
+        "text": "라틴어 minari(위협하다)의 과거분사에서 나온 후기 라틴어 minatorius 에서 왔어요. minari 는 minae(툭 튀어나온 것, 위협)에서 나온 말이에요. 머리 위로 불쑥 솟아 덮칠 듯한 그림에서 '위협하는'이 됐어요. menace 와 뿌리가 같아요."
+      },
+      "ipa": "/ˈmɪnətɔːri/",
+      "def": "carrying a threat; meant to frighten someone into doing as told",
+      "forms": []
+    },
+    {
+      "id": "mordant",
+      "word": "mordant",
+      "pos": "adj",
+      "level": 30,
+      "meanings": [
+        "(유머·비평이) 신랄한, 통렬한",
+        "물어뜯듯 날카로운"
+      ],
+      "sentences": [
+        {
+          "en": "The play's ___ satire targets the vanity of celebrity chefs.",
+          "ko": "그 연극의 **신랄한** 풍자는 유명 셰프들의 허영을 겨냥한다.",
+          "answer": "mordant",
+          "ctx": "공연 소개 글에서",
+          "note": "물어뜯듯 아프게 꼬집음",
+          "alts": [
+            {
+              "w": "biting",
+              "t": "ok",
+              "m": "biting도 맞아요. 바로 그 '무는'이라는 뜻의 프랑스어에서 온, m으로 시작하는 단어가 있어요."
+            },
+            {
+              "w": "caustic",
+              "t": "ok",
+              "m": "caustic도 맞아요. 살을 태우는 대신 '물어뜯는' 그림의, m으로 시작하는 단어가 있어요."
+            },
+            {
+              "w": "acerbic",
+              "t": "ok",
+              "m": "acerbic도 맞아요. 이로 무는 듯 아프다는 어원의, m으로 시작하는 일곱 글자 단어가 있어요."
+            }
+          ]
+        },
+        {
+          "en": "Even on her sickbed she kept her ___ sense of humor about hospital food.",
+          "ko": "그녀는 병상에서도 병원 밥에 대한 **신랄한** 유머 감각을 잃지 않았다.",
+          "answer": "mordant",
+          "ctx": "병문안을 다녀와서",
+          "alts": [
+            {
+              "w": "sardonic",
+              "t": "ok",
+              "m": "sardonic도 통해요. 웃기면서도 아프게 문다는 느낌의, m으로 시작하는 단어가 있어요."
+            },
+            {
+              "w": "trenchant",
+              "t": "near",
+              "m": "trenchant는 분석·비평이 '정곡을 찌르는'이에요. 유머가 물어뜯듯 맵다는 단어는요?"
+            },
+            {
+              "w": "morbid",
+              "t": "wrong",
+              "m": "morbid는 죽음·병에 끌리는 '병적인'이에요. 철자가 닮은, 유머가 맵고 날카롭다는 단어는요?"
+            }
+          ]
+        }
+      ],
+      "nuance": "유머·풍자·비평이 '물어뜯듯 날카롭고 아픈'. 'mordant wit/humor/satire'로 쓰며 caustic·acerbic과 가깝지만 웃음기가 섞인 경우가 많다. trenchant는 정곡을 찌르는 분석, vitriolic은 증오에 찬 독설. morbid(병적인)와 혼동 주의.",
+      "etym": {
+        "parts": [
+          {
+            "t": "mord",
+            "m": "물다",
+            "root": true
+          },
+          {
+            "t": "-ant",
+            "m": "~하는"
+          }
+        ],
+        "text": "프랑스어 mordant(무는)에서 왔어요. 라틴어 mordere(물다)에서 나온 mordre 의 현재분사예요. '이로 무는'이 말과 유머가 '물어뜯듯 아픈'으로 옮겨 갔어요. remorse(양심이 '다시 무는' 것)와 morsel(한 입)도 같은 뿌리예요."
+      },
+      "ipa": "/ˈmɔːrdənt/",
+      "def": "sharply and cleverly critical in a way that stings, especially of humor",
+      "forms": [
+        "mordantly (부사)",
+        "mordancy (명사)"
+      ]
+    },
+    {
+      "id": "mountebank",
+      "word": "mountebank",
+      "pos": "n",
+      "level": 30,
+      "meanings": [
+        "사기꾼, 돌팔이",
+        "(엉터리 약을 파는) 약장수"
+      ],
+      "sentences": [
+        {
+          "en": "The ___ sold bottles of colored water as a cure for baldness.",
+          "ko": "그 **돌팔이**는 색소 탄 물을 대머리 치료제라며 병에 담아 팔았다.",
+          "answer": "mountebank",
+          "ctx": "옛 장터 이야기에서",
+          "note": "그럴듯한 말로 속여 파는 사람",
+          "alts": [
+            {
+              "w": "charlatan",
+              "t": "ok",
+              "m": "charlatan도 맞아요. '벤치에 올라서다'라는 이탈리아어에서 온, m으로 시작하는 단어가 있어요."
+            },
+            {
+              "w": "quack",
+              "t": "ok",
+              "m": "quack도 맞아요. 장터 약장수에서 비롯된, m으로 시작하는 열 글자 단어가 있어요."
+            },
+            {
+              "w": "demagogue",
+              "t": "near",
+              "m": "demagogue는 대중을 부추기는 '선동가'예요. 가짜를 그럴듯하게 속여 파는 사람은요?"
+            }
+          ]
+        },
+        {
+          "en": "The gold rush drew ___ who sold fake maps to hopeful miners.",
+          "ko": "골드러시는 희망에 부푼 광부들에게 가짜 지도를 파는 **사기꾼들**을 끌어들였다.",
+          "answer": "mountebanks",
+          "ctx": "서부 개척사에서",
+          "alts": [
+            {
+              "w": "charlatans",
+              "t": "ok",
+              "m": "charlatans도 맞아요. 장터에서 가짜 약을 팔던 사람에서 온, m으로 시작하는 단어가 있어요."
+            },
+            {
+              "w": "swindlers",
+              "t": "ok",
+              "m": "swindlers도 통해요. 허풍으로 사람을 홀린다는 느낌이 강한, m으로 시작하는 단어가 있어요."
+            },
+            {
+              "w": "mendicants",
+              "t": "wrong",
+              "m": "mendicants는 구걸하며 수행하는 '탁발승들'이에요. 그럴듯한 말로 속여 파는 사람들은요?"
+            }
+          ]
+        }
+      ],
+      "nuance": "그럴듯한 말과 허풍으로 '사람을 속여 이익을 챙기는 사기꾼'. 본래 장터에서 가짜 약을 팔던 약장수를 가리켰고, 지금은 charlatan의 문어체로 쓴다. quack은 특히 돌팔이 의사, demagogue는 대중을 부추기는 선동가다.",
+      "etym": {
+        "parts": [
+          {
+            "t": "mounte",
+            "m": "올라서다",
+            "root": true
+          },
+          {
+            "t": "bank",
+            "m": "긴 의자"
+          }
+        ],
+        "text": "이탈리아어 montambanco 에서 왔어요. monta in banco, 곧 '벤치에 올라서라'가 줄어든 말이에요. 장터에서 긴 의자 위에 올라서서 구경꾼을 모으고 가짜 약을 팔던 약장수를 가리켰고, 거기서 '사기꾼'이 됐어요."
+      },
+      "ipa": "/ˈmaʊntɪbæŋk/",
+      "def": "a person who tricks people with big claims, originally a seller of fake cures",
+      "forms": [
+        "mountebanks (복수)"
+      ]
+    },
+    {
+      "id": "obeisance",
+      "word": "obeisance",
+      "pos": "n",
+      "level": 30,
+      "meanings": [
+        "(경의를 나타내는) 절, 인사",
+        "경의, 복종"
+      ],
+      "sentences": [
+        {
+          "en": "The dancers made a deep ___ to the audience before leaving the stage.",
+          "ko": "무용수들은 무대를 떠나기 전 관객에게 깊이 **절**을 했다.",
+          "answer": "obeisance",
+          "ctx": "공연이 끝나고",
+          "note": "몸을 굽혀 경의를 나타냄",
+          "alts": [
+            {
+              "w": "bow",
+              "t": "ok",
+              "m": "bow도 맞아요. '복종'이라는 프랑스어에서 온, ob-로 시작하는 격식체 명사가 있어요."
+            },
+            {
+              "w": "curtsy",
+              "t": "ok",
+              "m": "curtsy도 맞아요. 몸을 굽혀 경의를 나타내는 동작을 두루 가리키는, ob-로 시작하는 명사가 있어요."
+            },
+            {
+              "w": "deference",
+              "t": "near",
+              "m": "deference는 마음가짐인 '존중'이라 'make a deep'과 안 맞아요. 몸을 굽히는 인사를 뜻하는 명사는요?"
+            }
+          ]
+        },
+        {
+          "en": "Every new phone maker pays ___ to the idea of simple design.",
+          "ko": "새 휴대폰 회사는 하나같이 단순한 디자인이라는 이상에 **경의**를 표한다.",
+          "answer": "obeisance",
+          "ctx": "신제품 발표를 보고",
+          "alts": [
+            {
+              "w": "homage",
+              "t": "ok",
+              "m": "homage도 맞아요. 본래 몸을 굽히는 절을 뜻하는, ob-로 시작하는 격식체 명사가 있어요."
+            },
+            {
+              "w": "deference",
+              "t": "ok",
+              "m": "deference도 통해요. 고개 숙여 받든다는 그림이 담긴, ob-로 시작하는 명사가 있어요."
+            },
+            {
+              "w": "obedience",
+              "t": "near",
+              "m": "obedience는 시키는 대로 하는 '복종'이에요. 같은 뿌리에서 나온, 경의를 나타내는 절은요?"
+            },
+            {
+              "w": "tribute",
+              "t": "ok",
+              "m": "tribute도 맞아요. 몸을 굽혀 표하는 경의라는 뜻에서 온, o로 시작하는 격식체 단어가 있어요."
+            }
+          ]
+        }
+      ],
+      "nuance": "존경·복종을 나타내려고 '몸을 굽히는 절', 또는 그런 경의 자체. 'make (an) obeisance'는 절을 하다, 'pay/do obeisance to'는 받들어 모시다로, 비꼬는 투로도 쓴다. deference는 태도로서의 존중, homage는 공개적인 경의. obedience와 뿌리가 같다.",
+      "etym": {
+        "parts": [
+          {
+            "t": "obeis",
+            "m": "복종하다",
+            "root": true
+          },
+          {
+            "t": "-ance",
+            "m": "~하는 것"
+          }
+        ],
+        "text": "고대 프랑스어 obeissance(복종)에서 왔어요. obeir(복종하다)의 현재분사 obeissant 에서 나온 말이고, 뿌리는 라틴어 oboedire(귀 기울여 따르다)예요. '복종'이 복종을 나타내는 '몸을 굽히는 절'로 좁아졌어요. obey 와 같은 말에서 갈라졌어요."
+      },
+      "ipa": "/oʊˈbeɪsəns/",
+      "def": "a bow or other gesture of deep respect, or the respect it expresses",
+      "forms": [
+        "obeisances (복수)",
+        "obeisant (형용사)"
+      ]
+    },
+    {
+      "id": "orotund",
+      "word": "orotund",
+      "pos": "adj",
+      "level": 30,
+      "meanings": [
+        "(목소리가) 낭랑한, 풍부하게 울리는",
+        "(말·글이) 거창한, 과장된"
+      ],
+      "sentences": [
+        {
+          "en": "The announcer read the evening news in a rich, ___ baritone.",
+          "ko": "아나운서는 풍부하고 **낭랑한** 바리톤으로 저녁 뉴스를 읽었다.",
+          "answer": "orotund",
+          "ctx": "옛 라디오 방송을 듣고",
+          "note": "둥글고 깊게 울리는 목소리",
+          "alts": [
+            {
+              "w": "resonant",
+              "t": "ok",
+              "m": "resonant도 맞아요. '둥근 입으로'라는 라틴어에서 온, o로 시작하는 일곱 글자 단어가 있어요."
+            },
+            {
+              "w": "sonorous",
+              "t": "ok",
+              "m": "sonorous도 맞아요. 입을 둥글게 벌려 내는 소리라는 어원의, o로 시작하는 단어가 있어요."
+            },
+            {
+              "w": "mellifluous",
+              "t": "near",
+              "m": "mellifluous는 꿀처럼 '감미로운'이에요. 둥글고 깊게 울린다는 단어는요?"
+            }
+          ]
+        },
+        {
+          "en": "I skipped the preface, three pages of ___ phrases about truth and beauty.",
+          "ko": "나는 진리와 아름다움을 논하는 **거창한** 문구뿐인 세 쪽짜리 서문을 건너뛰었다.",
+          "answer": "orotund",
+          "ctx": "책을 읽기 시작하며",
+          "note": "울림만 크고 알맹이가 없음",
+          "alts": [
+            {
+              "w": "bombastic",
+              "t": "ok",
+              "m": "bombastic도 맞아요. 본래 목소리가 둥글게 울린다는 뜻인, o로 시작하는 단어가 있어요."
+            },
+            {
+              "w": "grandiloquent",
+              "t": "ok",
+              "m": "grandiloquent도 맞아요. 입을 둥글게 벌려 말한다는 어원의, o로 시작하는 단어가 있어요."
+            },
+            {
+              "w": "pompous",
+              "t": "ok",
+              "m": "pompous도 통해요. 말·글이 울림만 크고 거창하다는, o로 시작하는 일곱 글자 단어가 있어요."
+            }
+          ]
+        }
+      ],
+      "nuance": "목소리가 '둥글고 깊게 울리는'(칭찬), 또는 말·글이 '울림만 크고 거창한'(비판). 'an orotund voice', 'orotund prose'처럼 쓴다. stentorian은 쩌렁쩌렁 큰 것, mellifluous는 감미로운 것, bombastic·grandiloquent는 거창하다는 비판만 담는다.",
+      "etym": {
+        "parts": [
+          {
+            "t": "oro",
+            "m": "입으로",
+            "root": true
+          },
+          {
+            "t": "tund",
+            "m": "둥근"
+          }
+        ],
+        "text": "라틴어 ore rotundo, 곧 '둥근 입으로'가 한 낱말로 줄어든 말이에요. os(입)와 rotundus(둥근)가 들어 있고, 시인 호라티우스가 그리스인의 잘 다듬어진 말솜씨를 두고 쓴 구절에서 왔어요. 입을 둥글게 벌려 내는 '풍부하게 울리는 소리'가 됐어요."
+      },
+      "ipa": "/ˈɔːrətʌnd/",
+      "def": "(of a voice) full, round and resonant, or (of language) pompous and inflated",
+      "forms": [
+        "orotundity (명사)"
+      ]
+    },
+    {
+      "id": "peripatetic",
+      "word": "peripatetic",
+      "pos": "adj",
+      "level": 30,
+      "meanings": [
+        "떠돌아다니는, 순회하는",
+        "이곳저곳 옮겨 다니는"
+      ],
+      "sentences": [
+        {
+          "en": "After ten ___ years as a touring musician, he longed for a real home.",
+          "ko": "순회 연주자로 **떠돌아다닌** 10년 끝에 그는 진짜 집이 간절해졌다.",
+          "answer": "peripatetic",
+          "ctx": "연주자의 인터뷰에서",
+          "note": "일 때문에 이곳저곳 옮겨 다님",
+          "alts": [
+            {
+              "w": "itinerant",
+              "t": "ok",
+              "m": "itinerant도 맞아요. '이리저리 거니는'이라는 그리스어에서 온, peri-로 시작하는 단어가 있어요."
+            },
+            {
+              "w": "nomadic",
+              "t": "ok",
+              "m": "nomadic도 맞아요. 걸으며 가르치던 철학자들에서 비롯된, peri-로 시작하는 단어가 있어요."
+            },
+            {
+              "w": "transient",
+              "t": "near",
+              "m": "transient는 '잠깐 머무는, 일시적인'이에요. 여기저기 옮겨 다닌다는 단어는요?"
+            }
+          ]
+        },
+        {
+          "en": "She works as a ___ music teacher, visiting five village schools a week.",
+          "ko": "그녀는 매주 시골 학교 다섯 곳을 도는 **순회** 음악 교사로 일한다.",
+          "answer": "peripatetic",
+          "ctx": "시골 학교 소식에서",
+          "alts": [
+            {
+              "w": "traveling",
+              "t": "ok",
+              "m": "traveling도 맞아요. 여러 곳을 돌며 일한다는 뜻의 격식체로, peri-로 시작하는 단어가 있어요."
+            },
+            {
+              "w": "roving",
+              "t": "ok",
+              "m": "roving도 맞아요. 한곳에 머물지 않고 돌아다닌다는, peri-로 시작하는 격식체 단어가 있어요."
+            },
+            {
+              "w": "peripheral",
+              "t": "wrong",
+              "m": "peripheral은 '주변부의, 부차적인'이에요. 앞부분이 같은, 돌아다니며 일한다는 단어는요?"
+            }
+          ]
+        }
+      ],
+      "nuance": "일·생활 때문에 '한곳에 머물지 않고 옮겨 다니는'. 'a peripatetic life/career/teacher'처럼 쓰는 격식체로 itinerant와 가깝다. nomadic은 정착 없이 떠도는 생활 방식, transient는 잠깐 머무는 것. 대문자로 쓰면 아리스토텔레스 학파를 가리킨다.",
+      "etym": {
+        "parts": [
+          {
+            "t": "peri-",
+            "m": "둘레에"
+          },
+          {
+            "t": "pat",
+            "m": "걷다",
+            "root": true
+          },
+          {
+            "t": "-etic",
+            "m": "~한"
+          }
+        ],
+        "text": "그리스어 peripatētikos 에서 왔어요. peri-(둘레에)와 patein(걷다, 밟다)이 합쳐진 peripatein 은 '이리저리 거닐다'예요. 아리스토텔레스가 거닐며 가르쳤다고 전해지는 데서 그 학파의 이름이 됐고, 뒤에 '돌아다니는'이라는 일반적인 뜻이 생겼어요."
+      },
+      "ipa": "/ˌpɛrɪpəˈtɛtɪk/",
+      "def": "always on the move, living or working in one place after another",
+      "forms": [
+        "peripatetically (부사)"
+      ]
+    },
+    {
+      "id": "plangent",
+      "word": "plangent",
+      "pos": "adj",
+      "level": 30,
+      "meanings": [
+        "(소리가) 구슬프게 울리는",
+        "크게 울려 퍼지는"
+      ],
+      "sentences": [
+        {
+          "en": "The ___ toll of the church bell rolled across the valley at dusk.",
+          "ko": "해 질 녘, **구슬프게 울리는** 교회 종소리가 골짜기에 퍼졌다.",
+          "answer": "plangent",
+          "ctx": "산골 마을의 저녁",
+          "note": "크게 울리면서 애잔함",
+          "alts": [
+            {
+              "w": "mournful",
+              "t": "ok",
+              "m": "mournful도 맞아요. '가슴을 치며 우는'이라는 라틴어에서 온, pl-로 시작하는 단어가 있어요."
+            },
+            {
+              "w": "plaintive",
+              "t": "ok",
+              "m": "plaintive도 맞아요. 같은 뿌리에서 나와 소리가 더 크게 울린다는, -ent로 끝나는 단어가 있어요."
+            },
+            {
+              "w": "strident",
+              "t": "near",
+              "m": "strident는 귀에 거슬리게 '날카로운'이에요. 깊이 울리며 구슬프다는 단어는요?"
+            }
+          ]
+        },
+        {
+          "en": "She sang of sailors lost at sea in a low, ___ voice.",
+          "ko": "그녀는 낮고 **애잔하게 울리는** 목소리로 바다에서 잃은 선원들을 노래했다.",
+          "answer": "plangent",
+          "ctx": "항구 축제의 무대에서",
+          "alts": [
+            {
+              "w": "doleful",
+              "t": "ok",
+              "m": "doleful도 맞아요. 슬픔에 깊은 울림이 더해진 문어체로, pl-로 시작하는 단어가 있어요."
+            },
+            {
+              "w": "lugubrious",
+              "t": "near",
+              "m": "lugubrious는 과장되게 '침울한'이에요. 애잔하게 울려 퍼지는 소리를 그리는 단어는요?"
+            },
+            {
+              "w": "pungent",
+              "t": "wrong",
+              "m": "pungent는 맛·냄새가 '톡 쏘는'이에요. 철자가 닮은, 소리가 구슬프게 울린다는 단어는요?"
+            }
+          ]
+        }
+      ],
+      "nuance": "소리가 '크게 울려 퍼지면서 구슬픈'. 종·파도·현악기·목소리에 쓰는 문어체다('the plangent sound of bells'). plaintive는 가늘고 애처로운 쪽이고, 이 단어는 깊은 울림이 더해진다. strident는 거슬리게 날카로운 소리, lugubrious는 과장되게 침울한 것.",
+      "etym": {
+        "parts": [
+          {
+            "t": "plang",
+            "m": "가슴을 치다",
+            "root": true
+          },
+          {
+            "t": "-ent",
+            "m": "~하는"
+          }
+        ],
+        "text": "라틴어 plangere(치다, 가슴을 치며 슬퍼하다)의 현재분사에서 왔어요. 파도가 바위를 '치는' 소리와 슬퍼서 가슴을 '치는' 모습이 함께 담겨서 '크게 울리며 구슬픈'이 됐어요. plaintive, complain 과 뿌리가 같아요."
+      },
+      "ipa": "/ˈplændʒənt/",
+      "def": "(of a sound) deep and echoing in a way that feels sad",
+      "forms": [
+        "plangently (부사)",
+        "plangency (명사)"
+      ]
+    },
+    {
+      "id": "propinquity",
+      "word": "propinquity",
+      "pos": "n",
+      "level": 30,
+      "meanings": [
+        "(장소·시간의) 가까움, 근접",
+        "(혈연의) 가까움"
+      ],
+      "sentences": [
+        {
+          "en": "Office friendships often grow out of simple ___ rather than shared interests.",
+          "ko": "직장 내 우정은 흔히 공통 관심사보다 단순한 **가까움**에서 싹튼다.",
+          "answer": "propinquity",
+          "ctx": "심리학 강의에서",
+          "note": "자리가 가까워 자주 마주침",
+          "alts": [
+            {
+              "w": "proximity",
+              "t": "ok",
+              "m": "proximity도 맞아요. '가까운'이라는 라틴어에서 온, prop-로 시작하는 격식체 명사가 있어요."
+            },
+            {
+              "w": "nearness",
+              "t": "ok",
+              "m": "nearness도 맞아요. 심리학에서 '근접성 효과'를 말할 때 쓰는, prop-로 시작하는 명사가 있어요."
+            },
+            {
+              "w": "propensity",
+              "t": "wrong",
+              "m": "propensity는 '성향'이에요. 철자가 닮은, 거리가 가깝다는 뜻의 명사는요?"
+            }
+          ]
+        },
+        {
+          "en": "The hotel's ___ to the station makes it popular with business travelers.",
+          "ko": "그 호텔은 역과의 **근접성** 덕분에 출장객에게 인기가 많다.",
+          "answer": "propinquity",
+          "ctx": "숙소 후기에서",
+          "alts": [
+            {
+              "w": "closeness",
+              "t": "ok",
+              "m": "closeness도 맞아요. 거리·혈연의 가까움을 뜻하는 격식체로, prop-로 시작하는 명사가 있어요."
+            },
+            {
+              "w": "vicinity",
+              "t": "near",
+              "m": "vicinity는 '근처 일대'라는 지역을 가리켜요. 가깝다는 성질 자체를 뜻하는 명사는요?"
+            },
+            {
+              "w": "affinity",
+              "t": "near",
+              "m": "affinity는 마음이 끌리는 '친밀감'이에요. 거리가 가깝다는 뜻의 명사는요?"
+            }
+          ]
+        }
+      ],
+      "nuance": "장소·시간·혈연이 '가까움'. proximity의 아주 격식 있는 말로, 사회심리학에서는 가까이 있어 자주 마주칠수록 친해진다는 '근접성 효과'(the propinquity effect)에 쓴다. vicinity는 근처 지역, affinity는 끌리는 마음. propensity(성향)와 혼동 주의.",
+      "etym": {
+        "parts": [
+          {
+            "t": "propinqu",
+            "m": "가까운",
+            "root": true
+          },
+          {
+            "t": "-ity",
+            "m": "~한 상태"
+          }
+        ],
+        "text": "라틴어 propinquitas 에서 왔어요. prope(가까이)에서 나온 propinquus(가까운, 이웃한)에 명사를 만드는 -itas 가 붙었어요. '가까이 있음'이 장소뿐 아니라 시간·혈연의 가까움까지 가리키게 됐어요. approach, proximity 와 뿌리가 같아요."
+      },
+      "ipa": "/prəˈpɪŋkwəti/",
+      "def": "closeness to someone or something in place, time or family relationship",
+      "forms": []
+    },
+    {
+      "id": "recrudescence",
+      "word": "recrudescence",
+      "pos": "n",
+      "level": 30,
+      "meanings": [
+        "(병·나쁜 일의) 재발, 도짐",
+        "재연"
+      ],
+      "sentences": [
+        {
+          "en": "Doctors feared a ___ of the infection once the patient stopped the drug.",
+          "ko": "의사들은 환자가 약을 끊으면 감염이 **재발**할까 봐 걱정했다.",
+          "answer": "recrudescence",
+          "ctx": "병원 회진에서",
+          "note": "가라앉았던 나쁜 것이 도짐",
+          "alts": [
+            {
+              "w": "recurrence",
+              "t": "ok",
+              "m": "recurrence도 맞아요. '다시 생살이 드러남'이라는 어원의, recr-로 시작하는 격식체 명사가 있어요."
+            },
+            {
+              "w": "relapse",
+              "t": "ok",
+              "m": "relapse도 통해요. 아물던 상처가 다시 벌어진다는 그림의, recr-로 시작하는 명사가 있어요."
+            },
+            {
+              "w": "remission",
+              "t": "wrong",
+              "m": "remission은 병세가 '누그러짐'이라 정반대예요. 가라앉았다가 다시 도진다는 명사는요?"
+            }
+          ]
+        },
+        {
+          "en": "The report warns of a ___ of street violence in the capital.",
+          "ko": "보고서는 수도에서 거리 폭력이 **재연**될 것이라고 경고한다.",
+          "answer": "recrudescence",
+          "ctx": "치안 보고서에서",
+          "alts": [
+            {
+              "w": "resurgence",
+              "t": "ok",
+              "m": "resurgence도 맞아요. 반갑지 않은 것에만 쓰는 격식체로, recr-로 시작하는 명사가 있어요."
+            },
+            {
+              "w": "revival",
+              "t": "near",
+              "m": "revival은 주로 좋은 것이 '되살아남'이에요. 나쁜 것이 다시 도진다는 명사는요?"
+            },
+            {
+              "w": "renaissance",
+              "t": "wrong",
+              "m": "renaissance는 문화·예술의 '부흥'이라 좋은 뜻이에요. 나쁜 일이 다시 터진다는 명사는요?"
+            }
+          ]
+        }
+      ],
+      "nuance": "가라앉았던 병·폭력·나쁜 사상이 '다시 도지는 것'. 'a recrudescence of ~'로 쓰는 아주 격식 있는 말이다. recurrence는 중립적인 재발, resurgence·revival은 좋은 것의 부활에도 쓰지만 이 단어는 반갑지 않은 것에만 쓴다. 동사는 recrudesce.",
+      "etym": {
+        "parts": [
+          {
+            "t": "re-",
+            "m": "다시"
+          },
+          {
+            "t": "crud",
+            "m": "날것의",
+            "root": true
+          },
+          {
+            "t": "-escence",
+            "m": "~해 가는 것"
+          }
+        ],
+        "text": "라틴어 recrudescere 는 re-(다시)와 crudus(날것의, 피가 나는)에서 나온 crudescere(생살이 되다)가 합쳐진 말이에요. 아물던 상처가 '다시 벌어져 생살이 드러나다'에서 병과 나쁜 일이 '도지다'가 됐어요. crude, cruel 과 뿌리가 같아요."
+      },
+      "ipa": "/ˌriːkruːˈdɛsəns/",
+      "def": "a fresh outbreak of something bad after a quiet spell",
+      "forms": [
+        "recrudescent (형용사)",
+        "recrudesce (동사)"
+      ]
+    },
+    {
+      "id": "sangfroid",
+      "word": "sangfroid",
+      "pos": "n",
+      "level": 30,
+      "meanings": [
+        "(위기에도) 침착함, 냉정",
+        "태연자약"
+      ],
+      "sentences": [
+        {
+          "en": "The pilot's ___ during the engine fire saved everyone on board.",
+          "ko": "엔진에 불이 났을 때 조종사의 **침착함**이 탑승자 모두를 살렸다.",
+          "answer": "sangfroid",
+          "ctx": "사고 조사 보고서에서",
+          "note": "위험 앞에서도 차분함",
+          "alts": [
+            {
+              "w": "composure",
+              "t": "ok",
+              "m": "composure도 맞아요. '차가운 피'라는 프랑스어에서 온, s로 시작하는 아홉 글자 명사가 있어요."
+            },
+            {
+              "w": "equanimity",
+              "t": "ok",
+              "m": "equanimity도 맞아요. 위기에도 피가 끓지 않는다는 그림의, s로 시작하는 명사가 있어요."
+            },
+            {
+              "w": "aplomb",
+              "t": "ok",
+              "m": "aplomb도 맞아요. 위험 앞에서 피가 차갑다는 프랑스어 표현으로, s로 시작하는 명사가 있어요."
+            }
+          ]
+        },
+        {
+          "en": "The goalkeeper kept her ___ while forty thousand fans screamed at her.",
+          "ko": "4만 관중이 야유를 퍼붓는 동안에도 골키퍼는 **냉정**을 잃지 않았다.",
+          "answer": "sangfroid",
+          "ctx": "결승전 승부차기에서",
+          "alts": [
+            {
+              "w": "cool",
+              "t": "ok",
+              "m": "cool도 맞아요. 바로 그 '차가움'이 들어 있는 프랑스어풍 명사로, s로 시작하는 단어가 있어요."
+            },
+            {
+              "w": "fortitude",
+              "t": "near",
+              "m": "fortitude는 고통을 견디는 '꿋꿋함'이에요. 위기 순간에도 차분하다는 명사는요?"
+            },
+            {
+              "w": "nerve",
+              "t": "ok",
+              "m": "nerve도 맞아요. 위기에도 피가 끓지 않는다는 프랑스어 표현에서 온, s로 시작하는 명사가 있어요."
+            }
+          ]
+        }
+      ],
+      "nuance": "위험·압박 속에서도 '피가 차가운 듯 침착한 것'. composure보다 문어적이고, 놀랄 만큼 태연하다는 감탄이 담긴다('with great sangfroid', 'keep one's sangfroid'). equanimity는 평소의 평정심, aplomb은 자신감 있게 해내는 솜씨. sang-froid로도 쓴다.",
+      "etym": {
+        "parts": [
+          {
+            "t": "sang",
+            "m": "피",
+            "root": true
+          },
+          {
+            "t": "froid",
+            "m": "차가운"
+          }
+        ],
+        "text": "프랑스어 sang-froid 를 그대로 들여온 말로, sang(피)과 froid(차가운)가 합쳐진 '차가운 피'예요. 화가 나거나 겁이 나면 피가 끓는다고 여긴 데서, 피가 차갑다는 것은 곧 '흥분하지 않고 침착하다'는 뜻이 됐어요. sanguine, frigid 와 뿌리가 통해요."
+      },
+      "ipa": "/sɑːŋˈfrwɑː/",
+      "def": "the ability to stay calm and clear-headed when things get dangerous",
+      "forms": []
+    },
+    {
+      "id": "sinecure",
+      "word": "sinecure",
+      "pos": "n",
+      "level": 30,
+      "meanings": [
+        "한직, (일 없이 보수만 받는) 자리",
+        "편한 자리"
+      ],
+      "sentences": [
+        {
+          "en": "The board seat was a ___ that paid well for two meetings a year.",
+          "ko": "그 이사 자리는 1년에 회의 두 번으로 큰돈을 받는 **한직**이었다.",
+          "answer": "sinecure",
+          "ctx": "낙하산 인사 기사에서",
+          "note": "하는 일 없이 보수만 받음",
+          "alts": [
+            {
+              "w": "perk",
+              "t": "near",
+              "m": "perk는 월급 외에 딸려 오는 '특전'이에요. 일은 거의 없고 보수만 받는 자리는요?"
+            },
+            {
+              "w": "cinch",
+              "t": "near",
+              "m": "cinch는 '아주 쉬운 일'이에요. 하는 일 없이 돈을 받는 직책을 가리키는 명사는요?"
+            },
+            {
+              "w": "cynosure",
+              "t": "wrong",
+              "m": "cynosure는 '주목의 대상'이에요. 철자가 닮은, 일 없이 보수만 받는 자리는요?"
+            }
+          ]
+        },
+        {
+          "en": "The king rewarded loyal friends with ___ at court.",
+          "ko": "왕은 충성스러운 벗들에게 궁정의 **한직**을 내려 보답했다.",
+          "answer": "sinecures",
+          "ctx": "왕조사를 읽으며",
+          "alts": [
+            {
+              "w": "posts",
+              "t": "near",
+              "m": "posts는 그냥 '자리, 직책'이에요. 그중에서도 할 일 없이 봉급만 나오는 자리를 가리키는 명사는요?"
+            },
+            {
+              "w": "pensions",
+              "t": "near",
+              "m": "pensions는 '연금'이에요. 일은 없고 이름과 봉급만 있는 자리를 뜻하는 명사는요?"
+            },
+            {
+              "w": "titles",
+              "t": "near",
+              "m": "titles는 '작위·칭호'예요. 할 일 없이 봉급이 나오는 자리를 뜻하는 명사는요?"
+            }
+          ]
+        }
+      ],
+      "nuance": "책임이나 할 일은 거의 없는데 '보수·지위는 주어지는 자리'. cushy job의 격식 표현으로, 연줄로 얻은 자리를 비꼴 때 쓴다('a well-paid sinecure'). 'no sinecure'는 결코 만만한 자리가 아니라는 뜻. perk는 딸려 오는 특전, cynosure는 철자만 닮은 말이다.",
+      "etym": {
+        "parts": [
+          {
+            "t": "sine",
+            "m": "없이"
+          },
+          {
+            "t": "cure",
+            "m": "돌봄",
+            "root": true
+          }
+        ],
+        "text": "중세 라틴어 beneficium sine cura(돌봄 없는 성직)에서 왔어요. sine(없이)과 cura(돌봄)가 합쳐진 말로, 신도를 돌볼 의무 없이 봉급만 받는 성직 자리를 가리켰어요. 거기서 '일 없이 보수만 받는 자리'가 됐어요. cure, curate 와 뿌리가 같아요."
+      },
+      "ipa": "/ˈsaɪnɪkjʊr/",
+      "def": "a job that brings pay or status but asks for almost no work",
+      "forms": [
+        "sinecures (복수)"
+      ]
+    },
+    {
+      "id": "sybarite",
+      "word": "sybarite",
+      "pos": "n",
+      "level": 30,
+      "meanings": [
+        "사치와 쾌락을 즐기는 사람",
+        "향락가"
+      ],
+      "sentences": [
+        {
+          "en": "A true ___, he never traveled without silk sheets and a private chef.",
+          "ko": "진정한 **향락가**였던 그는 비단 시트와 전속 요리사 없이는 여행하지 않았다.",
+          "answer": "sybarite",
+          "ctx": "부호의 전기에서",
+          "note": "호사와 안락에 푹 빠진 사람",
+          "alts": [
+            {
+              "w": "hedonist",
+              "t": "ok",
+              "m": "hedonist도 맞아요. 사치로 이름난 옛 그리스 도시에서 온, sy-로 시작하는 단어가 있어요."
+            },
+            {
+              "w": "epicure",
+              "t": "near",
+              "m": "epicure는 음식 맛을 아는 '미식가'예요. 온갖 호사와 안락을 누리는 사람은요?"
+            },
+            {
+              "w": "ascetic",
+              "t": "wrong",
+              "m": "ascetic은 쾌락을 끊는 '금욕주의자'라 정반대예요. 호사를 누리는 사람을 뜻하는 단어는요?"
+            }
+          ]
+        },
+        {
+          "en": "The spa was built for ___ who think nothing of a ten-course breakfast.",
+          "ko": "그 스파는 열 코스짜리 아침쯤은 예사로 여기는 **향락가들**을 위해 지어졌다.",
+          "answer": "sybarites",
+          "ctx": "여행 잡지 기사에서",
+          "alts": [
+            {
+              "w": "hedonists",
+              "t": "ok",
+              "m": "hedonists도 맞아요. 호화로운 생활로 유명했던 도시 사람들에서 온, sy-로 시작하는 단어가 있어요."
+            },
+            {
+              "w": "connoisseurs",
+              "t": "near",
+              "m": "connoisseurs는 보는 눈이 있는 '감식가들'이에요. 그저 호사와 쾌락을 누리는 사람들은요?"
+            },
+            {
+              "w": "sycophants",
+              "t": "wrong",
+              "m": "sycophants는 '아첨꾼들'이에요. 앞 글자가 닮은, 사치를 즐기는 사람들은요?"
+            }
+          ]
+        }
+      ],
+      "nuance": "비싼 음식·안락·사치 같은 '감각적인 호사를 탐닉하는 사람'. hedonist는 쾌락을 삶의 원칙으로 삼는 사람 일반, epicure는 음식에 밝은 미식가이고, 이 단어는 호화로움에 초점이 있다. 반대는 ascetic. 형용사 sybaritic('a sybaritic lifestyle')이 더 자주 보인다.",
+      "etym": {
+        "parts": [
+          {
+            "t": "sybar",
+            "m": "시바리스",
+            "root": true
+          },
+          {
+            "t": "-ite",
+            "m": "~의 사람"
+          }
+        ],
+        "text": "남부 이탈리아에 있던 고대 그리스 식민 도시 시바리스(Sybaris)의 사람이라는 뜻의 그리스어 Sybaritēs 에서 왔어요. 이 도시는 부유하고 주민들이 사치와 향락을 즐기기로 이름났다고 전해져요. 그래서 '시바리스 사람'이 '호사를 탐하는 사람'이 됐어요."
+      },
+      "ipa": "/ˈsɪbəraɪt/",
+      "def": "someone who lives for comfort, fine food and other expensive pleasures",
+      "forms": [
+        "sybarites (복수)",
+        "sybaritic (형용사)"
+      ]
+    },
+    {
+      "id": "tenebrous",
+      "word": "tenebrous",
+      "pos": "adj",
+      "level": 30,
+      "meanings": [
+        "어두컴컴한, 캄캄한",
+        "(속을) 알 수 없이 어두운"
+      ],
+      "sentences": [
+        {
+          "en": "We felt our way down the ___ corridor by the light of one candle.",
+          "ko": "우리는 촛불 하나에 의지해 **어두컴컴한** 복도를 더듬어 내려갔다.",
+          "answer": "tenebrous",
+          "ctx": "오래된 성을 구경하며",
+          "note": "빛이 거의 없어 음침함",
+          "alts": [
+            {
+              "w": "dark",
+              "t": "ok",
+              "m": "dark도 맞아요. '어둠이 가득한'이라는 라틴어에서 온, ten-으로 시작하는 문어체 단어가 있어요."
+            },
+            {
+              "w": "gloomy",
+              "t": "ok",
+              "m": "gloomy도 맞아요. 어둠이 짙게 깔렸다는 느낌의 문어체로, ten-으로 시작하는 단어가 있어요."
+            },
+            {
+              "w": "tenuous",
+              "t": "wrong",
+              "m": "tenuous는 근거가 '빈약한'이에요. 철자가 닮은, 어두컴컴하다는 단어는요?"
+            }
+          ]
+        },
+        {
+          "en": "The novel leads us into the ___ world of wartime spies and double agents.",
+          "ko": "그 소설은 전시 첩자와 이중간첩의 **어둠에 잠긴** 세계로 우리를 이끈다.",
+          "answer": "tenebrous",
+          "ctx": "서평에서",
+          "alts": [
+            {
+              "w": "murky",
+              "t": "ok",
+              "m": "murky도 맞아요. 어둠에 잠겨 속이 보이지 않는다는, ten-으로 시작하는 문어체 단어가 있어요."
+            },
+            {
+              "w": "shadowy",
+              "t": "ok",
+              "m": "shadowy도 맞아요. 빛이 닿지 않는다는 뜻의 라틴어에서 온, ten-으로 시작하는 단어가 있어요."
+            },
+            {
+              "w": "nebulous",
+              "t": "near",
+              "m": "nebulous는 안개 낀 듯 '막연한'이에요. 어둠에 잠겨 음침하다는 단어는요?"
+            }
+          ]
+        }
+      ],
+      "nuance": "빛이 거의 없어 '어둡고 음침한'. dark·gloomy의 아주 문어적인 말로, 숲·복도 같은 공간뿐 아니라 속을 알 수 없는 세계·글에도 쓴다('a tenebrous underworld'). nebulous는 윤곽이 흐릿한 것, murky는 탁해서 안 보이는 것. tenuous(빈약한)와 혼동 주의.",
+      "etym": {
+        "parts": [
+          {
+            "t": "tenebr",
+            "m": "어둠",
+            "root": true
+          },
+          {
+            "t": "-ous",
+            "m": "~가 가득한"
+          }
+        ],
+        "text": "라틴어 tenebrosus 에서 왔어요. tenebrae(어둠)에 '~가 가득한'을 뜻하는 -osus 가 붙은 말이에요. 말 그대로 '어둠이 가득한'이에요. 명암 대비가 센 화풍을 이르는 tenebrism(테네브리즘)도 같은 뿌리예요."
+      },
+      "ipa": "/ˈtɛnəbrəs/",
+      "def": "full of darkness and shadow, or too murky to understand",
+      "forms": []
+    },
+    {
+      "id": "traduce",
+      "word": "traduce",
+      "pos": "v",
+      "level": 30,
+      "meanings": [
+        "비방하다, 중상하다",
+        "(거짓말로) 헐뜯다"
+      ],
+      "sentences": [
+        {
+          "en": "An anonymous blog tried to ___ the baker with invented tales of dirty ovens.",
+          "ko": "익명의 블로그가 오븐이 더럽다는 지어낸 이야기로 그 제빵사를 **중상하려** 했다.",
+          "answer": "traduce",
+          "ctx": "동네 소문을 두고",
+          "note": "거짓말로 남의 이름을 더럽힘",
+          "alts": [
+            {
+              "w": "malign",
+              "t": "ok",
+              "m": "malign도 맞아요. '구경거리로 끌고 다니다'라는 어원의, tr-로 시작하는 격식체 동사가 있어요."
+            },
+            {
+              "w": "slander",
+              "t": "ok",
+              "m": "slander도 맞아요. 거짓으로 명예를 깎는다는 뜻의 문어체로, tr-로 시작하는 동사가 있어요."
+            },
+            {
+              "w": "defame",
+              "t": "ok",
+              "m": "defame도 맞아요. 거짓말로 이름을 더럽힌다는, tr-로 시작하는 일곱 글자 동사가 있어요."
+            },
+            {
+              "w": "denigrate",
+              "t": "near",
+              "m": "denigrate는 '깎아내리다'예요. 지어낸 말로 남의 이름을 더럽힌다는 단어는요?"
+            }
+          ]
+        },
+        {
+          "en": "She felt ___ by a biography that twisted every fact of her life.",
+          "ko": "그녀는 삶의 모든 사실을 비튼 전기에 **중상당했다고** 느꼈다.",
+          "answer": "traduced",
+          "ctx": "작가의 항의문에서",
+          "alts": [
+            {
+              "w": "slandered",
+              "t": "ok",
+              "m": "slandered도 맞아요. 거짓으로 이름을 더럽혔다는 뜻의 문어체로, tr-로 시작하는 동사가 있어요."
+            },
+            {
+              "w": "defamed",
+              "t": "ok",
+              "m": "defamed도 맞아요. 사람들 앞에 끌고 다니며 망신 준다는 어원의, tr-로 시작하는 동사가 있어요."
+            },
+            {
+              "w": "vilified",
+              "t": "ok",
+              "m": "vilified도 맞아요. 거짓과 왜곡으로 명예를 깎았다는 뜻이 분명한, tr-로 시작하는 동사가 있어요."
+            }
+          ]
+        }
+      ],
+      "nuance": "거짓말이나 왜곡으로 '남의 명예를 더럽히다'. slander·malign의 아주 격식 있는 말로 수동태('be traduced by the press')가 흔하다. disparage·denigrate는 깎아내리는 것이고 꼭 거짓은 아니다. 프랑스어·스페인어의 '번역하다'와 같은 라틴어에서 왔지만 뜻이 갈렸다.",
+      "etym": {
+        "parts": [
+          {
+            "t": "tra-",
+            "m": "가로질러"
+          },
+          {
+            "t": "duce",
+            "m": "이끌다",
+            "root": true
+          }
+        ],
+        "text": "라틴어 traducere 는 trans-(가로질러)와 ducere(이끌다)가 합쳐진 말이에요. '이끌고 지나가다'에서, 죄인을 사람들 앞으로 끌고 다니며 '구경거리로 만들다, 망신 주다'라는 뜻이 생겼고 그것이 '비방하다'가 됐어요. reduce, induce 와 뿌리가 같아요."
+      },
+      "ipa": "/trəˈduːs/",
+      "def": "to harm someone's good name by spreading false or twisted stories about them",
+      "forms": [
+        "traduced (과거·과거분사)",
+        "traducing (현재분사)",
+        "traducer (명사: 비방하는 사람)"
+      ]
+    },
+    {
+      "id": "truckle",
+      "word": "truckle",
+      "pos": "v",
+      "level": 30,
+      "meanings": [
+        "굽실거리다, 비굴하게 따르다",
+        "(권력에) 빌붙다"
+      ],
+      "sentences": [
+        {
+          "en": "The dean refused to ___ to donors who wanted the syllabus rewritten.",
+          "ko": "학장은 강의 계획을 고치라는 기부자들에게 **굽실거리기를** 거부했다.",
+          "answer": "truckle",
+          "ctx": "대학 신문 기사에서",
+          "note": "잘 보이려고 비굴하게 따름",
+          "alts": [
+            {
+              "w": "kowtow",
+              "t": "ok",
+              "m": "kowtow도 맞아요. 큰 침대 밑에 밀어 넣던 낮은 침대에서 온, tr-로 시작하는 동사가 있어요."
+            },
+            {
+              "w": "grovel",
+              "t": "ok",
+              "m": "grovel도 맞아요. 남의 아래에 몸을 낮춘다는 그림의, tr-로 시작하는 동사가 있어요."
+            },
+            {
+              "w": "pander",
+              "t": "near",
+              "m": "pander는 상대의 욕구를 '맞춰 주다'예요. 비굴하게 몸을 낮춰 따른다는 동사는요?"
+            }
+          ]
+        },
+        {
+          "en": "Critics accused the newspaper of ___ to the government for access.",
+          "ko": "비평가들은 그 신문이 취재 편의를 얻으려고 정부에 **굽실거린다고** 비난했다.",
+          "answer": "truckling",
+          "ctx": "언론 비평에서",
+          "alts": [
+            {
+              "w": "kowtowing",
+              "t": "ok",
+              "m": "kowtowing도 맞아요. 낮은 침대처럼 남의 아래에 놓인다는 그림의, tr-로 시작하는 동사가 있어요."
+            },
+            {
+              "w": "fawning",
+              "t": "near",
+              "m": "fawning은 뒤에 on·over가 와요. to와 짝을 이루는, 굽실거린다는 동사는요?"
+            },
+            {
+              "w": "capitulating",
+              "t": "near",
+              "m": "capitulating은 맞서다가 '굴복하는' 거예요. 잘 보이려고 스스로 굽실거린다는 동사는요?"
+            },
+            {
+              "w": "groveling",
+              "t": "ok",
+              "m": "groveling도 맞아요. 비굴하게 따른다는 뜻의, t로 시작하는 단어가 있어요."
+            }
+          ]
+        }
+      ],
+      "nuance": "잘 보이거나 이익을 얻으려고 '비굴하게 굽히고 따르다'. 늘 'truckle to someone' 꼴로 쓰는 예스럽고 격식 있는 말이다. kowtow to와 거의 같고, capitulate는 버티다 굴복하는 것, pander to는 상대의 욕구를 맞춰 주는 것. 형용사 obsequious가 같은 태도를 그린다.",
+      "etym": {
+        "parts": [
+          {
+            "t": "truckle",
+            "m": "작은 바퀴",
+            "root": true
+          }
+        ],
+        "text": "본래 truckle 은 '작은 바퀴, 도르래'(라틴어 trochlea)를 뜻했고, 바퀴가 달려 큰 침대 밑으로 밀어 넣는 낮은 침대를 truckle bed 라고 했어요. 그 낮은 침대에서 잔다는 데서 '남의 아래에 놓이다', 곧 '굽실거리다'가 됐다고 보는 견해가 많아요."
+      },
+      "ipa": "/ˈtrʌkəl/",
+      "def": "to give in to someone in a humble, servile way in order to win favor",
+      "forms": [
+        "truckled (과거·과거분사)",
+        "truckling (현재분사)"
       ]
     }
   ]

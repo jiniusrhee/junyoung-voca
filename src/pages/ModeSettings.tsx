@@ -525,7 +525,10 @@ export default function ModeSettings() {
       )}
       {mode === 'updates' && (
         <div className="upd-check">
-          <span>현재 버전 {__APP_VERSION__}</span>
+          {/* 같은 이름 · 같은 아이콘으로 둘(크롬으로 설치한 웹앱 · APK)이 깔릴 수 있어서 어느 쪽인지 적는다 */}
+          <span>
+            현재 버전 {__APP_VERSION__} · {isNativeApp() ? '설치형 앱' : '웹앱'}
+          </span>
           <button className="btn primary" onClick={() => window.dispatchEvent(new Event('voca:check-update'))}>
             새 버전 확인
           </button>
